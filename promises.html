@@ -1,0 +1,1379 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="hemanthSK, arvindpdmn, devbot5S">
+    <meta name="description" content="In asynchronous programming, it's common practice to use callbacks so that the main thread can continue with other processing rather than wait for current function to complete. When that function completes, a relevant callback function is called. Writing and maintaining asynchronous code can be difficult. Promises offer a syntax that enables better code structure and flow.">
+    <title>Promises</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/promises" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Promises">
+          <meta property="og:description" content="In asynchronous programming, it's common practice to use callbacks so that the main thread can continue with other processing rather than wait for current function to complete. When that function completes, a relevant callback function is called. Writing and maintaining asynchronous code can be difficult. Promises offer a syntax that enables better code structure and flow.">
+          <meta property="og:url" content="https://devopediaorg.github.io/promises">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="hemanthSK, arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2017-04-26T13:02:57Z">
+          <meta property="article:modified_time" content="2022-02-15T11:49:39Z">
+          <meta property="og:updated_time" content="2022-02-15T11:49:39Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/44/3416.1518430832.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/44/3416.1518430832.png">
+          <meta property="og:image:alt" content="Promises solve the Pyramid-of-doom problem and enable clean exception handling.  Source: https://medium.com/@mekdev/moving-to-node-js-with-selenium-starting-the-journey-19f5ab547e44">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="In asynchronous programming, it's common practice to use callbacks so that the main thread can continue with other processing rather than wait for current function to complete. When that function completes, a relevant callback function is called. Writing and maintaining asynchronous code can be difficult. Promises offer a syntax that enables better code structure and flow.">
+          <meta name="twitter:title" content="Promises">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/44/3416.1518430832.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/promises"
+    },
+    "headline": "Promises",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/44/3416.1518430832.png",
+    "author": {
+        "@type": "Person",
+        "name": "hemanthSK, arvindpdmn, devbot5S"
+    },
+    "keywords": "web, languages, tools, javascript",
+    "wordcount": "1552",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/promises",
+    "datePublished": "2017-04-26T13:02:57Z",
+    "dateCreated": "2017-04-26T13:02:57Z",
+    "dateModified": "2022-02-15T11:49:39Z",
+    "description": "In asynchronous programming, it's common practice to use callbacks so that the main thread can continue with other processing rather than wait for current function to complete. When that function completes, a relevant callback function is called. Writing and maintaining asynchronous code can be difficult. Promises offer a syntax that enables better code structure and flow."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script src="https://static.addtoany.com/menu/modules/core.iho16r34.js" type="module"></script><style type="text/css">.a2a_hide{display:none}.a2a_logo_color{background-color:#0166ff}.a2a_menu,.a2a_menu *{-moz-box-sizing:content-box;-webkit-box-sizing:content-box;box-sizing:content-box;float:none;margin:0;padding:0;position:static;height:auto;width:auto}.a2a_menu{border-radius:6px;display:none;direction:ltr;background:#FFF;font:16px sans-serif-light,HelveticaNeue-Light,"Helvetica Neue Light","Helvetica Neue",Arial,Helvetica,"Liberation Sans",sans-serif;color:#000;line-height:12px;border:1px solid #CCC;vertical-align:baseline;overflow:hidden}.a2a_mini{min-width:200px;position:absolute;width:300px;z-index:9999997}.a2a_overlay{display:none;background:#616c7deb;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);position:fixed;top:0;right:0;left:0;bottom:0;z-index:9999998;-webkit-tap-highlight-color:transparent;transition:opacity .14s,backdrop-filter .14s}.a2a_full{background:#FFF;border:1px solid #FFF;box-shadow:#2a2a2a1a 0 0 20px 10px;height:auto;height:calc(320px);top:15%;left:50%;margin-left:-320px;position:fixed;text-align:center;width:640px;z-index:9999999;transition:transform .14s,opacity .14s}.a2a_full_footer,.a2a_full_header,.a2a_full_services{border:0;margin:0;padding:12px;box-sizing:border-box}.a2a_full_header{padding-bottom:8px}.a2a_full_services{height:280px;overflow-y:scroll;padding:0 12px;-webkit-overflow-scrolling:touch}.a2a_full_services .a2a_i{display:inline-block;float:none;width:181px;width:calc(33.334% - 18px)}div.a2a_full_footer{font-size:12px;text-align:center;padding:8px 14px}div.a2a_full_footer a,div.a2a_full_footer a:visited{display:inline;font-size:12px;line-height:14px;padding:8px 14px}div.a2a_full_footer a:focus,div.a2a_full_footer a:hover{background:0 0;border:0;color:#0166FF}div.a2a_full_footer a span.a2a_s_a2a,div.a2a_full_footer a span.a2a_w_a2a{background-size:14px;border-radius:3px;display:inline-block;height:14px;line-height:14px;margin:0 3px 0 0;vertical-align:top;width:14px}.a2a_modal{height:0;left:50%;margin-left:-320px;position:fixed;text-align:center;top:15%;width:640px;z-index:9999999;transition:transform .14s,opacity .14s;-webkit-tap-highlight-color:transparent}.a2a_modal_body{background:0 0;border:0;font:24px sans-serif-light,HelveticaNeue-Light,"Helvetica Neue Light","Helvetica Neue",Arial,Helvetica,"Liberation Sans",sans-serif;position:relative;height:auto;width:auto}.a2a_thanks{color:#fff;height:auto;margin-top:20px;width:auto}.a2a_thanks>div:first-child{margin:0 0 40px 0}.a2a_thanks div *{height:inherit}#a2a_copy_link{background:#FFF;border:1px solid #FFF;cursor:pointer;margin-top:15%}label.a2a_s_link#a2a_copy_link_icon,label.a2a_w_link#a2a_copy_link_icon{background-size:48px;border-radius:0;display:inline-block;height:48px;left:0;line-height:48px;margin:0 3px 0 0;position:absolute;vertical-align:top;width:48px}#a2a_modal input#a2a_copy_link_text{background-color:transparent;border:0;color:#2A2A2A;cursor:pointer;font:inherit;height:48px;left:62px;max-width:initial;min-height:auto;padding:0;position:relative;width:564px;width:calc(100% - 76px)}#a2a_copy_link_copied{background-color:#0166ff;color:#fff;display:none;font:inherit;font-size:16px;margin-top:1px;padding:3px 8px}@media (forced-colors:active){.a2a_color_buttons a,.a2a_svg{forced-color-adjust:none}}@media (prefers-contrast:more){.a2a_menu label.a2a_s_find svg path{fill:#2A2A2A!important}.a2a_menu_find_container{border:1px solid #2A2A2A!important}}@media (prefers-color-scheme:dark){.a2a_menu a,.a2a_menu a.a2a_i,.a2a_menu a.a2a_i:visited,.a2a_menu a.a2a_more,i.a2a_i{border-color:#2a2a2a!important;color:#fff!important}.a2a_menu a.a2a_i:active,.a2a_menu a.a2a_i:focus,.a2a_menu a.a2a_i:hover,.a2a_menu a.a2a_more:active,.a2a_menu a.a2a_more:focus,.a2a_menu a.a2a_more:hover,.a2a_menu_find_container{border-color:#717370!important;background-color:#444!important}.a2a_menu:not(.a2a_thanks){background-color:#2a2a2a;border-color:#2a2a2a}.a2a_menu_find{color:#fff!important}.a2a_menu label.a2a_s_find svg{background-color:transparent!important}.a2a_menu label.a2a_s_find svg path{fill:#fff!important}.a2a_full{box-shadow:#00000066 0 0 20px 10px}.a2a_overlay{background-color:#373737eb}}@media print{.a2a_floating_style,.a2a_menu,.a2a_overlay{visibility:hidden}}@keyframes a2aFadeIn{from{opacity:0}to{opacity:1}}.a2a_starting{opacity:0}.a2a_starting.a2a_full,.a2a_starting.a2a_modal{transform:scale(.8)}@media (max-width:639px){.a2a_full{border-radius:0;top:15%;left:0;margin-left:auto;width:100%}.a2a_modal{left:0;margin-left:10px;width:calc(100% - 20px)}}@media (min-width:318px) and (max-width:437px){.a2a_full .a2a_full_services .a2a_i{width:calc(50% - 18px)}}@media (max-width:317px){.a2a_full .a2a_full_services .a2a_i{width:calc(100% - 18px)}}@media (max-height:436px){.a2a_full{bottom:40px;height:auto;top:40px}}@media (max-height:550px){.a2a_modal{top:30px}}@media (max-height:360px){.a2a_modal{top:20px}.a2a_thanks>div:first-child{margin-bottom:20px}}.a2a_menu a{color:#0166FF;text-decoration:none;font:16px sans-serif-light,HelveticaNeue-Light,"Helvetica Neue Light","Helvetica Neue",Arial,Helvetica,"Liberation Sans",sans-serif;line-height:14px;height:auto;width:auto;outline:0}.a2a_menu a.a2a_i:visited,.a2a_menu a.a2a_more{color:#0166FF}.a2a_menu a.a2a_i:active,.a2a_menu a.a2a_i:focus,.a2a_menu a.a2a_i:hover,.a2a_menu a.a2a_more:active,.a2a_menu a.a2a_more:focus,.a2a_menu a.a2a_more:hover{color:#2A2A2A;border-color:#EEE;border-style:solid;background-color:#EEE;text-decoration:none}.a2a_menu label.a2a_s_find{background-size:24px;height:24px;left:8px;pointer-events:auto;position:absolute;top:7px;width:24px}.a2a_menu label.a2a_s_find svg{background-color:#FFF}.a2a_menu label.a2a_s_find svg path{fill:#CCC}#a2a_menu_container{display:inline-block}.a2a_menu_find_container{border:1px solid #CCC;border-radius:6px;padding:2px 24px 2px 0;position:relative;text-align:left}.a2a_cols_container .a2a_col1{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}#a2a_modal input,#a2a_modal input[type=text],.a2a_menu input,.a2a_menu input[type=text]{display:block;background-image:none;box-shadow:none;line-height:100%;margin:0;outline:0;overflow:hidden;padding:0;-moz-box-shadow:none;-webkit-box-shadow:none;-webkit-appearance:none}#a2afeed_find_container input,#a2afeed_find_container input[type=text],#a2apage_find_container input,#a2apage_find_container input[type=text]{background-color:transparent;border:0;box-sizing:content-box;color:#2A2A2A;float:none;font:inherit;font-size:16px;height:28px;line-height:20px;left:38px;outline:0;margin:0;max-width:initial;min-height:initial;padding:2px 0;position:relative;width:99%}.a2a_clear{clear:both}.a2a_svg{background-repeat:no-repeat;display:block;overflow:hidden;height:32px;line-height:32px;padding:0;pointer-events:none;width:32px}.a2a_svg svg{background-repeat:no-repeat;background-position:50% 50%;border:none;display:block;left:0;margin:0 auto;overflow:hidden;padding:0;position:relative;top:0;width:auto;height:auto}a.a2a_i,i.a2a_i{display:block;float:left;border:1px solid #FFF;line-height:24px;padding:6px 8px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:132px}a.a2a_i span,a.a2a_more span{display:inline-block;overflow:hidden;vertical-align:top}a.a2a_i .a2a_svg{margin:0 6px 0 0}a.a2a_i .a2a_svg,a.a2a_more .a2a_svg{background-size:24px;height:24px;line-height:24px;width:24px}a.a2a_sss:hover{border-left:1px solid #CCC}a.a2a_more{border-bottom:1px solid #FFF;border-left:0;border-right:0;line-height:24px;margin:6px 0 0;padding:6px;-webkit-touch-callout:none}a.a2a_more span{height:24px;margin:0 6px 0 0}.a2a_kit .a2a_svg{background-repeat:repeat}.a2a_default_style a:empty,.a2a_flex_style a:empty,.a2a_floating_style a:empty,.a2a_overlay_style a:empty{display:none}.a2a_color_buttons a,.a2a_floating_style a{text-decoration:none}.a2a_default_style:not(.a2a_flex_style) a{float:left;line-height:16px;padding:0 2px}.a2a_default_style a:hover .a2a_svg,.a2a_floating_style a:hover .a2a_svg,.a2a_overlay_style a:hover .a2a_svg svg{opacity:.7}.a2a_overlay_style.a2a_default_style a:hover .a2a_svg{opacity:1}.a2a_default_style .a2a_count,.a2a_default_style .a2a_svg,.a2a_floating_style .a2a_svg,.a2a_menu .a2a_svg,.a2a_vertical_style .a2a_count,.a2a_vertical_style .a2a_svg{border-radius:4px}.a2a_default_style .a2a_counter img,.a2a_default_style .a2a_dd,.a2a_default_style .a2a_svg{float:left}.a2a_default_style .a2a_img_text{margin-right:4px}.a2a_default_style .a2a_divider{border-left:1px solid #000;display:inline;float:left;height:16px;line-height:16px;margin:0 5px}.a2a_kit a{cursor:pointer;transition:none}.a2a_floating_style{background-color:#fff;border-radius:6px;position:fixed;z-index:9999995}.a2a_overlay_style{z-index:2147483647}.a2a_floating_style,.a2a_overlay_style{animation:a2aFadeIn .2s ease-in;padding:4px}.a2a_vertical_style:not(.a2a_flex_style) a{clear:left;display:block;overflow:hidden;padding:4px}.a2a_floating_style.a2a_default_style{bottom:0}.a2a_floating_style.a2a_default_style a,.a2a_overlay_style.a2a_default_style a{padding:4px}.a2a_count{background-color:#fff;border:1px solid #ccc;box-sizing:border-box;color:#2a2a2a;display:block;float:left;font:12px Arial,Helvetica,sans-serif;height:16px;margin-left:4px;position:relative;text-align:center;width:50px}.a2a_count:after,.a2a_count:before{border:solid transparent;border-width:4px 4px 4px 0;content:"";height:0;left:0;line-height:0;margin:-4px 0 0 -4px;position:absolute;top:50%;width:0}.a2a_count:before{border-right-color:#ccc}.a2a_count:after{border-right-color:#fff;margin-left:-3px}.a2a_count span{animation:a2aFadeIn .14s ease-in}.a2a_vertical_style .a2a_counter img{display:block}.a2a_vertical_style .a2a_count{float:none;margin-left:0;margin-top:6px}.a2a_vertical_style .a2a_count:after,.a2a_vertical_style .a2a_count:before{border:solid transparent;border-width:0 4px 4px 4px;content:"";height:0;left:50%;line-height:0;margin:-4px 0 0 -4px;position:absolute;top:0;width:0}.a2a_vertical_style .a2a_count:before{border-bottom-color:#ccc}.a2a_vertical_style .a2a_count:after{border-bottom-color:#fff;margin-top:-3px}.a2a_color_buttons .a2a_count,.a2a_color_buttons .a2a_count:after,.a2a_color_buttons .a2a_count:before,.a2a_color_buttons.a2a_vertical_style .a2a_count:after,.a2a_color_buttons.a2a_vertical_style .a2a_count:before{background-color:transparent;border:none;color:#fff;float:none;width:auto}.a2a_color_buttons.a2a_vertical_style .a2a_count{margin-top:0}.a2a_flex_style{display:flex;align-items:flex-start;gap:0}.a2a_default_style.a2a_flex_style{left:0;right:0;width:100%}.a2a_vertical_style.a2a_flex_style{flex-direction:column;top:0;bottom:0}.a2a_flex_style a{display:flex;justify-content:center;flex:1;padding:4px}.a2a_flex_style.a2a_vertical_style a{flex-direction:column}.a2a_floating_style.a2a_color_buttons,.a2a_floating_style.a2a_flex_style{border-radius:0;padding:0}.a2a_floating_style.a2a_default_style.a2a_flex_style{bottom:0}.a2a_kit.a2a_flex_style .a2a_counter img,.a2a_kit.a2a_flex_style .a2a_dd,.a2a_kit.a2a_flex_style .a2a_svg{float:none}.a2a_nowrap{white-space:nowrap}.a2a_note{margin:0 auto;padding:9px;font-size:12px;text-align:center}.a2a_note .a2a_note_note{margin:0;color:#2A2A2A}.a2a_wide a{display:block;margin-top:3px;border-top:1px solid #EEE;text-align:center}.a2a_label{position:absolute!important;clip-path:polygon(0px 0px,0px 0px,0px 0px);-webkit-clip-path:polygon(0px 0px,0px 0px,0px 0px);overflow:hidden;height:1px;width:1px}.a2a_kit,.a2a_menu,.a2a_modal,.a2a_overlay{-ms-touch-action:manipulation;touch-action:manipulation;outline:0}.a2a_dd{-webkit-user-drag:none}.a2a_dd img{border:0}.a2a_kit .a2a_3p{align-items:center;display:inline-flex;text-decoration:none}.a2a_kit.a2a_flex_style .a2a_3p{min-width:0}.a2a_kit.a2a_flex_style .a2a_3p_button{justify-content:center;overflow:hidden;width:100%}.a2a_kit .a2a_3p_stack{align-items:stretch;flex-direction:column}.a2a_kit .a2a_3p_stack .a2a_3p_button{justify-content:center}.a2a_3p_button{align-items:center;border-radius:3px;box-sizing:border-box;color:#fff;display:inline-flex;font:bold 11px/20px "Helvetica Neue",Helvetica,Arial,sans-serif;height:20px;padding:0 11px 0 8px;white-space:nowrap}.a2a_3p:hover .a2a_3p_button{opacity:.9}.a2a_3p_large .a2a_3p_button{border-radius:4px;font-size:13px;height:28px;line-height:28px;padding:0 12px}.a2a_kit .a2a_3p .a2a_svg{background-color:transparent;float:none;height:18px;line-height:18px;margin:0 5px 0 0;width:18px}.a2a_kit .a2a_3p_large .a2a_svg{height:24px;line-height:24px;width:24px}.a2a_default_style .a2a_3p:hover .a2a_svg{opacity:1}.a2a_kit .a2a_3p .a2a_count{float:none;height:20px;line-height:18px;min-width:40px;padding:0 4px;width:auto}.a2a_kit .a2a_3p_large .a2a_count{font-size:16px;height:28px;line-height:26px;min-width:56px}.a2a_kit .a2a_3p .a2a_count_top{height:24px;line-height:22px;margin:0 0 5px}.a2a_kit .a2a_3p_large .a2a_count_top{height:32px;line-height:30px}.a2a_kit .a2a_3p_stack_empty{margin-top:29px}.a2a_kit .a2a_3p_large.a2a_3p_stack_empty{margin-top:37px}.a2a_3p .a2a_count_top:after,.a2a_3p .a2a_count_top:before{border-color:transparent;border-width:4px 4px 0;left:50%;margin:0 0 0 -4px;top:100%}.a2a_3p .a2a_count_top:before{border-top-color:#ccc}.a2a_3p .a2a_count_top:after{border-top-color:#fff;margin-top:-1px}.a2a_pick_overlay{display:block}.a2a_pick{background:#fff;border-radius:8px;box-shadow:#2a2a2a1a 0 0 20px 10px;box-sizing:border-box;color:#2a2a2a;display:flex;flex-direction:column;font:16px sans-serif-light,HelveticaNeue-Light,"Helvetica Neue Light","Helvetica Neue",Arial,Helvetica,"Liberation Sans",sans-serif;height:92%;left:50%;overflow:hidden;position:fixed;top:4%;transform:translateX(-50%);width:calc(100% - 48px);z-index:9999999}.a2a_pick_header{align-items:center;display:flex;font-size:18px;justify-content:space-between;padding:12px 16px}.a2a_pick_heading{align-items:center;display:flex;gap:8px}.a2a_pick_heading .a2a_svg{border-radius:5px;height:24px;line-height:24px;width:24px}button.a2a_pick_close{background:0 0;border:0;color:inherit;cursor:pointer;font-size:24px;line-height:1;padding:4px 8px}.a2a_pick_images{overflow-x:hidden;overflow-y:auto;padding:4px 16px 16px;-webkit-overflow-scrolling:touch}.a2a_pick_masonry{column-count:5;column-gap:8px;column-width:200px}button.a2a_pick_image{background:#eee;border:0;border-radius:6px;break-inside:avoid;cursor:pointer;display:block;margin:0 0 8px;overflow:hidden;padding:0;width:100%}.a2a_pick_image img{display:block;height:auto;width:100%}button.a2a_pick_image:focus,button.a2a_pick_image:hover{outline:3px solid #0166ff}@media (prefers-color-scheme:dark){.a2a_pick{background:#2a2a2a;color:#fff}button.a2a_pick_image{background:#444}}</style><style type="text/css">.MathJax_Hover_Frame {border-radius: .25em; -webkit-border-radius: .25em; -moz-border-radius: .25em; -khtml-border-radius: .25em; box-shadow: 0px 0px 15px #83A; -webkit-box-shadow: 0px 0px 15px #83A; -moz-box-shadow: 0px 0px 15px #83A; -khtml-box-shadow: 0px 0px 15px #83A; border: 1px solid #A6D ! important; display: inline-block; position: absolute}
+.MathJax_Menu_Button .MathJax_Hover_Arrow {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 4px; -webkit-border-radius: 4px; -moz-border-radius: 4px; -khtml-border-radius: 4px; font-family: 'Courier New',Courier; font-size: 9px; color: #F0F0F0}
+.MathJax_Menu_Button .MathJax_Hover_Arrow span {display: block; background-color: #AAA; border: 1px solid; border-radius: 3px; line-height: 0; padding: 4px}
+.MathJax_Hover_Arrow:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_Hover_Arrow:hover span {background-color: #CCC!important}
+</style><style type="text/css">#MathJax_About {position: fixed; left: 50%; width: auto; text-align: center; border: 3px outset; padding: 1em 2em; background-color: #DDDDDD; color: black; cursor: default; font-family: message-box; font-size: 120%; font-style: normal; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; border-radius: 15px; -webkit-border-radius: 15px; -moz-border-radius: 15px; -khtml-border-radius: 15px; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_About.MathJax_MousePost {outline: none}
+.MathJax_Menu {position: absolute; background-color: white; color: black; width: auto; padding: 5px 0px; border: 1px solid #CCCCCC; margin: 0; cursor: default; font: menu; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; border-radius: 5px; -webkit-border-radius: 5px; -moz-border-radius: 5px; -khtml-border-radius: 5px; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+.MathJax_MenuItem {padding: 1px 2em; background: transparent}
+.MathJax_MenuArrow {position: absolute; right: .5em; padding-top: .25em; color: #666666; font-size: .75em}
+.MathJax_MenuActive .MathJax_MenuArrow {color: white}
+.MathJax_MenuArrow.RTL {left: .5em; right: auto}
+.MathJax_MenuCheck {position: absolute; left: .7em}
+.MathJax_MenuCheck.RTL {right: .7em; left: auto}
+.MathJax_MenuRadioCheck {position: absolute; left: .7em}
+.MathJax_MenuRadioCheck.RTL {right: .7em; left: auto}
+.MathJax_MenuLabel {padding: 1px 2em 3px 1.33em; font-style: italic}
+.MathJax_MenuRule {border-top: 1px solid #DDDDDD; margin: 4px 3px}
+.MathJax_MenuDisabled {color: GrayText}
+.MathJax_MenuActive {background-color: #606872; color: white}
+.MathJax_MenuDisabled:focus, .MathJax_MenuLabel:focus {background-color: #E8E8E8}
+.MathJax_ContextMenu:focus {outline: none}
+.MathJax_ContextMenu .MathJax_MenuItem:focus {outline: none}
+#MathJax_AboutClose {top: .2em; right: .2em}
+.MathJax_Menu .MathJax_MenuClose {top: -10px; left: -10px}
+.MathJax_MenuClose {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; font-family: 'Courier New',Courier; font-size: 24px; color: #F0F0F0}
+.MathJax_MenuClose span {display: block; background-color: #AAA; border: 1.5px solid; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; line-height: 0; padding: 8px 0 6px}
+.MathJax_MenuClose:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_MenuClose:hover span {background-color: #CCC!important}
+.MathJax_MenuClose:hover:focus {outline: none}
+</style><style type="text/css">.MathJax_Preview .MJXf-math {color: inherit!important}
+</style><style type="text/css">.MJX_Assistive_MathML {position: absolute!important; top: 0; left: 0; clip: rect(1px, 1px, 1px, 1px); padding: 1px 0 0 0!important; border: 0!important; height: 1px!important; width: 1px!important; overflow: hidden!important; display: block!important; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none}
+.MJX_Assistive_MathML.MJX_Assistive_MathML_Block {width: 100%!important}
+</style><style type="text/css">#MathJax_Zoom {position: absolute; background-color: #F0F0F0; overflow: auto; display: block; z-index: 301; padding: .5em; border: 1px solid black; margin: 0; font-weight: normal; font-style: normal; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; -webkit-box-sizing: content-box; -moz-box-sizing: content-box; box-sizing: content-box; box-shadow: 5px 5px 15px #AAAAAA; -webkit-box-shadow: 5px 5px 15px #AAAAAA; -moz-box-shadow: 5px 5px 15px #AAAAAA; -khtml-box-shadow: 5px 5px 15px #AAAAAA; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_ZoomOverlay {position: absolute; left: 0; top: 0; z-index: 300; display: inline-block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+#MathJax_ZoomFrame {position: relative; display: inline-block; height: 0; width: 0}
+#MathJax_ZoomEventTrap {position: absolute; left: 0; top: 0; z-index: 302; display: inline-block; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+</style><style type="text/css">.MathJax_Preview {color: #888}
+#MathJax_Message {position: fixed; left: 1px; bottom: 2px; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
+#MathJax_MSIE_Frame {position: absolute; top: 0; left: 0; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px}
+.MathJax_Error {color: #CC0000; font-style: italic}
+</style><style type="text/css">.MJXp-script {font-size: .8em}
+.MJXp-right {-webkit-transform-origin: right; -moz-transform-origin: right; -ms-transform-origin: right; -o-transform-origin: right; transform-origin: right}
+.MJXp-bold {font-weight: bold}
+.MJXp-italic {font-style: italic}
+.MJXp-scr {font-family: MathJax_Script,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-frak {font-family: MathJax_Fraktur,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-sf {font-family: MathJax_SansSerif,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-cal {font-family: MathJax_Caligraphic,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-mono {font-family: MathJax_Typewriter,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-largeop {font-size: 150%}
+.MJXp-largeop.MJXp-int {vertical-align: -.2em}
+.MJXp-math {display: inline-block; line-height: 1.2; text-indent: 0; font-family: 'Times New Roman',Times,STIXGeneral,serif; white-space: nowrap; border-collapse: collapse}
+.MJXp-display {display: block; text-align: center; margin: 1em 0}
+.MJXp-math span {display: inline-block}
+.MJXp-box {display: block!important; text-align: center}
+.MJXp-box:after {content: " "}
+.MJXp-rule {display: block!important; margin-top: .1em}
+.MJXp-char {display: block!important}
+.MJXp-mo {margin: 0 .15em}
+.MJXp-mfrac {margin: 0 .125em; vertical-align: .25em}
+.MJXp-denom {display: inline-table!important; width: 100%}
+.MJXp-denom > * {display: table-row!important}
+.MJXp-surd {vertical-align: top}
+.MJXp-surd > * {display: block!important}
+.MJXp-script-box > *  {display: table!important; height: 50%}
+.MJXp-script-box > * > * {display: table-cell!important; vertical-align: top}
+.MJXp-script-box > *:last-child > * {vertical-align: bottom}
+.MJXp-script-box > * > * > * {display: block!important}
+.MJXp-mphantom {visibility: hidden}
+.MJXp-munderover {display: inline-table!important}
+.MJXp-over {display: inline-block!important; text-align: center}
+.MJXp-over > * {display: block!important}
+.MJXp-munderover > * {display: table-row!important}
+.MJXp-mtable {vertical-align: .25em; margin: 0 .125em}
+.MJXp-mtable > * {display: inline-table!important; vertical-align: middle}
+.MJXp-mtr {display: table-row!important}
+.MJXp-mtd {display: table-cell!important; text-align: center; padding: .5em 0 0 .5em}
+.MJXp-mtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-mlabeledtr {display: table-row!important}
+.MJXp-mlabeledtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mlabeledtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-merror {background-color: #FFFF88; color: #CC0000; border: 1px solid #CC0000; padding: 1px 3px; font-style: normal; font-size: 90%}
+.MJXp-scale0 {-webkit-transform: scaleX(.0); -moz-transform: scaleX(.0); -ms-transform: scaleX(.0); -o-transform: scaleX(.0); transform: scaleX(.0)}
+.MJXp-scale1 {-webkit-transform: scaleX(.1); -moz-transform: scaleX(.1); -ms-transform: scaleX(.1); -o-transform: scaleX(.1); transform: scaleX(.1)}
+.MJXp-scale2 {-webkit-transform: scaleX(.2); -moz-transform: scaleX(.2); -ms-transform: scaleX(.2); -o-transform: scaleX(.2); transform: scaleX(.2)}
+.MJXp-scale3 {-webkit-transform: scaleX(.3); -moz-transform: scaleX(.3); -ms-transform: scaleX(.3); -o-transform: scaleX(.3); transform: scaleX(.3)}
+.MJXp-scale4 {-webkit-transform: scaleX(.4); -moz-transform: scaleX(.4); -ms-transform: scaleX(.4); -o-transform: scaleX(.4); transform: scaleX(.4)}
+.MJXp-scale5 {-webkit-transform: scaleX(.5); -moz-transform: scaleX(.5); -ms-transform: scaleX(.5); -o-transform: scaleX(.5); transform: scaleX(.5)}
+.MJXp-scale6 {-webkit-transform: scaleX(.6); -moz-transform: scaleX(.6); -ms-transform: scaleX(.6); -o-transform: scaleX(.6); transform: scaleX(.6)}
+.MJXp-scale7 {-webkit-transform: scaleX(.7); -moz-transform: scaleX(.7); -ms-transform: scaleX(.7); -o-transform: scaleX(.7); transform: scaleX(.7)}
+.MJXp-scale8 {-webkit-transform: scaleX(.8); -moz-transform: scaleX(.8); -ms-transform: scaleX(.8); -o-transform: scaleX(.8); transform: scaleX(.8)}
+.MJXp-scale9 {-webkit-transform: scaleX(.9); -moz-transform: scaleX(.9); -ms-transform: scaleX(.9); -o-transform: scaleX(.9); transform: scaleX(.9)}
+.MathJax_PHTML .noError {vertical-align: ; font-size: 90%; text-align: left; color: black; padding: 1px 3px; border: 1px solid}
+</style></head>
+
+  <body class="tm-isblog main-home"><div id="MathJax_Message" style="display: none;"></div>
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b0c49c61432c.d98fc3adcbe1be809975e6ccc6bc5592">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b0c49c61432c.d98fc3adcbe1be809975e6ccc6bc5592">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Promises</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="44" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need promises?</a></li>
+            <li><a href="#qst-ans-1">What are the essentials of a promise?</a></li>
+            <li><a href="#qst-ans-2">What are the states and rules of transition of a promise object?</a></li>
+            <li><a href="#qst-ans-3">What are the methods of a promise object?</a></li>
+            <li><a href="#qst-ans-4">Could you share some details of the then method?</a></li>
+            <li><a href="#qst-ans-5">Can you give some use cases where promises might simplify my code?</a></li>
+            <li><a href="#qst-ans-6">What are some tools for working with promises?</a></li>
+            <li><a href="#qst-ans-7">Can you give some tips for developers coding promises?</a></li>
+            <li><a href="#qst-ans-8">I have a bunch of promises I wish to call sequentially. Can I use a for loop?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/web">web</a>
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/javascript">javascript</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/promises" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also"><li>
+      Asynchronous Programming
+    <a href="/site-map/add-article?title=Asynchronous%20Programming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Concurrent Computing
+    <a href="/site-map/add-article?title=Concurrent%20Computing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Revealing Constructor Pattern
+    <a href="/site-map/add-article?title=Revealing%20Constructor%20Pattern" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Futures
+    <a href="/site-map/add-article?title=Futures" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+</ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0"><i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br></span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style" style="line-height: 32px;">
+          <a class="a2a_button_facebook" target="_blank" href="/#facebook" rel="nofollow noopener"><span class="a2a_svg a2a_s__default a2a_s_facebook" style="background-color: rgb(8, 102, 255);"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#fff" d="M28 16c0-6.627-5.373-12-12-12S4 9.373 4 16c0 5.628 3.875 10.35 9.101 11.647v-7.98h-2.474V16H13.1v-1.58c0-4.085 1.849-5.978 5.859-5.978.76 0 2.072.15 2.608.298v3.325c-.283-.03-.775-.045-1.386-.045-1.967 0-2.728.745-2.728 2.683V16h3.92l-.673 3.667h-3.247v8.245C23.395 27.195 28 22.135 28 16"></path></svg></span><span class="a2a_label">Facebook</span></a>
+          <a class="a2a_button_x" target="_blank" href="/#x" rel="nofollow noopener"><span class="a2a_svg a2a_s__default a2a_s_x" style="background-color: rgb(26, 26, 26);"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#fff" d="M21.751 7h3.067l-6.7 7.658L26 25.078h-6.172l-4.833-6.32-5.531 6.32h-3.07l7.167-8.19L6 7h6.328l4.37 5.777L21.75 7Zm-1.076 16.242h1.7L11.404 8.74H9.58l11.094 14.503Z"></path></svg></span><span class="a2a_label">X</span></a>
+          <a class="a2a_button_linkedin" target="_blank" href="/#linkedin" rel="nofollow noopener"><span class="a2a_svg a2a_s__default a2a_s_linkedin" style="background-color: rgb(0, 123, 181);"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#FFF" d="M6.227 12.61h4.19v13.48h-4.19zm2.095-6.7a2.43 2.43 0 0 1 0 4.86c-1.344 0-2.428-1.09-2.428-2.43s1.084-2.43 2.428-2.43m4.72 6.7h4.02v1.84h.058c.56-1.058 1.927-2.176 3.965-2.176 4.238 0 5.02 2.792 5.02 6.42v7.395h-4.183v-6.56c0-1.564-.03-3.574-2.178-3.574-2.18 0-2.514 1.7-2.514 3.46v6.668h-4.187z"></path></svg></span><span class="a2a_label">LinkedIn</span></a>
+          <a class="a2a_button_reddit" target="_blank" href="/#reddit" rel="nofollow noopener"><span class="a2a_svg a2a_s__default a2a_s_reddit" style="background-color: rgb(255, 69, 0);"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#fff" d="M28.543 15.774a2.953 2.953 0 0 0-2.951-2.949 2.88 2.88 0 0 0-1.9.713 14.1 14.1 0 0 0-6.85-2.044l1.38-4.349 3.768.884a2.452 2.452 0 1 0 .24-1.176l-4.274-1a.6.6 0 0 0-.709.4l-1.659 5.224a14.3 14.3 0 0 0-7.316 2.029 2.9 2.9 0 0 0-1.872-.681 2.942 2.942 0 0 0-1.618 5.4 5 5 0 0 0-.062.765c0 4.158 5.037 7.541 11.229 7.541s11.22-3.383 11.22-7.541a5 5 0 0 0-.053-.706 2.96 2.96 0 0 0 1.427-2.51m-18.008 1.88a1.753 1.753 0 0 1 1.73-1.74 1.73 1.73 0 0 1 1.709 1.74 1.71 1.71 0 0 1-1.709 1.711 1.733 1.733 0 0 1-1.73-1.711m9.565 4.968a5.57 5.57 0 0 1-4.081 1.272h-.032a5.58 5.58 0 0 1-4.087-1.272.6.6 0 0 1 .844-.854 4.5 4.5 0 0 0 3.238.927h.032a4.5 4.5 0 0 0 3.237-.927.6.6 0 1 1 .844.854zm-.331-3.256a1.726 1.726 0 1 1 1.709-1.712 1.717 1.717 0 0 1-1.712 1.712z"></path></svg></span><span class="a2a_label">Reddit</span></a>
+          <a class="a2a_button_whatsapp" target="_blank" href="/#whatsapp" rel="nofollow noopener"><span class="a2a_svg a2a_s__default a2a_s_whatsapp" style="background-color: rgb(18, 175, 10);"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#FFF" fill-rule="evenodd" d="M16.21 4.41C9.973 4.41 4.917 9.465 4.917 15.7c0 2.134.592 4.13 1.62 5.832L4.5 27.59l6.25-2.002a11.24 11.24 0 0 0 5.46 1.404c6.234 0 11.29-5.055 11.29-11.29 0-6.237-5.056-11.292-11.29-11.292m0 20.69c-1.91 0-3.69-.57-5.173-1.553l-3.61 1.156 1.173-3.49a9.35 9.35 0 0 1-1.79-5.512c0-5.18 4.217-9.4 9.4-9.4s9.397 4.22 9.397 9.4c0 5.188-4.214 9.4-9.398 9.4zm5.293-6.832c-.284-.155-1.673-.906-1.934-1.012-.265-.106-.455-.16-.658.12s-.78.91-.954 1.096c-.176.186-.345.203-.628.048-.282-.154-1.2-.494-2.264-1.517-.83-.795-1.373-1.76-1.53-2.055s0-.445.15-.584c.134-.124.3-.326.45-.488.15-.163.203-.28.306-.47.104-.19.06-.36-.005-.506-.066-.147-.59-1.587-.81-2.173-.218-.586-.46-.498-.63-.505-.168-.007-.358-.038-.55-.045-.19-.007-.51.054-.78.332-.277.274-1.05.943-1.1 2.362-.055 1.418.926 2.826 1.064 3.023.137.2 1.874 3.272 4.76 4.537 2.888 1.264 2.9.878 3.43.85.53-.027 1.734-.633 2-1.297s.287-1.24.22-1.363c-.07-.123-.26-.203-.54-.357z" clip-rule="evenodd"></path></svg></span><span class="a2a_label">WhatsApp</span></a>
+          <a class="a2a_button_telegram" target="_blank" href="/#telegram" rel="nofollow noopener"><span class="a2a_svg a2a_s__default a2a_s_telegram" style="background-color: rgb(44, 165, 224);"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#FFF" d="M25.515 6.896 6.027 14.41c-1.33.534-1.322 1.276-.243 1.606l5 1.56 1.72 5.66c.226.625.115.873.77.873.506 0 .73-.235 1.012-.51l2.43-2.363 5.056 3.734c.93.514 1.602.25 1.834-.863l3.32-15.638c.338-1.363-.52-1.98-1.41-1.577z"></path></svg></span><span class="a2a_label">Telegram</span></a>
+        <div style="clear: both;"></div></div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2022-02-15 11:49:39</span>
+    <div class="pull-right" data-id="44" data-vid="3321"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3321,1890</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,3321</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2020-01-06 09:03:06</span>
+    <div class="pull-right" data-id="44" data-vid="1890"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1890,1603</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1890</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated See Also
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-09-23 08:59:08</span>
+    <div class="pull-right" data-id="44" data-vid="1603"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1603,199</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1603</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Spelling and case correction.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2018-02-12 10:34:23</span>
+    <div class="pull-right" data-id="44" data-vid="199"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">199,197</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,199</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/hemanthSK" rel="nofollow noindex">hemanthSK</a><br>
+      </div>
+      Adding content and media for the article. Can be improve with some code from other languages.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2018-02-06 05:51:31</span>
+    <div class="pull-right" data-id="44" data-vid="197"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">197,96</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,197</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/hemanthSK" rel="nofollow noindex">hemanthSK</a><br>
+      </div>
+      Added questions in the discussion section
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2017-04-26 13:02:57</span>
+    <div class="pull-right" data-id="44" data-vid="96"><i class="icon-blank uk-icon-justify"></i><a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,96</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Request for article
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3321" class="">2022-02-15 11:49:39 by devbot5S</option>
+                                <option value="1890" class="">2020-01-06 09:03:06 by arvindpdmn</option>
+                                <option value="1603" class="">2019-09-23 08:59:08 by arvindpdmn</option>
+                                <option value="199" class="">2018-02-12 10:34:23 by hemanthSK</option>
+                                <option value="197" class="">2018-02-06 05:51:31 by hemanthSK</option>
+                                <option value="96" class="">2017-04-26 13:02:57 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need promises?</a></li>
+            <li><a href="#qst-ans-1">What are the essentials of a promise?</a></li>
+            <li><a href="#qst-ans-2">What are the states and rules of transition of a promise object?</a></li>
+            <li><a href="#qst-ans-3">What are the methods of a promise object?</a></li>
+            <li><a href="#qst-ans-4">Could you share some details of the then method?</a></li>
+            <li><a href="#qst-ans-5">Can you give some use cases where promises might simplify my code?</a></li>
+            <li><a href="#qst-ans-6">What are some tools for working with promises?</a></li>
+            <li><a href="#qst-ans-7">Can you give some tips for developers coding promises?</a></li>
+            <li><a href="#qst-ans-8">I have a bunch of promises I wish to call sequentially. Can I use a for loop?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>In asynchronous programming, it's common practice to use callbacks so that the main thread can continue with other processing rather than wait for current function to complete. When that function completes, a relevant callback function is called. Writing and maintaining asynchronous code can be difficult. Promises offer a syntax that enables better code structure and flow.<sup class="inline-citation"><a href="#Lawson-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lawson 2015"></a></sup> 
+</p><p>A promise is an object that's returned immediately when an asynchronous call is made even when such a call has not completed. This object is constructed and returned "with the promise" that its contents will be filled in at a later point when the asynchronous call completes. Formally,<sup class="inline-citation"><a href="#Promises/A+-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Promises/A+ 2018a"></a></sup> 
+</p><blockquote>A promise represents the eventual result of an asynchronous operation.</blockquote><p>Promises have become popular since mid-2010s in the world of JavaScript and web development, although promises are not exclusive to JavaScript.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Why do we need promises?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1552" height="500" src="/images/article/44/3416.1518430832.png" data-fullsrc="/images/article/44/3416.1518430832.png" title="Promises solve the Pyramid-of-doom problem and enable clean exception handling. Source: Adapted from Stittri, 2016." alt="Promises solve the Pyramid-of-doom problem and enable clean exception handling. Source: Adapted from Stittri, 2016."><div class="uk-thumbnail-caption">Promises solve the Pyramid-of-doom problem and enable clean exception handling. Source: Adapted from Stittri, 2016.<sup class="inline-citation"><a href="#Stittri-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stittri 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Asynchronous code often ends up with deeply nested callbacks. Programmers often call this <em>callback hell</em> or <em>pyramid of doom</em>. This happens because in async code we can't return values because such values are not yet ready. Likewise, we can't throw exceptions because there's no one to catch them.<sup class="inline-citation"><a href="#Denicola-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Denicola 2012"></a></sup> 
+</p><p>Promises solve this by flattening the program flow. Because each asynchronous call immediately returns with a promise object, this object can then be used to specify the callback functions for both success and failure cases. In particular, <code>then</code> method of a promise object allows us to specify the callbacks. This method also returns another promise object, thus facilitating a chain or composition of promises.
+</p><p>Asynchronous code written with promises is closer in spirit to how we write synchronous code. In synchronous code, we are used to <code>return</code>, <code>throw</code> and <code>catch</code> statements.<sup class="inline-citation"><a href="#Lawson-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lawson 2015"></a></sup> This functionality was lost in the world of asynchronous callbacks. Essentially,<sup class="inline-citation"><a href="#Denicola-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Denicola 2012"></a></sup> 
+</p><blockquote>The point of promises is to give us back functional composition and error bubbling in the async world.</blockquote></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the essentials of a promise?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="561" height="288" src="/images/article/44/2439.1518431046.png" data-fullsrc="/images/article/44/2439.1518431046.png" title="A chain of promises makes for cleaner code. Source: Aderinokun, 2016." alt="A chain of promises makes for cleaner code. Source: Aderinokun, 2016."><div class="uk-thumbnail-caption">A chain of promises makes for cleaner code. Source: Aderinokun, 2016.<sup class="inline-citation"><a href="#Aderinokun-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aderinokun 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A promise is a first-class object, meaning that it can be copied, passed as arguments or returned from functions.<sup class="inline-citation"><a href="#Denicola-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Denicola 2012"></a></sup> Moreover, a promise is returned even before the result of an async call is ready. This allows us to call methods of the object (such as <code>then</code> method) while the async call is still in progress.
+</p><p>Callbacks can be specified via the <code>then</code> method. Two things are possible when the <code>then</code> method is called:
+</p><ul class="list-in-ans">
+<li>If the async call has already completed (or it could even be a synchronous call), the promise object will invoke the relevant callback immediately.</li>
+<li>If the async call is still pending, the promise object will register the callback but call it later.</li></ul><p>In either case, <code>then</code> method returns a new promise object and this is important to enable chaining. Multiple callbacks can be added by calling <code>then</code> multiple times.<sup class="inline-citation"><a href="#MDN-Web-Docs-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MDN Web Docs 2018b"></a></sup> 
+</p><p>Promises also simplify the handling of exceptions. Anytime an exception is thrown it can be handled by a single <code>catch</code> method. In fact, the <code>catch</code> method is a simplification of <code>then</code> method for exception handling.</p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the states and rules of transition of a promise object?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="801" height="297" src="/images/article/44/7373.1518431073.png" data-fullsrc="/images/article/44/7373.1518431073.png" title="States and transitions of a promise object. Source: MDN Web Docs, 2018." alt="States and transitions of a promise object. Source: MDN Web Docs, 2018."><div class="uk-thumbnail-caption">States and transitions of a promise object. Source: MDN Web Docs, 2018.<sup class="inline-citation"><a href="#MDN-Web-Docs-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MDN Web Docs 2018a"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A promise can be in one of three states:<sup class="inline-citation"><a href="#MDN-Web-Docs-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MDN Web Docs 2018a"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>pending</strong>: This is the initial state.</li>
+<li><strong>fulfilled</strong>: This is entered if the execution succeeds. The promise is fulfilled with a <em>value</em>.</li>
+<li><strong>rejected</strong>: This is entered if execution fails. Rejection comes with a <em>reason</em>.</li></ul><p>A promise that's either fulfilled or rejected is said to be <em>settled</em>.<sup class="inline-citation"><a href="#MDN-Web-Docs-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MDN Web Docs 2018a"></a></sup> This is an apt term since a promise that's settled is an immutable object. It's value (when fulfilled) or reason (when rejected) cannot change. Immutability is important so that consumers of the promise are prevented from introducing side effects.<sup class="inline-citation"><a href="#CommonJS-Wiki-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="CommonJS Wiki 2013, Proposal"></a></sup> 
+</p><p>A promise is said to be <em>resolved</em> if it's either settled or "locked in" to the state of another promise. Once resolved, any attempt to resolve it again will have no effect on the promise. An unresolved promise, a promise that's not resolved, is in pending state.<sup class="inline-citation"><a href="#ECMA-International-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ECMA International 2015, sec. 25.4"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are the methods of a promise object?</article-question>
+          <article-answer><p>The Promises/A+ standard specifies <code>then</code> method to access the eventual value or reason.<sup class="inline-citation"><a href="#Promises/A+-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Promises/A+ 2018a"></a></sup> For interoperability, no other method needs to be specified.
+</p><p>However, it's common for other standards or implementations to have other methods. For example, ECMAScript 2015 specifies:<sup class="inline-citation"><a href="#MDN-Web-Docs-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MDN Web Docs 2018a"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Methods <code>all</code>, <code>race</code>, <code>reject</code> and <code>resolve</code> of <code>Promise</code></li>
+<li>Methods <code>then</code>, <code>catch</code> and <code>finally</code> of a <code>Promise.prototype</code></li></ul><p>Among the non-standard methods are <code>Promise.denodeify</code>, <code>Promise.prototype.done</code>, <code>Promise.prototype.finally</code> and <code>Promise.prototype.nodeify</code>.<sup class="inline-citation"><a href="#Lindesay-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lindesay 2018"></a></sup> GuzzleHttp's Promise implementation in PHP provides methods <code>otherwise</code>, <code>wait</code>, <code>getState</code> and <code>cancel</code>.<sup class="inline-citation"><a href="#AWS-Docs-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="AWS Docs 2018"></a></sup> Bluebird adds useful methods such as <code>map</code>, <code>some</code>, <code>any</code>, <code>filter</code>, <code>reduce</code>, <code>each</code> and <code>props</code>.<sup class="inline-citation"><a href="#Bluebird-Docs-2016b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bluebird Docs 2016b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you share some details of the <code>then</code> method?</article-question>
+          <article-answer><p>A promise must have a <code>then</code> method that accepts two arguments and returns another promise: <code>q = p.then(onFulfilled, onRejected)</code>, where the following hold true for promises <code>p</code> and <code>q</code>:<sup class="inline-citation"><a href="#Promises/A+-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Promises/A+ 2018a, sec. 2.2"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Arguments <code>onFulfilled</code> and <code>onRejected</code> are both optional</li>
+<li>If <code>onFulfilled</code> is a function, it's called once when <code>p</code> is fulfilled</li>
+<li>If <code>onRejected</code> is a function, it's called once when <code>p</code> is rejected</li>
+<li>Promise <code>q</code> is resolved with value <code>x</code> if either function <code>onFulfilled</code> or <code>onRejected</code> returns <code>x</code></li>
+<li>Promise <code>q</code> is rejected with reason <code>e</code> if either function <code>onFulfilled</code> or <code>onRejected</code> throws an exception <code>e</code></li>
+<li>If <code>onFulfilled</code> is not a function, <code>q</code> will be fulfilled with the value of <code>p</code> when fulfilled</li>
+<li>If <code>onRejected</code> is not a function, <code>q</code> will be rejected with the reason of <code>p</code> when rejected</li></ul><p>For interoperability, non-promises can be treated as promises if they provide the <code>then</code> method, for example, using duck typing. Such an object is called a <em>thenable</em>.<sup class="inline-citation"><a href="#Promises/A+-2018c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Promises/A+ 2018c"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Can you give some use cases where promises might simplify my code?</article-question>
+          <article-answer><p>Promises can enable us to sequentially call a bunch of async functions. We can handle all errors in a single code block if we wish to do so. We can trigger multiple async calls and do further processing only when all of them have completed; or exit if any one of them throws an exception; or handle the first one that completes and ignore the rest. Promises enable us to retry async calls more easily.<sup class="inline-citation"><a href="#Google-GitHub-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google GitHub 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are some tools for working with promises?</article-question>
+          <article-answer><p>If your browser doesn't support promises, a polyfill will be needed. One option is to use <a rel="nofollow" class="article-link" href="https://github.com/taylorhakes/promise-polyfill">promise-polyfill</a>.<sup class="inline-citation"><a href="#Hakes-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hakes 2018"></a></sup> Another polyfill is called <a rel="nofollow" class="article-link" href="https://github.com/stefanpenner/es6-promise">es6-promise</a>.
+</p><p><a rel="nofollow" class="article-link" href="http://bluebirdjs.com">Bluebird</a> is a <abbr data-title="» JavaScript">JS</abbr> library for promises. It can be used in Node.js and browsers. Using "promisification", it can convert old <abbr data-title="» Application Programming Interface">API</abbr> into promise-aware <abbr data-title="» Application Programming Interface">API</abbr>.<sup class="inline-citation"><a href="#Bluebird-Docs-2016a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bluebird Docs 2016a"></a></sup> Another useful library is <a rel="nofollow" class="article-link" href="http://documentup.com/kriskowal/q/">Q</a>. Alternatives include <a rel="nofollow" class="article-link" href="https://github.com/then/promise">promise</a>, <a rel="nofollow" class="article-link" href="https://github.com/calvinmetcalf/lie">lie</a>, <a rel="nofollow" class="article-link" href="https://github.com/cujojs/when">when</a> and <a rel="nofollow" class="article-link" href="https://github.com/tildeio/rsvp.js">RSVP</a>. A <a rel="nofollow" class="article-link" href="http://complexitymaze.com/2014/03/03/javascript-promises-a-comparison-of-libraries/">comparison of these promise libraries</a> by size and speed is available.<sup class="inline-citation"><a href="#Foged-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Foged 2014"></a></sup> 
+</p><p>Mocha, Chai and Sinon.<abbr data-title="» JavaScript">JS</abbr> are three suggested tools for testing asynchronous program flow.<sup class="inline-citation"><a href="#Venkat-R-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Venkat R 2017, sec. 2"></a></sup> Mocha and Chai in combination work nicely for testing promises.<sup class="inline-citation"><a href="#Lawson-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lawson 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>Can you give some tips for developers coding promises?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="951" height="460" src="/images/article/44/5106.1518431096.png" data-fullsrc="/images/article/44/5106.1518431096.png" title="Illustrating different ways in which 'then' method can be exited. Source: Lawson, 2015." alt="Illustrating different ways in which 'then' method can be exited. Source: Lawson, 2015."><div class="uk-thumbnail-caption">Illustrating different ways in which 'then' method can be exited. Source: Lawson, 2015.<sup class="inline-citation"><a href="#Lawson-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lawson 2015"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Here are some tips, for beginners in particular:<sup class="inline-citation"><a href="#Lawson-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lawson 2015"></a></sup> 
+</p><ul class="list-in-ans">
+<li>It's possible to write promise-based code in the manner of callback-style nested code. This is bad practice. Instead use a promise chain.</li>
+<li>Always handle errors using either <code>then(null, onRejected)</code> or <code>catch()</code>.</li>
+<li>Avoid using the old-style <code>deferred</code> pattern that used to be common with jQuery and AngularJS.</li>
+<li>Always return a value or throw an exception from inside <code>then</code> and <code>catch</code> methods. This is also handy for converting synchronous code into promisey code.</li>
+<li><code>Promise.resolve()</code> can wrap errors that occur in synchronous code. Be sure to use a <code>catch</code> to handle all errors.</li>
+<li>Note that <code>then(onFulfilled).catch(onRejected)</code> is different from <code>then(onFulfilled, onRejected)</code>. The latter code will not catch exceptions that may occur inside <code>onFulfilled</code> function.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>I have a bunch of promises I wish to call sequentially. Can I use a <code>for</code> loop?</article-question>
+          <article-answer><p>This is an interesting case where each promise invokes (presumably) some asynchronous code and yet we wish to wait for each asynchronous call to complete before we start the next promise. A promise executes as soon as it's created. If you have a bunch of promises to be called in sequence, any loop construct such as <code>forEach</code> will not work. Instead, use a chain of promises, that is, each promise is constructed within the <code>then</code> method of the previously fulfilled promise.<sup class="inline-citation"><a href="#Lawson-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lawson 2015"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1976</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The concept of promises is born in the domain of parallel computing. It's called by different names: futures, promises, eventuals.<sup class="inline-citation"><a href="#Baker-and-Hewitt-1977" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baker and Hewitt 1977"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>1988</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MIT researchers present a paper that defines and explains promises. They describe how promises can aid asynchronous programming in distributed systems, including sequences of async calls. It references an async communication mechanism called <em>call-streams</em> and illustrates the concepts in Argus programming language.<sup class="inline-citation"><a href="#Liskov-and-Shrira-1988" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liskov and Shrira 1988"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Discussion starts within a CommonJS Google Group for specifying an <abbr data-title="» Application Programming Interface">API</abbr> for promises.<sup class="inline-citation"><a href="#CommonJS-Google-Group-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="CommonJS Google Group 2009"></a></sup> An initial version of <em>Promises/A</em> is published in February 2010.<sup class="inline-citation"><a href="#CommonJS-Wiki-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="CommonJS Wiki 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><em>Promises/A+</em> specification version 1.0 is released. Versions 1.1 and 1.1.1 are subsequently released in 2013 and 2014 respectively.<sup class="inline-citation"><a href="#Promises/A+-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Promises/A+ 2018b"></a></sup> Promises/A+ is based on the earlier Promises/A but has some omissions, clarifications and additions. Specifically, progress handling and interactive promises are omitted. The focus has been to arrive at a minimal <abbr data-title="» Application Programming Interface">API</abbr> for interoperability.<sup class="inline-citation"><a href="#Promises/A+-2018c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Promises/A+ 2018c"></a></sup> For interoperability, the specification details the behaviour of the <code>then</code> method of a promise object. The specification doesn't talk about how to create, fulfill or reject promises.<sup class="inline-citation"><a href="#Promises/A+-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Promises/A+ 2018a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Promise is introduced into ECMA Script 2015, 6th Edition.<sup class="inline-citation"><a href="#Venkat-R-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Venkat R 2017, sec. 1"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">javascript</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>javascript</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="javascript" style="font-family:monospace;"><span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// Creating promises</span>
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// Source: https://tech.io/playgrounds/347/javascript-promises-mastering-the-asynchronous/the-promise-class</span>
+<span style="color: #006600; font-style: italic;">// In Q library</span>
+<span style="color: #000066; font-weight: bold;">var</span> promise <span style="color: #339933;">=</span>  Q.<span style="color: #660066;">Promise</span><span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">function</span><span style="color: #009900;">(</span>resolve<span style="color: #339933;">,</span> reject<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// AngularJS</span>
+<span style="color: #000066; font-weight: bold;">var</span> promise <span style="color: #339933;">=</span>  $q<span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">function</span><span style="color: #009900;">(</span>resolve<span style="color: #339933;">,</span> reject<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// AJAX in jQuery</span>
+<span style="color: #000066; font-weight: bold;">var</span> promise <span style="color: #339933;">=</span> $.<span style="color: #000066; font-weight: bold;">get</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'/foo/bar/common'</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+&nbsp;
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// Basic examples</span>
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises</span>
+<span style="color: #006600; font-style: italic;">// Old-style callbacks</span>
+doSomething<span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">function</span><span style="color: #009900;">(</span>result<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+  doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #339933;">,</span> <span style="color: #000066; font-weight: bold;">function</span><span style="color: #009900;">(</span>newResult<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+    doThirdThing<span style="color: #009900;">(</span>newResult<span style="color: #339933;">,</span> <span style="color: #000066; font-weight: bold;">function</span><span style="color: #009900;">(</span>finalResult<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+      console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'Got the final result: '</span> <span style="color: #339933;">+</span> finalResult<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span><span style="color: #339933;">,</span> failureCallback<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+  <span style="color: #009900;">}</span><span style="color: #339933;">,</span> failureCallback<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #339933;">,</span> failureCallback<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// Promise-based code using chaining</span>
+doSomething<span style="color: #009900;">(</span><span style="color: #009900;">)</span>.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">function</span><span style="color: #009900;">(</span>result<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+  <span style="color: #000066; font-weight: bold;">return</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">function</span><span style="color: #009900;">(</span>newResult<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+  <span style="color: #000066; font-weight: bold;">return</span> doThirdThing<span style="color: #009900;">(</span>newResult<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">function</span><span style="color: #009900;">(</span>finalResult<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+  console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'Got the final result: '</span> <span style="color: #339933;">+</span> finalResult<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span>failureCallback<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// Same as above but using arrow functions</span>
+doSomething<span style="color: #009900;">(</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>result <span style="color: #339933;">=&gt;</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>newResult <span style="color: #339933;">=&gt;</span> doThirdThing<span style="color: #009900;">(</span>newResult<span style="color: #009900;">)</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>finalResult <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span>
+  console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>`Got the <span style="color: #FF0000;">final</span> result<span style="color: #339933;">:</span> $<span style="color: #009900;">{</span>finalResult<span style="color: #009900;">}</span>`<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span>failureCallback<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// We can also chain after a catch</span>
+<span style="color: #000066; font-weight: bold;">new</span> Promise<span style="color: #009900;">(</span><span style="color: #009900;">(</span>resolve<span style="color: #339933;">,</span> reject<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span>
+    console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'Initial'</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    resolve<span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span>
+    <span style="color: #000066; font-weight: bold;">throw</span> <span style="color: #000066; font-weight: bold;">new</span> Error<span style="color: #009900;">(</span><span style="color: #3366CC;">'Something failed'</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'Do this'</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span>
+    console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'Do that'</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span>
+    console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'Do this whatever happened before'</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+&nbsp;
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// catch(failureCallback) is a simplified syntax for then(null, failureCallback)</span>
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+doSomething<span style="color: #009900;">(</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>result <span style="color: #339933;">=&gt;</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #009900;">)</span>
+.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span>failureCallback<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// Equivalent to using a catch()</span>
+doSomething<span style="color: #009900;">(</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>result <span style="color: #339933;">=&gt;</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #003366; font-weight: bold;">null</span><span style="color: #339933;">,</span> failureCallback<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// Passing both callbacks within a single then()</span>
+<span style="color: #006600; font-style: italic;">// :this is not same as above examples</span>
+<span style="color: #006600; font-style: italic;">// :any exception thrown by doSomethingElse() will not be caught!</span>
+<span style="color: #006600; font-style: italic;">// :failureCallback will only catch exceptions thrown by doSomething()</span>
+doSomething<span style="color: #009900;">(</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>result <span style="color: #339933;">=&gt;</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #339933;">,</span> failureCallback<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// Examples you can run on your browser's console</span>
+<span style="color: #006600; font-style: italic;">// Note that "KO2" will print first since it's handled with the first then()</span>
+Promise.<span style="color: #660066;">resolve</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'OK1'</span><span style="color: #009900;">)</span>.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>result <span style="color: #339933;">=&gt;</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #009900;">)</span>.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+Promise.<span style="color: #660066;">reject</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'KO1'</span><span style="color: #009900;">)</span>.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>result <span style="color: #339933;">=&gt;</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #009900;">)</span>.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+Promise.<span style="color: #660066;">resolve</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'OK2'</span><span style="color: #009900;">)</span>.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>result <span style="color: #339933;">=&gt;</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #339933;">,</span> <span style="color: #009900;">(</span>err<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+Promise.<span style="color: #660066;">reject</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'KO2'</span><span style="color: #009900;">)</span>.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>result <span style="color: #339933;">=&gt;</span> doSomethingElse<span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #339933;">,</span> <span style="color: #009900;">(</span>err<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+&nbsp;
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// We can wrap old callback API (such as setTimeout) with a Promise</span>
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #000066; font-weight: bold;">const</span> wait <span style="color: #339933;">=</span> ms <span style="color: #339933;">=&gt;</span> <span style="color: #000066; font-weight: bold;">new</span> Promise<span style="color: #009900;">(</span>resolve <span style="color: #339933;">=&gt;</span> setTimeout<span style="color: #009900;">(</span>resolve<span style="color: #339933;">,</span> ms<span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// We throw an error</span>
+wait<span style="color: #009900;">(</span><span style="color: #CC0000;">10000</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span> 
+    console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">"10 seconds"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    <span style="color: #000066; font-weight: bold;">throw</span> <span style="color: #3366CC;">"KO"</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>err <span style="color: #339933;">+</span> <span style="color: #3366CC;">" Something failed."</span><span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// We explicitly return a rejected promise</span>
+wait<span style="color: #009900;">(</span><span style="color: #CC0000;">10000</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span> 
+    console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">"10 seconds"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    <span style="color: #000066; font-weight: bold;">return</span> Promise.<span style="color: #660066;">reject</span><span style="color: #009900;">(</span><span style="color: #3366CC;">"KO"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>err <span style="color: #339933;">+</span> <span style="color: #3366CC;">" Something failed."</span><span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #006600; font-style: italic;">// BAD: we forget to return the rejected promise, which will be uncaught!</span>
+wait<span style="color: #009900;">(</span><span style="color: #CC0000;">10000</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span> 
+    console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span><span style="color: #3366CC;">"10 seconds"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    Promise.<span style="color: #660066;">reject</span><span style="color: #009900;">(</span><span style="color: #3366CC;">"KO"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span><span style="color: #009900;">)</span>
+.<span style="color: #000066; font-weight: bold;">catch</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span>err<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>err <span style="color: #339933;">+</span> <span style="color: #3366CC;">" Something failed."</span><span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+&nbsp;
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// Special case</span>
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// Source: https://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html</span>
+<span style="color: #006600; font-style: italic;">// Note that when a promise is fulfilled with a value, </span>
+<span style="color: #006600; font-style: italic;">// the next promise in the chain is fulfilled with the same value</span>
+<span style="color: #006600; font-style: italic;">// when it doesn't take a function as it argument. </span>
+<span style="color: #006600; font-style: italic;">// Hence this code with print "foo" and not "bar"</span>
+Promise.<span style="color: #660066;">resolve</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'foo'</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span>Promise.<span style="color: #660066;">resolve</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'bar'</span><span style="color: #009900;">)</span><span style="color: #009900;">)</span>
+.<span style="color: #660066;">then</span><span style="color: #009900;">(</span><span style="color: #009900;">(</span>result<span style="color: #009900;">)</span> <span style="color: #339933;">=&gt;</span> <span style="color: #009900;">{</span> console.<span style="color: #660066;">log</span><span style="color: #009900;">(</span>result<span style="color: #009900;">)</span><span style="color: #339933;">;</span> <span style="color: #009900;">}</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>`
+&nbsp;
+&nbsp;
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// jQuery</span>
+<span style="color: #006600; font-style: italic;">// ====================================================================</span>
+<span style="color: #006600; font-style: italic;">// Convert jQuery's promise to a standardized promise</span>
+<span style="color: #006600; font-style: italic;">// Source: https://www.promisejs.org/</span>
+<span style="color: #000066; font-weight: bold;">var</span> jQueryPromise <span style="color: #339933;">=</span> $.<span style="color: #660066;">ajax</span><span style="color: #009900;">(</span><span style="color: #3366CC;">'/data.json'</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #000066; font-weight: bold;">var</span> realPromise <span style="color: #339933;">=</span> Promise.<span style="color: #660066;">resolve</span><span style="color: #009900;">(</span>jQueryPromise<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="AWS-Docs-2018">
+                  <a rel="nofollow" href="https://docs.aws.amazon.com/aws-sdk-php/v3/api/class-GuzzleHttp.Promise.Promise.html" data-archivedts="20200621015142">
+            AWS Docs. 2018. "Class Promise." AWS SDK for PHP 3.x API Documentation. Accessed 2018-02-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015142/https://docs.aws.amazon.com/aws-sdk-php/v3/api/class-GuzzleHttp.Promise.Promise.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:51:42 UTC"></i></a></li>
+              <li id="Aderinokun-2016">
+                  <a rel="nofollow" href="https://bitsofco.de/javascript-promises-101/" data-archivedts="20200621015156">
+            Aderinokun, Ire. 2016. "JavaScript Promises 101." bitsofcode. July 12. Accessed 2018-02-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015156/https://bitsofco.de/javascript-promises-101/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:51:56 UTC"></i></a></li>
+              <li id="Baker-and-Hewitt-1977">
+                  <a rel="nofollow" href="http://home.pipeline.com/~hbaker1/Futures.html" data-archivedts="20200621015121">
+            Baker, Henry G. and Carl Hewitt. 1977. "The Incremental Garbage Collection of Processes." ACM Proceedings of the Symposium on Artificial Intelligence Programming Languages, pp. 55–59. Accessed 2018-02-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015121/http://home.pipeline.com/~hbaker1/Futures.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:51:21 UTC"></i></a></li>
+              <li id="Bluebird-Docs-2016a">
+                  <a rel="nofollow" href="http://bluebirdjs.com/docs/api/promisification.html" data-archivedts="20200621015128">
+            Bluebird Docs. 2016a. "Promisification." API Reference. August 31. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015128/http://bluebirdjs.com/docs/api/promisification.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:51:28 UTC"></i></a></li>
+              <li id="Bluebird-Docs-2016b">
+                  <a rel="nofollow" href="http://bluebirdjs.com/docs/api-reference.html" data-archivedts="20200621015135">
+            Bluebird Docs. 2016b. "API Reference." August 31. Accessed 2018-02-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015135/http://bluebirdjs.com/docs/api-reference.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:51:35 UTC"></i></a></li>
+              <li id="CommonJS-Google-Group-2009">
+                  <a rel="nofollow" href="https://groups.google.com/forum/#!topic/commonjs/6T9z75fohDk" data-archivedts="20200621014928">
+            CommonJS Google Group. 2009. "Promise API Proposal." Google Groups. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621014928/https://groups.google.com/forum/#!topic/commonjs/6T9z75fohDk"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:49:28 UTC"></i></a></li>
+              <li id="CommonJS-Wiki-2013">
+                  <a rel="nofollow" href="http://wiki.commonjs.org/wiki/Promises/A" data-archivedts="20200621014939">
+            CommonJS Wiki. 2013. "Promises/A." January 24. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621014939/http://wiki.commonjs.org/wiki/Promises/A"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:49:39 UTC"></i></a></li>
+              <li id="Denicola-2012">
+                  <a rel="nofollow" href="https://blog.domenic.me/youre-missing-the-point-of-promises/" data-archivedts="20200621015052">
+            Denicola, Domenic. 2012. "You're Missing the Point of Promises." Hidden Variables. October 14. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015052/https://blog.domenic.me/youre-missing-the-point-of-promises/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:50:52 UTC"></i></a></li>
+              <li id="ECMA-International-2015">
+                  <a rel="nofollow" href="https://www.ecma-international.org/ecma-262/6.0/" data-archivedts="20200621015015">
+            ECMA International. 2015. "ECMAScript® 2015 Language Specification." 6th Edition. June. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015015/https://www.ecma-international.org/ecma-262/6.0/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:50:15 UTC"></i></a></li>
+              <li id="Foged-2014">
+                  <a rel="nofollow" href="http://complexitymaze.com/2014/03/03/javascript-promises-a-comparison-of-libraries/" data-archivedts="20200621015150">
+            Foged, Poul. 2014. March 3. "JavaScript Promises – a comparison of libraries." Accessed 2018-02-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015150/http://complexitymaze.com/2014/03/03/javascript-promises-a-comparison-of-libraries/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:51:50 UTC"></i></a></li>
+              <li id="Google-GitHub-2018">
+                  <a rel="nofollow" href="https://github.com/google/promises/blob/master/g3doc/index.md" data-archivedts="20200621015106">
+            Google GitHub. 2018. "Promises." GitHub. February 11. Accessed 2018-02-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015106/https://github.com/google/promises/blob/master/g3doc/index.md"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:51:06 UTC"></i></a></li>
+              <li id="Hakes-2018">
+                  <a rel="nofollow" href="https://github.com/taylorhakes/promise-polyfill" data-archivedts="20200621015114">
+            Hakes, Taylor. 2018. "promise-polyfill." GitHub. February 7. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015114/https://github.com/taylorhakes/promise-polyfill"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:51:14 UTC"></i></a></li>
+              <li id="Lawson-2015">
+                  <a rel="nofollow" href="https://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html" data-archivedts="20200621015038">
+            Lawson, Nolan. 2015. "We have a problem with promises." PouchDB. May 18. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015038/https://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:50:38 UTC"></i></a></li>
+              <li id="Lindesay-2018">
+                  <a rel="nofollow" href="https://www.promisejs.org/api/" data-archivedts="20200621015059">
+            Lindesay, Forbes. 2018. "API Reference." February 2. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015059/https://www.promisejs.org/api/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:50:59 UTC"></i></a></li>
+              <li id="Liskov-and-Shrira-1988">
+                  <a rel="nofollow" href="http://heather.miller.am/teaching/cs7680/pdfs/liskov1988.pdf" data-archivedts="20200621014945">
+            Liskov, Barbara and Liuba Shrira. 1988. "Promises: Linguistic Support for Efficient Asynchronous Procedure Calls in Distributed Systems." ACM Proceedings of the SIGPLAN '88 Conferenece on Programming Language Design and Implementation, pp. 260-267. June 22-24. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621014945/http://heather.miller.am/teaching/cs7680/pdfs/liskov1988.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:49:45 UTC"></i></a></li>
+              <li id="MDN-Web-Docs-2018a">
+                  <a rel="nofollow" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" data-archivedts="20200621014959">
+            MDN Web Docs. 2018a. "Promise." January 21. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621014959/https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:49:59 UTC"></i></a></li>
+              <li id="MDN-Web-Docs-2018b">
+                  <a rel="nofollow" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" data-archivedts="20200621015007">
+            MDN Web Docs. 2018b. "Using promises." January 21. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015007/https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:50:07 UTC"></i></a></li>
+              <li id="Promises/A+-2018a">
+                  <a rel="nofollow" href="https://promisesaplus.com/" data-archivedts="20200621014907">
+            Promises/A+. 2018a. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621014907/https://promisesaplus.com/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:49:07 UTC"></i></a></li>
+              <li id="Promises/A+-2018b">
+                  <a rel="nofollow" href="https://promisesaplus.com/changelog" data-archivedts="20200621014913">
+            Promises/A+. 2018b. "Promises/A+ Changelog." Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621014913/https://promisesaplus.com/changelog"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:49:13 UTC"></i></a></li>
+              <li id="Promises/A+-2018c">
+                  <a rel="nofollow" href="https://promisesaplus.com/differences-from-promises-a.html" data-archivedts="20200621014922">
+            Promises/A+. 2018c. "Differences from Promises/A." Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621014922/https://promisesaplus.com/differences-from-promises-a.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:49:22 UTC"></i></a></li>
+              <li id="Stittri-2016">
+                  <a rel="nofollow" href="https://medium.com/@mekdev/moving-to-node-js-with-selenium-starting-the-journey-19f5ab547e44" data-archivedts="20200621015045">
+            Stittri, Mek. 2016. "Moving to fullstack end-to-end test automation with Node.js part 1 - Selenium Webdriver." Medium. January 3. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015045/https://medium.com/@mekdev/moving-to-node-js-with-selenium-starting-the-journey-19f5ab547e44"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:50:45 UTC"></i></a></li>
+              <li id="Venkat-R-2017">
+                  <a rel="nofollow" href="https://tech.io/playgrounds/11107/tools-for-promises-unittesting/" data-archivedts="20200621015031">
+            Venkat R. 2017. "Tools for Promises Unit Testing." Tech.io. December 22. Accessed 2018-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621015031/https://tech.io/playgrounds/11107/tools-for-promises-unittesting/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 01:50:31 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="http://exploringjs.com/es6/index.html">Rauschmayer, Alex. 2017. "Promises for asynchronous programming." Exploring ES6. Section 25. Accessed 2018-02-08.</a></li>
+                                      <li><a rel="nofollow" href="https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098">Arya, Naren. 2017. "Writing neat asynchronous Node JS code with Promises." DEV.BITS(). June 4. Accessed 2018-02-08.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.domenic.me/the-revealing-constructor-pattern/">Denicola, Domenic. 2014. "The Revealing Constructor Pattern." Hidden Variables. February 14. Accessed 2018-02-08.</a></li>
+                                      <li><a rel="nofollow" href="https://www.twilio.com/blog/2016/10/guide-to-javascript-promises.html">Kundel, Dominik. 2016. "A quick guide to JavaScript Promises." Twilio Blog. October 3. Accessed 2018-02-08.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div><div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="hemanthSK" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/hemanthSK" rel="nofollow noindex">hemanthSK</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2003
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 32
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 14
+      </div>
+    </div>
+  </div>
+</div>
+
+
+          
+
+
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">1552</div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">3</div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">6</div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">3</div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">11K</div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Promises." Version 6, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/promises</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 265.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/web">web</a>
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/javascript">javascript</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/promises" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also"><li>
+      Asynchronous Programming
+    <a href="/site-map/add-article?title=Asynchronous%20Programming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Concurrent Computing
+    <a href="/site-map/add-article?title=Concurrent%20Computing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Revealing Constructor Pattern
+    <a href="/site-map/add-article?title=Revealing%20Constructor%20Pattern" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Futures
+    <a href="/site-map/add-article?title=Futures" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+</ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b0c49c61432c.d98fc3adcbe1be809975e6ccc6bc5592">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b0c49c61432c.d98fc3adcbe1be809975e6ccc6bc5592">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+<div id="addtoany" style="position: static;"><div class="a2a_overlay a2a_localize" id="a2a_overlay" tabindex="0" aria-label="Close" data-a2a-localize="label,Close"></div><div id="a2a_modal" class="a2a_modal a2a_hide" role="dialog" tabindex="-1" aria-label="" aria-modal="true"><div class="a2a_modal_body a2a_menu a2a_hide" id="a2a_copy_link"><label for="a2a_copy_link_text" id="a2a_copy_link_icon" class="a2a_svg a2a_s_link a2a_logo_color"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>Copy link</title><path fill="#FFF" d="M7.591 21.177c0-.36.126-.665.377-.917l2.804-2.804a1.235 1.235 0 0 1 .913-.378c.377 0 .7.144.97.43-.026.028-.11.11-.255.25-.144.14-.24.236-.29.29a2.82 2.82 0 0 0-.2.256 1.056 1.056 0 0 0-.177.344 1.43 1.43 0 0 0-.046.37c0 .36.126.666.377.918a1.25 1.25 0 0 0 .918.377c.126.001.251-.015.373-.047.125-.037.242-.096.345-.175.09-.06.176-.127.256-.2.1-.094.196-.19.29-.29.14-.142.223-.23.25-.254.297.28.445.607.445.984 0 .36-.126.664-.377.916l-2.778 2.79a1.242 1.242 0 0 1-.917.364c-.36 0-.665-.118-.917-.35l-1.982-1.97a1.223 1.223 0 0 1-.378-.9l-.001-.004Zm9.477-9.504c0-.36.126-.665.377-.917l2.777-2.79a1.235 1.235 0 0 1 .913-.378c.35 0 .656.12.917.364l1.984 1.968c.254.252.38.553.38.903 0 .36-.126.665-.38.917l-2.802 2.804a1.238 1.238 0 0 1-.916.364c-.377 0-.7-.14-.97-.418.026-.027.11-.11.255-.25a7.5 7.5 0 0 0 .29-.29c.072-.08.139-.166.2-.255.08-.103.14-.22.176-.344.032-.12.048-.245.047-.37 0-.36-.126-.662-.377-.914a1.247 1.247 0 0 0-.917-.377c-.136 0-.26.015-.37.046-.114.03-.23.09-.346.175a3.868 3.868 0 0 0-.256.2c-.054.05-.15.148-.29.29-.14.146-.222.23-.25.258-.294-.278-.442-.606-.442-.983v-.003ZM5.003 21.177c0 1.078.382 1.99 1.146 2.736l1.982 1.968c.745.75 1.658 1.12 2.736 1.12 1.087 0 2.004-.38 2.75-1.143l2.777-2.79c.75-.747 1.12-1.66 1.12-2.737 0-1.106-.392-2.046-1.183-2.818l1.186-1.185c.774.79 1.708 1.186 2.805 1.186 1.078 0 1.995-.376 2.75-1.13l2.803-2.81c.751-.754 1.128-1.671 1.128-2.748 0-1.08-.382-1.993-1.146-2.738L23.875 6.12C23.13 5.372 22.218 5 21.139 5c-1.087 0-2.004.382-2.75 1.146l-2.777 2.79c-.75.747-1.12 1.66-1.12 2.737 0 1.105.392 2.045 1.183 2.817l-1.186 1.186c-.774-.79-1.708-1.186-2.805-1.186-1.078 0-1.995.377-2.75 1.132L6.13 18.426c-.754.755-1.13 1.672-1.13 2.75l.003.001Z"></path></svg></label><input id="a2a_copy_link_text" type="text" title="Copy link" readonly=""><div id="a2a_copy_link_copied">✓</div></div><div class="a2a_modal_body a2a_menu a2a_thanks a2a_hide" id="a2a_thanks" role="dialog" tabindex="0" aria-modal="true"><div class="a2a_localize" data-a2a-localize="inner,ThanksForSharing">Thanks for sharing!</div></div></div><div class="a2a_menu a2a_full a2a_localize" id="a2apage_full" role="dialog" tabindex="-1" aria-label="Share" data-a2a-localize="title,Share" aria-modal="true"><div class="a2a_full_header"><div id="a2apage_find_container" class="a2a_menu_find_container"><label for="a2apage_find" id="a2apage_find_icon" class="a2a_svg a2a_s_find"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><title>Find any service</title><path fill="#CCC" d="M19.7 18.2l-4.5-4.5c.7-1.1 1.2-2.3 1.2-3.6 0-3.5-2.8-6.3-6.3-6.3s-6.3 2.8-6.3 6.3 2.8 6.3 6.3 6.3c1.4 0 2.6-.4 3.6-1.2l4.5 4.5c.6.6 1.3.7 1.7.2.5-.4.4-1.1-.2-1.7zm-9.6-3.6c-2.5 0-4.5-2.1-4.5-4.5 0-2.5 2.1-4.5 4.5-4.5 2.5 0 4.5 2.1 4.5 4.5s-2 4.5-4.5 4.5z"></path></svg></label><input id="a2apage_find" class="a2a_menu_find a2a_localize" type="text" autocomplete="off" title="Find any service" data-a2a-localize="title,FindAnyServiceToAddTo"></div></div><div class="a2a_full_services" id="a2apage_full_services" role="list"></div><div class="a2a_full_footer"><a href="https://www.addtoany.com" title="Share Buttons" rel="noopener" target="_blank"><span class="a2a_svg a2a_s__default a2a_s_a2a a2a_logo_color"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="#FFF"><path d="M14 7h4v18h-4z"></path><path d="M7 14h18v4H7z"></path></g></svg></span>AddToAny</a></div></div><div id="a2apage_dropdown" class="a2a_menu a2a_mini a2a_localize a2a_hide" tabindex="-1" aria-label="Share" data-a2a-localize="label,Share"><div class="a2a_mini_services" id="a2apage_mini_services" role="list"></div><div id="a2apage_cols_container" class="a2a_cols_container"><div class="a2a_col1" id="a2apage_col1"></div><div id="a2apage_2_col1" class="a2a_hide" role="list"></div><div class="a2a_clear"></div></div><div class="a2apage_wide a2a_wide"><a href="#addtoany" id="a2apage_show_more_less" class="a2a_more a2a_localize" title="Show all" data-a2a-localize="title,ShowAll"><span class="a2a_svg a2a_s__default a2a_s_a2a a2a_logo_color"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="#FFF"><path d="M14 7h4v18h-4z"></path><path d="M7 14h18v4H7z"></path></g></svg></span><span class="a2a_localize" data-a2a-localize="inner,More">More…</span></a></div></div><div style="height: 1px; width: 1px; position: absolute; z-index: 100000; top: 0px; visibility: hidden;"><iframe id="a2a_sm_ifr" title="AddToAny Utility Frame" aria-hidden="true" src="https://static.addtoany.com/menu/sm.25.html#type=core&amp;event=load" style="height: 1px; width: 1px; border: 0px; left: 0px; top: 0px; position: absolute; z-index: 100000; display: none;"></iframe></div></div></body></html>

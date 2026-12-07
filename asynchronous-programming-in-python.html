@@ -1,0 +1,1386 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Asynchronous programming is a programming paradigm that enables better concurrency, that is, multiple threads running concurrently. In Python, asyncio module provides this capability. Multiple tasks can run concurrently on a single thread, which is scheduled on a single CPU core.">
+    <title>Asynchronous Programming in Python</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/asynchronous-programming-in-python" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Asynchronous Programming in Python">
+          <meta property="og:description" content="Asynchronous programming is a programming paradigm that enables better concurrency, that is, multiple threads running concurrently. In Python, asyncio module provides this capability. Multiple tasks can run concurrently on a single thread, which is scheduled on a single CPU core.">
+          <meta property="og:url" content="https://devopediaorg.github.io/asynchronous-programming-in-python">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2020-07-01T14:06:57Z">
+          <meta property="article:modified_time" content="2020-07-01T14:06:57Z">
+          <meta property="og:updated_time" content="2020-07-01T14:06:57Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/280/2821.1593611212.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/280/2821.1593611212.png">
+          <meta property="og:image:alt" content="Python's async/await syntax.  Source: https://www.youtube.com/watch?v=F19R_M4Nay4">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Asynchronous programming is a programming paradigm that enables better concurrency, that is, multiple threads running concurrently. In Python, asyncio module provides this capability. Multiple tasks can run concurrently on a single thread, which is scheduled on a single CPU core.">
+          <meta name="twitter:title" content="Asynchronous Programming in Python">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/280/2821.1593611212.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/asynchronous-programming-in-python"
+    },
+    "headline": "Asynchronous Programming in Python",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/280/2821.1593611212.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "languages, tools, performance, asynchronous",
+    "wordcount": "1646",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/asynchronous-programming-in-python",
+    "datePublished": "2020-07-01T14:06:57Z",
+    "dateCreated": "2020-06-27T07:20:54Z",
+    "dateModified": "2020-07-01T14:06:57Z",
+    "description": "Asynchronous programming is a programming paradigm that enables better concurrency, that is, multiple threads running concurrently. In Python, asyncio module provides this capability. Multiple tasks can run concurrently on a single thread, which is scheduled on a single CPU core."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1165b8042b1.5f16f00c03114dcc09e231903a5cd92c">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1165b8042b1.5f16f00c03114dcc09e231903a5cd92c">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Asynchronous Programming in Python</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="280" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the background for adopting asynchronous programming in Python?</a></li>
+            <li><a href="#qst-ans-1">Which are the basic constructs that enable asynchronous programming in Python?</a></li>
+            <li><a href="#qst-ans-2">Which are some basic API calls worth knowing for a beginner?</a></li>
+            <li><a href="#qst-ans-3">What some essential tips when working with asynchronous Python code?</a></li>
+            <li><a href="#qst-ans-4">Which Python packages or modules enable asynchronous programming?</a></li>
+            <li><a href="#qst-ans-5">How can I debug asynchronous Python code?</a></li>
+            <li><a href="#qst-ans-6">How's the performance of asynchronous programming in Python?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    01 Jul 2020</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/performance">performance</a>
+        <a href="/site-map/browse-articles/asynchronous">asynchronous</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/asynchronous-programming-in-python" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Python Multithreading
+    <a href="/site-map/add-article?title=Python%20Multithreading" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Asynchronous Programming
+    <a href="/site-map/add-article?title=Asynchronous%20Programming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Asynchronous Programming in .NET
+    <a href="/site-map/add-article?title=Asynchronous%20Programming%20in%20.NET" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Asynchronous Programming in JavaScript
+    <a href="/site-map/add-article?title=Asynchronous%20Programming%20in%20JavaScript" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      AsyncAPI
+    <a href="/site-map/add-article?title=AsyncAPI" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Asynchronous JavaScript and XML
+    <a href="/site-map/add-article?title=Asynchronous%20JavaScript%20and%20XML" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2020-07-01 14:06:57</span>
+    <div class="pull-right" data-id="280" data-vid="2106"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2106,2105</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2106</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing content. Images added.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2020-07-01 06:27:03</span>
+    <div class="pull-right" data-id="280" data-vid="2105"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2105,2099</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2105</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding Sample Code and See Also.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2020-06-27 07:20:54</span>
+    <div class="pull-right" data-id="280" data-vid="2099"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2099</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2106" class="">2020-07-01 14:06:57 by arvindpdmn</option>
+                                <option value="2105" class="">2020-07-01 06:27:03 by arvindpdmn</option>
+                                <option value="2099" class="">2020-06-27 07:20:54 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="364.0" class="last-one " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://towardsdatascience.com/a-better-way-for-asynchronous-programming-asyncio-over-multi-threading-3457d82b3295 &amp;amp;rarr; https://towardsdatascience.com/a-better-way-for-asynchronous-programming-asyncio-over-multi-threading-3457d82b3295?gi=8f0106f744c2
+">
+  <div class="item-head">
+        <span class="">2020-07-01 14:07:29</span>
+    <div class="pull-right" data-id="364" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://towardsdatascience.com/a-better-way-for-asynchronous-programming-asyncio-over-multi-threading-3457d82b3295" target="_blank">https://towardsdatascience.com/a-better-way-for-asynchronous-programming-asyncio-over-multi-threading-3457d82b3295</a> → <a rel="nofollow noopener" href="https://towardsdatascience.com/a-better-way-for-asynchronous-programming-asyncio-over-multi-threading-3457d82b3295?gi=8f0106f744c2" target="_blank">https://towardsdatascience.com/a-better-way-for-asynchronous-programming-asyncio-over-multi-threading-3457d82b3295?gi=8f0106f744c2</a>
+<br><br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the background for adopting asynchronous programming in Python?</a></li>
+            <li><a href="#qst-ans-1">Which are the basic constructs that enable asynchronous programming in Python?</a></li>
+            <li><a href="#qst-ans-2">Which are some basic API calls worth knowing for a beginner?</a></li>
+            <li><a href="#qst-ans-3">What some essential tips when working with asynchronous Python code?</a></li>
+            <li><a href="#qst-ans-4">Which Python packages or modules enable asynchronous programming?</a></li>
+            <li><a href="#qst-ans-5">How can I debug asynchronous Python code?</a></li>
+            <li><a href="#qst-ans-6">How's the performance of asynchronous programming in Python?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>Asynchronous programming is a programming paradigm that enables better concurrency, that is, multiple threads running concurrently. In Python, <code>asyncio</code> module provides this capability. Multiple <strong>tasks</strong> can run concurrently on a single thread, which is scheduled on a single <abbr data-title="» Central Processing Unit">CPU</abbr> core.
+</p><p>Although Python supports multithreading, concurrency is limited by the Global Interpreter Lock (<abbr data-title="» Global Interpreter Lock">GIL</abbr>). The <abbr data-title="» Global Interpreter Lock">GIL</abbr> ensured that only one thread can acquire the lock at a time. Asynchronous programming doesn't solve the <abbr data-title="» Global Interpreter Lock">GIL</abbr> limitation but still enables better concurrency.<sup class="inline-citation"><a href="#Stanley-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stanley 2019"></a></sup> 
+</p><p>With multiprocessing, task scheduling is done by the operating system. With multithreading, the Python interpreter does the scheduling. In Python's asynchronous programming, scheduling is done by what's called <strong>the event loop</strong>. Developers can specify in their code when a task voluntarily gives up the <abbr data-title="» Central Processing Unit">CPU</abbr> so that the event loop can schedule another task.<sup class="inline-citation"><a href="#Li-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li 2020"></a></sup> For this reason, this is also called <strong>cooperative multitasking</strong>.<sup class="inline-citation"><a href="#Velotio-Technologies-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Velotio Technologies 2018"></a></sup> <sup class="inline-citation"><a href="#Anderson-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Anderson 2019"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the background for adopting asynchronous programming in Python?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1083" height="680" src="/images/article/280/6110.1593611188.s.png" data-fullsrc="/images/article/280/6110.1593611188.png" title="Different techniques of concurrency in Python. Source: Adapted from Anderson 2019." alt="Different techniques of concurrency in Python. Source: Adapted from Anderson 2019."><div class="uk-thumbnail-caption">Different techniques of concurrency in Python. Source: Adapted from Anderson 2019.<sup class="inline-citation"><a href="#Anderson-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Anderson 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Python has long supported both multiprocessing and multithreading. <strong>Multiprocessing</strong> can make use of multiple <abbr data-title="» Central Processing Unit">CPU</abbr> cores but at the overhead cost of inter-process communication (<abbr data-title="» Inter-process Communication">IPC</abbr>). Each process has its own Python interpreter and <abbr data-title="» Global Interpreter Lock">GIL</abbr>. <strong>Multithreading</strong> avoids the <abbr data-title="» Inter-process Communication">IPC</abbr> overhead by having all threads share the same memory space. But scheduling these threads is limited by the <abbr data-title="» Global Interpreter Lock">GIL</abbr>.<sup class="inline-citation"><a href="#Coghlan-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coghlan 2015"></a></sup> 
+</p><p>For <strong>I/O-bound</strong> threads, if a thread waits on I/O, <abbr data-title="» Global Interpreter Lock">GIL</abbr> is automatically released and given to another thread. For <strong><abbr data-title="» Central Processing Unit">CPU</abbr>-bound</strong> threads, <abbr data-title="» Global Interpreter Lock">GIL</abbr> doesn't give us a mechanism to run all threads concurrently, even if the system has multiple <abbr data-title="» Central Processing Unit">CPU</abbr> cores. In either case, asynchronous programming helps us achieve better concurrency (for the single <abbr data-title="» Central Processing Unit">CPU</abbr> core scenario).<sup class="inline-citation"><a href="#Ajitsaria-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ajitsaria 2018"></a></sup> 
+</p><p><abbr data-title="» Global Interpreter Lock">GIL</abbr> is used in Python's default CPython implementation. CPython's use of <abbr data-title="» Global Interpreter Lock">GIL</abbr> makes memory management thread safe. Other implementations such as JPython and IronPython are not limited by the <abbr data-title="» Global Interpreter Lock">GIL</abbr>.<sup class="inline-citation"><a href="#Python-Wiki-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Wiki 2017"></a></sup> They solve memory management and thread synchronization within their virtual machines (<abbr data-title="» Java Virtual Machine">JVM</abbr>/CLR).<sup class="inline-citation"><a href="#Coghlan-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coghlan 2015"></a></sup> Historically, CPython's <abbr data-title="» Global Interpreter Lock">GIL</abbr> made it easy to interface with C extensions in a thread-safe manner, which made Python popular.<sup class="inline-citation"><a href="#Ajitsaria-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ajitsaria 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Which are the basic constructs that enable asynchronous programming in Python?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1209" height="680" src="/images/article/280/2821.1593611212.s.png" data-fullsrc="/images/article/280/2821.1593611212.png" title="Python's async/await syntax. Source: Kennedy 2019, 39:00." alt="Python's async/await syntax. Source: Kennedy 2019, 39:00."><div class="uk-thumbnail-caption">Python's async/await syntax. Source: Kennedy 2019, 39:00.<sup class="inline-citation"><a href="#Kennedy-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kennedy 2019, 39:00"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Executing asynchronous code requires an <strong>event loop</strong>. Python provides a default event loop implementation. It's also possible to use alternative implementations such as <code>uvloop</code>, which has shown at least 2x better performance.<sup class="inline-citation"><a href="#Selivanov-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Selivanov 2016"></a></sup> 
+</p><p>The event loop executes <strong>coroutines</strong>, one at a time. A coroutine is simply a method or function defined with <code>async</code> keyword. A coroutine needs to be added to the event loop, such as using <code>asyncio.run()</code>.<sup class="inline-citation"><a href="#Python-Docs-2020e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020e"></a></sup> 
+</p><p>When a coroutine waits for the result of another coroutine using the <code>await</code> keyword, it gets suspended. The event loop then schedules another coroutine that's ready to run. More formally, a coroutine waits on an <strong>awaitable object</strong>. This can be another coroutine, a Task or a Future.<sup class="inline-citation"><a href="#Python-Docs-2020e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020e"></a></sup> 
+</p><p>A <strong>Task</strong> is really a wrapper on a coroutine typically created with <code>asyncio.create_task()</code>. Via the Task, the coroutine is automatically scheduled.<sup class="inline-citation"><a href="#Python-Docs-2020e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020e"></a></sup> 
+</p><p>A <strong>Future</strong> is a low-level object that represents the eventual result of an asynchronous operation. When a Future is awaited, it means the coroutine will wait until the Future is resolved in some other place.<sup class="inline-citation"><a href="#Python-Docs-2020e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020e"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Which are some basic <abbr data-title="» Application Programming Interface">API</abbr> calls worth knowing for a beginner?</article-question>
+          <article-answer><p>We can create multiple event loops in a thread but only one can be active at a time. Relevant <abbr data-title="» Application Programming Interface">API</abbr>s to learn are <code>asyncio.new_event_loop()</code>, <code>asyncio.set_event_loop()</code>, <code>asyncio.get_event_loop()</code> and <code>asyncio.get_running_loop()</code>. If <code>asyncio.get_event_loop()</code> is called without a prior call to <code>asyncio.set_event_loop()</code>, a new event loop is automatically created and set as the current one.<sup class="inline-citation"><a href="#Python-Docs-2020c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020c"></a></sup> 
+</p><p>Event loop methods include <code>run_until_complete()</code>, <code>run_forever()</code>, <code>is_running()</code>, <code>is_closed()</code>, <code>stop()</code> and <code>close()</code>. Callbacks can be scheduled with <code>call_soon()</code>, <code>call_soon_theadsafe()</code>, <code>call_later()</code> and <code>call_at()</code>. Another useful method of loop is <code>create_task()</code>, which is also possible with <code>asyncio.create_task()</code>.<sup class="inline-citation"><a href="#Python-Docs-2020e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020e"></a></sup> <sup class="inline-citation"><a href="#Python-Docs-2020c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020c"></a></sup> 
+</p><p>Loop also includes methods to manage network connections and entities: <code>create_connection()</code>, <code>create_datagram_endpoint()</code>, <code>create_server()</code>, <code>sendfile()</code>, <code>start_tls()</code>, plus low-level methods to work directly with sockets.<sup class="inline-citation"><a href="#Python-Docs-2020c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020c"></a></sup> 
+</p><p><code>asyncio.run()</code> runs a coroutine, in the process creating an event loop and closing it at the end. This can't be called if an event loop is already running in the current thread. To run many tasks concurrently, call <code>asyncio.gather()</code>. Other useful methods include <code>asyncio.wait()</code>, <code>asyncio.wait_for()</code>, <code>asyncio.current_task()</code> and <code>asyncio.all_tasks()</code>. To sleep asynchronously, use <code>asyncio.sleep()</code> rather than <code>time.sleep()</code>.<sup class="inline-citation"><a href="#Python-Docs-2020e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020e"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What some essential tips when working with asynchronous Python code?</article-question>
+          <article-answer><p>An event loop can run in any thread but it must run in the main thread if it has to handle signals and execute subprocesses.<sup class="inline-citation"><a href="#Python-Docs-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020a"></a></sup> 
+</p><p>To schedule callbacks from another thread, use <code>loop.call_soon_threadsafe()</code> rather than <code>loop.call_soon()</code>.<sup class="inline-citation"><a href="#Python-Docs-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020a"></a></sup> 
+</p><p>Note that calling a coroutine function doesn't actually execute the function and return the result. It only returns a coroutine object, which must be passed into <code>asyncio.run()</code>.<sup class="inline-citation"><a href="#Notna-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Notna 2019"></a></sup> 
+</p><p>Avoid <abbr data-title="» Central Processing Unit">CPU</abbr>-bound blocking calls. For example, if a <abbr data-title="» Central Processing Unit">CPU</abbr>-intensive computation takes 1 second, all asynchronous tasks and I/O operations will be delayed by 1 second. Use <code>loop.run_in_executor()</code> along with <code>concurrent.futures.ThreadPoolExecutor</code> to execute blocking code in a different thread or even a different process.<sup class="inline-citation"><a href="#Python-Docs-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Which Python packages or modules enable asynchronous programming?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1209" height="680" src="/images/article/280/1553.1593611237.s.png" data-fullsrc="/images/article/280/1553.1593611237.png" title="Asynchronous programming techniques in Python. Source: Kennedy 2019, 12:40." alt="Asynchronous programming techniques in Python. Source: Kennedy 2019, 12:40."><div class="uk-thumbnail-caption">Asynchronous programming techniques in Python. Source: Kennedy 2019, 12:40.<sup class="inline-citation"><a href="#Kennedy-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kennedy 2019, 12:40"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Module <code>asyncio</code> is the main one for asynchronous programming in Python.<sup class="inline-citation"><a href="#Python-Docs-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020b"></a></sup> While <code>gevent</code> and <code>eventlet</code> achieve similar behaviour, <code>asyncio</code> is easier and more approachable even for non-experts.<sup class="inline-citation"><a href="#Stinner-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stinner 2019"></a></sup> 
+</p><p>Use module <code>threading</code> for I/O-bound concurrent operations. Use <code>multiprocessing</code> for <abbr data-title="» Central Processing Unit">CPU</abbr>-bound parallel computations. Equivalently, <code>concurrent.futures.ThreadPoolExecutor</code> and <code>concurrent.futures.ProcessPoolExecutor</code> can be used as these provide a simpler <abbr data-title="» Application Programming Interface">API</abbr>.<sup class="inline-citation"><a href="#Baatout-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baatout 2018"></a></sup> <sup class="inline-citation"><a href="#Python-Docs-2020d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020d"></a></sup> 
+</p><p>Among the alternatives to <code>asyncio</code> are <code>curio</code> and <code>trio</code>. Both these are somewhat compatible with <code>asyncio</code>.<sup class="inline-citation"><a href="#Furrer-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Furrer 2020"></a></sup> Trio in particular claims to focus on usability and correctness.<sup class="inline-citation"><a href="#Smith-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Smith 2020"></a></sup> 
+</p><p>Timo Furrer curates a list of <a rel="nofollow" class="article-link" href="https://github.com/timofurrer/awesome-asyncio">asynchronous Python frameworks and packages</a>. Among the web frameworks are aiohttp, Tornado, Sanic, Vibora, Quart and FastAPI.<sup class="inline-citation"><a href="#Thakur-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Thakur 2020"></a></sup> For message queues we have aioamqp, pyzmq, and aiokafka. For testing we have aiomock, asynctest, and pytest-asyncio. For databases we have asyncpg, aioredis, and aiomysql.<sup class="inline-citation"><a href="#Furrer-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Furrer 2020"></a></sup> The popular <code>requests</code> library with asynchronous support is called <code>requests-async</code>.<sup class="inline-citation"><a href="#PyPI-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyPI 2019"></a></sup> 
+</p><p>To make use of multicores or even multiple machines, Apache Spark (via PySpark) should be considered. Meanwhile, work is going on to bring multicore support within the interpreter via projects Software Transactional Memory, Dask and PyParallel.<sup class="inline-citation"><a href="#Coghlan-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coghlan 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How can I debug asynchronous Python code?</article-question>
+          <article-answer><p>By default, <code>asyncio</code> runs in production mode. There are many ways to run it in debug mode:<sup class="inline-citation"><a href="#Python-Docs-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020a"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Set <code>PYTHONASYNCIODEBUG</code> environment variable to 1</li>
+<li>Use <code>-X dev</code> command line option</li>
+<li>Use argument <code>debug=True</code> to <code>asyncio.run()</code> (default is <code>debug=False</code>)</li>
+<li>Call <code>loop.set_debug(True)</code> (can inspect current value with <code>loop.get_debug()</code>)<sup class="inline-citation"><a href="#Python-Docs-2020c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020c"></a></sup> </li></ul><p>Adjust the logging level by calling for example <code>logging.getLogger("asyncio").setLevel(logging.WARNING)</code>. Python interpreter will emit log messages for never-awaited coroutines or never-retrieved exceptions. In debug mode, we get more information about these issues.<sup class="inline-citation"><a href="#Python-Docs-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2020a"></a></sup> 
+</p><p>The third-party library <a rel="nofollow" class="article-link" href="https://github.com/qntln/aiodebug">aiodebug</a> might help in debugging asyncio programs.<sup class="inline-citation"><a href="#Furrer-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Furrer 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>How's the performance of asynchronous programming in Python?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1455" height="538" src="/images/article/280/1753.1593611256.s.png" data-fullsrc="/images/article/280/1753.1593611256.png" title="HTTP throughput performance of asyncio, uvloop and httptools. Source: Selivanov 2016." alt="HTTP throughput performance of asyncio, uvloop and httptools. Source: Selivanov 2016."><div class="uk-thumbnail-caption"><abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> throughput performance of asyncio, uvloop and httptools. Source: Selivanov 2016.<sup class="inline-citation"><a href="#Selivanov-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Selivanov 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Performance of <code>asyncio</code> falls short of the what Node.js and Go can achieve. However, when <code>asyncio</code> is used along with <code>uvloop</code> (for the event loop) and <code>httptools</code> (for <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>), it gives best performance in terms of both throughput and response time.<sup class="inline-citation"><a href="#Selivanov-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Selivanov 2016"></a></sup> 
+</p><p>While <code>aiohttp</code> offers asynchronous <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>, it has a slow <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> parser. This limitation is addressed by <code>httptools</code>.<sup class="inline-citation"><a href="#Selivanov-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Selivanov 2016"></a></sup> However, in one experiment, <code>aiotools</code> outperformed its synchronous equivalents such as Flask or Django. It was 26x faster than Flask.<sup class="inline-citation"><a href="#Paxos-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Paxos 2017"></a></sup> 
+</p><p>In another experiment involving multiple <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> calls, total runtime was 13.1 secs (synchronous, 1 thread), 1.7 secs (synchronous, 20 threads), and 1.3 secs (aiohttp, 1 thread). When used with Gunicorn web server, <code>aiohttp</code> was 2x faster than Flask when a single Gunicorn worker was used.<sup class="inline-citation"><a href="#Shaff-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shaff 2020"></a></sup> 
+</p><p>Another experiment noted that it's unfair to compare synchronous and asynchronous web frameworks without adjusting the <strong>number of workers</strong>. Synchronous frameworks must be given more workers since the entire worker blocks on I/O. With more workers, they can utilize all the <abbr data-title="» Central Processing Unit">CPU</abbr> cores. This experiment showed that synchronous frameworks did better.<sup class="inline-citation"><a href="#Paterson-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Paterson 2020"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2002</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>First version of <strong>Twisted</strong> is released. At a time when the Python standard doesn't offer asynchronous support out of the box, Twisted supports it. It's a Python-based event-driven framework useful for building networked clients and servers. It supports multiple protocols and interfaces.<sup class="inline-citation"><a href="#Lefkowitz-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lefkowitz 2002"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Ryan Dahl and others at Joyent develop <strong>Node.js</strong>.<sup class="inline-citation"><a href="#Chauhan-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chauhan 2015"></a></sup> Asynchronous programming is at the heart of Node.js. With subsequent widespread adoption of Node.js, it becomes important for Python to start looking into asynchronous programming. What Node.js calls promises, Python calls them <strong>awaitables</strong>.<sup class="inline-citation"><a href="#Notna-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Notna 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Work towards standardizing asynchronous support in Python begins as part of <strong><abbr data-title="» Python Enhancement Proposal">PEP</abbr> 3156</strong>, titled <em>Asynchronous IO Support Rebooted: the "asyncio" Module</em>. This supersedes an earlier proposal (<abbr data-title="» Python Enhancement Proposal">PEP</abbr> 3153). It also acknowledges earlier work of Twisted, Tornado, and ZeroMQ that have supported asynchronous calls in their packages.<sup class="inline-citation"><a href="#van-Rossum-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van Rossum 2012"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Version 0.1.1 of <code>asyncio</code> is released on <abbr data-title="» Python Package Index">PyPI</abbr>. Version 0.4.1 comes out in April 2014.<sup class="inline-citation"><a href="#PyPI-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyPI 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>Python 3.4</strong> is released. Module <code>asyncio</code> is formally introduced as part of this release.<sup class="inline-citation"><a href="#Murray-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Murray 2014"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Python 3.5 is released with support for <strong>awaitable objects</strong>, <strong>coroutine functions</strong>, <strong>asynchronous iteration</strong>, and <strong>asynchronous context managers</strong>. This includes syntaxes <code>async def</code>, <code>async for</code>, <code>async with</code> and <code>await</code>. Any object that has the <code>__await()__</code> method can be awaited. These changes are expected to make asynchronous programming a lot easier.<sup class="inline-citation"><a href="#Pranskevichus-and-Selivanov-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pranskevichus and Selivanov 2015"></a></sup> The async/await syntax of this release is inspired by <code>yield from</code> of Python 3.3 and <code>asyncio</code> module of Python 3.4.<sup class="inline-citation"><a href="#Cannon-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cannon 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Python 3.6 is released. <strong>Asynchronous generators</strong> and <strong>asynchronous comprehensions</strong> are now supported. The relevant proposals for these are <abbr data-title="» Python Enhancement Proposal">PEP</abbr> 525 and <abbr data-title="» Python Enhancement Proposal">PEP</abbr> 530 respectively.<sup class="inline-citation"><a href="#Pranskevichus-and-Selivanov-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pranskevichus and Selivanov 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Python 3.7 is released in which <code>async</code> and <code>await</code> are now <strong>keywords</strong>. This release improves the <code>asyncio</code> module in terms of <strong>usability</strong> and <strong>performance</strong>. For example, assuming <code>main()</code> is our coroutine, scheduling a coroutine to the event loop is as simple as calling <code>asyncio.run(main())</code>.<sup class="inline-citation"><a href="#Pranskevichus-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pranskevichus 2018"></a></sup> This simplifies the earlier syntax of <code>loop = asyncio.get_event_loop()</code> and <code>loop.run_until_complete(main())</code>.<sup class="inline-citation"><a href="#Mathôt-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mathôt 2017, 8:20"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Python 3.8 is released with asynchronous support for unit testing. Specifically, <code>AsyncMock</code> is added along with suitable assert functions. In the <code>unittest</code> module, coroutines can be used as test cases with <code>unittest.IsolatedAsyncioTestCase</code>.<sup class="inline-citation"><a href="#Hettinger-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">asyncio</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">asyncio.gather</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">Generator</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">Comprehension</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">Executor</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>asyncio</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://docs.python.org/3/library/asyncio-task.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2020-06-30</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Following code requires Python 3.7+</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> asyncio
+<span style="color: #ff7700;font-weight:bold;">import</span> <span style="color: #dc143c;">time</span>
+&nbsp;
+async <span style="color: #ff7700;font-weight:bold;">def</span> say_after<span style="color: black;">(</span>delay<span style="color: #66cc66;">,</span> what<span style="color: black;">)</span>:
+    await asyncio.<span style="color: black;">sleep</span><span style="color: black;">(</span>delay<span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>what<span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Showing use of asyncio.run()</span>
+<span style="color: #808080; font-style: italic;"># Total runtime is 3 seconds</span>
+async <span style="color: #ff7700;font-weight:bold;">def</span> main1<span style="color: black;">(</span><span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"started at {time.strftime('%X')}"</span><span style="color: black;">)</span>
+&nbsp;
+    await say_after<span style="color: black;">(</span><span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'hello'</span><span style="color: black;">)</span>
+    await say_after<span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'world'</span><span style="color: black;">)</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"finished at {time.strftime('%X')}"</span><span style="color: black;">)</span>
+&nbsp;
+asyncio.<span style="color: black;">run</span><span style="color: black;">(</span>main1<span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Showing use of asyncio.create_task()</span>
+<span style="color: #808080; font-style: italic;"># Total runtime is 2 seconds</span>
+async <span style="color: #ff7700;font-weight:bold;">def</span> main2<span style="color: black;">(</span><span style="color: black;">)</span>:
+    task1 <span style="color: #66cc66;">=</span> asyncio.<span style="color: black;">create_task</span><span style="color: black;">(</span>
+        say_after<span style="color: black;">(</span><span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'hello'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+    task2 <span style="color: #66cc66;">=</span> asyncio.<span style="color: black;">create_task</span><span style="color: black;">(</span>
+        say_after<span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'world'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"started at {time.strftime('%X')}"</span><span style="color: black;">)</span>
+&nbsp;
+    <span style="color: #808080; font-style: italic;"># Wait until both tasks are completed (should take</span>
+    <span style="color: #808080; font-style: italic;"># around 2 seconds.)</span>
+    await task1
+    await task2
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"finished at {time.strftime('%X')}"</span><span style="color: black;">)</span>
+&nbsp;
+asyncio.<span style="color: black;">run</span><span style="color: black;">(</span>main2<span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://python.astrotech.io/advanced/concurrency/async.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2020-07-01</span>
+<span style="color: #808080; font-style: italic;"># Using loop.run_until_complete()</span>
+<span style="color: #ff7700;font-weight:bold;">import</span> asyncio
+&nbsp;
+async <span style="color: #ff7700;font-weight:bold;">def</span> factorial<span style="color: black;">(</span>name<span style="color: #66cc66;">,</span> number<span style="color: black;">)</span>:
+    f <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">1</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> i <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> number+<span style="color: #ff4500;">1</span><span style="color: black;">)</span>:
+        <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"Task {name}: Compute factorial({i})..."</span><span style="color: black;">)</span>
+        await asyncio.<span style="color: black;">sleep</span><span style="color: black;">(</span><span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+        f *<span style="color: #66cc66;">=</span> i
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"Task {name}: factorial({number}) = {f}"</span><span style="color: black;">)</span>
+&nbsp;
+loop <span style="color: #66cc66;">=</span> asyncio.<span style="color: black;">get_event_loop</span><span style="color: black;">(</span><span style="color: black;">)</span>
+loop.<span style="color: black;">run_until_complete</span><span style="color: black;">(</span>asyncio.<span style="color: black;">gather</span><span style="color: black;">(</span>
+    factorial<span style="color: black;">(</span><span style="color: #483d8b;">"A"</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>
+    factorial<span style="color: black;">(</span><span style="color: #483d8b;">"B"</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>
+    factorial<span style="color: black;">(</span><span style="color: #483d8b;">"C"</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">4</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>
+<span style="color: black;">)</span><span style="color: black;">)</span>
+loop.<span style="color: black;">close</span><span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Source: https://docs.python.org/3/library/asyncio-task.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2020-07-01</span>
+<span style="color: #808080; font-style: italic;"># Using asyncio.run() (possible in Python 3.7+)</span>
+<span style="color: #ff7700;font-weight:bold;">import</span> asyncio
+&nbsp;
+async <span style="color: #ff7700;font-weight:bold;">def</span> factorial<span style="color: black;">(</span>name<span style="color: #66cc66;">,</span> number<span style="color: black;">)</span>:
+    f <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">1</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> i <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> number + <span style="color: #ff4500;">1</span><span style="color: black;">)</span>:
+        <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"Task {name}: Compute factorial({i})..."</span><span style="color: black;">)</span>
+        await asyncio.<span style="color: black;">sleep</span><span style="color: black;">(</span><span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+        f *<span style="color: #66cc66;">=</span> i
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"Task {name}: factorial({number}) = {f}"</span><span style="color: black;">)</span>
+&nbsp;
+async <span style="color: #ff7700;font-weight:bold;">def</span> main<span style="color: black;">(</span><span style="color: black;">)</span>:
+    <span style="color: #808080; font-style: italic;"># Schedule three calls *concurrently*:</span>
+    await asyncio.<span style="color: black;">gather</span><span style="color: black;">(</span>
+        factorial<span style="color: black;">(</span><span style="color: #483d8b;">"A"</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>
+        factorial<span style="color: black;">(</span><span style="color: #483d8b;">"B"</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>
+        factorial<span style="color: black;">(</span><span style="color: #483d8b;">"C"</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">4</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>
+    <span style="color: black;">)</span>
+&nbsp;
+asyncio.<span style="color: black;">run</span><span style="color: black;">(</span>main<span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://docs.python.org/release/3.6.0/whatsnew/3.6.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2020-07-01</span>
+<span style="color: #808080; font-style: italic;"># Since Python 3.6+, we can use yield and await in the same function body</span>
+async <span style="color: #ff7700;font-weight:bold;">def</span> ticker<span style="color: black;">(</span>delay<span style="color: #66cc66;">,</span> to<span style="color: black;">)</span>:
+    <span style="color: #483d8b;">"""Yield numbers from 0 to *to* every *delay* seconds."""</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> i <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span>to<span style="color: black;">)</span>:
+        <span style="color: #ff7700;font-weight:bold;">yield</span> i
+        await asyncio.<span style="color: black;">sleep</span><span style="color: black;">(</span>delay<span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://docs.python.org/release/3.6.0/whatsnew/3.6.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2020-07-01</span>
+<span style="color: #808080; font-style: italic;"># Since Python 3.6+, async/await can be used in comprehensions</span>
+result <span style="color: #66cc66;">=</span> <span style="color: black;">[</span>i async <span style="color: #ff7700;font-weight:bold;">for</span> i <span style="color: #ff7700;font-weight:bold;">in</span> aiter<span style="color: black;">(</span><span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">if</span> i % <span style="color: #ff4500;">2</span><span style="color: black;">]</span>
+&nbsp;
+result <span style="color: #66cc66;">=</span> <span style="color: black;">[</span>await fun<span style="color: black;">(</span><span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">for</span> fun <span style="color: #ff7700;font-weight:bold;">in</span> funcs <span style="color: #ff7700;font-weight:bold;">if</span> await condition<span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">]</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://medium.com/contentsquare-engineering-blog/multithreading-vs-multiprocessing-in-python-ece023ad55a</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2020-06-30</span>
+<span style="color: #808080; font-style: italic;"># Example use of Executor.map()</span>
+<span style="color: #ff7700;font-weight:bold;">from</span> concurrent.<span style="color: black;">futures</span> <span style="color: #ff7700;font-weight:bold;">import</span> ProcessPoolExecutor<span style="color: #66cc66;">,</span> ThreadPoolExecutor
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> cpu_heavy<span style="color: black;">(</span>x<span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'I am'</span><span style="color: #66cc66;">,</span> x<span style="color: black;">)</span>
+    count <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">0</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> i <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">10</span>**<span style="color: #ff4500;">8</span><span style="color: black;">)</span>:
+        count +<span style="color: #66cc66;">=</span> i
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> multithreading<span style="color: black;">(</span>func<span style="color: #66cc66;">,</span> args<span style="color: #66cc66;">,</span> workers<span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">with</span> ThreadPoolExecutor<span style="color: black;">(</span>workers<span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">as</span> ex:
+        res <span style="color: #66cc66;">=</span> ex.<span style="color: #008000;">map</span><span style="color: black;">(</span>func<span style="color: #66cc66;">,</span> args<span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> <span style="color: #008000;">list</span><span style="color: black;">(</span>res<span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> multiprocessing<span style="color: black;">(</span>func<span style="color: #66cc66;">,</span> args<span style="color: #66cc66;">,</span> workers<span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">with</span> ProcessPoolExecutor<span style="color: black;">(</span>workers<span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">as</span> ex:
+        res <span style="color: #66cc66;">=</span> ex.<span style="color: #008000;">map</span><span style="color: black;">(</span>func<span style="color: #66cc66;">,</span> args<span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> <span style="color: #008000;">list</span><span style="color: black;">(</span>res<span style="color: black;">)</span>
+&nbsp;
+multithreading<span style="color: black;">(</span>cpu_heavy<span style="color: #66cc66;">,</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">4</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">4</span><span style="color: black;">)</span>
+multiprocessing<span style="color: black;">(</span>cpu_heavy<span style="color: #66cc66;">,</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">4</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">4</span><span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Source: https://docs.python.org/3/library/concurrent.futures.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2020-06-30</span>
+<span style="color: #808080; font-style: italic;"># Example use of Executor.submit()</span>
+<span style="color: #ff7700;font-weight:bold;">import</span> concurrent.<span style="color: black;">futures</span>
+<span style="color: #ff7700;font-weight:bold;">import</span> <span style="color: #dc143c;">urllib</span>.<span style="color: black;">request</span>
+&nbsp;
+URLS <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">'http://www.foxnews.com/'</span><span style="color: #66cc66;">,</span>
+        <span style="color: #483d8b;">'http://www.cnn.com/'</span><span style="color: #66cc66;">,</span>
+        <span style="color: #483d8b;">'http://europe.wsj.com/'</span><span style="color: #66cc66;">,</span>
+        <span style="color: #483d8b;">'http://www.bbc.co.uk/'</span><span style="color: #66cc66;">,</span>
+        <span style="color: #483d8b;">'http://some-made-up-domain.com/'</span><span style="color: black;">]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Retrieve a single page and report the URL and contents</span>
+<span style="color: #ff7700;font-weight:bold;">def</span> load_url<span style="color: black;">(</span>url<span style="color: #66cc66;">,</span> timeout<span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">with</span> <span style="color: #dc143c;">urllib</span>.<span style="color: black;">request</span>.<span style="color: black;">urlopen</span><span style="color: black;">(</span>url<span style="color: #66cc66;">,</span> timeout<span style="color: #66cc66;">=</span>timeout<span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">as</span> conn:
+        <span style="color: #ff7700;font-weight:bold;">return</span> conn.<span style="color: black;">read</span><span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># We can use a with statement to ensure threads are cleaned up promptly</span>
+<span style="color: #ff7700;font-weight:bold;">with</span> concurrent.<span style="color: black;">futures</span>.<span style="color: black;">ThreadPoolExecutor</span><span style="color: black;">(</span>max_workers<span style="color: #66cc66;">=</span><span style="color: #ff4500;">5</span><span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">as</span> executor:
+    <span style="color: #808080; font-style: italic;"># Start the load operations and mark each future with its URL</span>
+    future_to_url <span style="color: #66cc66;">=</span> <span style="color: black;">{</span>executor.<span style="color: black;">submit</span><span style="color: black;">(</span>load_url<span style="color: #66cc66;">,</span> url<span style="color: #66cc66;">,</span> <span style="color: #ff4500;">60</span><span style="color: black;">)</span>: url <span style="color: #ff7700;font-weight:bold;">for</span> url <span style="color: #ff7700;font-weight:bold;">in</span> URLS<span style="color: black;">}</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> future <span style="color: #ff7700;font-weight:bold;">in</span> concurrent.<span style="color: black;">futures</span>.<span style="color: black;">as_completed</span><span style="color: black;">(</span>future_to_url<span style="color: black;">)</span>:
+        url <span style="color: #66cc66;">=</span> future_to_url<span style="color: black;">[</span>future<span style="color: black;">]</span>
+        <span style="color: #ff7700;font-weight:bold;">try</span>:
+            data <span style="color: #66cc66;">=</span> future.<span style="color: black;">result</span><span style="color: black;">(</span><span style="color: black;">)</span>
+        <span style="color: #ff7700;font-weight:bold;">except</span> <span style="color: #008000;">Exception</span> <span style="color: #ff7700;font-weight:bold;">as</span> exc:
+            <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'%r generated an exception: %s'</span> % <span style="color: black;">(</span>url<span style="color: #66cc66;">,</span> exc<span style="color: black;">)</span><span style="color: black;">)</span>
+        <span style="color: #ff7700;font-weight:bold;">else</span>:
+            <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'%r page is %d bytes'</span> % <span style="color: black;">(</span>url<span style="color: #66cc66;">,</span> <span style="color: #008000;">len</span><span style="color: black;">(</span>data<span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Ajitsaria-2018">
+                  <a rel="nofollow" href="https://realpython.com/python-gil/" data-archivedts="20200701140945">
+            Ajitsaria, Abhinav. 2018. "What is the Python Global Interpreter Lock (GIL)?" Real Python, March 6. Updated 2018-06-10. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140945/https://realpython.com/python-gil/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:09:45 UTC"></i></a></li>
+              <li id="Anderson-2019">
+                  <a rel="nofollow" href="https://realpython.com/python-concurrency/" data-archivedts="20200701141124">
+            Anderson, Jim. 2019. "Speed Up Your Python Program With Concurrency." Real Python, January 14. Updated 2020-05-31. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141124/https://realpython.com/python-concurrency/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:11:24 UTC"></i></a></li>
+              <li id="Baatout-2018">
+                  <a rel="nofollow" href="https://medium.com/contentsquare-engineering-blog/multithreading-vs-multiprocessing-in-python-ece023ad55a" data-archivedts="20200701140938">
+            Baatout, Amine. 2018. "Multithreading VS Multiprocessing in Python." Contentsquare Engineering, on Medium, December 5. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140938/https://medium.com/contentsquare-engineering-blog/multithreading-vs-multiprocessing-in-python-ece023ad55a"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:09:38 UTC"></i></a></li>
+              <li id="Cannon-2016">
+                  <a rel="nofollow" href="https://snarky.ca/how-the-heck-does-async-await-work-in-python-3-5/" data-archivedts="20200701141038">
+            Cannon, Brett. 2016. "How the heck does async/await work in Python 3.5?" Blog, Tall, Snarky Canadian, February 11. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141038/https://snarky.ca/how-the-heck-does-async-await-work-in-python-3-5/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:10:38 UTC"></i></a></li>
+              <li id="Chauhan-2015">
+                  <a rel="nofollow" href="https://www.dotnettricks.com/learn/nodejs/brief-history-of-nodejs-and-iojs" data-archivedts="20200701140834">
+            Chauhan, Shailendra. 2015. "Brief history of node.js and io.js." DotNetTricks, December 31. Accessed 2020-07-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140834/https://www.dotnettricks.com/learn/nodejs/brief-history-of-nodejs-and-iojs"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:34 UTC"></i></a></li>
+              <li id="Coghlan-2015">
+                  <a rel="nofollow" href="http://python-notes.curiousefficiency.org/en/latest/python3/multicore_python.html" data-archivedts="20200701140952">
+            Coghlan, Nick. 2015. "Efficiently Exploiting Multiple Cores with Python." Python Notes, Curious Efficiency, June 21. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140952/http://python-notes.curiousefficiency.org/en/latest/python3/multicore_python.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:09:52 UTC"></i></a></li>
+              <li id="Furrer-2020">
+                  <a rel="nofollow" href="https://github.com/timofurrer/awesome-asyncio" data-archivedts="20200701141050">
+            Furrer, Timo. 2020. "timofurrer / awesome-asyncio." GitHub, May 18. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141050/https://github.com/timofurrer/awesome-asyncio"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:10:50 UTC"></i></a></li>
+              <li id="Hettinger-2019">
+                  <a rel="nofollow" href="https://docs.python.org/release/3.8.0/whatsnew/3.8.html" data-archivedts="20200701140849">
+            Hettinger, Raymond. 2019. "What’s New In Python 3.8." Python Docs, October 14. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140849/https://docs.python.org/release/3.8.0/whatsnew/3.8.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:49 UTC"></i></a></li>
+              <li id="Kennedy-2019">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=F19R_M4Nay4" data-archivedts="20200701140826">
+            Kennedy, Michael. 2019. "Demystifying Python's Async and Await Keywords." JetBrains TV, on YouTube, February 21. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140826/https://www.youtube.com/watch?v=F19R_M4Nay4"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:26 UTC"></i></a></li>
+              <li id="Lefkowitz-2002">
+                  <a rel="nofollow" href="https://lwn.net/Articles/13365/" data-archivedts="20200701140841">
+            Lefkowitz, Glyph. 2002. "Twisted 1.0 Developer Platform." Email, on LWN.net, October 21. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140841/https://lwn.net/Articles/13365/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:41 UTC"></i></a></li>
+              <li id="Li-2020">
+                  <a rel="nofollow" href="https://towardsdatascience.com/a-better-way-for-asynchronous-programming-asyncio-over-multi-threading-3457d82b3295">
+            Li, Qian. 2020. "A better way for asynchronous programming: asyncio over multi-threading." Towards Data Science, on Medium, February 16. Accessed 2020-06-27.
+          </a>
+                </li>
+              <li id="Mathôt-2017">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=tSLDcRkgTsY" data-archivedts="20200701141023">
+            Mathôt, Sebastiaan. 2017. "Python tricks: Demystifying async, await, and asyncio." YouTube, August 3. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141023/https://www.youtube.com/watch?v=tSLDcRkgTsY"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:10:23 UTC"></i></a></li>
+              <li id="Murray-2014">
+                  <a rel="nofollow" href="https://docs.python.org/release/3.4.0/whatsnew/3.4.html" data-archivedts="20200701140917">
+            Murray, R. David. 2014. "What’s New In Python 3.4." Python Docs, March 16. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140917/https://docs.python.org/release/3.4.0/whatsnew/3.4.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:09:17 UTC"></i></a></li>
+              <li id="Notna-2019">
+                  <a rel="nofollow" href="https://medium.com/@interfacer/intro-to-async-concurrency-in-python-and-node-js-69315b1e3e36" data-archivedts="20200701141014">
+            Notna, Andrei. 2019. "Intro to Async Concurrency in Python vs. Node.js." Medium, February 6. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141014/https://medium.com/@interfacer/intro-to-async-concurrency-in-python-and-node-js-69315b1e3e36"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:10:14 UTC"></i></a></li>
+              <li id="Paterson-2020">
+                  <a rel="nofollow" href="http://calpaterson.com/async-python-is-not-faster.html" data-archivedts="20200701141110">
+            Paterson, Cal. 2020. "Async Python is not faster." June. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141110/http://calpaterson.com/async-python-is-not-faster.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:11:10 UTC"></i></a></li>
+              <li id="Paxos-2017">
+                  <a rel="nofollow" href="https://www.paxos.com/should-i-migrate-to-an-async-framework-49014d0b9fbd/" data-archivedts="20200701141031">
+            Paxos. 2017. "Should I Migrate to an Async Framework?" Blog, Paxos, October 12. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141031/https://www.paxos.com/should-i-migrate-to-an-async-framework-49014d0b9fbd/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:10:31 UTC"></i></a></li>
+              <li id="Pranskevichus-2018">
+                  <a rel="nofollow" href="https://docs.python.org/release/3.7.0/whatsnew/3.7.html" data-archivedts="20200701140856">
+            Pranskevichus, Elvis. 2018. "What’s New In Python 3.7." Python Docs, June 27. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140856/https://docs.python.org/release/3.7.0/whatsnew/3.7.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:56 UTC"></i></a></li>
+              <li id="Pranskevichus-and-Selivanov-2015">
+                  <a rel="nofollow" href="https://docs.python.org/release/3.5.0/whatsnew/3.5.html" data-archivedts="20200701140910">
+            Pranskevichus, Elvis, and Yury Selivanov. 2015. "What’s New In Python 3.5." Python Docs, November 14. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140910/https://docs.python.org/release/3.5.0/whatsnew/3.5.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:09:10 UTC"></i></a></li>
+              <li id="Pranskevichus-and-Selivanov-2016">
+                  <a rel="nofollow" href="https://docs.python.org/release/3.6.0/whatsnew/3.6.html" data-archivedts="20200701140904">
+            Pranskevichus, Elvis, and Yury Selivanov. 2016. "What’s New In Python 3.6." Python Docs, December 22. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140904/https://docs.python.org/release/3.6.0/whatsnew/3.6.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:09:04 UTC"></i></a></li>
+              <li id="PyPI-2015">
+                  <a rel="nofollow" href="https://pypi.org/project/asyncio/#history" data-archivedts="20200701140813">
+            PyPI. 2015. "asyncio 3.4.3: Release History." PyPI, March 10. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140813/https://pypi.org/project/asyncio/#history"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:13 UTC"></i></a></li>
+              <li id="PyPI-2019">
+                  <a rel="nofollow" href="https://pypi.org/project/requests-async/" data-archivedts="20200701140820">
+            PyPI. 2019. "requests-asynchronous 0.6.2." PyPI, June 21. Accessed 2020-06-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140820/https://pypi.org/project/requests-async/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:20 UTC"></i></a></li>
+              <li id="Python-Docs-2020a">
+                  <a rel="nofollow" href="https://docs.python.org/3/library/asyncio-dev.html" data-archivedts="20200701140735">
+            Python Docs. 2020a. "Developing with asyncio." Python Docs. v3.8.3, June 30. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140735/https://docs.python.org/3/library/asyncio-dev.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:07:35 UTC"></i></a></li>
+              <li id="Python-Docs-2020b">
+                  <a rel="nofollow" href="https://docs.python.org/3/library/asyncio.html" data-archivedts="20200701140741">
+            Python Docs. 2020b. "asyncio — Asynchronous I/O." Python Docs. v3.8.3, June 30. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140741/https://docs.python.org/3/library/asyncio.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:07:41 UTC"></i></a></li>
+              <li id="Python-Docs-2020c">
+                  <a rel="nofollow" href="https://docs.python.org/3/library/asyncio-eventloop.html" data-archivedts="20200701140748">
+            Python Docs. 2020c. "Event Loop." Python Docs. v3.8.3, June 30. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140748/https://docs.python.org/3/library/asyncio-eventloop.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:07:48 UTC"></i></a></li>
+              <li id="Python-Docs-2020d">
+                  <a rel="nofollow" href="https://docs.python.org/3/library/concurrent.futures.html" data-archivedts="20200701140754">
+            Python Docs. 2020d. "concurrent.futures — Launching parallel tasks." Python Docs. v3.8.3, June 30. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140754/https://docs.python.org/3/library/concurrent.futures.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:07:54 UTC"></i></a></li>
+              <li id="Python-Docs-2020e">
+                  <a rel="nofollow" href="https://docs.python.org/3/library/asyncio-task.html" data-archivedts="20200701140801">
+            Python Docs. 2020e. "Coroutines and Tasks." Python Docs. v3.8.3, June 30. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140801/https://docs.python.org/3/library/asyncio-task.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:01 UTC"></i></a></li>
+              <li id="Python-Wiki-2017">
+                  <a rel="nofollow" href="https://wiki.python.org/moin/GlobalInterpreterLock" data-archivedts="20200701140807">
+            Python Wiki. 2017. "GlobalInterpreterLock." Python Wiki, August 2. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140807/https://wiki.python.org/moin/GlobalInterpreterLock"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:08:07 UTC"></i></a></li>
+              <li id="Selivanov-2016">
+                  <a rel="nofollow" href="https://magic.io/blog/uvloop-blazing-fast-python-networking/" data-archivedts="20200701141000">
+            Selivanov, Yury. 2016. "uvloop: Blazing fast Python networking." Blog, MagicStack, May 3. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141000/https://magic.io/blog/uvloop-blazing-fast-python-networking/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:10:00 UTC"></i></a></li>
+              <li id="Shaff-2020">
+                  <a rel="nofollow" href="https://stackabuse.com/asynchronous-vs-synchronous-python-performance-analysis/" data-archivedts="20200701141117">
+            Shaff, Dean. 2020. "Asynchronous vs Synchronous Python Performance Analysis." Stack Abuse. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141117/https://stackabuse.com/asynchronous-vs-synchronous-python-performance-analysis/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:11:17 UTC"></i></a></li>
+              <li id="Smith-2020">
+                  <a rel="nofollow" href="https://trio.readthedocs.io/en/stable/" data-archivedts="20200701141057">
+            Smith, Nathaniel J. 2020. "Trio: a friendly Python library for asynchronous concurrency and I/O." v0.16.0, Revision 7ef6f09f, June 10. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141057/https://trio.readthedocs.io/en/stable/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:10:57 UTC"></i></a></li>
+              <li id="Stanley-2019">
+                  <a rel="nofollow" href="https://discuss.python.org/t/what-are-the-advantages-of-asyncio-over-threads/2112/23" data-archivedts="20200701141131">
+            Stanley, Kyle. 2019. "What are the advantages of asyncio over threads?" Discussion Board, Python.org, December 18. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141131/https://discuss.python.org/t/what-are-the-advantages-of-asyncio-over-threads/2112/23"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:11:31 UTC"></i></a></li>
+              <li id="Stinner-2019">
+                  <a rel="nofollow" href="https://asyncio.readthedocs.io/en/latest/why_asyncio.html" data-archivedts="20200701140931">
+            Stinner, Victor. 2019. "Why use asyncio?" Asyncio Documentation, December 5. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140931/https://asyncio.readthedocs.io/en/latest/why_asyncio.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:09:31 UTC"></i></a></li>
+              <li id="Thakur-2020">
+                  <a rel="nofollow" href="https://geekflare.com/python-asynchronous-web-frameworks/" data-archivedts="20200701141104">
+            Thakur, Ankush. 2020. "Top 5 Asynchronous Web Frameworks for Python." Geekflare, January 19. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141104/https://geekflare.com/python-asynchronous-web-frameworks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:11:04 UTC"></i></a></li>
+              <li id="Velotio-Technologies-2018">
+                  <a rel="nofollow" href="https://medium.com/velotio-perspectives/an-introduction-to-asynchronous-programming-in-python-af0189a88bbb" data-archivedts="20200701141007">
+            Velotio Technologies. 2018. "An Introduction to Asynchronous Programming in Python." Velotio Technologies, on Medium, August 24. Accessed 2020-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701141007/https://medium.com/velotio-perspectives/an-introduction-to-asynchronous-programming-in-python-af0189a88bbb"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:10:07 UTC"></i></a></li>
+              <li id="van-Rossum-2012">
+                  <a rel="nofollow" href="https://www.python.org/dev/peps/pep-3156/" data-archivedts="20200701140924">
+            van Rossum, Guido. 2012. "PEP 3156 -- Asynchronous IO Support Rebooted: the 'asyncio' Module." PSF, December 21. Accessed 2020-06-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200701140924/https://www.python.org/dev/peps/pep-3156/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-01 14:09:24 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://snarky.ca/how-the-heck-does-async-await-work-in-python-3-5/">Cannon, Brett. 2016. "How the heck does async/await work in Python 3.5?" Blog, Tall, Snarky Canadian, February 11. Accessed 2020-06-27.</a></li>
+                                      <li><a rel="nofollow" href="https://realpython.com/python-concurrency/">Anderson, Jim. 2019. "Speed Up Your Python Program With Concurrency." Real Python, January 14. Updated 2020-05-31. Accessed 2020-06-27.</a></li>
+                                      <li><a rel="nofollow" href="https://realpython.com/async-io-python/">Solomon, Brad. 2019. "Async IO in Python: A Complete Walkthrough." Real Python, January 16. Updated 2020-06-19. Accessed 2020-06-27.</a></li>
+                                      <li><a rel="nofollow" href="https://www.youtube.com/watch?v=tSLDcRkgTsY">Mathôt, Sebastiaan. 2017. "Python tricks: Demystifying async, await, and asyncio." YouTube, August 3. Accessed 2020-06-27.</a></li>
+                                      <li><a rel="nofollow" href="https://www.youtube.com/watch?v=F19R_M4Nay4">Kennedy, Michael. 2019. "Demystifying Python's Async and Await Keywords." JetBrains TV, on YouTube, February 21. Accessed 2020-06-30.</a></li>
+                                      <li><a rel="nofollow" href="https://discuss.python.org/t/what-are-the-advantages-of-asyncio-over-threads/2112/23">Stanley, Kyle. 2019. "What are the advantages of asyncio over threads?" Discussion Board, Python.org, December 18. Accessed 2020-06-30.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3164
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1646
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                1
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              6
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              37K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Asynchronous Programming in Python." Version 3, July 1. Accessed 2026-11-29. https://devopediaorg.github.io/asynchronous-programming-in-python</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    01 Jul 2020</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 395.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/performance">performance</a>
+        <a href="/site-map/browse-articles/asynchronous">asynchronous</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/asynchronous-programming-in-python" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Python Multithreading
+    <a href="/site-map/add-article?title=Python%20Multithreading" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Asynchronous Programming
+    <a href="/site-map/add-article?title=Asynchronous%20Programming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Asynchronous Programming in .NET
+    <a href="/site-map/add-article?title=Asynchronous%20Programming%20in%20.NET" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Asynchronous Programming in JavaScript
+    <a href="/site-map/add-article?title=Asynchronous%20Programming%20in%20JavaScript" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      AsyncAPI
+    <a href="/site-map/add-article?title=AsyncAPI" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Asynchronous JavaScript and XML
+    <a href="/site-map/add-article?title=Asynchronous%20JavaScript%20and%20XML" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+<div id="improve-msgs-modal" class="uk-modal">
+  <div class="improve-msgs-modal uk-modal-dialog">
+    <a class="uk-modal-close uk-close"></a>    
+    <h2>Article Warnings</h2>
+    <a href=""></a>    
+    <ul>
+            <li>In References, replace these sub-standard sources: geekflare.com</li>
+          </ul>
+  </div>
+</div>
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1165b8042b1.5f16f00c03114dcc09e231903a5cd92c">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1165b8042b1.5f16f00c03114dcc09e231903a5cd92c">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

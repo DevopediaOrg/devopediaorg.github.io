@@ -1,0 +1,1207 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Given some content, the goal of Question Generation (QG) is to automatically generate a set of questions that can be answered by that content. This content can be in the form of sentences, paragraphs, documents, databases or even images.">
+    <title>Question Generation</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/question-generation" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Question Generation">
+          <meta property="og:description" content="Given some content, the goal of Question Generation (QG) is to automatically generate a set of questions that can be answered by that content. This content can be in the form of sentences, paragraphs, documents, databases or even images.">
+          <meta property="og:url" content="https://devopediaorg.github.io/question-generation">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2020-05-23T12:14:43Z">
+          <meta property="article:modified_time" content="2020-05-23T12:14:43Z">
+          <meta property="og:updated_time" content="2020-05-23T12:14:43Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/268/2821.1590234692.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/268/2821.1590234692.png">
+          <meta property="og:image:alt" content="An improved seq2seq model for QG.  Source: https://www.aclweb.org/anthology/D18-1424/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Given some content, the goal of Question Generation (QG) is to automatically generate a set of questions that can be answered by that content. This content can be in the form of sentences, paragraphs, documents, databases or even images.">
+          <meta name="twitter:title" content="Question Generation">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/268/2821.1590234692.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/question-generation"
+    },
+    "headline": "Question Generation",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/268/2821.1590234692.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, natural language processing, summarization",
+    "wordcount": "2515",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/question-generation",
+    "datePublished": "2020-05-23T12:14:43Z",
+    "dateCreated": "2020-04-07T05:38:59Z",
+    "dateModified": "2020-05-23T12:14:43Z",
+    "description": "Given some content, the goal of Question Generation (QG) is to automatically generate a set of questions that can be answered by that content. This content can be in the form of sentences, paragraphs, documents, databases or even images."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116580d2f5f.d2fffe6c4d48667e9a5ff09ca4aae9f2">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116580d2f5f.d2fffe6c4d48667e9a5ff09ca4aae9f2">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Question Generation</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="268" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are some applications of question generation?</a></li>
+            <li><a href="#qst-ans-1">What are the different types of questions generated by QG systems?</a></li>
+            <li><a href="#qst-ans-2">What are the typical challenges in generating questions?</a></li>
+            <li><a href="#qst-ans-3">What's a typical data pipeline in a question generation system?</a></li>
+            <li><a href="#qst-ans-4">Which are the neural network models for question generation?</a></li>
+            <li><a href="#qst-ans-5">How is question answering relevant to question generation?</a></li>
+            <li><a href="#qst-ans-6">Which datasets are useful for building QG models?</a></li>
+            <li><a href="#qst-ans-7">How can I evaluate question generation models?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    23 May 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/summarization">summarization</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/question-generation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/question-answering">Question Answering</a>
+      </li>
+<li>
+          <a href="/text-summarization">Text Summarization</a>
+      </li>
+<li>
+          <a href="/natural-language-understanding">Natural Language Understanding</a>
+      </li>
+<li>
+      Dialogue System
+    <a href="/site-map/add-article?title=Dialogue%20System" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/semantic-role-labelling">Semantic Role Labelling</a>
+      </li>
+<li>
+      Visual Question Generation
+    <a href="/site-map/add-article?title=Visual%20Question%20Generation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2020-05-23 12:14:43</span>
+    <div class="pull-right" data-id="268" data-vid="2082"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2082,2081</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2082</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing article. More images added.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2020-05-23 08:12:04</span>
+    <div class="pull-right" data-id="268" data-vid="2081"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2081,2018</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2081</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Pending content specifically on neural network approaches.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2020-04-07 05:38:59</span>
+    <div class="pull-right" data-id="268" data-vid="2018"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2018</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version with questions and See Also.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2082" class="">2020-05-23 12:14:43 by arvindpdmn</option>
+                                <option value="2081" class="">2020-05-23 08:12:04 by arvindpdmn</option>
+                                <option value="2018" class="">2020-04-07 05:38:59 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are some applications of question generation?</a></li>
+            <li><a href="#qst-ans-1">What are the different types of questions generated by QG systems?</a></li>
+            <li><a href="#qst-ans-2">What are the typical challenges in generating questions?</a></li>
+            <li><a href="#qst-ans-3">What's a typical data pipeline in a question generation system?</a></li>
+            <li><a href="#qst-ans-4">Which are the neural network models for question generation?</a></li>
+            <li><a href="#qst-ans-5">How is question answering relevant to question generation?</a></li>
+            <li><a href="#qst-ans-6">Which datasets are useful for building QG models?</a></li>
+            <li><a href="#qst-ans-7">How can I evaluate question generation models?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="610" height="580" src="/images/article/268/1858.1590221199.s.png" data-fullsrc="/images/article/268/1858.1590221199.png" title="An example sentence and possible questions. Source: Du et al. 2017, fig. 1." alt="An example sentence and possible questions. Source: Du et al. 2017, fig. 1."><div class="uk-thumbnail-caption">An example sentence and possible questions. Source: Du et al. 2017, fig. 1.<sup class="inline-citation"><a href="#Du-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Du et al. 2017, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Given some content, the goal of Question Generation (<abbr data-title="» Question Generation">QG</abbr>) is to automatically generate a set of questions that can be answered by that content.<sup class="inline-citation"><a href="#Scialom-and-Staiano-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scialom and Staiano 2019"></a></sup> This content can be in the form of sentences, paragraphs, documents, databases or even images.<sup class="inline-citation"><a href="#Microsoft-Research-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft Research 2018"></a></sup> 
+</p><p>A common application of question generation is to automatically prepare questions for quizzes, assessments or even FAQs that present the content in a more readable form.
+</p><p>Traditionally, rules and templates were used to generate questions. Since the mid-2010s, there's been greater interest in using statistical methods, particularly neural networks. Question generation is also closely linked to other <abbr data-title="» Natural Language Processing">NLP</abbr> tasks such as question answering. In fact, early neural network models were adapted from machine translation, text summarization and image captioning.<sup class="inline-citation"><a href="#Du-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Du et al. 2017"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are some applications of question generation?</article-question>
+          <article-answer><p>In education, question generation helps in assessing reading comprehension. Students can use it for self-assessment. It can be used to create quizzes and online tests without manual effort from educators.<sup class="inline-citation"><a href="#Aditya-S-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aditya S 2018"></a></sup> By one estimate, teachers spend 50% of their time towards student assessments.<sup class="inline-citation"><a href="#Susanti-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Susanti et al. 2017, Introduction"></a></sup> 
+</p><p>Many versions of tests can be created to prevent cheating. For online courses and adaptive learning, these variations are helpful. A solution-oriented approach generates questions based on skills and concepts. A template-based approach uses variables, constraints and templates.<sup class="inline-citation"><a href="#Goldman-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goldman 2013"></a></sup> 
+</p><p>For training question answering (<abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>) or dialogue systems, <abbr data-title="» Question Generation">QG</abbr> can produce question-answer pairs.<sup class="inline-citation"><a href="#Microsoft-Research-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft Research 2018"></a></sup> Chatbots trained on <abbr data-title="» Question Generation">QG</abbr> can ask relevant questions in an ongoing dialogue.<sup class="inline-citation"><a href="#Amidei-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amidei et al. 2018, sec. 1"></a></sup> 
+</p><p>Often questions are generated from available answers. But it's possible to generate questions that seek more information or clarification.<sup class="inline-citation"><a href="#Amidei-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amidei et al. 2018, sec. 1"></a></sup> Such a model can be trained using conversational <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> datasets.<sup class="inline-citation"><a href="#Scialom-and-Staiano-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scialom and Staiano 2019"></a></sup> 
+</p><p>Applications also include help systems and multi-modal conversations involving virtual agents.<sup class="inline-citation"><a href="#Rus-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rus et al. 2010"></a></sup> One research applied <abbr data-title="» Question Generation">QG</abbr> for user authentication in online systems.<sup class="inline-citation"><a href="#Woo-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Woo et al. 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the different types of questions generated by <abbr data-title="» Question Generation">QG</abbr> systems?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1201" height="439" src="/images/article/268/3725.1590221220.s.png" data-fullsrc="/images/article/268/3725.1590221220.png" title="Good distractors are needed for MCQs. Source: Susanti et al. 2017, fig. 1." alt="Good distractors are needed for MCQs. Source: Susanti et al. 2017, fig. 1."><div class="uk-thumbnail-caption">Good distractors are needed for <abbr data-title="» Multiple Choice Question">MCQ</abbr>s. Source: Susanti et al. 2017, fig. 1.<sup class="inline-citation"><a href="#Susanti-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Susanti et al. 2017, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Multiple Choice Questions (<abbr data-title="» Multiple Choice Question">MCQ</abbr>s)</strong> are commonly generated for student assessments. Along with question, the correct answer and a few incorrect answers (called <em>distractors</em>) are generated. For English vocabulary assessment, <abbr data-title="» Question Generation">QG</abbr> systems could use WordNet, web searches and Word Sense Disambiguation.<sup class="inline-citation"><a href="#Susanti-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Susanti et al. 2017"></a></sup> 
+</p><p><strong>Fill-in-the-blank questions</strong> are simpler than <abbr data-title="» Multiple Choice Question">MCQ</abbr>s since there's no need to generate distractors. Fill-in-the-blank statements are first generated, from which questions are framed via <abbr data-title="» Natural Language Processing">NLP</abbr> analysis.<sup class="inline-citation"><a href="#Aditya-S-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aditya S 2018"></a></sup> 
+</p><p><strong>Wh-questions</strong> are questions that ask "what, where, when, which, who, why" and "how". They could also include imperative statements that start with "name, tell, find, define or describe".<sup class="inline-citation"><a href="#Zukerman-and-Horvitz-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zukerman and Horvitz 2001, sec. 3"></a></sup> 
+</p><p><strong>Factoid questions</strong> are based on simple facts. <strong>Non-factoid questions</strong> require deeper analysis of the source text. These could involve causation, inference, reasoning or interpretation. For example, "What colour is the sky?" is a factoid question. "Why is the sky blue?" is an non-factoid question.<sup class="inline-citation"><a href="#Surdeanu-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Surdeanu et al. 2011"></a></sup> Similarly, we distinguish between closed questions and open questions. Open questions are of the form "To what extent…", "Why…", "Should…", etc.<sup class="inline-citation"><a href="#Brundan-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brundan 2013"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the typical challenges in generating questions?</article-question>
+          <article-answer><p><abbr data-title="» Question Generation">QG</abbr> is quite unlike many <abbr data-title="» Natural Language Processing">NLP</abbr> tasks. Whereas <abbr data-title="» Natural Language Generation">NLG</abbr> generates sentences from some semantic input, the input to <abbr data-title="» Question Generation">QG</abbr> is often in natural language. Unlike machine translation, both input and output in <abbr data-title="» Question Generation">QG</abbr> are in the same language, and often there's no one-to-one correspondence. <abbr data-title="» Question Generation">QG</abbr> also significantly reorders and rephrases words.<sup class="inline-citation"><a href="#Heilman-and-Smith-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heilman and Smith 2010, sec. 2"></a></sup> 
+</p><p>Whereas Question Answering (<abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>) is often <em>extractive</em> (selecting text spans from the input), question generation is often <em>abstractive</em> (generating text not necessarily present in the input). Moreover, a variety of questions can be framed from the many relations among words and phrases in the input.<sup class="inline-citation"><a href="#Yuan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yuan et al. 2017, sec. 1"></a></sup> In one example, a single sentence generated 2000+ questions. <abbr data-title="» Question Generation">QG</abbr> systems must therefore weed out silly questions from important ones.<sup class="inline-citation"><a href="#Vanderwende-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vanderwende 2008"></a></sup> 
+</p><p>Often a generated question might require improvements to its grammar, form or simplicity. <abbr data-title="» Question Generation">QG</abbr> systems need to figure out long-distance dependencies to do this.<sup class="inline-citation"><a href="#Heilman-and-Smith-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heilman and Smith 2010, sec. 1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What's a typical data pipeline in a question generation system?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="750" height="421" src="/images/article/268/9285.1590221249.s.jpg" data-fullsrc="/images/article/268/9285.1590221249.jpg" title="An example pipeline to generate fill-in-the-blank questions. Source: Aditya S 2018." alt="An example pipeline to generate fill-in-the-blank questions. Source: Aditya S 2018."><div class="uk-thumbnail-caption">An example pipeline to generate fill-in-the-blank questions. Source: Aditya S 2018.<sup class="inline-citation"><a href="#Aditya-S-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aditya S 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Question Generation">QG</abbr> systems can be classified based on the input type. The common ones are text-based <abbr data-title="» Question Generation">QG</abbr>, visual <abbr data-title="» Question Generation">QG</abbr>, and structured data-based <abbr data-title="» Question Generation">QG</abbr>. Structured <abbr data-title="» Question Generation">QG</abbr> uses knowledge graphs and semi-structured tables, where input is subject-object-relation triplet.<sup class="inline-citation"><a href="#Amidei-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amidei et al. 2018, sec. 1"></a></sup> <sup class="inline-citation"><a href="#Microsoft-Research-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft Research 2018"></a></sup> 
+</p><p><abbr data-title="» Question Generation">QG</abbr> pipelines might depend on the type of input, type of questions and the nature of the model. In general, we expect three steps:<sup class="inline-citation"><a href="#Kurdi-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kurdi et al. 2020"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Pre-processing</strong>: Convert complex sentences into simpler ones, perhaps using parse trees. Using <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr>, dependency labels and <abbr data-title="» Semantic Role Labelling">SRL</abbr>, classify sentences to determine type of question. Select content based on relevance to the final task. From web sources, mine and predict question patterns.<sup class="inline-citation"><a href="#Duan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Duan et al. 2017, sec. 2"></a></sup> </li>
+<li><strong>Question Construction</strong>: Generate correct answers and distractors for <abbr data-title="» Multiple Choice Question">MCQ</abbr>s. Select gap position for fill-in-the-blank questions. Transform assertive sentences into interrogative forms. Control the difficulty of questions.</li>
+<li><strong>Post-processing</strong>: Construct the final surface form of questions. Rank questions to prioritize high-quality questions.</li></ul><p>Visual <abbr data-title="» Question Generation">QG</abbr> systems might detect/classify objects and identify features via <abbr data-title="» Convolutional Neural Network">CNN</abbr> (colour, size, shape, relations). Features may be object-specific or on the entire image. These are then used to generate questions.<sup class="inline-citation"><a href="#Uehara-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Uehara et al. 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Which are the neural network models for question generation?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1052" height="680" src="/images/article/268/2821.1590234692.s.png" data-fullsrc="/images/article/268/2821.1590234692.png" title="An improved seq2seq model for QG. Source: Zhao et al. 2018, fig. 1." alt="An improved seq2seq model for QG. Source: Zhao et al. 2018, fig. 1."><div class="uk-thumbnail-caption">An improved seq2seq model for <abbr data-title="» Question Generation">QG</abbr>. Source: Zhao et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Zhao-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhao et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Du et al. adopted the encoder-decoder architecture of a <strong>seq2seq</strong> model. Decoder was an <abbr data-title="» Long Short Term Memory">LSTM</abbr> that generated the question. Both an input sentence and its containing paragraph were encoded via separate BiLSTM and then concatenated. Via an <strong>attention layer</strong>, the decoder learned to pay attention to more relevant parts of the encoded input representation. Encoders and decoder had two layers each.<sup class="inline-citation"><a href="#Du-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Du et al. 2017"></a></sup> 
+</p><p>Later models included target answer at the input to avoid questions such as "What is mentioned?" Position embeddings may be used to give more attention to answer words closer to context words. Some decoders predict question words (when, how, why, etc.) before generating the question.<sup class="inline-citation"><a href="#Pan-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pan et al. 2019"></a></sup> 
+</p><p>Seq2seq models struggle to capture paragraph-level context that's needed to generate high quality questions. Zhao et al. extended the seq2seq model with answer tagging, <strong>maxout pointer mechanism</strong> and a gated self-attention encoder.<sup class="inline-citation"><a href="#Zhao-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhao et al. 2018"></a></sup> Another approach uses <strong>multi-stage attention</strong>.<sup class="inline-citation"><a href="#Tuan-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tuan et al. 2019"></a></sup> 
+</p><p><strong>Transformer-based models</strong> also capture longer context. One research pre-processed the input with <abbr data-title="» Named Entity Recognition">NER</abbr>.<sup class="inline-citation"><a href="#Kriangchaivech-and-Wangperawong-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kriangchaivech and Wangperawong 2019"></a></sup> Other models have adapted <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr><sup class="inline-citation"><a href="#Chan-and-Fan-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chan and Fan 2019"></a></sup> and <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 for <abbr data-title="» Question Generation">QG</abbr>.<sup class="inline-citation"><a href="#Lopez-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lopez et al. 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How is question answering relevant to question generation?</article-question>
+          <article-answer><p>About 2000-2010, interest in <abbr data-title="» Question Generation">QG</abbr> was to aid <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems.<sup class="inline-citation"><a href="#Heilman-and-Smith-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heilman and Smith 2010, sec. 2"></a></sup> Later, motivated by applications, <abbr data-title="» Question Generation">QG</abbr> became an important task on its own. However, the synergy between <abbr data-title="» Question Generation">QG</abbr> and <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> continues. In 2017, papers were published that showed that <abbr data-title="» Question Generation">QG</abbr> and <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> are dual tasks.<sup class="inline-citation"><a href="#Duan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Duan et al. 2017"></a></sup> <sup class="inline-citation"><a href="#Tang-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tang et al. 2017"></a></sup> Similarly, visual <abbr data-title="» Question Generation">QG</abbr> and visual <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> are considered dual tasks.<sup class="inline-citation"><a href="#Li-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2017"></a></sup> 
+</p><p>Joint probability between questions and answers can be applied. The probabilistic correlation between <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> and <abbr data-title="» Question Generation">QG</abbr> can be used to regularize the training process. A <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> model evaluates if a question generated by a <abbr data-title="» Question Generation">QG</abbr> model can be answered. A <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>-specific signal feeds into the <abbr data-title="» Question Generation">QG</abbr> loss function. The <abbr data-title="» Question Generation">QG</abbr> model estimates the probability of a question given the answer, which helps <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>. It's possible to simultaneously training both models. Tang et al. used seq2seq model for <abbr data-title="» Question Generation">QG</abbr> and <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> for <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>.<sup class="inline-citation"><a href="#Tang-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tang et al. 2017"></a></sup> 
+</p><p>For supervised training of any end-to-end <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> model (using neural networks) we require lots of training data. Where data is limited, <abbr data-title="» Question Generation">QG</abbr> helps by automatically creating questions from any given input.<sup class="inline-citation"><a href="#Lewis-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lewis et al. 2019"></a></sup> Duan et al. achieved this by crawling community-<abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> websites such as Quora or Yahoo!Answers. They also generated questions from passages using <abbr data-title="» Convolutional Neural Network">CNN</abbr> and <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>.<sup class="inline-citation"><a href="#Duan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Duan et al. 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Which datasets are useful for building <abbr data-title="» Question Generation">QG</abbr> models?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1396" height="313" src="/images/article/268/1231.1590234712.s.png" data-fullsrc="/images/article/268/1231.1590234712.png" title="QG datasets compared. Source: Pan et al. 2019, table 1." alt="QG datasets compared. Source: Pan et al. 2019, table 1."><div class="uk-thumbnail-caption"><abbr data-title="» Question Generation">QG</abbr> datasets compared. Source: Pan et al. 2019, table 1.<sup class="inline-citation"><a href="#Pan-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pan et al. 2019, table 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Datasets assembled for Question Answering (<abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>) or Machine Comprehension (<abbr data-title="» Machine Comprehension">MC</abbr>) can be reused in <abbr data-title="» Question Generation">QG</abbr>. For example, <abbr data-title="» Machine Comprehension">MC</abbr> datasets typically have document-question-answer triples with the goal of predicting the answer. <abbr data-title="» Question Generation">QG</abbr> models are instead trained to predict the question.<sup class="inline-citation"><a href="#Yuan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yuan et al. 2017, sec. 1"></a></sup> 
+</p><p>WikiQA is a text-based dataset. WebQuestions and SimpleQuestions are knowledge-based datasets. <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> and MS MARCO are for <abbr data-title="» Machine Comprehension">MC</abbr>.<sup class="inline-citation"><a href="#Duan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Duan et al. 2017"></a></sup> <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> has 150K question-answer pairs and another 50K questions without answers. NewsQA has 120K question-answer pairs gathered from <abbr data-title="» Convolutional Neural Network">CNN</abbr> news. Based on Freebase, one corpus has 30M factoid question-answer pairs. SciQ has 13.7K <abbr data-title="» Multiple Choice Question">MCQ</abbr>s on biology, chemistry, earth science, and physics. Some of these datasets were crowdsourced via Amazon Mechanical Turk (<abbr data-title="» Amazon Mechanical Turk">AMT</abbr>).<sup class="inline-citation"><a href="#Kurdi-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kurdi et al. 2020, Standard Datasets"></a></sup> 
+</p><p>Specifically for <abbr data-title="» Question Generation">QG</abbr>, <abbr data-title="» Question Generation">QG</abbr>-STEC dataset was created in 2010.<sup class="inline-citation"><a href="#Rus-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rus et al. 2010"></a></sup> It has 180 questions from sentences and 390 questions from paragraphs. Medical CBQ is a corpus for the medical domain. MCQL has 7.1K <abbr data-title="» Multiple Choice Question">MCQ</abbr>s from web crawling on topics of biology, physics, and chemistry.<sup class="inline-citation"><a href="#Kurdi-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kurdi et al. 2020, Standard Datasets"></a></sup> 
+</p><p>For non-factoid questions, community-driven question answering websites could be harvested for a large volume of training data.<sup class="inline-citation"><a href="#Surdeanu-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Surdeanu et al. 2011"></a></sup> Yahoo!Answers and Quora are examples.<sup class="inline-citation"><a href="#Duan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Duan et al. 2017, sec. 1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>How can I evaluate question generation models?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="717" height="680" src="/images/article/268/6603.1590221283.s.png" data-fullsrc="/images/article/268/6603.1590221283.png" title="Various criteria for human evaluation of QG systems. Source: Amidei et al. 2018, table 7." alt="Various criteria for human evaluation of QG systems. Source: Amidei et al. 2018, table 7."><div class="uk-thumbnail-caption">Various criteria for human evaluation of <abbr data-title="» Question Generation">QG</abbr> systems. Source: Amidei et al. 2018, table 7.<sup class="inline-citation"><a href="#Amidei-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amidei et al. 2018, table 7"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Intrinsic evaluation</strong> analyzes the <abbr data-title="» Question Generation">QG</abbr> model's output based on criteria such as grammaticality or fluency. <strong>Extrinsic evaluation</strong> is about measuring system or application performance in which the <abbr data-title="» Question Generation">QG</abbr> model is used. The trend has been towards automatic and intrinsic evaluation. However, there's no common framework that makes it easy to compare different <abbr data-title="» Question Generation">QG</abbr> models.<sup class="inline-citation"><a href="#Amidei-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amidei et al. 2018"></a></sup> 
+</p><p>Suppose students' language proficiency is evaluated from two sets of questions, one machine-generated and the other human-generated. This is extrinsic evaluation. Instead, if experts subjectively evaluate the machine-generated questions, it's intrinsic evaluation.<sup class="inline-citation"><a href="#Susanti-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Susanti et al. 2017"></a></sup> 
+</p><p>With <strong>human evaluation</strong>, criteria to consider are relevance, syntactic correctness, fluency, ambiguity, question type, and variety. These are quality judgements. It's also important for annotators to agree with one another.<sup class="inline-citation"><a href="#Amidei-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amidei et al. 2018"></a></sup> 
+</p><p>For <strong>automatic evaluation</strong>, ROUGE, precision, recall, and F1 are some useful intrinsic metrics.<sup class="inline-citation"><a href="#Amidei-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amidei et al. 2018, table 5"></a></sup> Perplexity based on a language model is a metric to measure fluency.<sup class="inline-citation"><a href="#Yuan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yuan et al. 2017, sec. 4.1"></a></sup> In general, models with high scores could perform poorly on human evaluation.<sup class="inline-citation"><a href="#Hosking-and-Riedel-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hosking and Riedel 2019"></a></sup> <em>Question answerability</em> may be a better metric compared to n-gram similarity metrics such as BLEU, METEOR, <abbr data-title="» National Institute for Standards and Technology
+» National Institute of Standards and Technology">NIST</abbr>.<sup class="inline-citation"><a href="#Nema-and-Khapra-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nema and Khapra 2018, sec. 1"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1973</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="983" height="591" src="/images/article/268/2513.1590221346.s.jpg" data-fullsrc="/images/article/268/2513.1590221346.jpg" title="Chomsky's Subject Condition with examples. Source: Bach and Horn 1976, sec. 4." alt="Chomsky's Subject Condition with examples. Source: Bach and Horn 1976, sec. 4."><div class="uk-thumbnail-caption milestone-img-caption">Chomsky's Subject Condition with examples. Source: Bach and Horn 1976, sec. 4.<sup class="inline-citation"><a href="#Bach-and-Horn-1976" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bach and Horn 1976, sec. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In an article titled <em>Conditions on transformations</em> Chomsky proposes a linguistic approach in which questions are really transformations of canonical declarative sentences.<sup class="inline-citation"><a href="#Heilman-and-Smith-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heilman and Smith 2010, sec. 2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">May<br>2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Mitkov and Ha <strong>generate multiple choice questions</strong> using "transformational rules, a shallow parser, automatic term extraction, word sense disambiguation, a corpus and WordNet". Sentences with domain-specific terms are considered for question generation. Distractors are selected to be semantically close to the correct answer. For example, if the correct answer is 'syntax', 'semantics' and 'pragmatics' are better choices than 'football' or 'chemistry'. An example rule is to generate "Which HVO" (H for hypernym) for an SV-type sentence.<sup class="inline-citation"><a href="#Mitkov-and-Ha-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mitkov and Ha 2003"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Echihabi and Marcu generate factoid question-answer pairs by mining structured or semi-structured databases such as World Fact Book, Biography.com or WordNet. They apply <strong>extraction patterns</strong> from information retrieval to manually define <strong>template pairs</strong>. However, their end goal is not question generation but question answering.<sup class="inline-citation"><a href="#Echihabi-and-Marcu-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Echihabi and Marcu 2003"></a></sup> In fact, research on question generation in this decade is mostly motivated by the task of <strong>question answering</strong>.<sup class="inline-citation"><a href="#Heilman-and-Smith-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heilman and Smith 2010, sec. 2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1534" height="609" src="/images/article/268/3768.1590221366.s.png" data-fullsrc="/images/article/268/3768.1590221366.png" title="QG differs for narrative and informational texts. Source: Chen et al. 2009." alt="QG differs for narrative and informational texts. Source: Chen et al. 2009."><div class="uk-thumbnail-caption milestone-img-caption"><abbr data-title="» Question Generation">QG</abbr> differs for narrative and informational texts. Source: Chen et al. 2009.<sup class="inline-citation"><a href="#Chen-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2009"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Chen et al. note that self-questioning improves reading comprehension among learners. In this context, they automatically generate questions from natural text. However, narrative text is different from informational text. The former involves characters, behaviour and mental states. The latter involves descriptions and explanations. For each question type, they use rules and question templates. Their approach uses <strong>Semantic Role Labelling (<abbr data-title="» Semantic Role Labelling">SRL</abbr>)</strong>.<sup class="inline-citation"><a href="#Chen-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2009"></a></sup> Lindberg et al. (2013) also use <abbr data-title="» Semantic Role Labelling">SRL</abbr> and templates.<sup class="inline-citation"><a href="#Lindberg-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lindberg et al. 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1364" height="680" src="/images/article/268/8200.1590221389.s.png" data-fullsrc="/images/article/268/8200.1590221389.png" title="Steps in a rule-based QG system. Source: Heilman and Smith 2010, fig. 1." alt="Steps in a rule-based QG system. Source: Heilman and Smith 2010, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Steps in a rule-based <abbr data-title="» Question Generation">QG</abbr> system. Source: Heilman and Smith 2010, fig. 1.<sup class="inline-citation"><a href="#Heilman-and-Smith-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heilman and Smith 2010, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Heilman and Smith propose a <strong>rule-based <abbr data-title="» Question Generation">QG</abbr> system</strong> for generating factoid questions. Rules are based on linguistic knowledge. Rules are generic and not dependent on sentence types. Their two-step process first simplifies input sentence and then transforms it into a question. Answer phrases (noun phrases or prepositional phrases) are identified and then replaced with question phrases. They over-generate questions and then rank them using a logistic regression model.<sup class="inline-citation"><a href="#Heilman-and-Smith-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heilman and Smith 2010"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Following the annual tasks run by CoNLL, the first <em>Shared Task Evaluation Challenge on Question  Generation (<abbr data-title="» Question Generation">QG</abbr>-STEC)</em> is organized. Although inspired by <abbr data-title="» Natural Language Generation">NLG</abbr>, researchers note that <abbr data-title="» Question Generation">QG</abbr> is currently seen as a discourse processing task rather than an <abbr data-title="» Natural Language Generation">NLG</abbr> task. This shared task aims to provide questions in an application-independent manner based on core ideas in the input text. They focus on two categories: <abbr data-title="» Question Generation">QG</abbr> from sentences and <abbr data-title="» Question Generation">QG</abbr> from paragraphs. For the latter, questions are of type "who, where, when, which, what, why, how many/long, yes/no." Input sources are Wikipedia, OpenLearn, and Yahoo!Answers.<sup class="inline-citation"><a href="#Rus-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rus et al. 2010"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>While previous research work mostly considered sentence-level context, Agarwal et al. consider <strong>paragraph-level context</strong>. Discourse connectives connect two clauses or sentences to establish temporal, causal, elaboration, contrast, or result relations. They make use of these connectives to identify question types and generate questions of the type "why, when, give an example, and yes/no". They use QGSTEC-2010 and Wikipedia datasets.<sup class="inline-citation"><a href="#Agarwal-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Agarwal et al. 2011"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="918" height="680" src="/images/article/268/9734.1590221411.s.png" data-fullsrc="/images/article/268/9734.1590221411.png" title="Architecture of the topic-to-question generation system. Source: Chali and Hasan 2015, fig. 1." alt="Architecture of the topic-to-question generation system. Source: Chali and Hasan 2015, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Architecture of the topic-to-question generation system. Source: Chali and Hasan 2015, fig. 1.<sup class="inline-citation"><a href="#Chali-and-Hasan-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chali and Hasan 2015, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Chali and Hasan propose <strong>topic-to-question</strong> generation in which input texts are about a specific topic. Generated questions are therefore topic-focused. Named entities, semantic role labels and predicate argument structures are used to generate questions. Using Latent Dirichlet Allocation (<abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>), they identify sub-topics to rank questions by relevance. They also evaluate the syntactic correctness of generated questions. They argue that this approach enables a <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> system to answer a complex question from simpler questions.<sup class="inline-citation"><a href="#Chali-and-Hasan-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chali and Hasan 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="859" height="477" src="/images/article/268/6625.1590221432.s.png" data-fullsrc="/images/article/268/6625.1590221432.png" title="Feature-rich encoder and attention-based decoder in a seq2seq QG model. Source: Zhou et al. 2017, fig. 1." alt="Feature-rich encoder and attention-based decoder in a seq2seq QG model. Source: Zhou et al. 2017, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Feature-rich encoder and attention-based decoder in a seq2seq <abbr data-title="» Question Generation">QG</abbr> model. Source: Zhou et al. 2017, fig. 1.<sup class="inline-citation"><a href="#Zhou-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhou et al. 2017, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Sequence-to-sequence</strong> neural network models with <strong>attention</strong>, first applied to machine translation in 2014, is applied to the task of question generation. In one approach using BiLSTM, attention-based sentence encoder and paragraph encoder are used.<sup class="inline-citation"><a href="#Du-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Du et al. 2017"></a></sup> Input could include rich features such as <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> and <abbr data-title="» Named Entity Recognition">NER</abbr> tags.<sup class="inline-citation"><a href="#Zhou-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhou et al. 2017"></a></sup> Another research includes <strong>pointer-softmax</strong> to include in the question relevant words from the input. The model considers both input document and answers. It also applies <strong>reinforcement learning</strong> by feeding the questions to a <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> system.<sup class="inline-citation"><a href="#Yuan-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yuan et al. 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="630" height="357" src="/images/article/268/8817.1590221467.s.png" data-fullsrc="/images/article/268/8817.1590221467.png" title="Joint training of QA and QG. Source: Tang et al. 2018, fig. 1." alt="Joint training of QA and QG. Source: Tang et al. 2018, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Joint training of <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> and <abbr data-title="» Question Generation">QG</abbr>. Source: Tang et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Tang-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tang et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Tang et al. explore how <abbr data-title="» Question Generation">QG</abbr> and <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> models can be jointly trained. In particular, <strong>policy gradient method</strong> can be used to update the <abbr data-title="» Question Generation">QG</abbr> model based on <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>-specific signals. They apply Generative Adversarial Network (<abbr data-title="» Generative Adversarial Network">GAN</abbr>) to generate question-answer pairs. A collaboration detector (<abbr data-title="» Check Digit
+» Collaboration Detector
+» Continuous Delivery
+» Continuous Delivery/Deployment
+» Continuous Deployment">CD</abbr>) determines positive versus negative training instances. In their <abbr data-title="» Question Generation">QG</abbr> model, they adapt seq2seq model to <strong>Table2Seq</strong>. Table headers, cells, and caption are encoded into continuous vectors using Bidirectional <abbr data-title="» Gated Recurrent Unit">GRU</abbr>. Decoder uses attention-based <abbr data-title="» Gated Recurrent Unit">GRU</abbr> with copying mechanism.<sup class="inline-citation"><a href="#Tang-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tang et al. 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="765" height="680" src="/images/article/268/9641.1590234733.s.png" data-fullsrc="/images/article/268/9641.1590234733.png" title="LearningQ contains better training examples. Source: Chen et al. 2018, table 1." alt="LearningQ contains better training examples. Source: Chen et al. 2018, table 1."><div class="uk-thumbnail-caption milestone-img-caption">LearningQ contains better training examples. Source: Chen et al. 2018, table 1.<sup class="inline-citation"><a href="#Chen-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2018, table 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Chen et al. note that Stanford Question Answering Dataset (<abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr>) and RACE datasets were collected for reading comprehension and not suited for assessing higher cognitive skills such as applying or analyzing. They address this by creating <strong>LearningQ</strong>, a dataset of 230K document-question pairs from online learning platforms. Dataset uses TED-Ed and Khan Academy as sources. They show that <abbr data-title="» Question Generation">QG</abbr> models that currently do well on other datasets are challenged by LearningQ.<sup class="inline-citation"><a href="#Chen-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="2130" height="502" src="/images/article/268/1543.1590234750.s.png" data-fullsrc="/images/article/268/1543.1590234750.png" title="Architecture of BERT-HLSQG. Source: Chan and Fan 2019, fig. 4." alt="Architecture of BERT-HLSQG. Source: Chan and Fan 2019, fig. 4."><div class="uk-thumbnail-caption milestone-img-caption">Architecture of <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>-HLSQG. Source: Chan and Fan 2019, fig. 4.<sup class="inline-citation"><a href="#Chan-and-Fan-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chan and Fan 2019, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Chan and Fan use <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> for <abbr data-title="» Question Generation">QG</abbr>. Their simplest model uses only context and answer as inputs. It performs poorly because it doesn't leverage previously decoded tokens, unlike seq2seq models. They therefore propose <strong><abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>-HLSQG</strong> that marks the answer in context plus feeds in previously decoded answer tokens. This model achieves state-of-the-art results on <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr>.<sup class="inline-citation"><a href="#Chan-and-Fan-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chan and Fan 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Aditya-S-2018">
+                  <a rel="nofollow" href="https://software.intel.com/en-us/articles/using-natural-language-processing-for-smart-question-generation">
+            Aditya S. 2018. "Using Natural Language Processing for Smart Question Generation." Intel AI Developer Program, Intel Software, July 4. Accessed 2020-04-07.
+          </a>
+                </li>
+              <li id="Agarwal-et-al.-2011">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W11-1401/" data-archivedts="20200620085301">
+            Agarwal, Manish, Rakshit Shah, and Prashanth Mannem. 2011. "Automatic Question Generation using Discourse Cues." Proceedings of the Sixth Workshop on Innovative Use of NLP for Building Educational Applications, ACL, pp. 1-9, June. Accessed 2020-05-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085301/https://www.aclweb.org/anthology/W11-1401/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:01 UTC"></i></a></li>
+              <li id="Amidei-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W18-6537/">
+            Amidei, Jacopo, Paul Piwek, and Alistair Willis. 2018. "Evaluation methodologies in Automatic Question Generation 2013-2018." Proceedings of the 11th International Conference on Natural Language Generation, ACL, pp. 307-317, November. Accessed 2020-04-07.
+          </a>
+                </li>
+              <li id="Bach-and-Horn-1976">
+                  <a rel="nofollow" href="https://www.jstor.org/stable/4177922">
+            Bach, Emmon, and George M. Horn. 1976. "Remarks on Conditions on Transformations." Linguistic Inquiry, The MIT Press, vol. 7, no. 2, pp. 265-99. Accessed 2020-05-21.
+          </a>
+                </li>
+              <li id="Brundan-2013">
+                  <a rel="nofollow" href="https://www.slideshare.net/mattbrundan/question-generating-process-2-27016170" data-archivedts="20141114075459">
+            Brundan, Matt. 2013. "Research Question Generation." SlideShare, October 9. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20141114075459/https://www.slideshare.net/mattbrundan/question-generating-process-2-27016170"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2014-11-14 07:54:59 UTC"></i></a></li>
+              <li id="Chali-and-Hasan-2015">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/J15-1001/" data-archivedts="20200620085256">
+            Chali, Yllias, and Sadid A. Hasan. 2015. "Towards Topic-to-Question Generation." Computational Linguistics, ACL, vol. 41, no. 1, pp. 1-20, March. Accessed 2020-05-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085256/https://www.aclweb.org/anthology/J15-1001/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:56 UTC"></i></a></li>
+              <li id="Chan-and-Fan-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D19-5821.pdf" data-archivedts="20200305194426">
+            Chan, Ying-Hong, and Yao-Chung Fan. 2019. "A Recurrent BERT-based Model for Question Generation." Proceedings of the 2nd Workshop on Machine Reading for Question Answering, ACL, pp. 154-162, November. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200305194426/https://www.aclweb.org/anthology/D19-5821.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-03-05 19:44:26 UTC"></i></a></li>
+              <li id="Chen-et-al.-2009">
+                  <a rel="nofollow" href="https://www.cs.cmu.edu/~listen/pdfs/QG2009-Wei-informational-text-questions-final.pdf" data-archivedts="20200620085257">
+            Chen, Wei, Gregory Aist, and Jack Mostow. 2009. "Generating Questions Automatically from Informational Text." Project LISTEN, Carnegie Mellon University. Accessed 2020-05-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085257/https://www.cs.cmu.edu/~listen/pdfs/QG2009-Wei-informational-text-questions-final.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:57 UTC"></i></a></li>
+              <li id="Chen-et-al.-2018">
+                  <a rel="nofollow" href="https://aaai.org/ocs/index.php/ICWSM/ICWSM18/paper/view/17857">
+            Chen, Guanliang, Jie Yang, Claudia Hauff, and Geert-Jan Houben. 2018. "LearningQ: A Large-Scale Dataset for Educational Question Generation." The 12th International AAAI Conference on Web and Social Media (ICWSM 2018), pp. 481-490, June 25-28. Accessed 2020-04-07.
+          </a>
+                </li>
+              <li id="Du-et-al.-2017">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P17-1123/" data-archivedts="20200620085310">
+            Du, Xinya, Junru Shao, and Claire Cardie. 2017. "Learning to Ask: Neural Question Generation for Reading Comprehension." Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 1342-1352, July. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085310/https://www.aclweb.org/anthology/P17-1123/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:10 UTC"></i></a></li>
+              <li id="Duan-et-al.-2017">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D17-1090/" data-archivedts="20200620085314">
+            Duan, Nan, Duyu Tang, Peng Chen, and Ming Zhou. 2017. "Question Generation for Question Answering." Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing, ACL, pp. 866-874, September. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085314/https://www.aclweb.org/anthology/D17-1090/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:14 UTC"></i></a></li>
+              <li id="Echihabi-and-Marcu-2003">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P03-1003/" data-archivedts="20200620085249">
+            Echihabi, Abdessamad, and Daniel Marcu. 2003. "A Noisy-Channel Approach to Question Answering." Proceedings of the 41st Annual Meeting of the Association for Computational Linguistics, pp. 16-23, July. Accessed 2020-05-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085249/https://www.aclweb.org/anthology/P03-1003/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:49 UTC"></i></a></li>
+              <li id="Goldman-2013">
+                  <a rel="nofollow" href="https://medium.com/knerd/algorithmically-generating-questions-a786b5fb0a15" data-archivedts="20200620085321">
+            Goldman, Jonathan. 2013. "Algorithmically Generating Questions." Knewton, on Medium, September 19. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085321/https://medium.com/knerd/algorithmically-generating-questions-a786b5fb0a15"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:21 UTC"></i></a></li>
+              <li id="Heilman-and-Smith-2010">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N10-1086/" data-archivedts="20200620085247">
+            Heilman, Michael, and Noah A. Smith. 2010. "Good Question! Statistical Ranking for Question Generation." Human Language Technologies: The 2010 Annual Conference of the North American Chapter of the Association for Computational Linguistics, ACM, pp. 609-617, June. Accessed 2020-05-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085247/https://www.aclweb.org/anthology/N10-1086/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:47 UTC"></i></a></li>
+              <li id="Hosking-and-Riedel-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N19-1237/" data-archivedts="20200620085315">
+            Hosking, Tom, and Sebastian Riedel. 2019. "Evaluating Rewards for Question Generation Models." Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), ACL, pp. 2278-2283, v2, June. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085315/https://www.aclweb.org/anthology/N19-1237/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:15 UTC"></i></a></li>
+              <li id="Kriangchaivech-and-Wangperawong-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1909.05017">
+            Kriangchaivech, Kettip, and Artit Wangperawong. 2019. "Question Generation by Transformers." arXiv, v2, September 14. Accessed 2020-04-07.
+          </a>
+                </li>
+              <li id="Kurdi-et-al.-2020">
+                  <a rel="nofollow" href="https://link.springer.com/article/10.1007/s40593-019-00186-y">
+            Kurdi, Ghader, Jared Leo, Bijan Parsia, Uli Sattler, and Salam Al-Emari. 2020. "A Systematic Review of Automatic Question Generation for Educational Purposes." International Journal of Artificial Intelligence in Education, vol. 30, pp. 121-204, March. Accessed 2020-04-07.
+          </a>
+                </li>
+              <li id="Lewis-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1906.04980">
+            Lewis, Patrick, Ludovic Denoyer, and Sebastian Riedel. 2019. "Unsupervised Question Answering by Cloze Translation." arXiv, v2, June 27. Accessed 2020-04-07.
+          </a>
+                </li>
+              <li id="Li-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1709.07192" data-archivedts="20200620085308">
+            Li, Yikang, Nan Duan, Bolei Zhou, Xiao Chu, Wanli Ouyang, and Xiaogang Wang. 2017. "Visual Question Generation as Dual Task of Visual Question Answering." arXiv, v1, September 21. Accessed 2020-05-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085308/https://arxiv.org/abs/1709.07192"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:08 UTC"></i></a></li>
+              <li id="Lindberg-et-al.-2013">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W13-2114/" data-archivedts="20200620085304">
+            Lindberg, David, Fred Popowich, John Nesbit, and Phil Winne. 2013. "Generating Natural Language Questions to Support Learning On-Line." Proceedings of the 14th European Workshop on Natural Language Generation, ACL, pp. 105-114, August. Accessed 2020-05-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085304/https://www.aclweb.org/anthology/W13-2114/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:04 UTC"></i></a></li>
+              <li id="Lopez-et-al.-2020">
+                  <a rel="nofollow" href="https://arxiv.org/abs/2005.01107">
+            Lopez, Luis Enrico, Diane Kathryn Cruz, Jan Christian Blaise Cruz, and Charibeth Cheng. 2020. "Transformer-based End-to-End Question Generation." arXiv, v1, May 3. Accessed 2020-05-23.
+          </a>
+                </li>
+              <li id="Microsoft-Research-2018">
+                  <a rel="nofollow" href="https://www.microsoft.com/en-us/research/project/question-generation-qg/" data-archivedts="20200620085319">
+            Microsoft Research. 2018. "Question Generation (QG)." Microsoft Research, March 13. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085319/https://www.microsoft.com/en-us/research/project/question-generation-qg/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:19 UTC"></i></a></li>
+              <li id="Mitkov-and-Ha-2003">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W03-0203/" data-archivedts="20200620085248">
+            Mitkov, Ruslan, and Le An Ha. 2003. "Computer-Aided Generation of Multiple-Choice Tests." Proceedings of the HLT-NAACL 03 Workshop on Building Educational Applications Using Natural Language Processing, pp. 17-22. Accessed 2020-05-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085248/https://www.aclweb.org/anthology/W03-0203/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:48 UTC"></i></a></li>
+              <li id="Nema-and-Khapra-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D18-1429/" data-archivedts="20200528115756">
+            Nema, Preksha, and Mitesh M. Khapra. 2018. "Towards a Better Metric for Evaluating Question Generation Systems." Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, ACL, pp. 3950-3959, October-November. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200528115756/https://www.aclweb.org/anthology/D18-1429/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-05-28 11:57:56 UTC"></i></a></li>
+              <li id="Pan-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1905.08949" data-archivedts="20200620085313">
+            Pan, Liangming, Wenqiang Lei, Tat-Seng Chua, and Min-Yen Kan. 2019. "Recent Advances in Neural Question Generation." arXiv, v3, June 4. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085313/https://arxiv.org/abs/1905.08949"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:13 UTC"></i></a></li>
+              <li id="Rus-et-al.-2010">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W10-4234/" data-archivedts="20200620085325">
+            Rus, Vasile, Brendan Wyse, Paul Piwek, Mihai Lintean, Svetlana Stoyanchev, and Christian Moldovan. 2010. "The First Question Generation Shared Task Evaluation Challenge." Proceedings of the 6th International Natural Language Generation Conference. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085325/https://www.aclweb.org/anthology/W10-4234/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:25 UTC"></i></a></li>
+              <li id="Scialom-and-Staiano-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1911.03350" data-archivedts="20200620085316">
+            Scialom, Thomas, and Jacopo Staiano. 2019. "Ask to Learn: A Study on Curiosity-driven Question Generation." arXiv, v1, November 8. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085316/https://arxiv.org/abs/1911.03350"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:16 UTC"></i></a></li>
+              <li id="Surdeanu-et-al.-2011">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/J11-2003/" data-archivedts="20200620085255">
+            Surdeanu, Mihai, Massimiliano Ciaramita, and Hugo Zaragoza. 2011. "Learning to Rank Answers to Non-Factoid Questions from Web Collections." Computational Linguistics, vol. 37, no. 2, pp. 351-383, June. Accessed 2020-05-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085255/https://www.aclweb.org/anthology/J11-2003/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:55 UTC"></i></a></li>
+              <li id="Susanti-et-al.-2017">
+                  <a rel="nofollow" href="https://telrp.springeropen.com/articles/10.1186/s41039-017-0051-y" data-archivedts="20180603130816">
+            Susanti, Yuni, Takenobu Tokunaga, Hitoshi Nishikawa, and Hiroyuki Obari. 2017. "Evaluation of automatically generated English vocabulary questions."  Research and Practice in Technology Enhanced Learning, vol. 12, article no. 11, March. doi:10.1186/s41039-017-0051-y. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20180603130816/https://telrp.springeropen.com/articles/10.1186/s41039-017-0051-y"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2018-06-03 13:08:16 UTC"></i></a></li>
+              <li id="Tang-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1706.02027" data-archivedts="20200620085323">
+            Tang, Duyu, Nan Duan, Tao Qin, Zhao Yan, and Ming Zhou. 2017. "Question Answering and Question Generation as Dual Tasks." arXiv, v2, August 4. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085323/https://arxiv.org/abs/1706.02027"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:23 UTC"></i></a></li>
+              <li id="Tang-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N18-1141/" data-archivedts="20200620085318">
+            Tang, Duyu, Nan Duan, Zhao Yan, Zhirui Zhang, Yibo Sun, Shujie Liu, Yuanhua Lv, and Ming Zhou. 2018. "Learning to Collaborate for Question Answering and Asking." Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers), pp. 1564-1574, June. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085318/https://www.aclweb.org/anthology/N18-1141/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:18 UTC"></i></a></li>
+              <li id="Tuan-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1910.10274">
+            Tuan, Luu Anh, Darsh J Shah, and Regina Barzilay. 2019. "Capturing Greater Context for Question Generation." arXiv, v1, October 22. Accessed 2020-04-07.
+          </a>
+                </li>
+              <li id="Uehara-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1808.01821" data-archivedts="20200620085307">
+            Uehara, Kohei, Antonio Tejero-De-Pablos, Yoshitaka Ushiku, and Tatsuya Harada. 2018. "Visual Question Generation for Class Acquisition of Unknown Objects." arXiv, v1, August 6. Accessed 2020-05-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085307/https://arxiv.org/abs/1808.01821"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:07 UTC"></i></a></li>
+              <li id="Vanderwende-2008">
+                  <a rel="nofollow" href="https://www.microsoft.com/en-us/research/publication/the-importance-of-being-important-question-generation/" data-archivedts="20200620085252">
+            Vanderwende, Lucy. 2008. "The Importance of Being Important: Question Generation." Workshop on the Question Generation Shared Task and Evaluation Challenge, September. Accessed 2020-05-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085252/https://www.microsoft.com/en-us/research/publication/the-importance-of-being-important-question-generation/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:52 UTC"></i></a></li>
+              <li id="Woo-et-al.-2016">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W16-6632/" data-archivedts="20200620085306">
+            Woo, Simon S., Zuyao Li, and Jelena Mirkovic. 2016. "Good Automatic Authentication Question Generation." Proceedings of the 9th International Natural Language Generation Conference, ACL, pp. 203-206, September 5-8. Accessed 2020-05-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085306/https://www.aclweb.org/anthology/W16-6632/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:06 UTC"></i></a></li>
+              <li id="Yuan-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1705.02012" data-archivedts="20200620085311">
+            Yuan, Xingdi, Tong Wang, Caglar Gulcehre, Alessandro Sordoni, Philip Bachman, Sandeep Subramanian, Saizheng Zhang, and Adam Trischler. 2017. "Machine Comprehension by Text-to-Text Neural Question Generation." arXiv, v2, May 15. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085311/https://arxiv.org/abs/1705.02012"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:53:11 UTC"></i></a></li>
+              <li id="Zhao-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D18-1424/" data-archivedts="20200506094540">
+            Zhao, Yao, Xiaochuan Ni, Yuanyuan Ding, and Qifa Ke. 2018. "Paragraph-level Neural Question Generation with Maxout Pointer and Gated Self-attention Networks." Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, ACL, pp. 3901-3910, October-November. Accessed 2020-04-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200506094540/https://www.aclweb.org/anthology/D18-1424/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-05-06 09:45:40 UTC"></i></a></li>
+              <li id="Zhou-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1704.01792" data-archivedts="20200620085250">
+            Zhou, Qingyu, Nan Yang, Furu Wei, Chuanqi Tan, Hangbo Bao, and Ming Zhou. 2017. "Neural Question Generation from Text: A Preliminary Study." arXiv, v3, April 18. Accessed 2020-05-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085250/https://arxiv.org/abs/1704.01792"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:50 UTC"></i></a></li>
+              <li id="Zukerman-and-Horvitz-2001">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P01-1070/" data-archivedts="20200620085254">
+            Zukerman, Ingrid, and Eric Horvitz. 2001. "Using Machine Learning Techniques to Interpret WH-questions." Proceedings of the 39th Annual Meeting of the Association for Computational Linguistics, ACL, pp. 547-554, July. Accessed 2020-05-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620085254/https://www.aclweb.org/anthology/P01-1070/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 08:52:54 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://arxiv.org/abs/1905.08949">Pan, Liangming, Wenqiang Lei, Tat-Seng Chua, and Min-Yen Kan. 2019. "Recent Advances in Neural Question Generation." arXiv, v3, June 4. Accessed 2020-04-07.</a></li>
+                                      <li><a rel="nofollow" href="https://www.aclweb.org/anthology/W11-1401/">Agarwal, Manish, Rakshit Shah, and Prashanth Mannem. 2011. "Automatic Question Generation using Discourse Cues." Proceedings of the Sixth Workshop on Innovative Use of NLP for Building Educational Applications, ACL, pp. 1-9, June. Accessed 2020-05-22.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1910.10274">Tuan, Luu Anh, Darsh J Shah, Regina Barzilay. 2019. "Capturing Greater Context for Question Generation." arXiv, v1, October 22. Accessed 2020-04-07.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1911.03350">Scialom, Thomas, and Jacopo Staiano. 2019. "Ask to Learn: A Study on Curiosity-driven Question Generation." arXiv, v1, November 8. Accessed 2020-04-07.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/2005.01107">Lopez, Luis Enrico, Diane Kathryn Cruz, Jan Christian Blaise Cruz, and Charibeth Cheng. 2020. "Transformer-based End-to-End Question Generation." arXiv, v1, May 3. Accessed 2020-05-23.</a></li>
+                                      <li><a rel="nofollow" href="https://www.aclweb.org/anthology/D18-1424/">Zhao, Yao, Xiaochuan Ni, Yuanyuan Ding, and Qifa Ke. 2018. "Paragraph-level Neural Question Generation with Maxout Pointer and Gated Self-attention Networks." Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, ACL, pp. 3901-3910, October-November. Accessed 2020-04-07.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2607
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2515
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              4
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              14K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Question Generation." Version 3, May 23. Accessed 2026-11-29. https://devopediaorg.github.io/question-generation</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    23 May 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 350.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/summarization">summarization</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/question-generation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/question-answering">Question Answering</a>
+      </li>
+<li>
+          <a href="/text-summarization">Text Summarization</a>
+      </li>
+<li>
+          <a href="/natural-language-understanding">Natural Language Understanding</a>
+      </li>
+<li>
+      Dialogue System
+    <a href="/site-map/add-article?title=Dialogue%20System" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/semantic-role-labelling">Semantic Role Labelling</a>
+      </li>
+<li>
+      Visual Question Generation
+    <a href="/site-map/add-article?title=Visual%20Question%20Generation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116580d2f5f.d2fffe6c4d48667e9a5ff09ca4aae9f2">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116580d2f5f.d2fffe6c4d48667e9a5ff09ca4aae9f2">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

@@ -1,0 +1,1059 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, devbot5S">
+    <meta name="description" content="In any large system of many components, it's impossible to keep in view full implementation details of all components. To manage complexity better, it's helpful to abstract away the details of other components when working on a particular component. Each component talks to other components via interfaces without worrying about the implementation details of those components. It's for this reason that abstractions are used.">
+    <title>Leaky Abstractions</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/leaky-abstractions" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://www.youtube.com">
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.doubleclick.net">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link rel="preconnect" href="https://www.google.com">
+        <link rel="preconnect" href="https://i.ytimg.com">
+        <link rel="preconnect" href="https://yt3.ggpht.com">
+        <link rel="preconnect" href="https://player.youtube.com">
+        <link rel="preconnect" href="https://i.vimeocdn.com">
+        <link rel="preconnect" href="https://f.vimeocdn.com">
+        <link rel="preconnect" href="https://fresnel.vimeocdn.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Leaky Abstractions">
+          <meta property="og:description" content="In any large system of many components, it's impossible to keep in view full implementation details of all components. To manage complexity better, it's helpful to abstract away the details of other components when working on a particular component. Each component talks to other components via interfaces without worrying about the implementation details of those components. It's for this reason that abstractions are used.">
+          <meta property="og:url" content="https://devopediaorg.github.io/leaky-abstractions">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2019-08-23T14:35:30Z">
+          <meta property="article:modified_time" content="2022-02-15T11:54:14Z">
+          <meta property="og:updated_time" content="2022-02-15T11:54:14Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/209/6546.1566570456.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/209/6546.1566570456.png">
+          <meta property="og:image:alt" content="Illustrating leaky abstractions.  Source: https://javadevguy.wordpress.com/2017/11/02/transcending-the-limitations-of-the-human-mind/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="In any large system of many components, it's impossible to keep in view full implementation details of all components. To manage complexity better, it's helpful to abstract away the details of other components when working on a particular component. Each component talks to other components via interfaces without worrying about the implementation details of those components. It's for this reason that abstractions are used.">
+          <meta name="twitter:title" content="Leaky Abstractions">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/209/6546.1566570456.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/leaky-abstractions"
+    },
+    "headline": "Leaky Abstractions",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/209/6546.1566570456.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, devbot5S"
+    },
+    "keywords": "design, interface, abstraction",
+    "wordcount": "1275",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/leaky-abstractions",
+    "datePublished": "2019-08-23T14:35:30Z",
+    "dateCreated": "2019-08-18T15:49:46Z",
+    "dateModified": "2022-02-15T11:54:14Z",
+    "description": "In any large system of many components, it's impossible to keep in view full implementation details of all components. To manage complexity better, it's helpful to abstract away the details of other components when working on a particular component. Each component talks to other components via interfaces without worrying about the implementation details of those components. It's for this reason that abstractions are used."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11644f89af3.6b984129f696ce3150bb1b20cbb4363f">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11644f89af3.6b984129f696ce3150bb1b20cbb4363f">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Leaky Abstractions</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="209" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain leaky abstractions with an example?</a></li>
+            <li><a href="#qst-ans-1">Which are the different types of leaky abstractions?</a></li>
+            <li><a href="#qst-ans-2">What does the Law of Leaky Abstractions say?</a></li>
+            <li><a href="#qst-ans-3">How can developers overcome leaky abstractions?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/design">design</a>
+        <a href="/site-map/browse-articles/interface">interface</a>
+        <a href="/site-map/browse-articles/abstraction">abstraction</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/leaky-abstractions" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/solid-design-principles">SOLID Design Principles</a>
+      </li>
+<li>
+      Design Patterns
+    <a href="/site-map/add-article?title=Design%20Patterns" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Design by Contract
+    <a href="/site-map/add-article?title=Design%20by%20Contract" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/metaprogramming">Metaprogramming</a>
+      </li>
+<li>
+          <a href="/application-programming-interface">Application Programming Interface</a>
+      </li>
+<li>
+          <a href="/dependency-injection">Dependency Injection</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-02-15 11:54:14</span>
+    <div class="pull-right" data-id="209" data-vid="3369"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3369,1565</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3369</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-08-23 14:35:30</span>
+    <div class="pull-right" data-id="209" data-vid="1565"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1565,1555</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1565</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing content with uploaded images.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-08-18 15:49:46</span>
+    <div class="pull-right" data-id="209" data-vid="1555"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1555</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3369" class="">2022-02-15 11:54:14 by devbot5S</option>
+                                <option value="1565" class="">2019-08-23 14:35:30 by arvindpdmn</option>
+                                <option value="1555" class="">2019-08-18 15:49:46 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 337px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain leaky abstractions with an example?</a></li>
+            <li><a href="#qst-ans-1">Which are the different types of leaky abstractions?</a></li>
+            <li><a href="#qst-ans-2">What does the Law of Leaky Abstractions say?</a></li>
+            <li><a href="#qst-ans-3">How can developers overcome leaky abstractions?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="840" height="299" src="/images/article/209/6546.1566570456.s.png" data-fullsrc="/images/article/209/6546.1566570456.png" title="Illustrating leaky abstractions. Source: Adapted from Bräutigam 2017." alt="Illustrating leaky abstractions. Source: Adapted from Bräutigam 2017."><div class="uk-thumbnail-caption">Illustrating leaky abstractions. Source: Adapted from Bräutigam 2017.<sup class="inline-citation"><a href="#Bräutigam-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bräutigam 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In any large system of many components, it's impossible to keep in view full implementation details of all components. To manage complexity better, it's helpful to abstract away the details of other components when working on a particular component. Each component talks to other components via <strong>interfaces</strong> without worrying about the implementation details of those components. It's for this reason that <strong>abstractions</strong> are used.<sup class="inline-citation"><a href="#Bemrose-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bemrose 2006"></a></sup> 
+</p><p>Sometimes an abstraction is not perfect. When an abstraction fails to hide some of the underlying implementation details, we call this a <strong>leaky abstraction</strong>. In this case, client users of that interface will experience wrong or unsatisfactory behaviour. Clients can mitigate this by considering implementation details behind the interface and changing the way they use the interface.<sup class="inline-citation"><a href="#Spolsky-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Spolsky 2002"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain leaky abstractions with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><div class="video-embed"><iframe class="uk-responsive-width" src="https://www.youtube.com/embed/gRsyY0kzXfw?t=21" title="Embedded video" allowfullscreen=""></iframe></div><div class="uk-thumbnail-caption">An explanation of leaky abstractions. Source: MPJ 2016.<sup class="inline-citation"><a href="#MPJ-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MPJ 2016"></a></sup> </div></figure><p>Let's take the example of hashing that takes plaintext and produces a hash out of it. This problem is so well defined that application programmers rarely need to write their own implementation. Many libraries are available for hashing and their interfaces nicely abstract away the implementations. Programmers rarely need to bother how the hashing is implemented. They can simply treat hashing as a "black box". Hashing is an example of a good abstraction.<sup class="inline-citation"><a href="#MPJ-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MPJ 2016"></a></sup> 
+</p><p>An example of a leaky abstraction is Axios that wraps the <em>fetch</em> JavaScript <abbr data-title="» Application Programming Interface">API</abbr> in browsers. When there's an <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> error, Axios will coerce it into JavaScript error. This behaviour is different from <em>fetch</em> that treats even <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> 404 responses as successful responses. Axios behaviour may work for many use cases but it's not the general case. Some applications may not want this behaviour.<sup class="inline-citation"><a href="#MPJ-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MPJ 2016"></a></sup> 
+</p><p>Consider a database search. A MySQL query containing <code>LIKE 'abc%'</code> is fast but one containing <code>LIKE '%abc%'</code> is slow. This is because indices use binary trees in which the latter search is not optimized. Thus, the implementation is exposed and clients have to be aware of this.<sup class="inline-citation"><a href="#stereobooster-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="stereobooster 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Which are the different types of leaky abstractions?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><div class="video-embed"><iframe class="uk-responsive-width" src="https://player.vimeo.com/video/191796860" title="Embedded video" allowfullscreen=""></iframe></div><div class="uk-thumbnail-caption">A leaky abstraction at the service layer. Source: Nadel 2016.<sup class="inline-citation"><a href="#Nadel-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nadel 2016"></a></sup> </div></figure><p>In some examples of leaky abstractions, we find that <strong>performance</strong> is affected. An MySQL query may run lot slower than expected.<sup class="inline-citation"><a href="#stereobooster-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="stereobooster 2018"></a></sup> An array access may take lot longer than expected.<sup class="inline-citation"><a href="#Spolsky-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Spolsky 2002"></a></sup> 
+</p><p>In other examples, we find that the <strong>behaviour</strong> is not as expected of the abstraction. An <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> 404 status code is coerced into a JavaScript error.<sup class="inline-citation"><a href="#MPJ-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MPJ 2016"></a></sup> A database orchestration layer promises support for transactions when in fact it can't achieve this when dealing with multiple <abbr data-title="» Structured Query Language">SQL</abbr> and NoSQL databases.<sup class="inline-citation"><a href="#Nadel-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nadel 2017"></a></sup> A single call to the service layer results in six <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> calls when in fact the caller expects only one.<sup class="inline-citation"><a href="#Nadel-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nadel 2016"></a></sup> 
+</p><p>Another variant, or perhaps a related leak, is called <strong>technical leak</strong>. This can be stated as "it compiles, but doesn't work". For example, an interface would work only if the methods are called in a certain order. This is a technical leak that's called <em>temporal coupling</em>. Another example is initializing an object before using it or closing a database before destroying the object. Technical leaks require developers to learn something about the implementation even when it has nothing to do with business logic.<sup class="inline-citation"><a href="#Bräutigam-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bräutigam 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What does the Law of Leaky Abstractions say?</article-question>
+          <article-answer><p>This is a phrase coined by Joel Spolsky in 2002. It says,<sup class="inline-citation"><a href="#Spolsky-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Spolsky 2002"></a></sup> 
+</p><blockquote>All non-trivial abstractions, to some degree, are leaky.</blockquote><p>Spolsky gives many examples where leaky abstractions arise. <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> provides higher layers reliable transport and delivery of packets. However, <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> can't do anything if a cable is cut or there's an overloaded hub along the way. The abstraction therefore leaks.<sup class="inline-citation"><a href="#Spolsky-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Spolsky 2002"></a></sup> 
+</p><p>When iterating over a 2-D array, performance shouldn't differ if you iterate by rows versus by columns. Ideally, a programmer should not care about how the array is stored in memory. In reality, when virtual memory is involved and page faults happen, some memory accesses may take a lot longer. C++ string class is another example of leaky abstraction. They're not first-class data types. On a string instance <code>s</code>, we can do <code>s + "bar"</code> but when we do <code>"foo" + "bar"</code> we have to recognize that strings are really <code>char*</code> underneath.<sup class="inline-citation"><a href="#Spolsky-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Spolsky 2002"></a></sup> 
+</p><p>In conclusion, abstractions are good when writing code but we still have to learn what's underneath them. High-level languages with abstractions are paradoxically harder to work with since we have to learn what these abstractions are attempting to hide.<sup class="inline-citation"><a href="#Spolsky-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Spolsky 2002"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>How can developers overcome leaky abstractions?</article-question>
+          <article-answer><p>Abstractions reduce complexity but they're not perfect. If an abstraction leaks too much, remove it or create a better one.<sup class="inline-citation"><a href="#Principles-Wiki-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Principles Wiki 2018"></a></sup> If you're writing an abstraction, document its limitations.<sup class="inline-citation"><a href="#Brack-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brack 2018"></a></sup> Abstractions are good but having too many adds complexity, as noted by David J. Wheeler,<sup class="inline-citation"><a href="#Mansoor-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mansoor 2016"></a></sup> 
+</p><blockquote>All problems in computer science can be solved by another level of indirection, except for the problem of too many layers of indirection.</blockquote><p>Given that at least some abstractions will leak, developers could create a <strong>wrapper</strong> around the abstraction. The application is required to call this wrapper rather than the original abstraction. This wrapper would modify the behaviour into what the application expects.<sup class="inline-citation"><a href="#MPJ-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MPJ 2016, 8:07"></a></sup> 
+</p><p>In a more extreme case, the developer <strong>reimplements</strong> the functionality to suit the application. This is not a good practice since, with the loss of the abstraction, the application becomes more complex.<sup class="inline-citation"><a href="#Kiczales-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kiczales 1992"></a></sup> 
+</p><p>Another approach is to <strong>code between the lines</strong>. The developer understands the implementation behind the abstraction (such as how memory is allocated) and contorts the code to suit that implementation. Code becomes more complex, less readable and less portable to other platforms.<sup class="inline-citation"><a href="#Kiczales-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kiczales 1992"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1974</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The fact that abstractions leak is recognized in the design of high-level programming languages that tend to abstract low-level details. A quote by Niklaus Wirth is relevant here,<sup class="inline-citation"><a href="#Kiczales-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kiczales 1992, High-Level Languages"></a></sup></p><blockquote>I found a large number of programs perform poorly because of the language’s tendency to hide “what is going on” with the misguided intention of “not bothering the programmer with details.”</blockquote></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1980</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In the context of programming languages, some decisions taken by language designers are seen to be <strong>pre-emptive</strong>, that is, they constrain developers to use the language in a specific way. For example, a developer needs two triangular arrays but is forced to use two rectangular arrays (more memory) or pack them into a single rectangular array (complex code).<sup class="inline-citation"><a href="#Shaw-and-Wulf-1980" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shaw and Wulf 1980, sec. 1"></a></sup> We may say that the abstraction provided by the language doesn't suit such specialized use cases.<sup class="inline-citation"><a href="#Kiczales-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kiczales 1992"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1992</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="943" height="319" src="/images/article/209/3919.1566570489.s.png" data-fullsrc="/images/article/209/3919.1566570489.png" title="An open implementation is based on a dual-interface framework. Source: Kiczales 1992, fig. 5." alt="An open implementation is based on a dual-interface framework. Source: Kiczales 1992, fig. 5."><div class="uk-thumbnail-caption milestone-img-caption">An open implementation is based on a dual-interface framework. Source: Kiczales 1992, fig. 5.<sup class="inline-citation"><a href="#Kiczales-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kiczales 1992, fig. 5"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Gregor Kiczales explains leaky abstractions at a workshop. He proposes to divide an abstraction into two parts: one that does abstraction in the traditional way and another that allows clients some control over the implementation. He calls this an <strong>open implementation</strong> supported by meta-level architectures and metaobject protocols. For designing meta-level interfaces he notes four design principles: scope control, conceptual separation, incrementality and robustness.<sup class="inline-citation"><a href="#Kiczales-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kiczales 1992"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2002</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Joel Spolsky on his blog <em>Joel on Software</em> coins and explains the phrase "Law of Leaky Abstractions".<sup class="inline-citation"><a href="#Spolsky-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Spolsky 2002"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2006</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Ryan Bemrose of Microsoft states a corollary to the Law of Leaky Abstractions, "An abstraction should not hide or disable that which it abstracts". He gives an example of an IRC bot that could interface with third-party plugins. The IRC protocol itself is abstracted via an object-oriented interface. It's discovered that plugins that use custom modes can't function properly because such functionality was disabled by the abstraction. Abstractions are useful but we shouldn't attempt to abstract away everything.<sup class="inline-citation"><a href="#Bemrose-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bemrose 2006"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Apr<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At the ContainerWorld 2017 conference, one speaker notes that <strong>containers</strong> are also leaky abstractions. Processes running inside containers have to sometimes know about I/O performance, versions, configurations, garbage collection of old images, etc. In one example, it's seen that two containers contending for the same IO are affected.<sup class="inline-citation"><a href="#Nag-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nag 2017"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">java</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">C++</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>java</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="java" style="font-family:monospace;"><span style="color: #666666; font-style: italic;">// https://javadevguy.wordpress.com/2017/11/02/transcending-the-limitations-of-the-human-mind/</span>
+<span style="color: #666666; font-style: italic;">// Accessed: 2019-08-23</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// A leaky abstraction: to add two Amount objects, clients need to know about currency and value</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">final</span> <span style="color: #000000; font-weight: bold;">class</span> Amount <span style="color: #009900;">{</span>
+   <span style="color: #000000; font-weight: bold;">private</span> <span style="color: #000000; font-weight: bold;">final</span> Currency currency<span style="color: #339933;">;</span>
+   <span style="color: #000000; font-weight: bold;">private</span> <span style="color: #000000; font-weight: bold;">final</span> <span style="color: #003399;">BigDecimal</span> value<span style="color: #339933;">;</span>
+&nbsp;
+   <span style="color: #000000; font-weight: bold;">public</span> Amount<span style="color: #009900;">(</span>Currency currency, <span style="color: #003399;">BigDecimal</span> value<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+      <span style="color: #000000; font-weight: bold;">this</span>.<span style="color: #006633;">currency</span> <span style="color: #339933;">=</span> currency<span style="color: #339933;">;</span>
+      <span style="color: #000000; font-weight: bold;">this</span>.<span style="color: #006633;">value</span> <span style="color: #339933;">=</span> value<span style="color: #339933;">;</span>
+   <span style="color: #009900;">}</span>
+&nbsp;
+   <span style="color: #000000; font-weight: bold;">public</span> Currency getCurrency<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+      <span style="color: #000000; font-weight: bold;">return</span> currency<span style="color: #339933;">;</span>
+   <span style="color: #009900;">}</span>
+&nbsp;
+   <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #003399;">BigDecimal</span> getValue<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+      <span style="color: #000000; font-weight: bold;">return</span> value<span style="color: #339933;">;</span>
+   <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// A non-leaky abstraction</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">final</span> <span style="color: #000000; font-weight: bold;">class</span> Amount <span style="color: #009900;">{</span>
+   <span style="color: #000000; font-weight: bold;">private</span> <span style="color: #000000; font-weight: bold;">final</span> Currency currency<span style="color: #339933;">;</span>
+   <span style="color: #000000; font-weight: bold;">private</span> <span style="color: #000000; font-weight: bold;">final</span> <span style="color: #003399;">BigDecimal</span> value<span style="color: #339933;">;</span>
+&nbsp;
+   <span style="color: #000000; font-weight: bold;">public</span> Amount<span style="color: #009900;">(</span>Currency currency, <span style="color: #003399;">BigDecimal</span> value<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+      <span style="color: #000000; font-weight: bold;">this</span>.<span style="color: #006633;">currency</span> <span style="color: #339933;">=</span> currency<span style="color: #339933;">;</span>
+      <span style="color: #000000; font-weight: bold;">this</span>.<span style="color: #006633;">value</span> <span style="color: #339933;">=</span> value<span style="color: #339933;">;</span>
+   <span style="color: #009900;">}</span>
+&nbsp;
+   <span style="color: #000000; font-weight: bold;">public</span> Amount add<span style="color: #009900;">(</span>Amount other<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+      ...
+   <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="cpp" style="font-family:monospace;"><span style="color: #666666;">// https://mropert.github.io/2017/11/08/leaky-abstractions/</span>
+<span style="color: #666666;">// Accessed: 2019-08-23</span>
+&nbsp;
+<span style="color: #666666;">// In this example, sumYX (row traversal) is faster than sumXY (col traversal)</span>
+<span style="color: #666666;">// sumYX is faster due to locality of reference</span>
+<span style="color: #666666;">// This is a leaky abstraction: C++ is an imperfect abstraction </span>
+<span style="color: #666666;">// of how memory is traversed at machine level</span>
+&nbsp;
+<span style="color: #0000ff;">int</span> sumXY<span style="color: #008000;">(</span><span style="color: #0000ff;">int</span><span style="color: #000040;">*</span> array, <span style="color: #0000ff;">int</span> X, <span style="color: #0000ff;">int</span> Y<span style="color: #008000;">)</span> <span style="color: #008000;">{</span>
+  <span style="color: #0000ff;">int</span> sum <span style="color: #000080;">=</span> <span style="color: #0000dd;">0</span><span style="color: #008080;">;</span>
+  <span style="color: #0000ff;">for</span> <span style="color: #008000;">(</span><span style="color: #0000ff;">int</span> x <span style="color: #000080;">=</span> <span style="color: #0000dd;">0</span><span style="color: #008080;">;</span> x <span style="color: #000080;">&lt;</span> X<span style="color: #008080;">;</span> <span style="color: #000040;">++</span>x<span style="color: #008000;">)</span>
+      <span style="color: #0000ff;">for</span> <span style="color: #008000;">(</span><span style="color: #0000ff;">int</span> y <span style="color: #000080;">=</span> <span style="color: #0000dd;">0</span><span style="color: #008080;">;</span> y <span style="color: #000080;">&lt;</span> Y<span style="color: #008080;">;</span> <span style="color: #000040;">++</span>y<span style="color: #008000;">)</span>
+        sum <span style="color: #000040;">+</span><span style="color: #000080;">=</span> array<span style="color: #008000;">[</span>y <span style="color: #000040;">*</span> X <span style="color: #000040;">+</span> x<span style="color: #008000;">]</span><span style="color: #008080;">;</span>
+  <span style="color: #0000ff;">return</span> sum<span style="color: #008080;">;</span>
+<span style="color: #008000;">}</span>
+&nbsp;
+<span style="color: #0000ff;">int</span> sumYX<span style="color: #008000;">(</span><span style="color: #0000ff;">int</span><span style="color: #000040;">*</span> array, <span style="color: #0000ff;">int</span> X, <span style="color: #0000ff;">int</span> Y<span style="color: #008000;">)</span> <span style="color: #008000;">{</span>
+  <span style="color: #0000ff;">int</span> sum <span style="color: #000080;">=</span> <span style="color: #0000dd;">0</span><span style="color: #008080;">;</span>
+  <span style="color: #0000ff;">for</span> <span style="color: #008000;">(</span><span style="color: #0000ff;">int</span> y <span style="color: #000080;">=</span> <span style="color: #0000dd;">0</span><span style="color: #008080;">;</span> y <span style="color: #000080;">&lt;</span> Y<span style="color: #008080;">;</span> <span style="color: #000040;">++</span>y<span style="color: #008000;">)</span>
+    <span style="color: #0000ff;">for</span> <span style="color: #008000;">(</span><span style="color: #0000ff;">int</span> x <span style="color: #000080;">=</span> <span style="color: #0000dd;">0</span><span style="color: #008080;">;</span> x <span style="color: #000080;">&lt;</span> X<span style="color: #008080;">;</span> <span style="color: #000040;">++</span>x<span style="color: #008000;">)</span>
+        sum <span style="color: #000040;">+</span><span style="color: #000080;">=</span> array<span style="color: #008000;">[</span>y <span style="color: #000040;">*</span> X <span style="color: #000040;">+</span> x<span style="color: #008000;">]</span><span style="color: #008080;">;</span>
+  <span style="color: #0000ff;">return</span> sum<span style="color: #008080;">;</span>
+<span style="color: #008000;">}</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Bemrose-2006">
+                  <a rel="nofollow" href="https://blogs.msdn.microsoft.com/audiofool/2006/09/29/interface-design-and-the-law-of-leaky-abstractions/">
+            Bemrose, Ryan. 2006. "Interface Design and the Law of Leaky Abstractions." The Audio Fool, MSDN Blog, September 29. Accessed 2019-08-23.
+          </a>
+                </li>
+              <li id="Brack-2018">
+                  <a rel="nofollow" href="https://medium.com/@fagnerbrack/repairing-the-leaky-abstraction-e726baab91b5" data-archivedts="20200620162627">
+            Brack, Fagner. 2018. "How To Hide A Leaky Abstraction In Plain Sight." Medium, June 30. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162627/https://medium.com/@fagnerbrack/repairing-the-leaky-abstraction-e726baab91b5"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:26:27 UTC"></i></a></li>
+              <li id="Bräutigam-2017">
+                  <a rel="nofollow" href="https://javadevguy.wordpress.com/2017/11/02/transcending-the-limitations-of-the-human-mind/" data-archivedts="20200620162620">
+            Bräutigam, Róbert. 2017. "Transcending the Limitations of the Human Mind." The New Java Developer, November 02. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162620/https://javadevguy.wordpress.com/2017/11/02/transcending-the-limitations-of-the-human-mind/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:26:20 UTC"></i></a></li>
+              <li id="Kiczales-1992">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/39ea/ec97dde6db7e2245e9b8dc662652a3cefa64.pdf">
+            Kiczales, Gregor. 1992. "Towards a New Model of Abstraction in Software Engineering." IMSA'92 Workshop on Reflection and Meta-level Architectures, Xerox Corporation. Accessed 2019-08-23.
+          </a>
+                </li>
+              <li id="MPJ-2016">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=gRsyY0kzXfw" data-archivedts="20200620162551">
+            MPJ. 2016. "Leaky abstractions." MPJ's Musings #58, Fun Fun Function, on YouTube, November 14. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162551/https://www.youtube.com/watch?v=gRsyY0kzXfw"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:25:51 UTC"></i></a></li>
+              <li id="Mansoor-2016">
+                  <a rel="nofollow" href="https://codeahoy.com/2016/05/06/good-abstractions-have-fewer-leaks/" data-archivedts="20200620162642">
+            Mansoor, Umer. 2016. "Good Abstractions Have Fewer Leaks." CodeAhoy, May 06. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162642/https://codeahoy.com/2016/05/06/good-abstractions-have-fewer-leaks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:26:42 UTC"></i></a></li>
+              <li id="Nadel-2016">
+                  <a rel="nofollow" href="https://www.bennadel.com/blog/3185-follow-up-creating-leaky-abstractions-with-rxjs-in-angular-2-1-1.htm" data-archivedts="20200620162606">
+            Nadel, Ben. 2016. "Follow-Up: Creating Leaky Abstractions With RxJS In Angular 2.1.1." Blog, November 16. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162606/https://www.bennadel.com/blog/3185-follow-up-creating-leaky-abstractions-with-rxjs-in-angular-2-1-1.htm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:26:06 UTC"></i></a></li>
+              <li id="Nadel-2017">
+                  <a rel="nofollow" href="https://www.bennadel.com/blog/3291-reflecting-on-data-persistence-transactions-and-leaky-abstractions.htm" data-archivedts="20200620162614">
+            Nadel, Ben. 2017. "Reflecting On Data Persistence, Transactions, And Leaky Abstractions." Blog, June 16. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162614/https://www.bennadel.com/blog/3291-reflecting-on-data-persistence-transactions-and-leaky-abstractions.htm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:26:14 UTC"></i></a></li>
+              <li id="Nag-2017">
+                  <a rel="nofollow" href="https://cloud.vmware.com/community/2017/04/10/containers-leaky-abstractions-truths-hide-kids/">
+            Nag, Dev. 2017. "Containers are Leaky Abstractions (and other truths I hide from my kids)." VMware Cloud Community, April 10. Accessed 2019-08-23.
+          </a>
+                </li>
+              <li id="Principles-Wiki-2018">
+                  <a rel="nofollow" href="http://www.principles-wiki.net/principles:law_of_leaky_abstractions" data-archivedts="20200620162635">
+            Principles Wiki. 2018. "Law Of Leaky Abstractions (LLA)." Principles Wiki, April 11. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162635/http://www.principles-wiki.net/principles:law_of_leaky_abstractions"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:26:35 UTC"></i></a></li>
+              <li id="Shaw-and-Wulf-1980">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/234803229">
+            Shaw, Mary and Wm. A. Wulf. 1980. "Toward Relaxing Assumptions in Languages and Their Implementations." ACM SIGPLAN Notices vol. 15, no. 3, pp. 45-61, March. Accessed 2019-08-23.
+          </a>
+                </li>
+              <li id="Spolsky-2002">
+                  <a rel="nofollow" href="https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/" data-archivedts="20200620162600">
+            Spolsky, Joel. 2002. "The Law of Leaky Abstractions." Joel on Software, November 11. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162600/https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:26:00 UTC"></i></a></li>
+              <li id="stereobooster-2018">
+                  <a rel="nofollow" href="https://dev.to/stereobooster/spot-a-leaky-abstraction-3o88" data-archivedts="20200620162543">
+            stereobooster. 2018. "Spot a leaky abstraction." Dev.to, January 12. Accessed 2019-08-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162543/https://dev.to/stereobooster/spot-a-leaky-abstraction-3o88"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:25:43 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/">Spolsky, Joel. 2002. "The Law of Leaky Abstractions." Joel on Software, November 11. Accessed 2019-08-23.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.ndepend.com/plugging-leaky-abstractions/">Dietrich, Erik. 2016. "Plugging Leaky Abstractions." Blog, NDepend, August 18. Accessed 2019-08-23.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/pdf/1710.00397.pdf">Kluck, Timo and Lukas Vermeer. 2017. "Leaky Abstraction In Online Experimentation Platforms: A Conceptual Framework To Categorize Common Challenges." arXiv, October 01. Accessed 2019-08-23.</a></li>
+                                      <li><a rel="nofollow" href="https://javadevguy.wordpress.com/2017/11/02/transcending-the-limitations-of-the-human-mind/">Bräutigam, Róbert. 2017. "Transcending the Limitations of the Human Mind." The New Java Developer, November 02. Accessed 2019-08-23.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.codinghorror.com/all-abstractions-are-failed-abstractions/">Atwood, Jeff. 2009. "All Abstractions Are Failed Abstractions." Blog, Coding Horror, June 30. Accessed 2019-08-23.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2344
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 24
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1275
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              22K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Leaky Abstractions." Version 3, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/leaky-abstractions</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 320.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/design">design</a>
+        <a href="/site-map/browse-articles/interface">interface</a>
+        <a href="/site-map/browse-articles/abstraction">abstraction</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/leaky-abstractions" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/solid-design-principles">SOLID Design Principles</a>
+      </li>
+<li>
+      Design Patterns
+    <a href="/site-map/add-article?title=Design%20Patterns" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Design by Contract
+    <a href="/site-map/add-article?title=Design%20by%20Contract" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/metaprogramming">Metaprogramming</a>
+      </li>
+<li>
+          <a href="/application-programming-interface">Application Programming Interface</a>
+      </li>
+<li>
+          <a href="/dependency-injection">Dependency Injection</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11644f89af3.6b984129f696ce3150bb1b20cbb4363f">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11644f89af3.6b984129f696ce3150bb1b20cbb4363f">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

@@ -1,0 +1,1150 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Redis has data types that could be used for events or message sequences but with different tradeoffs. Sorted sets are memory hungry. Clients can't block for new messages. It's also not a good choice for time series data since entries can be moved around. Lists don't offer fan-out: a message is delivered to a single client. List entries don't have fixed identifiers. For 1-to-n workloads, there's Pub/Sub but this is a fire-and-forget mechanism. Sometimes we wish to keep history, make range queries, or re-fetch messages after a reconnection. Pub/Sub lacks these properties.">
+    <title>Redis Streams</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/redis-streams" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Redis Streams">
+          <meta property="og:description" content="Redis has data types that could be used for events or message sequences but with different tradeoffs. Sorted sets are memory hungry. Clients can't block for new messages. It's also not a good choice for time series data since entries can be moved around. Lists don't offer fan-out: a message is delivered to a single client. List entries don't have fixed identifiers. For 1-to-n workloads, there's Pub/Sub but this is a fire-and-forget mechanism. Sometimes we wish to keep history, make range queries, or re-fetch messages after a reconnection. Pub/Sub lacks these properties.">
+          <meta property="og:url" content="https://devopediaorg.github.io/redis-streams">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2019-10-16T14:15:57Z">
+          <meta property="article:modified_time" content="2020-01-06T12:40:16Z">
+          <meta property="og:updated_time" content="2020-01-06T12:40:16Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/229/1804.1571239690.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/229/1804.1571239690.png">
+          <meta property="og:image:alt" content="Consumers within a consumer group share the processing load.  Source: https://lp.redislabs.com/rs/915-NFD-128/images/WP-RedisLabs-How-to-Build-Apps-using-Redis-Streams.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Redis has data types that could be used for events or message sequences but with different tradeoffs. Sorted sets are memory hungry. Clients can't block for new messages. It's also not a good choice for time series data since entries can be moved around. Lists don't offer fan-out: a message is delivered to a single client. List entries don't have fixed identifiers. For 1-to-n workloads, there's Pub/Sub but this is a fire-and-forget mechanism. Sometimes we wish to keep history, make range queries, or re-fetch messages after a reconnection. Pub/Sub lacks these properties.">
+          <meta name="twitter:title" content="Redis Streams">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/229/1804.1571239690.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/redis-streams"
+    },
+    "headline": "Redis Streams",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/229/1804.1571239690.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "tools, database, streaming",
+    "wordcount": "1635",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/redis-streams",
+    "datePublished": "2019-10-16T14:15:57Z",
+    "dateCreated": "2019-10-15T05:55:04Z",
+    "dateModified": "2020-01-06T12:40:16Z",
+    "description": "Redis has data types that could be used for events or message sequences but with different tradeoffs. Sorted sets are memory hungry. Clients can't block for new messages. It's also not a good choice for time series data since entries can be moved around. Lists don't offer fan-out: a message is delivered to a single client. List entries don't have fixed identifiers. For 1-to-n workloads, there's Pub/Sub but this is a fire-and-forget mechanism. Sometimes we wish to keep history, make range queries, or re-fetch messages after a reconnection. Pub/Sub lacks these properties."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164b94bec6.1802cdaa56558a9a18cf283e11dc44f1">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164b94bec6.1802cdaa56558a9a18cf283e11dc44f1">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Redis Streams</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="229" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are some use cases for Redis Streams?</a></li>
+            <li><a href="#qst-ans-1">Which are the new commands introduced by Redis Streams?</a></li>
+            <li><a href="#qst-ans-2">What are main features of Redis Streams?</a></li>
+            <li><a href="#qst-ans-3">Could you explain consumer groups in Redis?</a></li>
+            <li><a href="#qst-ans-4">Could you share more details about IDs in Redis Streams?</a></li>
+            <li><a href="#qst-ans-5">In what technical aspects does Redis Streams differ from other Redis data types?</a></li>
+            <li><a href="#qst-ans-6">How does Redis Streams compare against Kafka?</a></li>
+            <li><a href="#qst-ans-7">Could you share some performance numbers on Redis Streams?</a></li>
+            <li><a href="#qst-ans-8">Could you share some developer tips for using Redis Streams?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    06 Jan 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/database">database</a>
+        <a href="/site-map/browse-articles/streaming">streaming</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/redis-streams" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Redis Data Types
+    <a href="/site-map/add-article?title=Redis%20Data%20Types" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Stream Processing
+    <a href="/site-map/add-article?title=Stream%20Processing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Event Sourcing
+    <a href="/site-map/add-article?title=Event%20Sourcing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/apache-kafka">Apache Kafka</a>
+      </li>
+<li>
+      Publish-Subscribe Pattern
+    <a href="/site-map/add-article?title=Publish-Subscribe%20Pattern" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Producer-Consumer Problem
+    <a href="/site-map/add-article?title=Producer-Consumer%20Problem" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2020-01-06 12:40:16</span>
+    <div class="pull-right" data-id="229" data-vid="1907"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1907,1897</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1907</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated See Also
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2020-01-06 09:40:02</span>
+    <div class="pull-right" data-id="229" data-vid="1897"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1897,1689</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1897</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated See Also
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-10-16 15:32:12</span>
+    <div class="pull-right" data-id="229" data-vid="1689"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1689,1688</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1689</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added one more image.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-10-16 14:15:57</span>
+    <div class="pull-right" data-id="229" data-vid="1688"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1688,1684</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1688</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing article and publishing.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-10-15 05:55:04</span>
+    <div class="pull-right" data-id="229" data-vid="1684"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1684</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version. Some questions added.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1907" class="">2020-01-06 12:40:16 by arvindpdmn</option>
+                                <option value="1897" class="">2020-01-06 09:40:02 by arvindpdmn</option>
+                                <option value="1689" class="">2019-10-16 15:32:12 by arvindpdmn</option>
+                                <option value="1688" class="">2019-10-16 14:15:57 by arvindpdmn</option>
+                                <option value="1684" class="">2019-10-15 05:55:04 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are some use cases for Redis Streams?</a></li>
+            <li><a href="#qst-ans-1">Which are the new commands introduced by Redis Streams?</a></li>
+            <li><a href="#qst-ans-2">What are main features of Redis Streams?</a></li>
+            <li><a href="#qst-ans-3">Could you explain consumer groups in Redis?</a></li>
+            <li><a href="#qst-ans-4">Could you share more details about IDs in Redis Streams?</a></li>
+            <li><a href="#qst-ans-5">In what technical aspects does Redis Streams differ from other Redis data types?</a></li>
+            <li><a href="#qst-ans-6">How does Redis Streams compare against Kafka?</a></li>
+            <li><a href="#qst-ans-7">Could you share some performance numbers on Redis Streams?</a></li>
+            <li><a href="#qst-ans-8">Could you share some developer tips for using Redis Streams?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1011" height="450" src="/images/article/229/5646.1571235119.s.png" data-fullsrc="/images/article/229/5646.1571235119.png" title="Redis Streams is similar to the unified log pattern. Source: Leach 2017." alt="Redis Streams is similar to the unified log pattern. Source: Leach 2017."><div class="uk-thumbnail-caption">Redis Streams is similar to the unified log pattern. Source: Leach 2017.<sup class="inline-citation"><a href="#Leach-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Leach 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Redis has data types that could be used for events or message sequences but with different tradeoffs. Sorted sets are memory hungry. Clients can't block for new messages. It's also not a good choice for time series data since entries can be moved around. Lists don't offer fan-out: a message is delivered to a single client. List entries don't have fixed identifiers. For 1-to-n workloads, there's Pub/Sub but this is a "fire-and-forget" mechanism. Sometimes we wish to keep history, make range queries, or re-fetch messages after a reconnection. Pub/Sub lacks these properties.<sup class="inline-citation"><a href="#Sanfilippo-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanfilippo 2017b"></a></sup> 
+</p><p>Redis Streams addresses these limitations. Stream data type can be seen as similar to logging, except that Stream is an abstraction that's more performant due to logical offsets. It's built using radix trees and listpacks, making it space efficient while also permitting random access by <abbr data-title="» Intrusion Detection">ID</abbr>s.<sup class="inline-citation"><a href="#Sanfilippo-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanfilippo 2017b"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are some use cases for Redis Streams?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="600" height="180" src="/images/article/229/2492.1571235154.s.png" data-fullsrc="/images/article/229/2492.1571235154.png" title="Redis Streams running within a container on a Raspberry Pi. Source: ApsaraDB 2018." alt="Redis Streams running within a container on a Raspberry Pi. Source: ApsaraDB 2018."><div class="uk-thumbnail-caption">Redis Streams running within a container on a Raspberry Pi. Source: ApsaraDB 2018.<sup class="inline-citation"><a href="#ApsaraDB-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ApsaraDB 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Redis Streams is useful for building chat systems, message brokers, queuing systems, event sourcing,<sup class="inline-citation"><a href="#Cro-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cro 2019"></a></sup> etc. Any system that needs to implement unified logging can use Streams.<sup class="inline-citation"><a href="#Giamas-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Giamas 2018"></a></sup> <sup class="inline-citation"><a href="#Davis-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Davis 2018"></a></sup> Queuing apps such as Celery and Sidekiq could use Streams.<sup class="inline-citation"><a href="#O'Rourke-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="O'Rourke 2018"></a></sup> Slack-style chat apps with history can use Streams.<sup class="inline-citation"><a href="#Cro-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cro 2019"></a></sup> 
+</p><p>For <abbr data-title="» Internet of Things">IoT</abbr> applications, Streams can run on end devices. This is essentially time-series data that Streams timestamps for sequential ordering. Each <abbr data-title="» Internet of Things">IoT</abbr> device will store data temporarily and asynchronously push these to the cloud via Streams.<sup class="inline-citation"><a href="#ApsaraDB-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ApsaraDB 2018"></a></sup> 
+</p><p>While we could use Pub/Sub along with lists and hashes to persist data, Stream is a better data type that's designed to be more performant.<sup class="inline-citation"><a href="#AWS-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="AWS 2019"></a></sup> Also, if we use Pub/Sub and Redis server is restarted, then all clients have to resubscribe to the channel.<sup class="inline-citation"><a href="#ApsaraDB-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ApsaraDB 2018"></a></sup> 
+</p><p>Since Streams supports blocking, clients need not poll for new data. Blocking enables real-time applications, that is, clients can act on new messages as soon as possible.<sup class="inline-citation"><a href="#Davis-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Davis 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Which are the new commands introduced by Redis Streams?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1018" height="283" src="/images/article/229/8887.1571235190.s.png" data-fullsrc="/images/article/229/8887.1571235190.png" title="Illustrating the use of some commands of Redis Streams. Source: Huawei Cloud 2019, fig. 2." alt="Illustrating the use of some commands of Redis Streams. Source: Huawei Cloud 2019, fig. 2."><div class="uk-thumbnail-caption">Illustrating the use of some commands of Redis Streams. Source: Huawei Cloud 2019, fig. 2.<sup class="inline-citation"><a href="#Huawei-Cloud-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Huawei Cloud 2019, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>All <a rel="nofollow" class="article-link" href="https://redis.io/commands#stream">commands of Redis Streams</a> are documented online. We briefly mention them:<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Adding</strong>: <code>XADD</code> is the only command for adding data to a stream. Each entry has a unique <abbr data-title="» Intrusion Detection">ID</abbr> that enables ordering.</li>
+<li><strong>Reading</strong>: <code>XREAD</code> and <code>XRANGE</code> read items in the order determined by the <abbr data-title="» Intrusion Detection">ID</abbr>s. <code>XREVRANGE</code> returns items in reverse order. <code>XREAD</code> can read from multiple streams and can be called in a blocking manner.</li>
+<li><strong>Deleting</strong>: <code>XDEL</code> and <code>XTRIM</code> can remove data from the stream.</li>
+<li><strong>Grouping</strong>: <code>XGROUP</code> is for managing consumer groups. <code>XREADROUP</code> is a special version of <code>XREAD</code> with support for consumer groups. <code>XACK</code>, <code>XCLAIM</code> and <code>XPENDING</code> are other commands associated with consumer groups.</li>
+<li><strong>Information</strong>: <code>XINFO</code> shows details of streams and consumer groups. <code>XLEN</code> gives number of entries in a stream.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are main features of Redis Streams?</article-question>
+          <article-answer><p>Streams is a first-class citizen of Redis. It benefits from the usual Redis capabilities of persistency, replication and clustering. It's stored in-memory and under a single key.<sup class="inline-citation"><a href="#Redis-Labs-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis Labs 2018"></a></sup> <sup class="inline-citation"><a href="#Giamas-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Giamas 2018"></a></sup> 
+</p><p>The main features of Streams are:<sup class="inline-citation"><a href="#Redis-Labs-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis Labs 2018"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Asynchronous</strong>: Producers and consumers need not be simultaneously connected to the stream. Consumers can subscribe to streams (push) or read periodically (pull).</li>
+<li><strong>Blocking</strong>: Consumers need not keep polling for new messages.</li>
+<li><strong>Capped Streams</strong>: Streams can be truncated, keeping only the N most recent messages.</li>
+<li><strong>At-Least Once Delivery</strong>: This makes the system robust.<sup class="inline-citation"><a href="#Leach-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Leach 2017"></a></sup> </li>
+<li><strong>Counter</strong>: Every pending message has a counter of delivery attempts. We can use this for dead letter queuing.<sup class="inline-citation"><a href="#Redis-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019a"></a></sup> </li>
+<li><strong>Deletion</strong>: While events and logs don't usually have deletion as a feature, Streams supports this efficiently. Deletion allows us to address privacy or regulatory concerns.</li>
+<li><strong>Persistent</strong>: Unlike Pub/Sub, messages are persistent. Since history is saved, a consumer can look at previous messages.</li>
+<li><strong>Lookback Queries</strong>: This helps consumers analyse past data, such as, obtain temperature readings in a particular 10-second window.<sup class="inline-citation"><a href="#Sanfilippo-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanfilippo 2017b"></a></sup> </li>
+<li><strong>Scale-Out Options</strong>: Via consumer groups, we can easily scale out. Consumers can share the load of processing a fast-incoming data stream.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Could you explain consumer groups in Redis?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1090" height="680" src="/images/article/229/1804.1571239690.s.png" data-fullsrc="/images/article/229/1804.1571239690.png" title="Consumers within a consumer group share the processing load. Source: Kumar 2018, fig. 1.3." alt="Consumers within a consumer group share the processing load. Source: Kumar 2018, fig. 1.3."><div class="uk-thumbnail-caption">Consumers within a consumer group share the processing load. Source: Kumar 2018, fig. 1.3.<sup class="inline-citation"><a href="#Kumar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kumar 2018, fig. 1.3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A consumer group allows consumers of that group to share the task of consuming messages from a stream. Thus, a message in a stream can be consumed by only one consumer in that consumer group. This relieves the burden on a consumer to process all messages.<sup class="inline-citation"><a href="#Redis-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019a"></a></sup> 
+</p><p>Command <code>XGROUP</code> creates a consumer group. A consumer is added to a group the first time it calls <code>XREADGROUP</code>. A consumer always has to identify itself with a unique consumer name.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XREADGROUP"></a></sup> 
+</p><p>A stream can have multiple consumer groups. Each consumer group tracks the <abbr data-title="» Intrusion Detection">ID</abbr> of the last consumed message. This <abbr data-title="» Intrusion Detection">ID</abbr> is shared by all consumers of the group. Once a consumer reads a message, it's <abbr data-title="» Intrusion Detection">ID</abbr> is added to a <em>Pending Entries List (<abbr data-title="» Pending Entries List">PEL</abbr>)</em>. The consumer must <em>acknowledge</em> that it has processed the message, using <code>XACK</code> command. Once acknowledged, the pending list is updated. Another consumer can <em>claim</em> a pending message using <code>XCLAIM</code> command and begin processing it. This helps in recovering from failures. However, a consumer can choose to use the <code>NOACK</code> subcommand of <code>XREADGROUP</code> if high reliability is not important.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XREADGROUP"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you share more details about <abbr data-title="» Intrusion Detection">ID</abbr>s in Redis Streams?</article-question>
+          <article-answer><p>Entries within a stream are ordered using <abbr data-title="» Intrusion Detection">ID</abbr>s. Each <abbr data-title="» Intrusion Detection">ID</abbr> has two parts separated by hyphen: UNIX millisecond timestamp followed by sequence number to distinguish entries added at the same millisecond time. Each part is a 64-bit number. For example, <code>1526919030474-55</code> is a valid <abbr data-title="» Intrusion Detection">ID</abbr>.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XADD"></a></sup> 
+</p><p><abbr data-title="» Intrusion Detection">ID</abbr>s are autogenerated when <code>XADD</code> command is called. However, a client can specify its own <abbr data-title="» Intrusion Detection">ID</abbr> but it should be an <abbr data-title="» Intrusion Detection">ID</abbr> greater than all other <abbr data-title="» Intrusion Detection">ID</abbr>s in the stream.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XADD"></a></sup> 
+</p><p>Incomplete <abbr data-title="» Intrusion Detection">ID</abbr>s are when the second part is omitted. With <code>XRANGE</code>, Redis will fill in a suitable second part for us.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XRANGE"></a></sup> With <code>XREAD</code>, the second part is always <code>-0</code>.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XREAD"></a></sup> 
+</p><p>Some <abbr data-title="» Intrusion Detection">ID</abbr>s are special:
+</p><ul class="list-in-ans">
+<li><code>$</code>: Used with <code>XREAD</code> to block for new messages, ignoring messages already in the stream.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XREAD"></a></sup> </li>
+<li><code>-</code> &amp; <code>+</code>: Used with <code>XRANGE</code>, to specify minimum and maximum <abbr data-title="» Intrusion Detection">ID</abbr>s possible within the stream. For example, the following command will return every entry in the stream: <code>XRANGE mystream - +</code><sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XRANGE"></a></sup> </li>
+<li><code>&gt;</code>: Used with <code>XREADGROUP</code>, to get new messages (never delivered to other clients). If this command uses any other <abbr data-title="» Intrusion Detection">ID</abbr>, it has the effect of returning pending entries of that client.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XREADGROUP"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>In what technical aspects does Redis Streams differ from other Redis data types?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1155" height="680" src="/images/article/229/3913.1571235221.s.png" data-fullsrc="/images/article/229/3913.1571235221.png" title="Comparing Redis Stream data type with other types. Source: Huawei Cloud 2019, table 2." alt="Comparing Redis Stream data type with other types. Source: Huawei Cloud 2019, table 2."><div class="uk-thumbnail-caption">Comparing Redis Stream data type with other types. Source: Huawei Cloud 2019, table 2.<sup class="inline-citation"><a href="#Huawei-Cloud-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Huawei Cloud 2019, table 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Unlike other Redis blocking commands that specify timeouts in seconds, commands <code>XREAD</code> and <code>XREADGROUP</code> specify timeouts in milliseconds.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XREADGROUP"></a></sup> Another difference is that when blocking on list pop operations, the first client will be served when new data arrives. With Stream <code>XREAD</code> command, every client blocking on the stream will get the new data.<sup class="inline-citation"><a href="#Redis-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019b, XREAD"></a></sup> 
+</p><p>When an aggregate data type is emptied, its key is automatically destroyed. This is not the case with Stream data type.<sup class="inline-citation"><a href="#Redis-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019c"></a></sup> The reason for this is to preserve the state associated with consumer groups. Stream is not deleted even if there are no consumer groups but this behaviour may be changed in future versions.<sup class="inline-citation"><a href="#Redis-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>How does Redis Streams compare against Kafka?</article-question>
+          <article-answer><p>Apache Kafka is a well-known alternative for Redis Streams. In fact, some features of Streams such as consumer groups have been inspired by Kafka.<sup class="inline-citation"><a href="#Sanfilippo-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanfilippo 2017b"></a></sup> 
+</p><p>However, Kafka is said to be difficult to configure and expensive to operate on typical public clouds. Streams is therefore a better option for small, inexpensive apps.<sup class="inline-citation"><a href="#Leach-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Leach 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>Could you share some performance numbers on Redis Streams?</article-question>
+          <article-answer><p>In one test on a two-core machine with multiple producers and consumers, messages were generated at 10K per second. With <code>COUNT 10000</code> given to <code>XREADGROUP</code> command, every iteration processed 10K messages. It was seen that 99.9% requests had a latency of less than 2 ms. Real-world performance is expected to be better than this.<sup class="inline-citation"><a href="#Redis-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis 2019a"></a></sup> 
+</p><p>When compared against traditional Pub/Sub messaging, Streams gives 100x better throughput. It's able to handle more than 1 million operations per second. If Pub/Sub messages are persisted to network storage, latency is about 5 ms. Streams has less than 1 ms latency.<sup class="inline-citation"><a href="#Redis-Labs-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis Labs 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>Could you share some developer tips for using Redis Streams?</article-question>
+          <article-answer><p>There are dozens of <a rel="nofollow" class="article-link" href="https://redis.io/clients">Redis clients</a> in various languages. Many of these have support for Streams.
+</p><p>Use <code>XREAD</code> for 1-to-1 or 1-to-n messaging. Use <code>XRANGE</code> for windowing-based stream processing. Within a consumer group, if a client fails temporarily, it can reread messages from a specific <abbr data-title="» Intrusion Detection">ID</abbr>. For permanent failures, other clients can claim pending messages.<sup class="inline-citation"><a href="#Arora-and-Cheema-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Arora and Cheema 2018, slides 11-14"></a></sup> 
+</p><p>For real-time streaming analytics, one suggestion is to pair up Redis Streams with Apache Spark. The latter has the feature Structured Streaming that pairs up nicely with Streams. To scale out, multiple Spark jobs can belong to a single consumer group. Since Streams is persistent, even if a Spark job restarts, it won't miss any data since it will start consuming from where it left off.<sup class="inline-citation"><a href="#Kumar-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kumar 2019"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Salvatore Sanfilippo, creator of Redis, gives a demo of Redis Streams and explains the <abbr data-title="» Application Programming Interface">API</abbr>.<sup class="inline-citation"><a href="#Sanfilippo-2017a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanfilippo 2017a"></a></sup> In October, he blogs about it. He explains that the idea occurred much earlier. He tinkered with implementing a generalization of sorted sets and lists but was not happy with the results. When Redis 4.0 came out with support for modules, Timothy Downs created a data type for logging transactions. Sanfilippo used this as an inspiration to create Redis Streams.<sup class="inline-citation"><a href="#Sanfilippo-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanfilippo 2017b"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">May<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The first release candidate RC1 of Redis 5.0 is released. This supports <strong>Stream</strong> data type.<sup class="inline-citation"><a href="#Sanfilippo-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanfilippo 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Beta version of Redis Enterprise Software (<abbr data-title="» Reed-Solomon
+» Reference Signal">RS</abbr>) 5.3 is released. This is based on Redis 5.0 RC3 with support for Stream data type.<sup class="inline-citation"><a href="#Redis-Labs-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Redis Labs Docs 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Redis 5.0.0 is released.<sup class="inline-citation"><a href="#Sanfilippo-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanfilippo 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">May<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At the Redis Conference 2019, Dan Pipe-Mazo talks about Atom, a microservices <abbr data-title="» Software Development Kit">SDK</abbr> powered by Redis Streams. Microservices interact with one another using Streams.<sup class="inline-citation"><a href="#Pipe-Mazo-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pipe-Mazo 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">Redis</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>Redis</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="bash" style="font-family:monospace;"><span style="color: #666666; font-style: italic;"># Source: https://www.alibabacloud.com/blog/redis-streams-redis-5-0s-newest-data-type_593816</span>
+<span style="color: #666666; font-style: italic;"># Accessed: 2019-10-15</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Currently Redis does not support creating empty streams. We can add a special message,</span>
+<span style="color: #666666; font-style: italic;"># to create a new stream (channel)</span>
+ip:<span style="color: #000000;">7000</span><span style="color: #000000; font-weight: bold;">&gt;</span> xadd channel1 <span style="color: #000000; font-weight: bold;">*</span> create-channel null
+<span style="color: #000000;">1528702126345</span>-<span style="color: #000000;">0</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Use the xadd command to send a message. We can name each message and attach the message source </span>
+<span style="color: #666666; font-style: italic;"># for business logic processing convenience.</span>
+<span style="color: #666666; font-style: italic;"># We can also send multiple messages at one time as this is helpful for optimizing network overhead.</span>
+ip:<span style="color: #000000;">7000</span><span style="color: #000000; font-weight: bold;">&gt;</span> xadd channel1 <span style="color: #000000; font-weight: bold;">*</span> msg1-tony <span style="color: #ff0000;">"Hello everyone."</span>
+<span style="color: #000000;">1528702503377</span>-<span style="color: #000000;">0</span>
+ip:<span style="color: #000000;">7000</span><span style="color: #000000; font-weight: bold;">&gt;</span> xadd channel1 <span style="color: #000000; font-weight: bold;">*</span> msg2-tony <span style="color: #ff0000;">"I am a big Redis fan."</span> msg3-tony <span style="color: #ff0000;">"Hope we can learn from each other.:-)"</span>
+<span style="color: #000000;">1528702573546</span>-<span style="color: #000000;">0</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;"># If a new user joins a channel for the first time, "$" is specified as a special start ID for message reading. </span>
+<span style="color: #666666; font-style: italic;"># The user will then only receive the channel's latest messages.</span>
+<span style="color: #666666; font-style: italic;"># If there are new messages, the user will start reading the messages from the previous return result ID.</span>
+<span style="color: #666666; font-style: italic;"># If there are no new messages, the xread command returns an empty set</span>
+ip:<span style="color: #000000;">7000</span><span style="color: #000000; font-weight: bold;">&gt;</span> xread BLOCK <span style="color: #000000;">100</span> STREAMS channel1 $
+<span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"channel1"</span>
+   <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1528703048021</span>-<span style="color: #000000;">0</span>
+         <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"msg1-tony"</span>
+            <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"Hello everyone."</span>
+ip:<span style="color: #000000;">7000</span><span style="color: #000000; font-weight: bold;">&gt;</span> xread BLOCK <span style="color: #000000;">100</span> STREAMS channel1 <span style="color: #000000;">1528703048021</span>-<span style="color: #000000;">0</span>
+<span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"channel1"</span>
+   <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1528703061087</span>-<span style="color: #000000;">0</span>
+         <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"msg2-tony"</span>
+            <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"I am a big Redis fan."</span>
+            <span style="color: #000000;">3</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"msg3-tony"</span>
+            <span style="color: #000000;">4</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"Hope we can learn from each other.:-)"</span>
+ip:<span style="color: #000000;">7000</span><span style="color: #000000; font-weight: bold;">&gt;</span> xread BLOCK <span style="color: #000000;">100</span> STREAMS channel1 <span style="color: #000000;">1528703061087</span>-<span style="color: #000000;">0</span>
+<span style="color: #7a0874; font-weight: bold;">(</span>nil<span style="color: #7a0874; font-weight: bold;">)</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;"># 1528703061087-0 is the ID of the user's last received message</span>
+ip:<span style="color: #000000;">7000</span><span style="color: #000000; font-weight: bold;">&gt;</span> xrange channel1 <span style="color: #000000;">1528703061087</span>-<span style="color: #000000;">0</span> +
+<span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1528706457462</span>-<span style="color: #000000;">0</span>
+   <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"msg1-andy"</span>
+      <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"Nice to meet you guys."</span>
+<span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1528706497200</span>-<span style="color: #000000;">0</span>
+   <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"msg4-tony"</span>
+      <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"When will Redis 5.0 GA comes out?"</span>
+<span style="color: #000000;">3</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1528706601973</span>-<span style="color: #000000;">0</span>
+   <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #000000;">1</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"msg1-antirez"</span>
+      <span style="color: #000000;">2</span><span style="color: #7a0874; font-weight: bold;">)</span> <span style="color: #ff0000;">"I think it will arrive in the second half of 2018."</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="AWS-2019">
+                  <a rel="nofollow" href="https://aws.amazon.com/redis/Redis_Streams/" data-archivedts="20200621025339">
+            AWS. 2019. "Working with Redis Streams." Amazon ElastiCache, Amazon Web Services. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025339/https://aws.amazon.com/redis/Redis_Streams/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:53:39 UTC"></i></a></li>
+              <li id="ApsaraDB-2018">
+                  <a rel="nofollow" href="https://www.alibabacloud.com/blog/redis-streams-redis-5-0s-newest-data-type_593816" data-archivedts="20200621025331">
+            ApsaraDB. 2018. "Redis Streams – Redis 5.0's Newest Data Type." Alibaba Cloud Community, July 11. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025331/https://www.alibabacloud.com/blog/redis-streams-redis-5-0s-newest-data-type_593816"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:53:31 UTC"></i></a></li>
+              <li id="Arora-and-Cheema-2018">
+                  <a rel="nofollow" href="https://www.slideshare.net/AmazonWebServices/building-a-messaging-application-with-redis-streams-dat353-aws-reinvent-2018" data-archivedts="20200621025246">
+            Arora, Ruchita and Aseem Cheema. 2018. "Building a Messaging Application with Redis Streams." DAT353, AWS re:Invent. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025246/https://www.slideshare.net/AmazonWebServices/building-a-messaging-application-with-redis-streams-dat353-aws-reinvent-2018"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:52:46 UTC"></i></a></li>
+              <li id="Cro-2019">
+                  <a rel="nofollow" href="https://redislabs.com/blog/what-to-choose-for-your-synchronous-and-asynchronous-communication-needs-redis-streams-redis-pub-sub-kafka-etc-best-approaches-synchronous-asynchronous-communication/" data-archivedts="20200621025142">
+            Cro, Loris. 2019. "What to Choose for Your Synchronous and Asynchronous Communication Needs—Redis Streams, Redis Pub/Sub, Kafka, etc." Redis Labs, May 03. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025142/https://redislabs.com/blog/what-to-choose-for-your-synchronous-and-asynchronous-communication-needs-redis-streams-redis-pub-sub-kafka-etc-best-approaches-synchronous-asynchronous-communication/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:51:42 UTC"></i></a></li>
+              <li id="Davis-2018">
+                  <a rel="nofollow" href="https://dzone.com/articles/redis-50-is-here" data-archivedts="20200621025239">
+            Davis, Kyle. 2018. "Redis 5.0 Is Here!" DZone, November 06. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025239/https://dzone.com/articles/redis-50-is-here"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:52:39 UTC"></i></a></li>
+              <li id="Giamas-2018">
+                  <a rel="nofollow" href="https://www.infoq.com/news/2018/10/Redis-5-Released/" data-archivedts="20200621025230">
+            Giamas, Alex. 2018. "Redis 5.0 Released with New Streams Data Type." InfoQ, October 26. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025230/https://www.infoq.com/news/2018/10/Redis-5-Released/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:52:30 UTC"></i></a></li>
+              <li id="Huawei-Cloud-2019">
+                  <a rel="nofollow" href="https://support-intl.huaweicloud.com/en-us/productdesc-dcs/Redis5-newfeature.html" data-archivedts="20200621025304">
+            Huawei Cloud. 2019. "New Features of DCS Redis 5.0." Distributed Cache Service, Huawei Cloud, September 11. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025304/https://support-intl.huaweicloud.com/en-us/productdesc-dcs/Redis5-newfeature.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:53:04 UTC"></i></a></li>
+              <li id="Kumar-2018">
+                  <a rel="nofollow" href="https://lp.redislabs.com/rs/915-NFD-128/images/WP-RedisLabs-How-to-Build-Apps-using-Redis-Streams.pdf" data-archivedts="20200621025150">
+            Kumar, Roshan. 2018. "How to Build Apps using Redis Streams." Tutorial, Redis Labs. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025150/https://lp.redislabs.com/rs/915-NFD-128/images/WP-RedisLabs-How-to-Build-Apps-using-Redis-Streams.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:51:50 UTC"></i></a></li>
+              <li id="Kumar-2019">
+                  <a rel="nofollow" href="https://redislabs.com/blog/redis-streams-apache-spark-structured-streaming/" data-archivedts="20200621025202">
+            Kumar, Roshan. 2019. "Redis Streams + Apache Spark Structured Streaming." Redis Labs, June 03. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025202/https://redislabs.com/blog/redis-streams-apache-spark-structured-streaming/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:52:02 UTC"></i></a></li>
+              <li id="Leach-2017">
+                  <a rel="nofollow" href="https://brandur.org/redis-streams" data-archivedts="20200621025322">
+            Leach, Brandur. 2017. "Redis Streams and the Unified Log." November 08. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025322/https://brandur.org/redis-streams"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:53:22 UTC"></i></a></li>
+              <li id="O'Rourke-2018">
+                  <a rel="nofollow" href="https://redisgreen.net/blog/streams-howto/">
+            O'Rourke, Brian P. 2018. "Timeseries in Redis with Streams." Blog, RedisGreen, December 07. Accessed 2019-10-15.
+          </a>
+                </li>
+              <li id="Pipe-Mazo-2019">
+                  <a rel="nofollow" href="https://www.slideshare.net/RedisLabs/atom-the-redis-streamspowered-microservices-sdk-dan-pipemazo" data-archivedts="20200621025255">
+            Pipe-Mazo, Dan. 2019. "Atom: The Redis Streams-Powered Microservices SDK." Redis Labs, via SlidePlayer, May 08. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025255/https://www.slideshare.net/RedisLabs/atom-the-redis-streamspowered-microservices-sdk-dan-pipemazo"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:52:55 UTC"></i></a></li>
+              <li id="Redis-2019a">
+                  <a rel="nofollow" href="https://redis.io/topics/streams-intro" data-archivedts="20200621025108">
+            Redis. 2019a. "Introduction to Redis Streams." Redis. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025108/https://redis.io/topics/streams-intro"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:51:08 UTC"></i></a></li>
+              <li id="Redis-2019b">
+                  <a rel="nofollow" href="https://redis.io/commands#stream" data-archivedts="20200621025116">
+            Redis. 2019b. "Redis commands: Streams." Redis. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025116/https://redis.io/commands#stream"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:51:16 UTC"></i></a></li>
+              <li id="Redis-2019c">
+                  <a rel="nofollow" href="https://redis.io/topics/data-types-intro" data-archivedts="20200621025125">
+            Redis. 2019c. "An introduction to Redis data types and abstractions." Redis. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025125/https://redis.io/topics/data-types-intro"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:51:25 UTC"></i></a></li>
+              <li id="Redis-Labs-2018">
+                  <a rel="nofollow" href="https://redislabs.com/blog/tech-preview-redis-enterprise-5-3-streams/" data-archivedts="20200621025132">
+            Redis Labs. 2018. "Tech Preview: Redis Enterprise 5.3 with Streams is here!" Site, July 30. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025132/https://redislabs.com/blog/tech-preview-redis-enterprise-5-3-streams/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:51:32 UTC"></i></a></li>
+              <li id="Redis-Labs-Docs-2019">
+                  <a rel="nofollow" href="https://docs.redislabs.com/latest/rs/release-notes/rs-5-3-beta-july-2018/">
+            Redis Labs Docs. 2019. "Redis Enterprise Software Release Notes 5.3 BETA (July 2018)." Redis Labs, July. Accessed 2019-10-15.
+          </a>
+                </li>
+              <li id="Sanfilippo-2017a">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=ELDzy9lCFHQ" data-archivedts="20200621025211">
+            Sanfilippo, Salvatore. 2017a. "Redis Streams Video." YouTube, September 12. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025211/https://www.youtube.com/watch?v=ELDzy9lCFHQ"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:52:11 UTC"></i></a></li>
+              <li id="Sanfilippo-2017b">
+                  <a rel="nofollow" href="http://antirez.com/news/114" data-archivedts="20200621025224">
+            Sanfilippo, Salvatore. 2017b. "Streams: a new general purpose data structure in Redis." antirez News, October. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025224/http://antirez.com/news/114"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:52:24 UTC"></i></a></li>
+              <li id="Sanfilippo-2019">
+                  <a rel="nofollow" href="https://raw.githubusercontent.com/antirez/redis/5.0/00-RELEASENOTES" data-archivedts="20200621025314">
+            Sanfilippo, Salvatore. 2019. "Redis 5.0 release notes." Redis 5.0.6, September 25. Accessed 2019-10-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621025314/https://raw.githubusercontent.com/antirez/redis/5.0/00-RELEASENOTES"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:53:14 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.youtube.com/watch?v=xzcDFQ6Rf3Q">Kumar, Roshan. 2019. "Redis + Structured Streaming—A Perfect Combination to Scale Out Your Continuous Applications." Databricks, on YouTube, May 08. Accessed 2019-10-15.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.logrocket.com/why-are-we-getting-streams-in-redis-8c36498aaac5/">Doglio, Fernando. 2019. "Why are we getting Streams in Redis?" LogRocket Blog, January 17. Accessed 2019-10-15.</a></li>
+                                      <li><a rel="nofollow" href="https://redis.io/topics/streams-intro">Redis. 2019a. "Introduction to Redis Streams." Redis. Accessed 2019-10-15.</a></li>
+                                      <li><a rel="nofollow" href="https://brandur.org/redis-streams">Leach, Brandur. 2017. "Redis Streams and the Unified Log." November 08. Accessed 2019-10-15.</a></li>
+                                      <li><a rel="nofollow" href="http://charlesleifer.com/blog/redis-streams-with-python/">Leifer, Charles. 2018. "Introduction to Redis streams with Python." Blog, October 08. Accessed 2019-10-15.</a></li>
+                                      <li><a rel="nofollow" href="https://www.infoworld.com/article/3212768/how-to-use-redis-for-real-time-stream-processing.html">Kumar, Roshan. 2017. "How to use Redis for real-time stream processing." InfoWorld, August 02. Accessed 2019-10-15.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3302
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1635
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                5
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              4
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              32K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Redis Streams." Version 5, January 6. Accessed 2026-11-29. https://devopediaorg.github.io/redis-streams</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    06 Jan 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 298px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/database">database</a>
+        <a href="/site-map/browse-articles/streaming">streaming</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/redis-streams" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Redis Data Types
+    <a href="/site-map/add-article?title=Redis%20Data%20Types" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Stream Processing
+    <a href="/site-map/add-article?title=Stream%20Processing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Event Sourcing
+    <a href="/site-map/add-article?title=Event%20Sourcing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/apache-kafka">Apache Kafka</a>
+      </li>
+<li>
+      Publish-Subscribe Pattern
+    <a href="/site-map/add-article?title=Publish-Subscribe%20Pattern" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Producer-Consumer Problem
+    <a href="/site-map/add-article?title=Producer-Consumer%20Problem" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164b94bec6.1802cdaa56558a9a18cf283e11dc44f1">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164b94bec6.1802cdaa56558a9a18cf283e11dc44f1">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

@@ -1,0 +1,1301 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="hemanthSK, arvindpdmn">
+    <meta name="description" content="A byte (of 8 bits) has a limited range of 256 values. When a value is beyond this range, it has to be stored in multiple bytes. A number such as 753 in hexadecimal format is 0x02F1. It requires at least two bytes of storage. The order in which these two bytes are stored in memory can be different. Byte 0x02 can be stored in lower memory address followed by 0xF1; or vice versa.">
+    <title>Byte Ordering</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/byte-ordering" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Byte Ordering">
+          <meta property="og:description" content="A byte (of 8 bits) has a limited range of 256 values. When a value is beyond this range, it has to be stored in multiple bytes. A number such as 753 in hexadecimal format is 0x02F1. It requires at least two bytes of storage. The order in which these two bytes are stored in memory can be different. Byte 0x02 can be stored in lower memory address followed by 0xF1; or vice versa.">
+          <meta property="og:url" content="https://devopediaorg.github.io/byte-ordering">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="hemanthSK, arvindpdmn">
+          <meta property="article:published_time" content="2019-04-27T18:05:45Z">
+          <meta property="article:modified_time" content="2020-08-28T08:47:13Z">
+          <meta property="og:updated_time" content="2020-08-28T08:47:13Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/171/6245.1556387465.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/171/6245.1556387465.png">
+          <meta property="og:image:alt" content="Endianness in different encodings of Unicode.  Source: https://unicode.org/faq/utf_bom.html">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="A byte (of 8 bits) has a limited range of 256 values. When a value is beyond this range, it has to be stored in multiple bytes. A number such as 753 in hexadecimal format is 0x02F1. It requires at least two bytes of storage. The order in which these two bytes are stored in memory can be different. Byte 0x02 can be stored in lower memory address followed by 0xF1; or vice versa.">
+          <meta name="twitter:title" content="Byte Ordering">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/171/6245.1556387465.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/byte-ordering"
+    },
+    "headline": "Byte Ordering",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/171/6245.1556387465.png",
+    "author": {
+        "@type": "Person",
+        "name": "hemanthSK, arvindpdmn"
+    },
+    "keywords": "system, processor type, memory",
+    "wordcount": "1482",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/byte-ordering",
+    "datePublished": "2019-04-27T18:05:45Z",
+    "dateCreated": "2019-04-27T04:54:18Z",
+    "dateModified": "2020-08-28T08:47:13Z",
+    "description": "A byte (of 8 bits) has a limited range of 256 values. When a value is beyond this range, it has to be stored in multiple bytes. A number such as 753 in hexadecimal format is 0x02F1. It requires at least two bytes of storage. The order in which these two bytes are stored in memory can be different. Byte 0x02 can be stored in lower memory address followed by 0xF1; or vice versa."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116392a64e8.ba6a51526183080060db97b32c632e67">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116392a64e8.ba6a51526183080060db97b32c632e67">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Byte Ordering</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="171" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the different byte orderings present in computing systems?</a></li>
+            <li><a href="#qst-ans-1">Could you compare host-byte vs network-byte ordering?</a></li>
+            <li><a href="#qst-ans-2">Aren't conversions redundant for big-endian machines since it already conforms to network-byte ordering?</a></li>
+            <li><a href="#qst-ans-3">Are there situations where byte ordering doesn't matter?</a></li>
+            <li><a href="#qst-ans-4">What's the purpose of Byte Order Mark (BOM)?</a></li>
+            <li><a href="#qst-ans-5">What are the pros and cons of little-endian and big-endian systems?</a></li>
+            <li><a href="#qst-ans-6">Is the concept of endianness applicable for instructions?</a></li>
+            <li><a href="#qst-ans-7">How can I check the endianness of my system?</a></li>
+            <li><a href="#qst-ans-8">Do systems differ in the ordering of bits within a byte?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    28 Aug 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/processor%20type">processor type</a>
+        <a href="/site-map/browse-articles/memory">memory</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/byte-ordering" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Instruction Set Architecture
+    <a href="/site-map/add-article?title=Instruction%20Set%20Architecture" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Computer Architecture
+    <a href="/site-map/add-article?title=Computer%20Architecture" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Computer Memory
+    <a href="/site-map/add-article?title=Computer%20Memory" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/units-of-information">Units of Information</a>
+      </li>
+<li>
+      CPU Design
+    <a href="/site-map/add-article?title=CPU%20Design" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2020-08-28 08:47:13</span>
+    <div class="pull-right" data-id="171" data-vid="2225"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2225,2129</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,2225</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/hemanthSK" rel="nofollow noindex">hemanthSK</a><br>
+      </div>
+      More info and image for BOM.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2020-07-20 10:29:09</span>
+    <div class="pull-right" data-id="171" data-vid="2129"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2129,1990</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2129</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding citations to Summary.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2020-03-10 09:57:47</span>
+    <div class="pull-right" data-id="171" data-vid="1990"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1990,1883</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1990</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor correction.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2020-01-06 07:55:43</span>
+    <div class="pull-right" data-id="171" data-vid="1883"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1883,1337</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1883</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated See Also
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-04-27 18:05:45</span>
+    <div class="pull-right" data-id="171" data-vid="1337"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1337,1336</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1337</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Publishing although first image resolution could be better.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-04-27 18:04:32</span>
+    <div class="pull-right" data-id="171" data-vid="1336"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1336,1334</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1336</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/hemanthSK" rel="nofollow noindex">hemanthSK</a><br>
+      </div>
+      Completing all content. Ready for review.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-04-27 04:54:18</span>
+    <div class="pull-right" data-id="171" data-vid="1334"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1334</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/hemanthSK" rel="nofollow noindex">hemanthSK</a><br>
+      </div>
+      First version. Work in progress.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2225" class="">2020-08-28 08:47:13 by hemanthSK</option>
+                                <option value="2129" class="">2020-07-20 10:29:09 by arvindpdmn</option>
+                                <option value="1990" class="">2020-03-10 09:57:47 by arvindpdmn</option>
+                                <option value="1883" class="">2020-01-06 07:55:43 by arvindpdmn</option>
+                                <option value="1337" class="">2019-04-27 18:05:45 by arvindpdmn</option>
+                                <option value="1336" class="">2019-04-27 18:04:32 by hemanthSK</option>
+                                <option value="1334" class="">2019-04-27 04:54:18 by hemanthSK</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="446.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://www.pcmag.com/encyclopedia/term/39104/byte-order &amp;amp;rarr; https://www.pcmag.com/encyclopedia/term/byte-order
+References: http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.kui0002a/c51_xe.htm &amp;amp;rarr; https://developer.arm.com/documentation/kui0002/a/c51_xe.htm
+References: https://www.doulos.com/knowhow/arm/Hints_and_Tips/Byte_Swapping/ &amp;amp;rarr; https://www.doulos.com/knowhow/arm-embedded/efficient-byte-swapping-using-armv6-and-armv7-ar-instructions/
+References: https://www.researchgate.net/publication/14865476 &amp;amp;rarr; https://www.researchgate.net/publication/14865476_Radiological_images_on_personal_computers_Introduction_and_fundamental_principles_of_digital_images
+References: http://infocenter.arm.com/help/topic/com.arm.doc.ddi0337e/DDI0337E_cortex_m3_r1p1_trm.pdf &amp;amp;rarr; https://developer.arm.com/documentation/ddi0337/e/DDI0337E_cortex_m3_r1p1_trm.pdf
+References: http://infocenter.arm.com/help/topic/com.arm.doc.ddi0333h/DDI0333H_arm1176jzs_r0p7_trm.pdf &amp;amp;rarr; https://developer.arm.com/documentation/ddi0333/h/DDI0333H_arm1176jzs_r0p7_trm.pdf
+">
+  <div class="item-head">
+        <span class="">2020-08-28 08:47:49</span>
+    <div class="pull-right" data-id="446" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://www.pcmag.com/encyclopedia/term/39104/byte-order" target="_blank">https://www.pcmag.com/encyclopedia/term/39104/byte-order</a> → <a rel="nofollow noopener" href="https://www.pcmag.com/encyclopedia/term/byte-order" target="_blank">https://www.pcmag.com/encyclopedia/term/byte-order</a>
+<br>References: <a rel="nofollow noopener" href="http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.kui0002a/c51_xe.htm" target="_blank">http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.kui0002a/c51_xe.htm</a> → <a rel="nofollow noopener" href="https://developer.arm.com/documentation/kui0002/a/c51_xe.htm" target="_blank">https://developer.arm.com/documentation/kui0002/a/c51_xe.htm</a>
+<br>References: <a rel="nofollow noopener" href="https://www.doulos.com/knowhow/arm/Hints_and_Tips/Byte_Swapping/" target="_blank">https://www.doulos.com/knowhow/arm/Hints_and_Tips/Byte_Swapping/</a> → <a rel="nofollow noopener" href="https://www.doulos.com/knowhow/arm-embedded/efficient-byte-swapping-using-armv6-and-armv7-ar-instructions/" target="_blank">https://www.doulos.com/knowhow/arm-embedded/efficient-byte-swapping-using-armv6-and-armv7-ar-instructions/</a>
+<br>References: <a rel="nofollow noopener" href="https://www.researchgate.net/publication/14865476" target="_blank">https://www.researchgate.net/publication/14865476</a> → <a rel="nofollow noopener" href="https://www.researchgate.net/publication/14865476_Radiological_images_on_personal_computers_Introduction_and_fundamental_principles_of_digital_images" target="_blank">https://www.researchgate.net/publication/14865476_Radiological_images_on_personal_computers_Introduction_and_fundamental_principles_of_digital_images</a>
+<br>References: <a rel="nofollow noopener" href="http://infocenter.arm.com/help/topic/com.arm.doc.ddi0337e/DDI0337E_cortex_m3_r1p1_trm.pdf" target="_blank">http://infocenter.arm.com/help/topic/com.arm.doc.ddi0337e/DDI0337E_cortex_m3_r1p1_trm.pdf</a> → <a rel="nofollow noopener" href="https://developer.arm.com/documentation/ddi0337/e/DDI0337E_cortex_m3_r1p1_trm.pdf" target="_blank">https://developer.arm.com/documentation/ddi0337/e/DDI0337E_cortex_m3_r1p1_trm.pdf</a>
+<br>References: <a rel="nofollow noopener" href="http://infocenter.arm.com/help/topic/com.arm.doc.ddi0333h/DDI0333H_arm1176jzs_r0p7_trm.pdf" target="_blank">http://infocenter.arm.com/help/topic/com.arm.doc.ddi0333h/DDI0333H_arm1176jzs_r0p7_trm.pdf</a> → <a rel="nofollow noopener" href="https://developer.arm.com/documentation/ddi0333/h/DDI0333H_arm1176jzs_r0p7_trm.pdf" target="_blank">https://developer.arm.com/documentation/ddi0333/h/DDI0333H_arm1176jzs_r0p7_trm.pdf</a>
+<br><br>
+</li>
+<li id="445.2225" class="last-one " data-edittext="[Draft Approval Comment]
+Thanks for uploading the image.">
+  <div class="item-head">
+        <span class="">2020-08-28 08:47:13</span>
+    <div class="pull-right" data-id="445" data-vid="2225">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Thanks for uploading the image.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the different byte orderings present in computing systems?</a></li>
+            <li><a href="#qst-ans-1">Could you compare host-byte vs network-byte ordering?</a></li>
+            <li><a href="#qst-ans-2">Aren't conversions redundant for big-endian machines since it already conforms to network-byte ordering?</a></li>
+            <li><a href="#qst-ans-3">Are there situations where byte ordering doesn't matter?</a></li>
+            <li><a href="#qst-ans-4">What's the purpose of Byte Order Mark (BOM)?</a></li>
+            <li><a href="#qst-ans-5">What are the pros and cons of little-endian and big-endian systems?</a></li>
+            <li><a href="#qst-ans-6">Is the concept of endianness applicable for instructions?</a></li>
+            <li><a href="#qst-ans-7">How can I check the endianness of my system?</a></li>
+            <li><a href="#qst-ans-8">Do systems differ in the ordering of bits within a byte?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="621" height="590" src="/images/article/171/1302.1556387380.s.png" data-fullsrc="/images/article/171/1302.1556387380.png" title="Examples of systems in different byte ordering. Source: Gillespy and Rowberg 1993, table 2." alt="Examples of systems in different byte ordering. Source: Gillespy and Rowberg 1993, table 2."><div class="uk-thumbnail-caption">Examples of systems in different byte ordering. Source: Gillespy and Rowberg 1993, table 2.<sup class="inline-citation"><a href="#Gillespy-and-Rowberg-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gillespy and Rowberg 1993"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A byte (of 8 bits) has a limited range of 256 values. When a value is beyond this range, it has to be stored in multiple bytes. A number such as 753 in hexadecimal format is 0x02F1. It requires at least two bytes of storage. The order in which these two bytes are stored in memory can be different. Byte 0x02 can be stored in lower memory address followed by 0xF1; or vice versa.
+</p><p>Programs must conform to the byte ordering as supported by the processor. If not, 0x02F1 might be wrongly interpreted as 0xF102, which is the number 61698 in decimal system. Byte ordering is also important when data is transferred across a network or between systems using different ordering.<sup class="inline-citation"><a href="#Ippolito-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ippolito 2017"></a></sup> 
+</p><p>Byte ordering is an attribute of the processor, not the operating system running on it.<sup class="inline-citation"><a href="#Ippolito-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ippolito 2017"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Which are the different byte orderings present in computing systems?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="489" height="248" src="/images/article/171/1225.1556387415.s.png" data-fullsrc="/images/article/171/1225.1556387415.png" title="Comparing Little-Endian and Big-Endian ordering. Source: Hackjutsu 2016." alt="Comparing Little-Endian and Big-Endian ordering. Source: Hackjutsu 2016."><div class="uk-thumbnail-caption">Comparing Little-Endian and Big-Endian ordering. Source: Hackjutsu 2016.<sup class="inline-citation"><a href="#Hackjutsu-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hackjutsu 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Two common ordering systems include,<sup class="inline-citation"><a href="#PCMag-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PCMag 2019"></a></sup> <sup class="inline-citation"><a href="#Keil-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Keil 2004"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Little-Endian</strong>: Low-order byte is stored at a lower address. This is also called <em>Intel order</em> since Intel's x86 family of <abbr data-title="» Central Processing Unit">CPU</abbr>s popularized this ordering. Intel, <abbr data-title="» Am Data">AMD</abbr>, PDP-11 and VAX are little-endian systems.</li>
+<li><strong>Big-Endian</strong>: High-order byte is stored at a lower address. This is also called <em>Motorola order</em> since Motorola's PowerPC architecture used this ordering. Motorola 68K and IBM mainframes are big-endian systems.</li></ul><p>Some processors support both ordering and are therefore called <strong>Bi-Endian</strong>. PowerPC and Itanium are bi-endian.<sup class="inline-citation"><a href="#PCMag-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PCMag 2019"></a></sup> Bi-Endian processers can switch between the two orderings. Most RISC architectures (SPARC, PowerPC, MIPS) were originally big-endian but are now configurable.<sup class="inline-citation"><a href="#Wikipedia-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019b"></a></sup> While <abbr data-title="» Automated Requirements Measurement">ARM</abbr> processors are bi-endian, the default is to run them as little-endian systems,<sup class="inline-citation"><a href="#ARM-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ARM 2007, sec. 2.5"></a></sup> as seen in the Raspberry Pi.<sup class="inline-citation"><a href="#bryanpkc-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="bryanpkc 2017"></a></sup> 
+</p><p>Due to the popular adoption of x86-based systems (Intel, <abbr data-title="» Am Data">AMD</abbr>, etc.) and <abbr data-title="» Automated Requirements Measurement">ARM</abbr>, little-endian systems have come to dominate the market.<sup class="inline-citation"><a href="#Kleinespel-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kleinespel 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Could you compare host-byte vs network-byte ordering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1392" height="303" src="/images/article/171/7568.1556387435.s.png" data-fullsrc="/images/article/171/7568.1556387435.png" title="Illustrating the use of htonl and ntohl functions. Source: Adapted from Rubenstein 2003, slide 20." alt="Illustrating the use of htonl and ntohl functions. Source: Adapted from Rubenstein 2003, slide 20."><div class="uk-thumbnail-caption">Illustrating the use of htonl and ntohl functions. Source: Adapted from Rubenstein 2003, slide 20.<sup class="inline-citation"><a href="#Rubenstein-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rubenstein 2003"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Since computers using different byte ordering, and exchanging data, have to operate correctly on data, the convention is to always send data on the network in big-endian format. We call this <strong>network-byte ordering</strong>. The ordering used on a computer is called <strong>host-byte ordering</strong>.<sup class="inline-citation"><a href="#Hackjutsu-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hackjutsu 2016"></a></sup> 
+</p><p>A host system may be little-endian but when sending data into the network, it must convert data into big-endian format. Likewise, a little-endian machine must first convert network data into little-endian before processing it.<sup class="inline-citation"><a href="#Hackjutsu-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hackjutsu 2016"></a></sup> 
+</p><p>Four common functions to do these conversions are (for 32-bit long and 16-bit short) <code>htonl</code>, <code>ntohl</code>, <code>htons</code> and <code>ntohs</code>.<sup class="inline-citation"><a href="#Hackjutsu-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hackjutsu 2016"></a></sup> 
+</p><p>Even if your code doesn't do networking, data may be stored in a different ordering. For example, file data is stored in big-endian while your machine is big-endian. In some cases, <abbr data-title="» Central Processing Unit">CPU</abbr> instructions may be available for conversion. Intel's 64-bit instruction set has <code>BSWAP</code> to swap byte ordering.<sup class="inline-citation"><a href="#Kleinespel-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kleinespel 2017"></a></sup> Since ARMv6, <code>REV</code> swaps byte order and <code>SETEND</code> to set the endianness.<sup class="inline-citation"><a href="#Doulos-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Doulos 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Aren't conversions redundant for big-endian machines since it already conforms to network-byte ordering?</article-question>
+          <article-answer><p>It's good programming practice to invoke these conversions since this makes your code <em>portable</em>. The same codebase can be compiled for a little-endian machine and it will work. Calling the conversion functions on a big-endian machine has no effect.<sup class="inline-citation"><a href="#Rubenstein-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rubenstein 2003, slide 20"></a></sup> 
+</p><p>While a little-endian system sending data to another little-endian system need not do any conversion, it's good to convert. This makes the code more portable across systems.</p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Are there situations where byte ordering doesn't matter?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="971" height="277" src="/images/article/171/6245.1556387465.s.png" data-fullsrc="/images/article/171/6245.1556387465.png" title="Endianness in different encodings of Unicode. Source: Unicode 2017." alt="Endianness in different encodings of Unicode. Source: Unicode 2017."><div class="uk-thumbnail-caption">Endianness in different encodings of Unicode. Source: Unicode 2017.<sup class="inline-citation"><a href="#Unicode-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Unicode 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>When data is stored and processed as a sequence of single bytes (not shorts or longs), then byte ordering doesn't matter. No conversions are required when receiving or sending such data into the network.
+</p><p>ASCII strings are stored as a sequence of single bytes. Byte ordering doesn't matter.<sup class="inline-citation"><a href="#Edwards-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Edwards 2004"></a></sup> Byte ordering for Unicode strings depends on the type of encoding used. If encoding is UTF-8, ordering doesn't matter since encoding is a sequence of single bytes. If encoding is UTF-16, then byte ordering matters.<sup class="inline-citation"><a href="#Unicode-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Unicode 2017"></a></sup> 
+</p><p>When storing TIFF images, byte ordering matters since pixels are stored as words. GIF and JPEG images don't care about byte ordering since storage is not word oriented.<sup class="inline-citation"><a href="#PCMag-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PCMag 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What's the purpose of Byte Order Mark (<abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr>)?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="499" height="254" src="/images/article/171/4009.1598590723.s.png" data-fullsrc="/images/article/171/4009.1598590723.png" title="BOM used with UTF-16 encoding. Source: Ishida 2010." alt="BOM used with UTF-16 encoding. Source: Ishida 2010."><div class="uk-thumbnail-caption"><abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr> used with UTF-16 encoding. Source: Ishida 2010.<sup class="inline-citation"><a href="#Ishida-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ishida 2010"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>An alternative to using host-to-network and network-to-host conversions is to send the data along with an indication of the ordering that's being used. This ordering is indicated with additional two bytes, known as <strong>Byte Order Mark (<abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr>)</strong>.<sup class="inline-citation"><a href="#Azad-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Azad 2006"></a></sup> 
+</p><p>The <abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr> could have any agreed upon value but 0xFEFF is common. If a machine reads this as 0xFFFE, it implies that ordering is different from the machine's ordering and conversion is required before processing the data further.<sup class="inline-citation"><a href="#Azad-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Azad 2006"></a></sup> 
+</p><p><abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr> adds overhead. For example, sending two bytes of data incurs an overhead of additional two bytes. Problems can also arise if a program forgets to add the <abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr> or data payload starts with the <abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr> by coincidence.<sup class="inline-citation"><a href="#Azad-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Azad 2006"></a></sup> 
+</p><p><abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr> is not required for single-byte UTF-8 encoding. However, some editors such as Notepad on Windows may include <abbr data-title="» Browser Object Model
+» Byte Order Mark">BOM</abbr> (three bytes, EFBBBF) to indicate UTF-8 encoding.<sup class="inline-citation"><a href="#Ishida-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ishida 2010"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are the pros and cons of little-endian and big-endian systems?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="399" height="182" src="/images/article/171/2505.1556387487.s.png" data-fullsrc="/images/article/171/2505.1556387487.png" title="Little-endian byte ordering seen when debugging. Source: Kholodov 2007." alt="Little-endian byte ordering seen when debugging. Source: Kholodov 2007."><div class="uk-thumbnail-caption">Little-endian byte ordering seen when debugging. Source: Kholodov 2007.<sup class="inline-citation"><a href="#Kholodov-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kholodov 2007"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In little-endian systems, just reading the lowest byte is enough to know if the number is odd or even.<sup class="inline-citation"><a href="#Azad-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Azad 2006"></a></sup> This may be an advantage for low-level processing. Big-endian systems have a similar advantage: lowest byte can tell us if a signed integer is positive or negative.<sup class="inline-citation"><a href="#Nguyen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nguyen 2018"></a></sup> 
+</p><p>Typecasting (say from <code>int16_t</code> to <code>int8_t</code>) is easier in little-endian systems. Because of the simple relationship between address offset and byte number, little-endian can be easier for writing math routines.<sup class="inline-citation"><a href="#Nguyen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nguyen 2018"></a></sup> 
+</p><p>During low-level debugging, programmers can see bytes stored from low address to high address, in left-to-right ordering. Big-endian systems store in the same left-to-right order and this makes debugging easier.<sup class="inline-citation"><a href="#Azad-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Azad 2006"></a></sup> For the same reason, binary to decimal routines are easier.<sup class="inline-citation"><a href="#Nguyen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nguyen 2018"></a></sup> 
+</p><p>For most part, programmers have to deal with both systems. Each system evolved separately and therefore it's hard to complain about not having a single system.</p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Is the concept of endianness applicable for instructions?</article-question>
+          <article-answer><p>Endianness is applicable for multi-byte numeric values. Instructions are not numeric values and therefore endianness is not relevant. However, an instruction may contain 16-bit integers, addresses or other values. The byte ordering of these parts is important.<sup class="inline-citation"><a href="#Schwartz-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schwartz 2019"></a></sup> 
+</p><p>For example, 8051 has a <code>LCALL</code> instruction that stores the address of the next instruction on the stack. Address is pushed to stack in little-endian format. However, <code>LJMP</code> and <code>LCALL</code> instructions contain 16-bit addresses that are in big-endian format.<sup class="inline-citation"><a href="#Keil-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Keil 2004"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>How can I check the endianness of my system?</article-question>
+          <article-answer><p>On Linux and Mac, the command <code>lscpu</code> can be used to find endianness.<sup class="inline-citation"><a href="#Arora-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Arora 2018"></a></sup> 
+</p><p>Developers can also write a simple program to determine the endianness of the host machine. In a C program, for example, store two bytes in memory. Then use a <code>short *ptr</code> to point to the lower address. Dereference this pointer to obtain a short value, which will tell us if the machine is little-endian or big-endian.<sup class="inline-citation"><a href="#Azad-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Azad 2006, Interpreting Data"></a></sup> <sup class="inline-citation"><a href="#Hackjutsu-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hackjutsu 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>Do systems differ in the ordering of bits within a byte?</article-question>
+          <article-answer><p>Bits within a byte are commonly numbered as Bit0 for the least significant bit and Bit7 for the most significant bit. Thus, bit numbering in a 32-bit integer will be left-to-right order in big-endian, and right-to-left in little-endian.<sup class="inline-citation"><a href="#Cohen-1980" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 1980"></a></sup> However, some systems such as the OpenXC vehicle interface use the opposite numbering in which the least significant bit is Bit7. Note that in either case, the content remains the same, only the numbering is different.<sup class="inline-citation"><a href="#OpenXC-Docs-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OpenXC Docs 2017"></a></sup> 
+</p><p>Danny Cohen in his classic paper on the subject of endianness notes some examples where bit numbering was inconsistent in early computer systems. For example, M68000 was big-endian but the bit numbering resembled little-endian.<sup class="inline-citation"><a href="#Cohen-1980" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 1980"></a></sup> 
+</p><p>In digital interfaces, bit ordering matters. In Serial Peripheral Interface (<abbr data-title="» Serial Peripheral Interface">SPI</abbr>), this can be configured based on what both devices support.<sup class="inline-citation"><a href="#Grusin-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Grusin 2013"></a></sup> In I2C, most significant bit is sent first.<sup class="inline-citation"><a href="#Saha-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Saha 2018, slide 4"></a></sup> In UART, either ordering is fine and must be configured correctly at both ends. If not, sending least significant bit first is usually assumed.<sup class="inline-citation"><a href="#Lindblom-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lindblom 2012"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1970</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>PDP-11 released by DEC is probably the first computer to adopt little-endian ordering.<sup class="inline-citation"><a href="#Cohen-1980" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 1980"></a></sup> <sup class="inline-citation"><a href="#The-Centre-for-Computing-History-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="The Centre for Computing History 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1980</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The terms big-endian and little-endian are used for the first time in the context of byte ordering. The terms are inspired by Jonathan Swift's novel titled <em>Gulliver's Travels</em>.<sup class="inline-citation"><a href="#Poser-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Poser 2003"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1983</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Byte order conversion functions <code>htonl</code>, <code>ntohl</code>, <code>htons</code> and <code>ntohs</code> are introduced in BSD 4.2 release.<sup class="inline-citation"><a href="#OpenBSD-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OpenBSD 2019"></a></sup> <sup class="inline-citation"><a href="#Wikipedia-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1992</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>First samples of an <abbr data-title="» Automated Requirements Measurement">ARM</abbr> processor came out in 1985.<sup class="inline-citation"><a href="#Wikipedia-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019c"></a></sup> It's only in 1992 with the release of ARM6 that the processor becomes bi-endian.<sup class="inline-citation"><a href="#Wikipedia-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019c"></a></sup> Legacy big-endian is supported for both instructions and data. Otherwise, instructions are little-endian. Data is little-endian or big-endian as configured.<sup class="inline-citation"><a href="#ARM-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ARM 2009, sec. 4.5"></a></sup> While byte ordering can be configured in software for some <abbr data-title="» Automated Requirements Measurement">ARM</abbr> processors, for others such as <abbr data-title="» Automated Requirements Measurement">ARM</abbr>-Cortex M3, the order is determined by a configuration pin that's sampled at reset.<sup class="inline-citation"><a href="#ARM-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ARM 2007, sec. 2.5"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">c</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">asm</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">Objective-C</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>c</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="c" style="font-family:monospace;"><span style="color: #666666; font-style: italic;">// Source: http://hackjutsu.com/2016/08/09/Network%20Byte%20Orders/</span>
+<span style="color: #666666; font-style: italic;">// Accessed: 2019-04-25</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Program to determine the endianness of your machine</span>
+<span style="color: #339933;">#include &lt;stdio.h&gt;</span>
+<span style="color: #993333;">int</span> main<span style="color: #009900;">(</span><span style="color: #993333;">int</span> argc<span style="color: #339933;">,</span> <span style="color: #993333;">char</span> <span style="color: #339933;">**</span>argv<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+   <span style="color: #993333;">union</span> <span style="color: #009900;">{</span>
+      <span style="color: #993333;">short</span> s<span style="color: #339933;">;</span>
+      <span style="color: #993333;">char</span> c<span style="color: #009900;">[</span><span style="color: #993333;">sizeof</span><span style="color: #009900;">(</span><span style="color: #993333;">short</span><span style="color: #009900;">)</span><span style="color: #009900;">]</span><span style="color: #339933;">;</span>
+   <span style="color: #009900;">}</span>un<span style="color: #339933;">;</span>
+   un.<span style="color: #202020;">s</span> <span style="color: #339933;">=</span> <span style="color: #208080;">0x0102</span><span style="color: #339933;">;</span>
+   <span style="color: #b1b100;">if</span> <span style="color: #009900;">(</span><span style="color: #993333;">sizeof</span><span style="color: #009900;">(</span><span style="color: #993333;">short</span><span style="color: #009900;">)</span> <span style="color: #339933;">==</span> <span style="color: #0000dd;">2</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+      <span style="color: #b1b100;">if</span> <span style="color: #009900;">(</span>un.<span style="color: #202020;">c</span><span style="color: #009900;">[</span><span style="color: #0000dd;">0</span><span style="color: #009900;">]</span> <span style="color: #339933;">==</span> <span style="color: #0000dd;">1</span> <span style="color: #339933;">&amp;&amp;</span> un.<span style="color: #202020;">c</span><span style="color: #009900;">[</span><span style="color: #0000dd;">1</span><span style="color: #009900;">]</span> <span style="color: #339933;">==</span> <span style="color: #0000dd;">2</span><span style="color: #009900;">)</span>
+         <span style="color: #000066;">printf</span><span style="color: #009900;">(</span><span style="color: #ff0000;">"big-endian<span style="color: #000099; font-weight: bold;">\n</span>"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+      <span style="color: #b1b100;">else</span> <span style="color: #b1b100;">if</span> <span style="color: #009900;">(</span>un.<span style="color: #202020;">c</span><span style="color: #009900;">[</span><span style="color: #0000dd;">0</span><span style="color: #009900;">]</span> <span style="color: #339933;">==</span> <span style="color: #0000dd;">2</span> <span style="color: #339933;">&amp;&amp;</span> un.<span style="color: #202020;">c</span><span style="color: #009900;">[</span><span style="color: #0000dd;">1</span><span style="color: #009900;">]</span> <span style="color: #339933;">==</span> <span style="color: #0000dd;">1</span><span style="color: #009900;">)</span>
+         <span style="color: #000066;">printf</span><span style="color: #009900;">(</span><span style="color: #ff0000;">"little-endian<span style="color: #000099; font-weight: bold;">\n</span>"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+      <span style="color: #b1b100;">else</span>
+         <span style="color: #000066;">printf</span><span style="color: #009900;">(</span><span style="color: #ff0000;">"unknown<span style="color: #000099; font-weight: bold;">\n</span>"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+   <span style="color: #009900;">}</span>
+   <span style="color: #b1b100;">else</span> <span style="color: #009900;">{</span>
+      <span style="color: #000066;">printf</span><span style="color: #009900;">(</span><span style="color: #ff0000;">"sizeof(short) = %d<span style="color: #000099; font-weight: bold;">\n</span>"</span><span style="color: #339933;">,</span> <span style="color: #993333;">sizeof</span><span style="color: #009900;">(</span><span style="color: #993333;">short</span><span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+   <span style="color: #009900;">}</span>
+   <span style="color: #000066;">exit</span><span style="color: #009900;">(</span><span style="color: #0000dd;">0</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="asm" style="font-family:monospace;"><span style="color: #666666; font-style: italic;">; Source: https://www.doulos.com/knowhow/arm/Hints_and_Tips/Byte_Swapping/</span>
+<span style="color: #666666; font-style: italic;">; Accessed 2019-04-27</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">; ARM assembly instructions can be used to change processor endianness</span>
+<span style="color: #666666; font-style: italic;">; when we need to convert large blocks of data.</span>
+&nbsp;
+__asm void <span style="color: #339933;">*</span>be2le4w<span style="color: #009900; font-weight: bold;">(</span>uint32_t <span style="color: #339933;">*</span>blk<span style="color: #339933;">,</span> size_t len<span style="color: #009900; font-weight: bold;">)</span>
+<span style="color: #009900; font-weight: bold;">{</span>
+    <span style="color: #00007f; font-weight: bold;">CMP</span>  r1<span style="color: #339933;">,</span> #<span style="color: #ff0000;">0</span>           <span style="color: #666666; font-style: italic;">; cover trivial case</span>
+    BXEQ lr
+&nbsp;
+    <span style="color: #00007f; font-weight: bold;">PUSH</span> <span style="color: #009900; font-weight: bold;">{</span> r4<span style="color: #339933;">,</span> r5 <span style="color: #009900; font-weight: bold;">}</span>       <span style="color: #666666; font-style: italic;">; set up stack</span>
+    <span style="color: #00007f; font-weight: bold;">MOV</span>  <span style="color: #46aa03; font-weight: bold;">r12</span><span style="color: #339933;">,</span> r0          <span style="color: #666666; font-style: italic;">; save pointer</span>
+&nbsp;
+<span style="color: #00007f; font-weight: bold;">loop</span>
+    SETEND BE             <span style="color: #666666; font-style: italic;">; switch to big endian</span>
+    LDM  <span style="color: #46aa03; font-weight: bold;">r12</span><span style="color: #339933;">,</span> <span style="color: #009900; font-weight: bold;">{</span> r2<span style="color: #339933;">-</span>r5 <span style="color: #009900; font-weight: bold;">}</span>   <span style="color: #666666; font-style: italic;">; and load four words</span>
+                          <span style="color: #666666; font-style: italic;">;   from memory</span>
+    SETEND LE             <span style="color: #666666; font-style: italic;">; switch to little endian</span>
+    STM  <span style="color: #46aa03; font-weight: bold;">r12</span>!<span style="color: #339933;">,</span> <span style="color: #009900; font-weight: bold;">{</span> r2<span style="color: #339933;">-</span>r5 <span style="color: #009900; font-weight: bold;">}</span>  <span style="color: #666666; font-style: italic;">; store four words to memory </span>
+                          <span style="color: #666666; font-style: italic;">;   and advance pointer</span>
+    SUBS r1<span style="color: #339933;">,</span> r1<span style="color: #339933;">,</span> #<span style="color: #ff0000;">16</span>      <span style="color: #666666; font-style: italic;">; decrement counter</span>
+                          <span style="color: #666666; font-style: italic;">;   (16 bytes transfered)</span>
+    BGT  <span style="color: #00007f; font-weight: bold;">loop</span>             <span style="color: #666666; font-style: italic;">; finished?</span>
+&nbsp;
+exit
+    <span style="color: #00007f; font-weight: bold;">POP</span>  <span style="color: #009900; font-weight: bold;">{</span> r4<span style="color: #339933;">,</span> r5 <span style="color: #009900; font-weight: bold;">}</span>       <span style="color: #666666; font-style: italic;">; restore registers</span>
+    <span style="color: #46aa03; font-weight: bold;">BX</span>   lr               <span style="color: #666666; font-style: italic;">; return</span>
+<span style="color: #009900; font-weight: bold;">}</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="objc" style="font-family:monospace;"><span style="color: #11740a; font-style: italic;">// Source: https://uynguyen.github.io/2018/04/30/Big-Endian-vs-Little-Endian/</span>
+<span style="color: #11740a; font-style: italic;">// Accessed: 2019-04-27</span>
+&nbsp;
+<span style="color: #11740a; font-style: italic;">// Illustrating Objective-C methods that support byte order conversions.</span>
+<span style="color: #400080;">NSString</span> <span style="color: #002200;">*</span>strData <span style="color: #002200;">=</span> <span style="color: #bf1d1a;">@</span><span style="color: #bf1d1a;">"001E653A"</span>;
+<span style="color: #400080;">NSData</span> <span style="color: #002200;">*</span>data <span style="color: #002200;">=</span> <span style="color: #002200;">[</span><span style="color: #400080;">NSData</span> dataWithHexString<span style="color: #002200;">:</span>strData<span style="color: #002200;">]</span>;
+uint8_t <span style="color: #002200;">*</span>bytes <span style="color: #002200;">=</span> <span style="color: #002200;">(</span>uint8_t <span style="color: #002200;">*</span><span style="color: #002200;">)</span>data.bytes;
+&nbsp;
+<span style="color: #11740a; font-style: italic;">/* Functions for loading little endian to host endianess. */</span>
+uint16_t firstInLittle <span style="color: #002200;">=</span> OSReadLittleInt16<span style="color: #002200;">(</span>bytes, <span style="color: #2400d9;">0</span><span style="color: #002200;">)</span>; <span style="color: #11740a; font-style: italic;">// 0x1E00 = 7680</span>
+uint16_t secondInLittle <span style="color: #002200;">=</span> OSReadLittleInt16<span style="color: #002200;">(</span>bytes, <span style="color: #2400d9;">2</span><span style="color: #002200;">)</span>; <span style="color: #11740a; font-style: italic;">// 0x3A65 = 14949</span>
+&nbsp;
+uint16_t firstInBig <span style="color: #002200;">=</span> OSReadBigInt16<span style="color: #002200;">(</span>bytes, <span style="color: #2400d9;">0</span><span style="color: #002200;">)</span>; <span style="color: #11740a; font-style: italic;">// 0x001E = 30</span>
+uint16_t secondInBig <span style="color: #002200;">=</span> OSReadBigInt16<span style="color: #002200;">(</span>bytes, <span style="color: #2400d9;">2</span><span style="color: #002200;">)</span>; <span style="color: #11740a; font-style: italic;">// 0x653A = 25914 </span>
+&nbsp;
+<span style="color: #11740a; font-style: italic;">/* Functions for storing host endianess to little endian. */</span>
+uint8_t byte16<span style="color: #002200;">[</span><span style="color: #2400d9;">2</span><span style="color: #002200;">]</span>;
+OSWriteLittleInt16<span style="color: #002200;">(</span>byte16, <span style="color: #2400d9;">0</span>, firstInLittle<span style="color: #002200;">)</span>; <span style="color: #11740a; font-style: italic;">// byte16 = [0x00, 0x1E]</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="ARM-2007">
+                  <a rel="nofollow" href="http://infocenter.arm.com/help/topic/com.arm.doc.ddi0337e/DDI0337E_cortex_m3_r1p1_trm.pdf">
+            ARM. 2007. "Cortex™-M3: Technical Reference Manual." Revision r1p1, June 13. Accessed 2019-04-27.
+          </a>
+                </li>
+              <li id="ARM-2009">
+                  <a rel="nofollow" href="http://infocenter.arm.com/help/topic/com.arm.doc.ddi0333h/DDI0333H_arm1176jzs_r0p7_trm.pdf" data-archivedts="20200722111051">
+            ARM. 2009. "ARM1176JZ-S™: Technical Reference Manual." Revision r0p7, November 27. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200722111051/http://infocenter.arm.com/help/topic/com.arm.doc.ddi0333h/DDI0333H_arm1176jzs_r0p7_trm.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-22 11:10:51 UTC"></i></a></li>
+              <li id="Arora-2018">
+                  <a rel="nofollow" href="https://www.howtoforge.com/linux-lscpu-command/" data-archivedts="20200620110437">
+            Arora, Himanshu. 2018. "Linux lscpu Command Tutorial for Beginners (5 Examples)." HowtoForge, March 01. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110437/https://www.howtoforge.com/linux-lscpu-command/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:04:37 UTC"></i></a></li>
+              <li id="Azad-2006">
+                  <a rel="nofollow" href="https://betterexplained.com/articles/understanding-big-and-little-endian-byte-order/" data-archivedts="20200620110212">
+            Azad, Kalid. 2006. "Understanding Big and Little Endian Byte Order." Better Explained, September 19. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110212/https://betterexplained.com/articles/understanding-big-and-little-endian-byte-order/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:02:12 UTC"></i></a></li>
+              <li id="Cohen-1980">
+                  <a rel="nofollow" href="https://www.ietf.org/rfc/ien/ien137.txt" data-archivedts="20200620110309">
+            Cohen, Danny. 1980. "On Holy Wars and a Plea for Peace." IEN 137, IETF, April 01. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110309/https://www.ietf.org/rfc/ien/ien137.txt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:03:09 UTC"></i></a></li>
+              <li id="Doulos-2019">
+                  <a rel="nofollow" href="https://www.doulos.com/knowhow/arm/Hints_and_Tips/Byte_Swapping/" data-archivedts="20200620110256">
+            Doulos. 2019. "Byte Swapping using ARMv6 and ARMv7-A/R instructions." Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110256/https://www.doulos.com/knowhow/arm/Hints_and_Tips/Byte_Swapping/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:02:56 UTC"></i></a></li>
+              <li id="Edwards-2004">
+                  <a rel="nofollow" href="https://www.doc.ic.ac.uk/~eedwards/compsys/memory/index.html" data-archivedts="20200620110249">
+            Edwards, Philip Eddie. 2004. "Memory." November 04. Updated by Ian Harries. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110249/https://www.doc.ic.ac.uk/~eedwards/compsys/memory/index.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:02:49 UTC"></i></a></li>
+              <li id="Gillespy-and-Rowberg-1993">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/14865476">
+            Gillespy, Thurman and Alan Rowberg. 1993. "Radiological images on personal computers: Introduction and fundamental principles of digital images." Journal of Digital Imaging, vol. 6, no. 2, pp. 81-7, June. Accessed 2019-04-25.
+          </a>
+                </li>
+              <li id="Grusin-2013">
+                  <a rel="nofollow" href="https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/" data-archivedts="20200620110509">
+            Grusin, Mike. 2013. "Serial Peripheral Interface (SPI)." SparkFun, January 14. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110509/https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:05:09 UTC"></i></a></li>
+              <li id="Hackjutsu-2016">
+                  <a rel="nofollow" href="http://hackjutsu.com/2016/08/09/Network%20Byte%20Orders/" data-archivedts="20200620110158">
+            Hackjutsu. 2016. "Network Byte Orders." Hackjutsu Dojo, August 09. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110158/http://hackjutsu.com/2016/08/09/Network%20Byte%20Orders/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:01:58 UTC"></i></a></li>
+              <li id="Ippolito-2017">
+                  <a rel="nofollow" href="http://www.yolinux.com/TUTORIALS/Endian-Byte-Order.html" data-archivedts="20200720102954">
+            Ippolito, Greg. 2017. "Endianness: Big and Little Endian Byte Order." Tutorial, YoLinux. Accessed 2020-07-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200720102954/http://www.yolinux.com/TUTORIALS/Endian-Byte-Order.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-20 10:29:54 UTC"></i></a></li>
+              <li id="Ishida-2010">
+                  <a rel="nofollow" href="https://www.w3.org/International/questions/qa-byte-order-mark" data-archivedts="20200828084756">
+            Ishida, Richard. 2010. "The byte-order mark (BOM) in HTML." W3C, August 10. Updated 2013-01-31. Accessed 2020-08-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200828084756/https://www.w3.org/International/questions/qa-byte-order-mark"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-08-28 08:47:56 UTC"></i></a></li>
+              <li id="Keil-2004">
+                  <a rel="nofollow" href="http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.kui0002a/c51_xe.htm" data-archivedts="20200620110241">
+            Keil. 2004. "Appendix E: Byte Ordering." Cx51 User's Guide,  Keil Embedded Development Tools, Keil, ARM. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110241/http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.kui0002a/c51_xe.htm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:02:41 UTC"></i></a></li>
+              <li id="Kholodov-2007">
+                  <a rel="nofollow" href="http://www.c-jump.com/CIS77/ASM/DataTypes/T77_0050_little_endian_example.htm" data-archivedts="20200620110303">
+            Kholodov, Igor. 2007. "Little Endian Example." CIS-77 Introduction to Computer Systems, Computer Information Systems Department,  Bristol Community College. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110303/http://www.c-jump.com/CIS77/ASM/DataTypes/T77_0050_little_endian_example.htm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:03:03 UTC"></i></a></li>
+              <li id="Kleinespel-2017">
+                  <a rel="nofollow" href="https://www.conradk.com/codebase/2017/10/30/endianness-and-the-coin-toss/" data-archivedts="20200620110322">
+            Kleinespel, Conrad. 2017. "Endianness and the coin toss." October 30. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110322/https://www.conradk.com/codebase/2017/10/30/endianness-and-the-coin-toss/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:03:22 UTC"></i></a></li>
+              <li id="Lindblom-2012">
+                  <a rel="nofollow" href="https://learn.sparkfun.com/tutorials/serial-communication/all" data-archivedts="20200620110522">
+            Lindblom, Jim. 2012. "Serial Communication." SparkFun, December 18. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110522/https://learn.sparkfun.com/tutorials/serial-communication/all"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:05:22 UTC"></i></a></li>
+              <li id="Nguyen-2018">
+                  <a rel="nofollow" href="https://uynguyen.github.io/2018/04/30/Big-Endian-vs-Little-Endian/" data-archivedts="20200620110315">
+            Nguyen, Uy. 2018. "Big Endian vs Little Endian." April 30. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110315/https://uynguyen.github.io/2018/04/30/Big-Endian-vs-Little-Endian/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:03:15 UTC"></i></a></li>
+              <li id="OpenBSD-2019">
+                  <a rel="nofollow" href="https://man.openbsd.org/htonl.3" data-archivedts="20200620110431">
+            OpenBSD. 2019. "HTONL(3)." Library Functions Manual, OpenBSD, February 13. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110431/https://man.openbsd.org/htonl.3"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:04:31 UTC"></i></a></li>
+              <li id="OpenXC-Docs-2017">
+                  <a rel="nofollow" href="http://vi-firmware.openxcplatform.com/en/master/config/bit-numbering.html" data-archivedts="20200620110205">
+            OpenXC Docs. 2017. "Bit Numbering and Byte Order." OpenXC Docs, Ford Motor Company, September 07. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110205/http://vi-firmware.openxcplatform.com/en/master/config/bit-numbering.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:02:05 UTC"></i></a></li>
+              <li id="PCMag-2019">
+                  <a rel="nofollow" href="https://www.pcmag.com/encyclopedia/term/39104/byte-order">
+            PCMag. 2019. "Definition of: byte order." Encyclopedia, PCMag. Accessed 2019-04-25.
+          </a>
+                </li>
+              <li id="Poser-2003">
+                  <a rel="nofollow" href="https://www.ling.upenn.edu/courses/Spring_2003/ling538/Lecnotes/ADfn1.htm" data-archivedts="20200620110417">
+            Poser, Bill. 2003. "The Origin of the Terms Big-Endian and Little-Endian." Linguistics 538: Computational Methods in Linguistic Research, The Department of Linguistics, University of Pennsylvania. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110417/https://www.ling.upenn.edu/courses/Spring_2003/ling538/Lecnotes/ADfn1.htm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:04:17 UTC"></i></a></li>
+              <li id="Rubenstein-2003">
+                  <a rel="nofollow" href="http://www.cs.columbia.edu/~danr/courses/6761/Summer03/intro/6761-1b-sockets.ppt" data-archivedts="20200620110329">
+            Rubenstein, Dan. 2003. "Socket Programming." Computer Science, Columbia University. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110329/http://www.cs.columbia.edu/~danr/courses/6761/Summer03/intro/6761-1b-sockets.ppt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:03:29 UTC"></i></a></li>
+              <li id="Saha-2018">
+                  <a rel="nofollow" href="https://www.albany.edu/faculty/dsaha/teach/2018Fall_CEN553/slides/14_i2c_uart_usb.pdf" data-archivedts="20200620110530">
+            Saha, Dola. 2018. "Serial Communication: I2C, UART &amp; USB." Cyber-Physical Systems, ICEN 553/453, University at Albany. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110530/https://www.albany.edu/faculty/dsaha/teach/2018Fall_CEN553/slides/14_i2c_uart_usb.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:05:30 UTC"></i></a></li>
+              <li id="Schwartz-2019">
+                  <a rel="nofollow" href="https://stackoverflow.com/questions/55853695/endianness-of-instructions" data-archivedts="20200620110452">
+            Schwartz, David. 2019. "Endianness of instructions." Stackoverflow, April 26. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110452/https://stackoverflow.com/questions/55853695/endianness-of-instructions"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:04:52 UTC"></i></a></li>
+              <li id="The-Centre-for-Computing-History-2019">
+                  <a rel="nofollow" href="http://www.computinghistory.org.uk/det/177/Digital-Micro-PDP-11-23/" data-archivedts="20200620110424">
+            The Centre for Computing History. 2019. "Digital Micro PDP-11/23." Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110424/http://www.computinghistory.org.uk/det/177/Digital-Micro-PDP-11-23/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:04:24 UTC"></i></a></li>
+              <li id="Unicode-2017">
+                  <a rel="nofollow" href="https://unicode.org/faq/utf_bom.html" data-archivedts="20200620110337">
+            Unicode. 2017. "UTF-8, UTF-16, UTF-32 &amp; BOM." Frequently Asked Questions, Unicode, June 27. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110337/https://unicode.org/faq/utf_bom.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:03:37 UTC"></i></a></li>
+              <li id="Wikipedia-2018">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/History_of_the_Berkeley_Software_Distribution" data-archivedts="20200620110234">
+            Wikipedia. 2018. "History of the Berkeley Software Distribution." Wikipedia, December 31. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110234/https://en.wikipedia.org/wiki/History_of_the_Berkeley_Software_Distribution"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:02:34 UTC"></i></a></li>
+              <li id="Wikipedia-2019b">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Comparison_of_instruction_set_architectures" data-archivedts="20200620110219">
+            Wikipedia. 2019b. "Comparison of instruction set architectures." Wikipedia, March 10. Accessed 2019-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110219/https://en.wikipedia.org/wiki/Comparison_of_instruction_set_architectures"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:02:19 UTC"></i></a></li>
+              <li id="Wikipedia-2019c">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/ARM_architecture" data-archivedts="20200620110225">
+            Wikipedia. 2019c. "ARM architecture." Wikipedia, April 26. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110225/https://en.wikipedia.org/wiki/ARM_architecture"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:02:25 UTC"></i></a></li>
+              <li id="bryanpkc-2017">
+                  <a rel="nofollow" href="https://www.raspberrypi.org/forums/viewtopic.php?t=183735" data-archivedts="20200620110344">
+            bryanpkc. 2017. "Booting the Raspberry Pi into big-endian mode?" Raspberry Pi Forum, May 15. Accessed 2019-04-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110344/https://www.raspberrypi.org/forums/viewtopic.php?t=183735"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:03:44 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://betterexplained.com/articles/understanding-big-and-little-endian-byte-order/">Azad, Kalid. 2006. "Understanding Big and Little Endian Byte Order." Better Explained, September 19. Accessed 2019-04-25.</a></li>
+                                      <li><a rel="nofollow" href="https://www.ietf.org/rfc/ien/ien137.txt">Cohen, Danny. 1980. "On Holy Wars and a Plea for Peace." IEN 137, IETF, April 01. Accessed 2019-04-25.</a></li>
+                                      <li><a rel="nofollow" href="https://en.wikipedia.org/wiki/Endianness">Wikipedia. 2019a. "Endianness." Wikipedia, April 21. Accessed 2019-04-27.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="hemanthSK" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/hemanthSK" rel="nofollow noindex">hemanthSK</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 4398
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 98
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1482
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                7
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                2
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              16
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              49K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Byte Ordering." Version 7, August 28. Accessed 2026-11-29. https://devopediaorg.github.io/byte-ordering</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    28 Aug 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 270.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/processor%20type">processor type</a>
+        <a href="/site-map/browse-articles/memory">memory</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/byte-ordering" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Instruction Set Architecture
+    <a href="/site-map/add-article?title=Instruction%20Set%20Architecture" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Computer Architecture
+    <a href="/site-map/add-article?title=Computer%20Architecture" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Computer Memory
+    <a href="/site-map/add-article?title=Computer%20Memory" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/units-of-information">Units of Information</a>
+      </li>
+<li>
+      CPU Design
+    <a href="/site-map/add-article?title=CPU%20Design" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116392a64e8.ba6a51526183080060db97b32c632e67">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116392a64e8.ba6a51526183080060db97b32c632e67">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

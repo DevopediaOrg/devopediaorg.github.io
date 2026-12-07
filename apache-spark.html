@@ -1,0 +1,1150 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="jeetsingh, arvindpdmn">
+    <meta name="description" content="When processing large amounts of data, it's common to distribute and parallelize the workload across a cluster of machines. Apache Spark is a framework that sits between the applications above and the cluster of resources below. Spark doesn't manage the low-level storage and compute resources directly. Instead, it makes use of other frameworks such as Mesos or Hadoop. In fact, Apache Spark is described as a unified analytics engine for large-scale data processing.">
+    <title>Apache Spark</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/apache-spark" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Apache Spark">
+          <meta property="og:description" content="When processing large amounts of data, it's common to distribute and parallelize the workload across a cluster of machines. Apache Spark is a framework that sits between the applications above and the cluster of resources below. Spark doesn't manage the low-level storage and compute resources directly. Instead, it makes use of other frameworks such as Mesos or Hadoop. In fact, Apache Spark is described as a unified analytics engine for large-scale data processing.">
+          <meta property="og:url" content="https://devopediaorg.github.io/apache-spark">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="jeetsingh, arvindpdmn">
+          <meta property="article:published_time" content="2019-07-07T04:43:07Z">
+          <meta property="article:modified_time" content="2019-07-07T04:43:07Z">
+          <meta property="og:updated_time" content="2019-07-07T04:43:07Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/176/6469.1562472169.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/176/6469.1562472169.png">
+          <meta property="og:image:alt" content="Transformations and actions on an RDD.  Source: https://vishnuviswanath.com/spark_rdd">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="When processing large amounts of data, it's common to distribute and parallelize the workload across a cluster of machines. Apache Spark is a framework that sits between the applications above and the cluster of resources below. Spark doesn't manage the low-level storage and compute resources directly. Instead, it makes use of other frameworks such as Mesos or Hadoop. In fact, Apache Spark is described as a unified analytics engine for large-scale data processing.">
+          <meta name="twitter:title" content="Apache Spark">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/176/6469.1562472169.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/apache-spark"
+    },
+    "headline": "Apache Spark",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/176/6469.1562472169.png",
+    "author": {
+        "@type": "Person",
+        "name": "jeetsingh, arvindpdmn"
+    },
+    "keywords": "system, distributed computing, framework, big data",
+    "wordcount": "1333",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/apache-spark",
+    "datePublished": "2019-07-07T04:43:07Z",
+    "dateCreated": "2019-05-23T06:40:37Z",
+    "dateModified": "2019-07-07T04:43:07Z",
+    "description": "When processing large amounts of data, it's common to distribute and parallelize the workload across a cluster of machines. Apache Spark is a framework that sits between the applications above and the cluster of resources below. Spark doesn't manage the low-level storage and compute resources directly. Instead, it makes use of other frameworks such as Mesos or Hadoop. In fact, Apache Spark is described as a unified analytics engine for large-scale data processing."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1163ae1cdad.c7cec05b0375f94637df8561a1d8ed8a">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1163ae1cdad.c7cec05b0375f94637df8561a1d8ed8a">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Apache Spark</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="176" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">In which application scenarios is Spark useful?</a></li>
+            <li><a href="#qst-ans-1">What makes Spark better than Hadoop MapReduce?</a></li>
+            <li><a href="#qst-ans-2">What's the architecture of Apache Spark?</a></li>
+            <li><a href="#qst-ans-3">What are some essential terms to know in Apache Spark?</a></li>
+            <li><a href="#qst-ans-4">What's the Spark software stack?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    07 Jul 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/distributed%20computing">distributed computing</a>
+        <a href="/site-map/browse-articles/framework">framework</a>
+        <a href="/site-map/browse-articles/big%20data">big data</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/apache-spark" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Spark Performance Tuning
+    <a href="/site-map/add-article?title=Spark%20Performance%20Tuning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Spark Data Handling
+    <a href="/site-map/add-article?title=Spark%20Data%20Handling" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Spark Streaming
+    <a href="/site-map/add-article?title=Spark%20Streaming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      PySpark
+    <a href="/site-map/add-article?title=PySpark" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          Apache Mesos
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+      Apache Ignite
+    <a href="/site-map/add-article?title=Apache%20Ignite" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-07-07 04:43:07</span>
+    <div class="pull-right" data-id="176" data-vid="1483"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1483,1482</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1483</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Good. No comments. Publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-07-07 04:13:18</span>
+    <div class="pull-right" data-id="176" data-vid="1482"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1482,1369</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1482</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/jeetsingh" rel="nofollow noindex">jeetsingh</a><br>
+      </div>
+      Completing the article. RDD details and code can be in other related articles. Adding one more tag.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-05-23 07:00:16</span>
+    <div class="pull-right" data-id="176" data-vid="1369"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1369,1368</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1369</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/jeetsingh" rel="nofollow noindex">jeetsingh</a><br>
+      </div>
+      Identified some questions.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-05-23 06:42:43</span>
+    <div class="pull-right" data-id="176" data-vid="1368"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1368,1366</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1368</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Uploaded image for milestone.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-05-23 06:40:37</span>
+    <div class="pull-right" data-id="176" data-vid="1366"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1366</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding milestones only. Image to upload.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1483" class="">2019-07-07 04:43:07 by arvindpdmn</option>
+                                <option value="1482" class="">2019-07-07 04:13:18 by jeetsingh</option>
+                                <option value="1369" class="">2019-05-23 07:00:16 by jeetsingh</option>
+                                <option value="1368" class="">2019-05-23 06:42:43 by arvindpdmn</option>
+                                <option value="1366" class="">2019-05-23 06:40:37 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 347.5px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">In which application scenarios is Spark useful?</a></li>
+            <li><a href="#qst-ans-1">What makes Spark better than Hadoop MapReduce?</a></li>
+            <li><a href="#qst-ans-2">What's the architecture of Apache Spark?</a></li>
+            <li><a href="#qst-ans-3">What are some essential terms to know in Apache Spark?</a></li>
+            <li><a href="#qst-ans-4">What's the Spark software stack?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>When processing large amounts of data, it's common to distribute and parallelize the workload across a cluster of machines. Apache Spark is a framework that sits between the applications above and the cluster of resources below. Spark doesn't manage the low-level storage and compute resources directly. Instead, it makes use of other frameworks such as Mesos or Hadoop. In fact, Apache Spark is described as "a unified analytics engine for large-scale data processing".<sup class="inline-citation"><a href="#Apache-Spark-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2019b"></a></sup> 
+</p><p>Applications written in many popular languages can make use of Spark. Meanwhile, support for more languages is coming.<sup class="inline-citation"><a href="#Ramel-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramel 2019"></a></sup> Since Spark comes with many useful libraries, different types of processing are possible in a single application.<sup class="inline-citation"><a href="#Apache-Spark-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2019b"></a></sup> Spark is being popularly used for Machine Learning workloads.
+</p><p>Spark is open source and is managed by Apache Software Foundation.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>In which application scenarios is Spark useful?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="706" height="680" src="/images/article/176/7018.1562472081.s.png" data-fullsrc="/images/article/176/7018.1562472081.png" title="Spark use cases from a 2015 survey. Source: Ramel 2015." alt="Spark use cases from a 2015 survey. Source: Ramel 2015."><div class="uk-thumbnail-caption">Spark use cases from a 2015 survey. Source: Ramel 2015.<sup class="inline-citation"><a href="#Ramel-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramel 2015"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Hadoop MapReduce is great for batch processing where typically data is read from disk, processed and written back to disk. But MapReduce is inefficient for multi-pass applications that read more than once. Performance drops due to data duplication, serialization and disk I/O.<sup class="inline-citation"><a href="#Rifat-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rifat 2018"></a></sup> Apache Spark was created to solve this and is useful for the following:<sup class="inline-citation"><a href="#Apache-Spark-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2019c"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Iterative Algorithms</strong>: This includes machine learning algorithms that by nature process data through many iterations.</li>
+<li><strong>Interactive Data Mining</strong>: Data is loaded into <abbr data-title="» Random Access Memory">RAM</abbr> once and then repeatedly queried. Interactive or ad-hoc analysis often includes visualizations. The language for querying the data must also be expressive.</li>
+<li><strong>Streaming Applications</strong>: For real-time analysis, data must be analyzed as they come into the system. There's a need to maintain aggregate state over time.</li></ul><p>Spark can be used in gaming, e-commerce, finance, advertising, and more. Many of these involve real-time analysis and unstructured data sources.<sup class="inline-citation"><a href="#Ostrowski-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ostrowski 2015"></a></sup> <sup class="inline-citation"><a href="#Kešpret-and-Lee-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kešpret and Lee 2016"></a></sup> Uber used Spark for feature aggregation in its <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> data pipeline. Spark can help in scaling data pipelines for genomics.<sup class="inline-citation"><a href="#Damji-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Damji 2018"></a></sup> One researcher analyzed NASA server logs (~300MB) using database-like queries and regular expressions via Spark.<sup class="inline-citation"><a href="#Sarkar-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sarkar 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What makes Spark better than Hadoop MapReduce?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="700" height="449" src="/images/article/176/1929.1562472122.s.png" data-fullsrc="/images/article/176/1929.1562472122.png" title="Performance comparison of MapReduce and Spark. Source: Rifat 2018." alt="Performance comparison of MapReduce and Spark. Source: Rifat 2018."><div class="uk-thumbnail-caption">Performance comparison of MapReduce and Spark. Source: Rifat 2018.<sup class="inline-citation"><a href="#Rifat-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rifat 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Like MapReduce, Spark is scalable, distributed and fault tolerant, but it's also more efficient and easy to use. While MapReduce reads and writes to disk between tasks, Spark does in-memory caching and thereby improves performance.<sup class="inline-citation"><a href="#McDonald-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McDonald 2018"></a></sup> 
+</p><p>Spark does this by providing a data abstraction called <strong>Resilient Distributed Dataset (<abbr data-title="» Resilient Distributed Dataset">RDD</abbr>)</strong>.<sup class="inline-citation"><a href="#Bekker-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bekker 2017"></a></sup> Interfacing to <abbr data-title="» Resilient Distributed Dataset">RDD</abbr> is enhanced with <em>DataFrame</em> and <em>Dataset</em> <abbr data-title="» Application Programming Interface">API</abbr>s.<sup class="inline-citation"><a href="#Saby-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Saby 2018"></a></sup> This is just one example of Spark's better usability via rich <abbr data-title="» Application Programming Interface">API</abbr>s and a functional programming model.<sup class="inline-citation"><a href="#McDonald-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McDonald 2018"></a></sup> 
+</p><p>MapReduce jobs are executed as <abbr data-title="» Java Virtual Machine">JVM</abbr> processes but Spark is able to execute multiple tasks inside a <abbr data-title="» Java Virtual Machine">JVM</abbr> process.<sup class="inline-citation"><a href="#McDonald-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McDonald 2018"></a></sup> Another advantage of Spark is that each <abbr data-title="» Java Virtual Machine">JVM</abbr> process lives for entire duration of the application, unlike in MapReduce where the process exits once execution completes. This means that new tasks submitted to a Spark cluster can start much faster. There's better <abbr data-title="» Central Processing Unit">CPU</abbr> utilization. The tradeoff is that resource management is coarse grained but cluster managers can overcome this (such as YARN's container resizing).<sup class="inline-citation"><a href="#Ryza-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ryza 2014"></a></sup> 
+</p><p>However, MapReduce may still be relevant for linear processing of huge datasets that can't fit into memory, particularly for join operations.<sup class="inline-citation"><a href="#Bekker-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bekker 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What's the architecture of Apache Spark?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="596" height="286" src="/images/article/176/6906.1562472153.s.png" data-fullsrc="/images/article/176/6906.1562472153.png" title="Apache Spark architecture. Source: Apache Spark Docs 2019a." alt="Apache Spark architecture. Source: Apache Spark Docs 2019a."><div class="uk-thumbnail-caption">Apache Spark architecture. Source: Apache Spark Docs 2019a.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019a"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A Spark application runs in a distributed manner on a cluster of nodes. It consists of two parts: the main program called <strong>driver program</strong>, and <strong>executors</strong> or processes on worker nodes where actual execution happen. Driver program contains the <em>SparkContext</em> object for coordinating the application.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019a"></a></sup> 
+</p><p>A <strong>worker node</strong> is any node that runs application code. Such code could be JAR or Python files, for example. Application code available in SparkContext is passed to executors. SparkContext also schedules and sends tasks to executors. Each application get its own executors. This cleanly isolates one application from another. Multiple tasks can run within an executor due to multi-threading.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019a"></a></sup> 
+</p><p>Since the driver program schedules tasks, it should be close to the worker nodes, preferably on the same local area network. It should also be network addressable from worker nodes and listen for incoming connections.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019a"></a></sup> 
+</p><p>Driver program connects to a <strong>cluster manager</strong> that's responsible for managing resource allocation. The cluster manager could be anything: Spark's default manager, Apache Mesos, Hadoop YARN, Kubernetes, etc. The manager needs to only acquire executor processes and these communicate with one another.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are some essential terms to know in Apache Spark?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="803" height="680" src="/images/article/176/6469.1562472169.s.png" data-fullsrc="/images/article/176/6469.1562472169.png" title="Transformations and actions on an RDD. Source: Viswanath 2016." alt="Transformations and actions on an RDD. Source: Viswanath 2016."><div class="uk-thumbnail-caption">Transformations and actions on an <abbr data-title="» Resilient Distributed Dataset">RDD</abbr>. Source: Viswanath 2016.<sup class="inline-citation"><a href="#Viswanath-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Viswanath 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Here are some essential terms:
+</p><ul class="list-in-ans">
+<li><strong>Task</strong>: A unit of work sent to one executor.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019a"></a></sup> </li>
+<li><strong>Job</strong>: Parallel computation involving multiple spawned tasks for some actions such as <code>save</code> or <code>collect</code>.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019a"></a></sup> </li>
+<li><strong>Stage</strong>: A smaller set of tasks of a job, useful when one stage depends on another.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019a"></a></sup> </li>
+<li><strong><abbr data-title="» Resilient Distributed Dataset">RDD</abbr></strong>: A fault-tolerant collection of elements that can be processed in parallel.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019b"></a></sup> </li>
+<li><strong>Partition</strong>: A smaller chunk into which an <abbr data-title="» Resilient Distributed Dataset">RDD</abbr> is divided. A task is launched per partition. Thus, more partitions imply greater parallelism.<sup class="inline-citation"><a href="#Viswanath-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Viswanath 2016"></a></sup> Having 2-4 partitions per <abbr data-title="» Central Processing Unit">CPU</abbr> is typical.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019b"></a></sup> </li>
+<li><strong>Transformation</strong>: An operation performed on an <abbr data-title="» Resilient Distributed Dataset">RDD</abbr>. Since <abbr data-title="» Resilient Distributed Dataset">RDD</abbr>s are immutable, transformations on an <abbr data-title="» Resilient Distributed Dataset">RDD</abbr> result in a new <abbr data-title="» Resilient Distributed Dataset">RDD</abbr>.<sup class="inline-citation"><a href="#Viswanath-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Viswanath 2016"></a></sup> </li>
+<li><strong>Action</strong>: An operation on an <abbr data-title="» Resilient Distributed Dataset">RDD</abbr> that returns a result to the driver program.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019b"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What's the Spark software stack?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1120" height="643" src="/images/article/176/5705.1562472209.s.png" data-fullsrc="/images/article/176/5705.1562472209.png" title="Apache Spark software stack. Source: Kim and Bengfort 2016, ch. 4, fig. 4-1." alt="Apache Spark software stack. Source: Kim and Bengfort 2016, ch. 4, fig. 4-1."><div class="uk-thumbnail-caption">Apache Spark software stack. Source: Kim and Bengfort 2016, ch. 4, fig. 4-1.<sup class="inline-citation"><a href="#Kim-and-Bengfort-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kim and Bengfort 2016, ch. 4, fig. 4-1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The Spark Core is the main programming abstraction. It gives <abbr data-title="» Application Programming Interface">API</abbr>s (in Java, Scala, Python, <abbr data-title="» Structured Query Language">SQL</abbr>, and R)<sup class="inline-citation"><a href="#Rifat-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rifat 2018"></a></sup> to access and manipulate <abbr data-title="» Resilient Distributed Dataset">RDD</abbr>s. To ease development, Spark comes with component libraries including Spark <abbr data-title="» Structured Query Language">SQL</abbr>/DataFrame/Dataset, Spark Streaming, MLlib and GraphX. Each of these serves specific application requirements but they all rely on Spark Core's unified <abbr data-title="» Application Programming Interface">API</abbr>. This approach of a modular core plus useful components makes Spark attractive to developers.<sup class="inline-citation"><a href="#Kim-and-Bengfort-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kim and Bengfort 2016, ch. 4"></a></sup> 
+</p><p>User applications sit on top of these components. The Spark Shell is an example app that facilitates interactive analysis.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019c"></a></sup> 
+</p><p>Spark Core itself doesn't manage cluster resources. This is done by a cluster manager. Spark comes with a standalone cluster manager but we are free to choose alternatives such as Hadoop YARN, Mesos, Kubernetes, etc. Spark Core also doesn't deal with disk storage for which we can use Hadoop <abbr data-title="» Hadoop Distributed File System">HDFS</abbr>, Cassandra, HBase, S3, etc. For example, in one deployment we could choose to use the YARN along with <abbr data-title="» Hadoop Distributed File System">HDFS</abbr> while the computing is managed via Spark Core.<sup class="inline-citation"><a href="#Kim-and-Bengfort-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kim and Bengfort 2016, ch. 4"></a></sup> <sup class="inline-citation"><a href="#Apache-Spark-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2019b"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Researchers at UC Berkeley's AMPLabs create a cluster management framework called <strong>Mesos</strong>. To showcase how easy it is build something on top of Mesos, they look at the limitations of MapReduce and Hadoop. These are good at batch processing but not at iterative or interactive processing, such as machine learning or interactive querying. To overcome these limitations, they build <strong>Spark</strong>. Spark is written in Scala and exposes a functional programming interface.<sup class="inline-citation"><a href="#Zaharia-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zaharia et al. 2010, sec. 1"></a></sup> <sup class="inline-citation"><a href="#Phatak-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Phatak 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Spark is open sourced. It's creators publish the first paper on Spark, titled <a rel="nofollow" class="article-link" href="http://people.csail.mit.edu/matei/papers/2010/hotcloud_spark.pdf">Spark: Cluster Computing with Working Sets</a>.<sup class="inline-citation"><a href="#Rifat-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rifat 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Spark is incubated under the <strong>Apache Software Foundation</strong>.<sup class="inline-citation"><a href="#Apache-Spark-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2019a"></a></sup> In February 2014, it becomes a top-level Apache project.<sup class="inline-citation"><a href="#Brust-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brust 2014"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>With Spark 1.4 release, there's support for both Python 2 and 3. However, it's announced later to deprecate Python 2 support in the next major release of 2019.<sup class="inline-citation"><a href="#Apache-Spark-2019e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2019e"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1024" height="573" src="/images/article/176/5320.1558593665.s.png" data-fullsrc="/images/article/176/5320.1558593665.png" title="Spark 2.0.0 unifies DataFrame and Dataset APIs. Source: Damji 2016." alt="Spark 2.0.0 unifies DataFrame and Dataset APIs. Source: Damji 2016."><div class="uk-thumbnail-caption milestone-img-caption">Spark 2.0.0 unifies DataFrame and Dataset <abbr data-title="» Application Programming Interface">API</abbr>s. Source: Damji 2016.<sup class="inline-citation"><a href="#Damji-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Damji 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Spark 2.0.0 is released.<sup class="inline-citation"><a href="#Spark-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Spark GitHub 2019, Releases"></a></sup> To enable optimization, DataFrame <abbr data-title="» Application Programming Interface">API</abbr> was introduced in v1.3. Dataset <abbr data-title="» Application Programming Interface">API</abbr> introduced in v1.6 enabled compile-time checks.<sup class="inline-citation"><a href="#Phatak-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Phatak 2016"></a></sup> From v2.0, <strong>Dataset</strong> presents a single abstraction although language bindings that don't have type checks (Python, R) will internally use DataFrame, which is an alias for Dataset[Row].<sup class="inline-citation"><a href="#Damji-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Damji 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In February, Spark 2.3.0 is released.<sup class="inline-citation"><a href="#Apache-Spark-2019d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2019d"></a></sup> With this release, native Spark jobs can be managed by Kubernetes. Data source <abbr data-title="» Application Programming Interface">API</abbr> V2 improves over V1.<sup class="inline-citation"><a href="#Apache-Spark-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2018"></a></sup> Meanwhile, a ranking of distributed computing packages for data science shows Apache Spark at the top, followed by Apache Hadoop.<sup class="inline-citation"><a href="#Boland-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Boland 2018"></a></sup> In the enterprise, <strong>Apache Spark MLib</strong> is most adopted for <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> and Big Data analytics. This is followed by TensorFlow.<sup class="inline-citation"><a href="#Columbus-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Columbus 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Apr<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>For using Spark from C# and F#, <strong>.NET for Apache Spark</strong> is launched as a preview project. Direction will come from .NET Foundation. This effort replaces and deprecates Mobius.<sup class="inline-citation"><a href="#Ramel-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramel 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Apache-Spark-2018">
+                  <a rel="nofollow" href="https://spark.apache.org/releases/spark-release-2-3-0.html" data-archivedts="20200620094656">
+            Apache Spark. 2018. "Spark Release 2.3.0." Apache Spark. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094656/https://spark.apache.org/releases/spark-release-2-3-0.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:46:56 UTC"></i></a></li>
+              <li id="Apache-Spark-2019a">
+                  <a rel="nofollow" href="https://spark.apache.org/history.html" data-archivedts="20200620094622">
+            Apache Spark. 2019a. "Apache Spark History." Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094622/https://spark.apache.org/history.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:46:22 UTC"></i></a></li>
+              <li id="Apache-Spark-2019b">
+                  <a rel="nofollow" href="https://spark.apache.org" data-archivedts="20200620094628">
+            Apache Spark. 2019b. "Homepage." Apache Spark. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094628/https://spark.apache.org"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:46:28 UTC"></i></a></li>
+              <li id="Apache-Spark-2019c">
+                  <a rel="nofollow" href="https://spark.apache.org/research.html" data-archivedts="20200620094635">
+            Apache Spark. 2019c. "Spark Research." Apache Spark. Accessed 2019-05-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094635/https://spark.apache.org/research.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:46:35 UTC"></i></a></li>
+              <li id="Apache-Spark-2019d">
+                  <a rel="nofollow" href="https://spark.apache.org/news/index.html" data-archivedts="20200620094642">
+            Apache Spark. 2019d. "Spark News." Apache Spark. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094642/https://spark.apache.org/news/index.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:46:42 UTC"></i></a></li>
+              <li id="Apache-Spark-2019e">
+                  <a rel="nofollow" href="https://spark.apache.org/news/plan-for-dropping-python-2-support.html" data-archivedts="20200620094649">
+            Apache Spark. 2019e. "Plan for dropping Python 2 support." Apache Spark. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094649/https://spark.apache.org/news/plan-for-dropping-python-2-support.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:46:49 UTC"></i></a></li>
+              <li id="Apache-Spark-Docs-2019a">
+                  <a rel="nofollow" href="https://spark.apache.org/docs/2.4.3/cluster-overview.html" data-archivedts="20200620094702">
+            Apache Spark Docs. 2019a. "Cluster Mode Overview." v2.4.3. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094702/https://spark.apache.org/docs/2.4.3/cluster-overview.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:47:02 UTC"></i></a></li>
+              <li id="Apache-Spark-Docs-2019b">
+                  <a rel="nofollow" href="https://spark.apache.org/docs/latest/rdd-programming-guide.html" data-archivedts="20200620094709">
+            Apache Spark Docs. 2019b. "RDD Programming Guide." v2.4.3. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094709/https://spark.apache.org/docs/latest/rdd-programming-guide.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:47:09 UTC"></i></a></li>
+              <li id="Apache-Spark-Docs-2019c">
+                  <a rel="nofollow" href="https://spark.apache.org/docs/latest/quick-start.html" data-archivedts="20200620094716">
+            Apache Spark Docs. 2019c. "Quick Start." v2.4.3. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094716/https://spark.apache.org/docs/latest/quick-start.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:47:16 UTC"></i></a></li>
+              <li id="Bekker-2017">
+                  <a rel="nofollow" href="https://www.scnsoft.com/blog/spark-vs-hadoop-mapreduce" data-archivedts="20200620094724">
+            Bekker, Alex. 2017. "Spark vs. Hadoop MapReduce: Which big data framework to choose." Blog, ScienceSoft, September 14. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094724/https://www.scnsoft.com/blog/spark-vs-hadoop-mapreduce"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:47:24 UTC"></i></a></li>
+              <li id="Boland-2018">
+                  <a rel="nofollow" href="https://blog.thedataincubator.com/2018/02/ranking-popular-distributed-computing-packages-for-data-science/" data-archivedts="20200620094852">
+            Boland, Sean. 2018. "Ranking Popular Distributed Computing Packages for Data Science." The Data Incubator, February 07. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094852/https://blog.thedataincubator.com/2018/02/ranking-popular-distributed-computing-packages-for-data-science/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:48:52 UTC"></i></a></li>
+              <li id="Brust-2014">
+                  <a rel="nofollow" href="https://www.zdnet.com/article/apache-spark-becomes-top-level-project/" data-archivedts="20200620094810">
+            Brust, Andrew. 2014. "Apache Spark becomes top-level project." ZDNet, February 27. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094810/https://www.zdnet.com/article/apache-spark-becomes-top-level-project/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:48:10 UTC"></i></a></li>
+              <li id="Columbus-2018">
+                  <a rel="nofollow" href="https://www.forbes.com/sites/louiscolumbus/2018/12/23/big-data-analytics-adoption-soared-in-the-enterprise-in-2018/" data-archivedts="20200620094844">
+            Columbus, Louis. 2018. "Big Data Analytics Adoption Soared In The Enterprise In 2018." Forbes, December 23. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094844/https://www.forbes.com/sites/louiscolumbus/2018/12/23/big-data-analytics-adoption-soared-in-the-enterprise-in-2018/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:48:44 UTC"></i></a></li>
+              <li id="Damji-2016">
+                  <a rel="nofollow" href="https://databricks.com/blog/2016/07/14/a-tale-of-three-apache-spark-apis-rdds-dataframes-and-datasets.html" data-archivedts="20200620094835">
+            Damji, Jules. 2016. "A Tale of Three Apache Spark APIs: RDDs vs DataFrames and Datasets." Engineering Blog, Databricks, July 14. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094835/https://databricks.com/blog/2016/07/14/a-tale-of-three-apache-spark-apis-rdds-dataframes-and-datasets.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:48:35 UTC"></i></a></li>
+              <li id="Damji-2018">
+                  <a rel="nofollow" href="https://databricks.com/blog/2018/05/23/a-guide-to-developer-apache-spark-use-cases-and-deep-dives-talks-at-spark-ai-summit.html" data-archivedts="20200620094928">
+            Damji, Jules. 2018. "A Guide to Developer, Apache Spark Use Cases, and Deep Dives Talks at Spark + AI Summit." Blog, Databricks, May 23. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094928/https://databricks.com/blog/2018/05/23/a-guide-to-developer-apache-spark-use-cases-and-deep-dives-talks-at-spark-ai-summit.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:49:28 UTC"></i></a></li>
+              <li id="Kešpret-and-Lee-2016">
+                  <a rel="nofollow" href="https://databricks.com/blog/2016/02/02/an-illustrated-guide-to-advertising-analytics.html" data-archivedts="20200620094907">
+            Kešpret, Grega and Denny Lee. 2016. "An Illustrated Guide to Advertising Analytics." Blog, Databricks, February 02. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094907/https://databricks.com/blog/2016/02/02/an-illustrated-guide-to-advertising-analytics.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:49:07 UTC"></i></a></li>
+              <li id="Kim-and-Bengfort-2016">
+                  <a rel="nofollow" href="https://www.oreilly.com/library/view/data-analytics-with/9781491913734/" data-archivedts="20200620094738">
+            Kim, Jenny, and Benjamin Bengfort. 2016. "Data Analytics with Hadoop." O'Reilly Media, Inc. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094738/https://www.oreilly.com/library/view/data-analytics-with/9781491913734/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:47:38 UTC"></i></a></li>
+              <li id="McDonald-2018">
+                  <a rel="nofollow" href="https://mapr.com/blog/spark-101-what-it-what-it-does-and-why-it-matters/" data-archivedts="20200620094946">
+            McDonald, Carol. 2018. "Spark 101: What Is It, What It Does, and Why It Matters." Blog, MapR Technologies, Inc., October 17. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094946/https://mapr.com/blog/spark-101-what-it-what-it-does-and-why-it-matters/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:49:46 UTC"></i></a></li>
+              <li id="Ostrowski-2015">
+                  <a rel="nofollow" href="https://www.toptal.com/spark/introduction-to-apache-spark">
+            Ostrowski, Radek. 2015. "Introduction to Apache Spark with Examples and Use Cases." Toptal. Accessed 2019-05-23.
+          </a>
+                </li>
+              <li id="Phatak-2015">
+                  <a rel="nofollow" href="http://blog.madhukaraphatak.com/history-of-spark/" data-archivedts="20200620094804">
+            Phatak, Madhukara. 2015. "History of Apache Spark : Journey from Academia to Industry." Excerpts from O’Reilly Ben Lorica's interview of Ion Stoica, UC Berkeley professor and Databricks CEO, Madhukara's Blog, January 02. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094804/http://blog.madhukaraphatak.com/history-of-spark/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:48:04 UTC"></i></a></li>
+              <li id="Phatak-2016">
+                  <a rel="nofollow" href="http://blog.madhukaraphatak.com/introduction-to-spark-2.0/" data-archivedts="20200620094829">
+            Phatak, Madhukara. 2016. "Introduction to Spark 2.0 : A Sneak Peek At Next Generation Spark." Madhukara's Blog, March 04. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094829/http://blog.madhukaraphatak.com/introduction-to-spark-2.0/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:48:29 UTC"></i></a></li>
+              <li id="Ramel-2015">
+                  <a rel="nofollow" href="https://adtmag.com/articles/2015/09/24/2015-spark-survey.aspx" data-archivedts="20200620094938">
+            Ramel, David. 2015. "Spark Lighting a Big Data Fire, Survey Says." ADT Mag, September 24. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094938/https://adtmag.com/articles/2015/09/24/2015-spark-survey.aspx"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:49:38 UTC"></i></a></li>
+              <li id="Ramel-2019">
+                  <a rel="nofollow" href="https://visualstudiomagazine.com/articles/2019/04/25/net-spark.aspx" data-archivedts="20200620094859">
+            Ramel, David. 2019. "'.NET for Apache Spark' Debuts for C#/F# Big Data." VisualStudio Magazine, April 25. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094859/https://visualstudiomagazine.com/articles/2019/04/25/net-spark.aspx"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:48:59 UTC"></i></a></li>
+              <li id="Rifat-2018">
+                  <a rel="nofollow" href="https://www.taygan.co/blog/2018/09/04/getting-started-with-apache-spark" data-archivedts="20200620094821">
+            Rifat, Taygan. 2018. "Getting Started with Apache Spark." September 04. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094821/https://www.taygan.co/blog/2018/09/04/getting-started-with-apache-spark"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:48:21 UTC"></i></a></li>
+              <li id="Ryza-2014">
+                  <a rel="nofollow" href="https://blog.cloudera.com/blog/2014/05/apache-spark-resource-management-and-yarn-app-models/">
+            Ryza, Sandy. 2014. "Apache Spark Resource Management and YARN App Models." Blog, Cloudera, May 30. Accessed 2019-07-06.
+          </a>
+                </li>
+              <li id="Saby-2018">
+                  <a rel="nofollow" href="https://medium.zenika.com/a-comparison-between-rdd-dataframe-and-dataset-in-spark-from-a-developers-point-of-view-a539b5acf734">
+            Saby, Nastasia. 2018. "A comparison between RDD, DataFrame and Dataset in Spark from a developer’s point of view." Zenika, January 25. Accessed 2019-07-06.
+          </a>
+                </li>
+              <li id="Sarkar-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/scalable-log-analytics-with-apache-spark-a-comprehensive-case-study-2be3eb3be977">
+            Sarkar, Dipanjan. 2019. "Scalable Log Analytics with Apache Spark — A Comprehensive Case-Study." Towards Data Science, April 10. Accessed 2019-05-23.
+          </a>
+                </li>
+              <li id="Spark-GitHub-2019">
+                  <a rel="nofollow" href="https://github.com/apache/spark" data-archivedts="20200620094745">
+            Spark GitHub. 2019. "apache/spark." Apache Spark, on GitHub. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094745/https://github.com/apache/spark"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:47:45 UTC"></i></a></li>
+              <li id="Viswanath-2016">
+                  <a rel="nofollow" href="https://vishnuviswanath.com/spark_rdd" data-archivedts="20200620094731">
+            Viswanath, Vishnu. 2016. "Spark RDDs Simplified." February 04. Accessed 2019-07-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094731/https://vishnuviswanath.com/spark_rdd"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:47:31 UTC"></i></a></li>
+              <li id="Zaharia-et-al.-2010">
+                  <a rel="nofollow" href="http://people.csail.mit.edu/matei/papers/2010/hotcloud_spark.pdf" data-archivedts="20200620094755">
+            Zaharia, Matei, Mosharaf Chowdhury, Michael J. Franklin, Scott Shenker, and Ion Stoica. 2010. "Spark: Cluster Computing with Working Sets." University of California, Berkeley. Accessed 2019-05-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620094755/http://people.csail.mit.edu/matei/papers/2010/hotcloud_spark.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 09:47:55 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://spark.apache.org/docs/latest/rdd-programming-guide.html">Apache Spark Docs. 2019b. "RDD Programming Guide." v2.4.3. Accessed 2019-07-06.</a></li>
+                                      <li><a rel="nofollow" href="https://spark.apache.org/docs/latest/quick-start.html">Apache Spark Docs. 2019c. "Quick Start." v2.4.3. Accessed 2019-07-06.</a></li>
+                                      <li><a rel="nofollow" href="https://www.toptal.com/spark/introduction-to-apache-spark">Ostrowski, Radek. 2015. "Introduction to Apache Spark with Examples and Use Cases." Toptal. Accessed 2019-05-23.</a></li>
+                                      <li><a rel="nofollow" href="https://mapr.com/blog/spark-101-what-it-what-it-does-and-why-it-matters/">McDonald, Carol. 2018. "Spark 101: What Is It, What It Does, and Why It Matters." Blog, MapR Technologies, Inc., October 17. Accessed 2019-07-06.</a></li>
+                                      <li><a rel="nofollow" href="https://tdwi.org/articles/2018/06/22/ta-all-apache-spark-and-big-data-whats-ahead.aspx">Meerasahib, Anzy. 2018. "Apache Spark and Big Data: What's Ahead." TDWI, June 22. Accessed 2019-07-06.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="jeetsingh" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/jeetsingh" rel="nofollow noindex">jeetsingh</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2011
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 452
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1333
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                5
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              23K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2019. "Apache Spark." Version 5, July 7. Accessed 2026-11-29. https://devopediaorg.github.io/apache-spark</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    07 Jul 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/distributed%20computing">distributed computing</a>
+        <a href="/site-map/browse-articles/framework">framework</a>
+        <a href="/site-map/browse-articles/big%20data">big data</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/apache-spark" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Spark Performance Tuning
+    <a href="/site-map/add-article?title=Spark%20Performance%20Tuning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Spark Data Handling
+    <a href="/site-map/add-article?title=Spark%20Data%20Handling" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Spark Streaming
+    <a href="/site-map/add-article?title=Spark%20Streaming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      PySpark
+    <a href="/site-map/add-article?title=PySpark" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          Apache Mesos
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+      Apache Ignite
+    <a href="/site-map/add-article?title=Apache%20Ignite" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1163ae1cdad.c7cec05b0375f94637df8561a1d8ed8a">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1163ae1cdad.c7cec05b0375f94637df8561a1d8ed8a">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

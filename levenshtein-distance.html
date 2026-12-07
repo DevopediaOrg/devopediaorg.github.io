@@ -1,0 +1,1192 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Given two words, we can ask how similar are the two words. We can also ask this question of two sentences or string sequences. To quantify the similarity, we need a measure. Levenshtein Distance is such a measure.">
+    <title>Levenshtein Distance</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/levenshtein-distance" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Levenshtein Distance">
+          <meta property="og:description" content="Given two words, we can ask how similar are the two words. We can also ask this question of two sentences or string sequences. To quantify the similarity, we need a measure. Levenshtein Distance is such a measure.">
+          <meta property="og:url" content="https://devopediaorg.github.io/levenshtein-distance">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2019-09-03T18:40:05Z">
+          <meta property="article:modified_time" content="2019-09-04T12:14:32Z">
+          <meta property="og:updated_time" content="2019-09-04T12:14:32Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/213/8812.1567535090.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/213/8812.1567535090.png">
+          <meta property="og:image:alt" content="Illustrating the Wagner-Fischer algorithm.  Source: http://www.levenshtein.net/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Given two words, we can ask how similar are the two words. We can also ask this question of two sentences or string sequences. To quantify the similarity, we need a measure. Levenshtein Distance is such a measure.">
+          <meta name="twitter:title" content="Levenshtein Distance">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/213/8812.1567535090.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/levenshtein-distance"
+    },
+    "headline": "Levenshtein Distance",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/213/8812.1567535090.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "tools, algorithms, string processing",
+    "wordcount": "2100",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/levenshtein-distance",
+    "datePublished": "2019-09-03T18:40:05Z",
+    "dateCreated": "2019-09-03T18:24:07Z",
+    "dateModified": "2019-09-04T12:14:32Z",
+    "description": "Given two words, we can ask how similar are the two words. We can also ask this question of two sentences or string sequences. To quantify the similarity, we need a measure. Levenshtein Distance is such a measure."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11646651143.bfdc54352f235f3a3b213c2bc25d3db9">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11646651143.bfdc54352f235f3a3b213c2bc25d3db9">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Levenshtein Distance</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="213" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain Levenshtein Distance with an example?</a></li>
+            <li><a href="#qst-ans-1">What are "weights" in the context of edit distance?</a></li>
+            <li><a href="#qst-ans-2">Which are the algorithms that can compute the Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-3">What do you mean by Normalized Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-4">How is Levenshtein Distance related to the triangle inequality?</a></li>
+            <li><a href="#qst-ans-5">Are there any variants of Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-6">What are some alternatives to Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-7">What are some applications of Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-8">What software tools are available for calculating Levenshtein Distance?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    04 Sep 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/string%20processing">string processing</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/levenshtein-distance" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Dynamic Programming
+    <a href="/site-map/add-article?title=Dynamic%20Programming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Sequence Alignment
+    <a href="/site-map/add-article?title=Sequence%20Alignment" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+<li>
+      Hamming Distance
+    <a href="/site-map/add-article?title=Hamming%20Distance" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-09-04 12:14:32</span>
+    <div class="pull-right" data-id="213" data-vid="1578"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1578,1577</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1578</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Milestone changed to present tense
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-09-04 12:05:45</span>
+    <div class="pull-right" data-id="213" data-vid="1577"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1577,1575</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1577</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Two more milestones: stochastic, constrained.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-09-03 18:49:12</span>
+    <div class="pull-right" data-id="213" data-vid="1575"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1575,1574</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1575</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added 1980 milestone.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-09-03 18:40:05</span>
+    <div class="pull-right" data-id="213" data-vid="1574"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1574,1573</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1574</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added images.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-09-03 18:24:07</span>
+    <div class="pull-right" data-id="213" data-vid="1573"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1573</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version with most content added.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1578" class="">2019-09-04 12:14:32 by arvindpdmn</option>
+                                <option value="1577" class="">2019-09-04 12:05:45 by arvindpdmn</option>
+                                <option value="1575" class="">2019-09-03 18:49:12 by arvindpdmn</option>
+                                <option value="1574" class="">2019-09-03 18:40:05 by arvindpdmn</option>
+                                <option value="1573" class="">2019-09-03 18:24:07 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain Levenshtein Distance with an example?</a></li>
+            <li><a href="#qst-ans-1">What are "weights" in the context of edit distance?</a></li>
+            <li><a href="#qst-ans-2">Which are the algorithms that can compute the Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-3">What do you mean by Normalized Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-4">How is Levenshtein Distance related to the triangle inequality?</a></li>
+            <li><a href="#qst-ans-5">Are there any variants of Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-6">What are some alternatives to Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-7">What are some applications of Levenshtein Distance?</a></li>
+            <li><a href="#qst-ans-8">What software tools are available for calculating Levenshtein Distance?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>Given two words, we can ask how similar are the two words. We can also ask this question of two sentences or string sequences. To quantify the similarity, we need a measure. Levenshtein Distance is such a measure.
+</p><p>By means of simple operations (such as insertion, deletion and substitution), we can determine how to transform one word or sequence into the other word or sequence. There could be many ways to achieve this. Levenshtein Distance is defined as the minimum number of operations required to make the two inputs equal. Lower the number, the more similar are the two inputs that are being compared.<sup class="inline-citation"><a href="#Moslem-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Moslem 2018"></a></sup> 
+</p><p>There are a few algorithms to solve this distance problem. Levenshtein Distance is useful in many application domains including signal processing, natural language processing and computational biology.<sup class="inline-citation"><a href="#Navarro-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navarro 2001, sec. 2"></a></sup> 
+</p><p>Levenshtein Distance is also called <strong>edit distance</strong>.<sup class="inline-citation"><a href="#Moslem-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Moslem 2018"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain Levenshtein Distance with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/213/5510.1567535069.svg" data-fullsrc="/images/article/213/5510.1567535069.svg" title="Examples showing Levenshtein Distance calculation. Source: Devopedia 2019." alt="Examples showing Levenshtein Distance calculation. Source: Devopedia 2019."><div class="uk-thumbnail-caption">Examples showing Levenshtein Distance calculation. Source: Devopedia 2019.<i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider the two words "rain" and "shine". To transform "rain" into "shine", we can replace 'r' with 's', replace 'a' with 'h' and insert 'e'. Thus, the edit distance between these two words is 3. This is assuming that all operations have the same cost of 1.<sup class="inline-citation"><a href="#NLTK-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="NLTK Docs 2019"></a></sup> If we assign a higher cost to substitutions, say 2, then the edit distance becomes 2*2 + 1 = 5. To transform "shine" to "rain", the operations are reversed (insertions become deletions) but the edit distance is the same when costs are symmetric.
+</p><p>Consider the words "train" and "shine". If each letter is replaced, we need 5 operations but this not the minimum. We can do better by aligning "in", doing one insertion, two substitutions and one deletion. Edit distance is therefore 4.
+</p><p>A lower distance implies greater similarity between the two words. In <abbr data-title="» Natural Language Processing">NLP</abbr>, we generally wish to minimise the distance. In computational biology, we wish to maximize similarity.<sup class="inline-citation"><a href="#Jurafsky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2018, slide 39"></a></sup> In error correcting codes, we wish to maximize the distance so that one codeword is not easily confused with another.<sup class="inline-citation"><a href="#Levenshtein-1966" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Levenshtein 1966"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are "weights" in the context of edit distance?</article-question>
+          <article-answer><p>What we call "weights" in <abbr data-title="» Natural Language Processing">NLP</abbr> are called "scores" in computational biology.<sup class="inline-citation"><a href="#Jurafsky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2018, slide 39"></a></sup> In the simplest case, we can give the same weights to insertions, deletions and substitutions, regardless of the symbol.
+</p><p>In reality, some errors are more likely that others. Consider how keys are laid out on a standard computer keyboard. It's easy to mistype an adjacent key. Some spelling errors are more likely than others. Likewise, in optical character recognition, it's possible to easily misinterpret between 'o' and 'e', or 'm' and 'n'. Likewise, in a DNA sequence some deletions or insertions are more likely than others. Weights help us account for these varying probabilities.<sup class="inline-citation"><a href="#Jurafsky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2018, slides 30-33"></a></sup> 
+</p><p>Mathematically, given two words of length N and M, D(N,M) is the distance. Words are 1-indexed but D(i,j) is 0-indexed. Accounting for the weights, edit distance can be computed this way:<sup class="inline-citation"><a href="#Jurafsky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2018, slide 33"></a></sup> 
+</p><p><em>Initialization</em>
+</p><p>$$D(0,0) = 0\\D(i,0) = D(i-1,0) + del[x(i)]; 1 &lt; i ≤ N\\D(0,j) = D(0,j-1) + ins[y(j)]; 1 &lt; j ≤ M$$
+</p><p><em>Recurrence Relation</em>
+</p><p>$$D(i,j) = min\begin{cases}{D(i-1,j) + del[x(i)]\\D(i,j-1) + ins[y(j)]\\D(i-1,j-1) + sub[x(i),y(j)]}\end{cases}$$</p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Which are the algorithms that can compute the Levenshtein Distance?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1092" height="422" src="/images/article/213/8812.1567535090.s.png" data-fullsrc="/images/article/213/8812.1567535090.png" title="Illustrating the Wagner-Fischer algorithm. Source: Adapted from Levenshtein.net 2019." alt="Illustrating the Wagner-Fischer algorithm. Source: Adapted from Levenshtein.net 2019."><div class="uk-thumbnail-caption">Illustrating the Wagner-Fischer algorithm. Source: Adapted from Levenshtein.net 2019.<sup class="inline-citation"><a href="#Levenshtein.net-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Levenshtein.net 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>There are many algorithms to compute the edit distance. Many of them are classified as <strong>dynamic programming</strong> algorithms.<sup class="inline-citation"><a href="#Navarro-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navarro 2001, sec. 5"></a></sup> One of them is the Wagner-Fischer algorithm that we describe here.
+</p><p>The idea is to make a matrix of edit distances between all prefixes of one string and all prefixes of the other string. Levenshtein Distance is calculated by <em>flood filling</em>, that is, a path connecting cells of least edit distances.<sup class="inline-citation"><a href="#Wikipedia-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019c"></a></sup> The approach is to start from upper left corner and move to the lower right corner. Moving horizontally implies insertion, vertically implies deletion, and diagonally implies substitution. Each cell minimizes the cost locally.<sup class="inline-citation"><a href="#Levenshtein.net-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Levenshtein.net 2019"></a></sup> 
+</p><p>Consider the example of transforming "levenshtein" to "meilenstein" with equal weights of 1. There are actually two solutions, both having edit distance of 4. In one solution, we insert 'i' and replace 'v' with 'l': horizontal, then diagonal. In the other solution, we replace 'v' with 'i' and the insert 'l': diagonal, then horizonal.<sup class="inline-citation"><a href="#Levenshtein.net-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Levenshtein.net 2019"></a></sup> 
+</p><p>If we wish to know the sequence of operations, we need to keep track of path, thus requiring more memory.<sup class="inline-citation"><a href="#Jurafsky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2018, slides 23-24"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What do you mean by Normalized Levenshtein Distance?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="752" height="423" src="/images/article/213/9521.1567535110.s.png" data-fullsrc="/images/article/213/9521.1567535110.png" title="Normalizing edit distances. Source: Marzal and Vidal 1993, fig. 2." alt="Normalizing edit distances. Source: Marzal and Vidal 1993, fig. 2."><div class="uk-thumbnail-caption">Normalizing edit distances. Source: Marzal and Vidal 1993, fig. 2.<sup class="inline-citation"><a href="#Marzal-and-Vidal-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marzal and Vidal 1993, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider two strings of same length 3 with edit distance of 2. Consider another two strings of same length 9 with edit distance of 3. We may say that the latter pair is more similar. To quantify the similarity, we <em>normalize</em> the edit distance.<sup class="inline-citation"><a href="#Marzal-and-Vidal-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marzal and Vidal 1993, sec. I"></a></sup> 
+</p><p>One approach is to calculate edit distance as usual and then divide it by the number of operations, usually called the length of the edit path. This is called <strong>edit distance with post-normalization</strong>. The problem with this approach is that it may not produce the minimum normalized edit distance using Wagner-Fischer algorithm. Suppose weights are unequal for insertions/deletions and substitutions. It's possible to have a longer edit path that results in a lower normalized distance. <strong>Normalized Edit Distance (<abbr data-title="» Named Entity Disambiguation
+» Normalized Edit Distance">NED</abbr>)</strong> algorithm finds this minimum.<sup class="inline-citation"><a href="#Marzal-and-Vidal-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marzal and Vidal 1993, sec. III"></a></sup> 
+</p><p>For example, assume additions/deletions have a weight of 2, substitutions have a weight of 3. Consider the pair of words (abbb, aaab). When we normalize after Wagner-Fischer algorithm, we get 1.5 but with <abbr data-title="» Named Entity Disambiguation
+» Normalized Edit Distance">NED</abbr> we get 1.33. It's also been observed that <abbr data-title="» Named Entity Disambiguation
+» Normalized Edit Distance">NED</abbr> in most cases obeys the triangle inequality.<sup class="inline-citation"><a href="#Marzal-and-Vidal-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marzal and Vidal 1993, sec. III"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>How is Levenshtein Distance related to the triangle inequality?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="434" height="299" src="/images/article/213/8480.1567535130.s.png" data-fullsrc="/images/article/213/8480.1567535130.png" title="Levenshtein Distance obeys the triangle inequality. Source: Minerich 2012." alt="Levenshtein Distance obeys the triangle inequality. Source: Minerich 2012."><div class="uk-thumbnail-caption">Levenshtein Distance obeys the triangle inequality. Source: Minerich 2012.<sup class="inline-citation"><a href="#Minerich-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Minerich 2012"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In mathematics, edit distance can be seen as a <em>metric</em> in a metric space. In other words, the problem can be interpreted geometrically. The similarity between two words can be seen as the geometric distance between two points in the metric space. Such a metric obeys the <strong>triangle inequality</strong>. Given distance d, \(d(x,y) + d(y,z) \geq d(x,z)\). A composition of two edits can't be smaller than a direct edit.<sup class="inline-citation"><a href="#Kun-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kun 2011"></a></sup> 
+</p><p>Let's consider the pair (rcik, rick) whose edit distance is 2. Another pair (rick, irkc) has edit distance 3. Now consider a direct edit involving (rcik, irkc), which is 4. This direct edit is less than the sum of the other two edits. Levenshtein Distance is indeed a metric and it obeys the triangle inequality.<sup class="inline-citation"><a href="#Minerich-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Minerich 2012"></a></sup> 
+</p><p>Wagner and Fischer formally proved this. In fact, their algorithm to compute the edit distance relies on this.<sup class="inline-citation"><a href="#Wagner-and-Fischer-1974" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wagner and Fischer 1974"></a></sup> The triangle inequality is satisfied due to the constraint that no position in a string is transformed more than once. This implies that all operations can be applied in parallel.<sup class="inline-citation"><a href="#Ukkonen-1985" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ukkonen 1985, sec. 1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Are there any variants of Levenshtein Distance?</article-question>
+          <article-answer><p>Based on the work of Fred Damerau (1964) and V.I. Levenshtein (1965) <strong>Damerau–Levenshtein Distance</strong> is sometimes used instead of the classical edit distance. With Damerau–Levenshtein Distance, transpositions are also allowed where two adjacent symbols can be swapped.<sup class="inline-citation"><a href="#Wikipedia-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019a"></a></sup> Consider the pair (rcik, irkc). This has an edit distance of 4, due to 4 substitutions. But if transpositions are allowed then the Damerau–Levenshtein distance is 3: <code>rcik -&gt; rick -&gt; irck -&gt; irkc</code>.<sup class="inline-citation"><a href="#Minerich-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Minerich 2012"></a></sup> 
+</p><p>For automatic speech recognition, Levenshtein Distance is calculated on words rather than characters. It's also been extended to three or more dimensions.<sup class="inline-citation"><a href="#Fiscus-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fiscus et al. 2016"></a></sup> 
+</p><p>Levenshtein Distance has been adapted to Chinese language to extract person-affiliation relations. Words "爱(love)" and "喜欢(like)" are synonyms and should be seen as similar. Likewise, "the apples" and "the sweet apples" are not too different. We can use weights to account for these.<sup class="inline-citation"><a href="#Che-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Che et al. 2005"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are some alternatives to Levenshtein Distance?</article-question>
+          <article-answer><p>The choice of a suitable similarity metric depends on the application. If we're comparing two sets where order is irrelevant, then Jaccard Distance can be used.<sup class="inline-citation"><a href="#Moslem-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Moslem 2018"></a></sup> A similar measure to Jaccard Distance is Sørensen–Dice coefficient.<sup class="inline-citation"><a href="#Wikipedia-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019b"></a></sup> 
+</p><p>Longest Common Subsequence (<abbr data-title="» Longest Common Subsequence
+» Longest Common Substring">LCS</abbr>) allows only insertion and deletion. Jaro Distance allows only transposition. Hamming Distance allows only substitution and thus can be used to compare only strings of same length.<sup class="inline-citation"><a href="#Wikipedia-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019a"></a></sup> Episode distance is a measure that allows only insertions.<sup class="inline-citation"><a href="#Navarro-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navarro 2001, sec. 3.1"></a></sup> 
+</p><p>If strings are treated as vectors, Cosine Similarity can be used. This is based on the angle between the two vectors.<sup class="inline-citation"><a href="#Jain-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jain 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some applications of Levenshtein Distance?</article-question>
+          <article-answer><p>Computing the Levenshtein Distance has also been called the <em>string-to-string correction problem</em>. It's relevant to string matching problems occurring in various domains such as information retrieval, pattern recognition, error correction, and molecular genetics.<sup class="inline-citation"><a href="#Ukkonen-1985" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ukkonen 1985, sec. 1"></a></sup> 
+</p><p>In <abbr data-title="» Natural Language Processing">NLP</abbr>, Levenshtein Distance is useful for suggesting spelling corrections, detecting plagiarism, and aiding translators in translation memory systems. For example, if a word is misspelt as "ligting", Levenshtein Distance can suggest that "lighting" is most similar, which helps the writer correct the spelling.<sup class="inline-citation"><a href="#Moslem-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Moslem 2018"></a></sup> It's also been used to cluster words that share a root word.<sup class="inline-citation"><a href="#Mathias-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mathias 2013"></a></sup> 
+</p><p>Levenshtein Distance in fact started in signal processing, in particular, to see how errors in communications systems can be corrected. Another application is speech recognition. A perfect match of an audio signal is impossible and edit distance can find the most suitable match.<sup class="inline-citation"><a href="#Navarro-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navarro 2001, sec. 2.2"></a></sup> 
+</p><p>DNA is a sequence of letters such as A, C, G, T. Searching for specific sequences is often difficult due to measurement errors, mutations or evolutionary alterations. Thus, similarity of two sequences using Levenshtein Distance is more useful than exact matches.<sup class="inline-citation"><a href="#Navarro-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navarro 2001, sec. 2.1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What software tools are available for calculating Levenshtein Distance?</article-question>
+          <article-answer><p>In Python's NLTK package, we can compute Levenshtein Distance between two strings using <code>nltk.edit_distance()</code>. We can optionally set a higher cost to substitutions. Another optional argument if set to true permits transpositions and thus helps us calculate the Damerau–Levenshtein Distance.<sup class="inline-citation"><a href="#NLTK-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="NLTK Docs 2019"></a></sup> 
+</p><p>In TensorFlow, <code>tf.edit_distance()</code> gives us Levenshtein Distance and optionally normalize it.<sup class="inline-citation"><a href="#TensorFlow-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="TensorFlow Docs 2019"></a></sup> In R language, package <em>stringdist</em> can calculate many string edit distances.<sup class="inline-citation"><a href="#van-der-Loo-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van der Loo 2019"></a></sup> 
+</p><p>In some applications, when comparing sentences or paragraphs, we may want to exclude some words, or invoke some pre-processing tasks such as lemmatization or stemming. In such cases, we could first tokenize the input using <code>nltk.word_tokenize(s1)</code> (in Python) before calculating the edit distance.<sup class="inline-citation"><a href="#Moslem-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Moslem 2018"></a></sup> 
+</p><p>If we wish to compute Levenshtein Distance by implementing known algorithms, Rosetta Code has a page sharing implementations in many languages.<sup class="inline-citation"><a href="#RosettaCode-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="RosettaCode 2019"></a></sup> A similar list of implementations is at Wikibooks. Some implementations are more memory efficient than others. It's said that most applications will use heap memory sparingly.<sup class="inline-citation"><a href="#Wikibooks-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikibooks 2019"></a></sup> In general, a naive recursive implementation will be inefficient compared to a dynamic programming approach.<sup class="inline-citation"><a href="#Jain-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jain 2019"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1964</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Fred Damerau at IBM looks the problem of matching an erroneous word to words in a dictionary. The error could be a missing character, an extra character, or a wrong character. By accounting for these error types, he was able to find a match in 95% of all error cases.<sup class="inline-citation"><a href="#Damerau-1964" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Damerau 1964, Abstract"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1965</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In communication systems, information can get corrupted. Typically, 0s may becomes 1s, and vice versa. V.I. Levenshtein also considers the problem of extra bits getting introduced into the information stream or bits that go missing. He states that "the function r(x, y) defined on pairs of binary words as equal to the smallest number of deletions, insertions, and reversals that will transform x into y is a metric, and that a code K can correct s deletions, insertions, and reversals if and only if r(x, y) &gt; 2s for any two different words x and y in K."<sup class="inline-citation"><a href="#Levenshtein-1966" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Levenshtein 1966, sec. 2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1974</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The <strong>Wagner-Fischer Algorithm</strong> is invented to compute the edit distance between two strings. Algorithm has a time complexity of \(O(m\,n)\) when comparing two strings of length m and n. The term <em>edit distance</em> is also coined by Wagner and Fischer. P.H. Sellers coins <em>evolutionary distance</em> as an alternative term.<sup class="inline-citation"><a href="#Ukkonen-1985" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ukkonen 1985"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1975</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Bahl and Jelinek provide a <strong>stochastic</strong> interpretation of edit distance.<sup class="inline-citation"><a href="#Ristad-and-Yianilos-1996" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ristad and Yianilos 1996, sec. 1"></a></sup> Called <strong>similarity learning</strong>, the algorithm will learn pairwise similarity of words by analysing the corpus. Each edit operation has a cost and the idea is to learn these costs, such as by maximizing the likelihood of data.<sup class="inline-citation"><a href="#Bellet-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bellet et al. 2012, sec. 1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1980</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Masek and Paterson design an algorithm that brings down the worst case time complexity to \(O(m\,n/log_{\sigma}^{2}n)\) but requires \(O(n)\) more space. In practice, it can't beat the classical algorithm for text below 40GB.<sup class="inline-citation"><a href="#Navarro-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navarro 2001, sec. 5.2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1986</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Oommen considers <strong>constrained edit distance</strong> where constraints are placed on edit operations. Example constraints could be "no more than k insertions" or "exactly k substitutions". They also give an algorithm that has \(O(m\,n\,min(m,n))\) time and space complexity.<sup class="inline-citation"><a href="#Oommen-1986" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oommen 1986"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1993</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Marzal and Vidal define <strong>Normalized Edit Distance (<abbr data-title="» Named Entity Disambiguation
+» Normalized Edit Distance">NED</abbr>)</strong> and an algorithm for computing it.<sup class="inline-citation"><a href="#Marzal-and-Vidal-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marzal and Vidal 1993"></a></sup> In 2000, two researchers improve the time complexity of finding <abbr data-title="» Named Entity Disambiguation
+» Normalized Edit Distance">NED</abbr> from \(O(m\,n^{2})\) to \(O(m\,n\,log\,n)\).<sup class="inline-citation"><a href="#Arslan-and-Egecioglu-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Arslan and Egecioglu 2000"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2007</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Cormode and Muthukrishnan consider substring moves and approximation of edit distance. With these modifications, they show that time complexity can be sub-quadratic.<sup class="inline-citation"><a href="#Cormode-and-Muthukrishnan-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cormode and Muthukrishnan 2007"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Indyk and Bačkurs prove that the problem of finding the edit distance can't be solved in less than quadratic-time complexity. Thus, we can't do better than the Wagner-Fischer algorithm in terms of time complexity.<sup class="inline-citation"><a href="#Hardesty-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hardesty 2015"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">java</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>java</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="java" style="font-family:monospace;"><span style="color: #666666; font-style: italic;">// Source: https://www.baeldung.com/java-levenshtein-distance</span>
+<span style="color: #666666; font-style: italic;">// Accessed: 2019-09-03</span>
+&nbsp;
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> EditDistance <span style="color: #009900;">{</span>
+&nbsp;
+    <span style="color: #000000; font-weight: bold;">static</span> <span style="color: #000066; font-weight: bold;">int</span> calculate<span style="color: #009900;">(</span><span style="color: #003399;">String</span> x, <span style="color: #003399;">String</span> y<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        <span style="color: #000066; font-weight: bold;">int</span><span style="color: #009900;">[</span><span style="color: #009900;">]</span><span style="color: #009900;">[</span><span style="color: #009900;">]</span> dp <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> <span style="color: #000066; font-weight: bold;">int</span><span style="color: #009900;">[</span>x.<span style="color: #006633;">length</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #339933;">+</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">]</span><span style="color: #009900;">[</span>y.<span style="color: #006633;">length</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #339933;">+</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">]</span><span style="color: #339933;">;</span>
+&nbsp;
+        <span style="color: #000000; font-weight: bold;">for</span> <span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">int</span> i <span style="color: #339933;">=</span> <span style="color: #cc66cc;">0</span><span style="color: #339933;">;</span> i <span style="color: #339933;">&lt;=</span> x.<span style="color: #006633;">length</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span> i<span style="color: #339933;">++</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+            <span style="color: #000000; font-weight: bold;">for</span> <span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">int</span> j <span style="color: #339933;">=</span> <span style="color: #cc66cc;">0</span><span style="color: #339933;">;</span> j <span style="color: #339933;">&lt;=</span> y.<span style="color: #006633;">length</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span> j<span style="color: #339933;">++</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+                <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">(</span>i <span style="color: #339933;">==</span> <span style="color: #cc66cc;">0</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+                    dp<span style="color: #009900;">[</span>i<span style="color: #009900;">]</span><span style="color: #009900;">[</span>j<span style="color: #009900;">]</span> <span style="color: #339933;">=</span> j<span style="color: #339933;">;</span>
+                <span style="color: #009900;">}</span>
+                <span style="color: #000000; font-weight: bold;">else</span> <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">(</span>j <span style="color: #339933;">==</span> <span style="color: #cc66cc;">0</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+                    dp<span style="color: #009900;">[</span>i<span style="color: #009900;">]</span><span style="color: #009900;">[</span>j<span style="color: #009900;">]</span> <span style="color: #339933;">=</span> i<span style="color: #339933;">;</span>
+                <span style="color: #009900;">}</span>
+                <span style="color: #000000; font-weight: bold;">else</span> <span style="color: #009900;">{</span>
+                    dp<span style="color: #009900;">[</span>i<span style="color: #009900;">]</span><span style="color: #009900;">[</span>j<span style="color: #009900;">]</span> <span style="color: #339933;">=</span> min<span style="color: #009900;">(</span>dp<span style="color: #009900;">[</span>i <span style="color: #339933;">-</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">]</span><span style="color: #009900;">[</span>j <span style="color: #339933;">-</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">]</span> 
+                    <span style="color: #339933;">+</span> costOfSubstitution<span style="color: #009900;">(</span>x.<span style="color: #006633;">charAt</span><span style="color: #009900;">(</span>i <span style="color: #339933;">-</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">)</span>, y.<span style="color: #006633;">charAt</span><span style="color: #009900;">(</span>j <span style="color: #339933;">-</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">)</span><span style="color: #009900;">)</span>, 
+                    dp<span style="color: #009900;">[</span>i <span style="color: #339933;">-</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">]</span><span style="color: #009900;">[</span>j<span style="color: #009900;">]</span> <span style="color: #339933;">+</span> <span style="color: #cc66cc;">1</span>, 
+                    dp<span style="color: #009900;">[</span>i<span style="color: #009900;">]</span><span style="color: #009900;">[</span>j <span style="color: #339933;">-</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">]</span> <span style="color: #339933;">+</span> <span style="color: #cc66cc;">1</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+                <span style="color: #009900;">}</span>
+            <span style="color: #009900;">}</span>
+        <span style="color: #009900;">}</span>
+&nbsp;
+        <span style="color: #000000; font-weight: bold;">return</span> dp<span style="color: #009900;">[</span>x.<span style="color: #006633;">length</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #009900;">]</span><span style="color: #009900;">[</span>y.<span style="color: #006633;">length</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #009900;">]</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+&nbsp;
+    <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">static</span> <span style="color: #000066; font-weight: bold;">int</span> costOfSubstitution<span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">char</span> a, <span style="color: #000066; font-weight: bold;">char</span> b<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        <span style="color: #000000; font-weight: bold;">return</span> a <span style="color: #339933;">==</span> b <span style="color: #339933;">?</span> <span style="color: #cc66cc;">0</span> <span style="color: #339933;">:</span> <span style="color: #cc66cc;">1</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+&nbsp;
+    <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">static</span> <span style="color: #000066; font-weight: bold;">int</span> min<span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">int</span>... <span style="color: #006633;">numbers</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #003399;">Arrays</span>.<span style="color: #006633;">stream</span><span style="color: #009900;">(</span>numbers<span style="color: #009900;">)</span>
+          .<span style="color: #006633;">min</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span>.<span style="color: #006633;">orElse</span><span style="color: #009900;">(</span><span style="color: #003399;">Integer</span>.<span style="color: #006633;">MAX_VALUE</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Arslan-and-Egecioglu-2000">
+                  <a rel="nofollow" href="https://sites.cs.ucsb.edu/~omer/DOWNLOADABLE/JDA00.pdf" data-archivedts="20200620163632">
+            Arslan, Abdullah N. and Omer Egecioglu. 2000. "Efficient Algorithms For Normalized Edit Distance." J. of Discrete Algorithms, vol. 0, no. 0, pp. 1-18, Hermes Science Publications. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163632/https://sites.cs.ucsb.edu/~omer/DOWNLOADABLE/JDA00.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:36:32 UTC"></i></a></li>
+              <li id="Bellet-et-al.-2012">
+                  <a rel="nofollow" href="http://researchers.lille.inria.fr/abellet/papers/mlj12.pdf" data-archivedts="20200620163721">
+            Bellet, Aurélien, Amaury Habrard, and Marc Sebban. 2012. "Good edit similarity learning by loss minimization." Machine Learning, vol. 89, no. 1-2, pp. 5-35, October. Accessed 2019-09-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163721/http://researchers.lille.inria.fr/abellet/papers/mlj12.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:37:21 UTC"></i></a></li>
+              <li id="Che-et-al.-2005">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/I05-2023" data-archivedts="20200620163250">
+            Che, Wanxiang, Jianmin Jiang, Zhong Su, Yue Pan, and Ting Liu. 2005. "Improved-Edit-Distance Kernel for Chinese Relation Extraction." Companion Volume to the Proceedings of Conference including Posters/Demos and tutorial abstracts, ACL Anthology. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163250/https://www.aclweb.org/anthology/I05-2023"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:32:50 UTC"></i></a></li>
+              <li id="Cormode-and-Muthukrishnan-2007">
+                  <a rel="nofollow" href="http://dimacs.rutgers.edu/~graham/pubs/papers/editmovestalg.pdf" data-archivedts="20200620163556">
+            Cormode, Graham and S. Muthukrishnan. 2007. "The String Edit Distance Matching Problem with Moves." ACM Transactions on Algorithms, vol. 3, no. 1, February. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163556/http://dimacs.rutgers.edu/~graham/pubs/papers/editmovestalg.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:35:56 UTC"></i></a></li>
+              <li id="Damerau-1964">
+                  <a rel="nofollow" href="https://dl.acm.org/citation.cfm?id=363994">
+            Damerau, Fred J. 1964. "A technique for computer detection and correction of spelling errors." Communications of the ACM, vol. 7, no. 3, pp. 171-176, March. Accessed 2019-09-02.
+          </a>
+                </li>
+              <li id="Fiscus-et-al.-2016">
+                  <a rel="nofollow" href="http://www.lrec-conf.org/proceedings/lrec2006/pdf/197_pdf.pdf" data-archivedts="20200620163256">
+            Fiscus, Jonathan G., Jerome Ajot, Nicolas Radde, and Christophe Laprun. 2016. "Multiple Dimension Levenshtein Edit Distance Calculations for Evaluating Automatic Speech Recognition Systems During Simultaneous Speech." NIST, August 26. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163256/http://www.lrec-conf.org/proceedings/lrec2006/pdf/197_pdf.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:32:56 UTC"></i></a></li>
+              <li id="Hardesty-2015">
+                  <a rel="nofollow" href="http://news.mit.edu/2015/algorithm-genome-best-possible-0610" data-archivedts="20200620163316">
+            Hardesty, Larry. 2015. "Longstanding problem put to rest." MIT News, June 10. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163316/http://news.mit.edu/2015/algorithm-genome-best-possible-0610"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:33:16 UTC"></i></a></li>
+              <li id="Jain-2019">
+                  <a rel="nofollow" href="https://www.baeldung.com/java-levenshtein-distance" data-archivedts="20200620163336">
+            Jain, Deep. 2019. "How to Calculate Levenshtein Distance in Java?" Baeldung, June 23. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163336/https://www.baeldung.com/java-levenshtein-distance"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:33:36 UTC"></i></a></li>
+              <li id="Jurafsky-2018">
+                  <a rel="nofollow" href="https://web.stanford.edu/class/cs124/lec/med.pdf" data-archivedts="20200620163324">
+            Jurafsky, Dan. 2018. "Minimum Edit Distance." CS 124: From Languages to Information, Stanford University, October 24. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163324/https://web.stanford.edu/class/cs124/lec/med.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:33:24 UTC"></i></a></li>
+              <li id="Kun-2011">
+                  <a rel="nofollow" href="https://jeremykun.com/2011/12/19/metrics-on-words/" data-archivedts="20200620163530">
+            Kun, Jeremy. 2011. "Metrics on Words." Math ∩ Programming, December 20. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163530/https://jeremykun.com/2011/12/19/metrics-on-words/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:35:30 UTC"></i></a></li>
+              <li id="Levenshtein-1966">
+                  <a rel="nofollow" href="https://nymity.ch/sybilhunting/pdf/Levenshtein1966a.pdf" data-archivedts="20200620163351">
+            Levenshtein, V.I. 1966. "Binary Codes Capable of Correcting Deletions, Insertions, and Reversals." Soviet Physics Doklady, vol. 10, no. 8, pp. 707-710, February. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163351/https://nymity.ch/sybilhunting/pdf/Levenshtein1966a.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:33:51 UTC"></i></a></li>
+              <li id="Levenshtein.net-2019">
+                  <a rel="nofollow" href="http://www.levenshtein.net/" data-archivedts="20200620163538">
+            Levenshtein.net. 2019. "The Levenshtein-Algorithm." Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163538/http://www.levenshtein.net/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:35:38 UTC"></i></a></li>
+              <li id="Marzal-and-Vidal-1993">
+                  <a rel="nofollow" href="https://www.csie.ntu.edu.tw/~b93076/Computation%20of%20Normalized%20Edit%20Distance%20and%20Applications.pdf">
+            Marzal, Andres and Enrique Vidal. 1993. "Computation of Normalized Edit Distance and Applications." IEEE Trans. on Pattern Analysis and Machine Intelligence, vol. 15, no. 9, pp. 926-932, September. Accessed 2019-09-02.
+          </a>
+                </li>
+              <li id="Mathias-2013">
+                  <a rel="nofollow" href="http://www.clear-lines.com/blog/post/K-Means-Clustering-in-FSharp.aspx" data-archivedts="20200620163416">
+            Mathias. 2013. "K-Means clustering in F#." Blog, Clear Lines Consulting, February 10. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163416/http://www.clear-lines.com/blog/post/K-Means-Clustering-in-FSharp.aspx"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:34:16 UTC"></i></a></li>
+              <li id="Minerich-2012">
+                  <a rel="nofollow" href="http://richardminerich.com/2012/09/levenshtein-distance-and-the-triangle-inequality/" data-archivedts="20200620163521">
+            Minerich, Richard. 2012. "Levenshtein Distance and the Triangle Inequality." Inviting Epiphany, September 04. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163521/http://richardminerich.com/2012/09/levenshtein-distance-and-the-triangle-inequality/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:35:21 UTC"></i></a></li>
+              <li id="Moslem-2018">
+                  <a rel="nofollow" href="https://python.gotrained.com/nltk-edit-distance-jaccard-distance/" data-archivedts="20200620163444">
+            Moslem, Yasmin. 2018. "Edit Distance and Jaccard Distance Calculation with NLTK." Gotrained Python Tutorials, July 01. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163444/https://python.gotrained.com/nltk-edit-distance-jaccard-distance/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:34:44 UTC"></i></a></li>
+              <li id="NLTK-Docs-2019">
+                  <a rel="nofollow" href="https://www.nltk.org/api/nltk.metrics.html" data-archivedts="20200620163432">
+            NLTK Docs. 2019. "nltk.metrics package." NLTK 3.4.5 documentation, August 20. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163432/https://www.nltk.org/api/nltk.metrics.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:34:32 UTC"></i></a></li>
+              <li id="Navarro-2001">
+                  <a rel="nofollow" href="http://repositorio.uchile.cl/bitstream/handle/2250/126168/Navarro_Gonzalo_Guided_tour.pdf" data-archivedts="20200620163404">
+            Navarro, Gonzalo. 2001. "A guided tour to approximate string matching." ACM Computing Surveys, vol 33, no. 1, pp. 31–88. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163404/http://repositorio.uchile.cl/bitstream/handle/2250/126168/Navarro_Gonzalo_Guided_tour.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:34:04 UTC"></i></a></li>
+              <li id="Oommen-1986">
+                  <a rel="nofollow" href="http://people.scs.carleton.ca/~oommen/papers/ConstrainedStringEditingPublished.pdf" data-archivedts="20200620163658">
+            Oommen, B.J. 1986. "Constrained string editing." Information Sciences, Elsevier, vol. 40, no. 3, pp. 267-184, December. Accessed 2019-09-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163658/http://people.scs.carleton.ca/~oommen/papers/ConstrainedStringEditingPublished.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:36:58 UTC"></i></a></li>
+              <li id="Ristad-and-Yianilos-1996">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/36ae/c17ffd7c7014325020d32eea8bcddd319280.pdf" data-archivedts="20200620163710">
+            Ristad, Eric Sven and Peter N. Yianilos. 1996. "Learning String Edit Distance." Research Report CS-TR-532-96, Department of Computer Science, Princeton University, October. Updated 1997-10-01. Accessed 2019-09-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163710/https://pdfs.semanticscholar.org/36ae/c17ffd7c7014325020d32eea8bcddd319280.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:37:10 UTC"></i></a></li>
+              <li id="RosettaCode-2019">
+                  <a rel="nofollow" href="https://rosettacode.org/wiki/Levenshtein_distance" data-archivedts="20200620163605">
+            RosettaCode. 2019. "Levenshtein distance." RosettaCode, August 25. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163605/https://rosettacode.org/wiki/Levenshtein_distance"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:36:05 UTC"></i></a></li>
+              <li id="TensorFlow-Docs-2019">
+                  <a rel="nofollow" href="https://www.tensorflow.org/api_docs/python/tf/edit_distance" data-archivedts="20200620163423">
+            TensorFlow Docs. 2019. "tf.edit_distance." TensorFlow Core r1.14, June 19. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163423/https://www.tensorflow.org/api_docs/python/tf/edit_distance"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:34:23 UTC"></i></a></li>
+              <li id="Ukkonen-1985">
+                  <a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S0019995885800462" data-archivedts="20200620163345">
+            Ukkonen, Esko. 1985. "Algorithms for approximate string matching." Information and Control, Elsevier, vol. 64, no. 1-3, pp. 100-118, January-March. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163345/https://www.sciencedirect.com/science/article/pii/S0019995885800462"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:33:45 UTC"></i></a></li>
+              <li id="Wagner-and-Fischer-1974">
+                  <a rel="nofollow" href="https://users.cs.northwestern.edu/~pardo/courses/eecs349/readings/string-to-string.pdf" data-archivedts="20200620163641">
+            Wagner, Robert A. and Michael J. Fischer. 1974. "The String-to-String Correction Problem." Journal of the ACM, vol. 21, no. 1, pp. 168-173, January. Accessed 2019-09-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163641/https://users.cs.northwestern.edu/~pardo/courses/eecs349/readings/string-to-string.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:36:41 UTC"></i></a></li>
+              <li id="Wikibooks-2019">
+                  <a rel="nofollow" href="https://en.wikibooks.org/wiki/Algorithm_Implementation/Strings/Levenshtein_distance" data-archivedts="20200620163544">
+            Wikibooks. 2019. "Algorithm Implementation/Strings/Levenshtein distance." Wikibooks, April 21. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163544/https://en.wikibooks.org/wiki/Algorithm_Implementation/Strings/Levenshtein_distance"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:35:44 UTC"></i></a></li>
+              <li id="Wikipedia-2019a">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Levenshtein_distance" data-archivedts="20200620163452">
+            Wikipedia. 2019a. "Levenshtein distance." Wikipedia, August 29. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163452/https://en.wikipedia.org/wiki/Levenshtein_distance"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:34:52 UTC"></i></a></li>
+              <li id="Wikipedia-2019b">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient" data-archivedts="20200620163501">
+            Wikipedia. 2019b. "Sørensen–Dice coefficient." Wikipedia, April 09. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163501/https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:35:01 UTC"></i></a></li>
+              <li id="Wikipedia-2019c">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Wagner%E2%80%93Fischer_algorithm" data-archivedts="20200620163509">
+            Wikipedia. 2019c. "Wagner–Fischer algorithm." Wikipedia, June 30. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163509/https://en.wikipedia.org/wiki/Wagner%E2%80%93Fischer_algorithm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:35:09 UTC"></i></a></li>
+              <li id="van-der-Loo-2019">
+                  <a rel="nofollow" href="https://cran.r-project.org/web/packages/stringdist/stringdist.pdf" data-archivedts="20200620163617">
+            van der Loo, Mark. 2019. "Package stringdist." CRAN, June 06. Accessed 2019-09-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163617/https://cran.r-project.org/web/packages/stringdist/stringdist.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:36:17 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://medium.com/@ethannam/understanding-the-levenshtein-distance-equation-for-beginners-c4285a5604f0">Nam, Ethan. 2019. "Understanding the Levenshtein Distance Equation for Beginners." Medium, February 27. Accessed 2019-09-02.</a></li>
+                                      <li><a rel="nofollow" href="https://web.stanford.edu/class/cs124/lec/med.pdf">Jurafsky, Dan. 2018. "Minimum Edit Distance." CS 124: From Languages to Information, Stanford University, October 24. Accessed 2019-09-02.</a></li>
+                                      <li><a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S0019995885800462">Ukkonen, Esko. 1985. "Algorithms for approximate string matching." Information and Control, Elsevier, vol. 64, no. 1-3, pp. 100-118, January-March. Accessed 2019-09-02.</a></li>
+                                      <li><a rel="nofollow" href="http://repositorio.uchile.cl/bitstream/handle/2250/126168/Navarro_Gonzalo_Guided_tour.pdf">Navarro, Gonzalo. 2001. "A guided tour to approximate string matching." ACM Computing Surveys, vol 33, no. 1, pp. 31–88. Accessed 2019-09-02.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 5197
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2100
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                5
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              51K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2019. "Levenshtein Distance." Version 5, September 4. Accessed 2026-11-29. https://devopediaorg.github.io/levenshtein-distance</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    04 Sep 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 243px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/string%20processing">string processing</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/levenshtein-distance" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Dynamic Programming
+    <a href="/site-map/add-article?title=Dynamic%20Programming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Sequence Alignment
+    <a href="/site-map/add-article?title=Sequence%20Alignment" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+<li>
+      Hamming Distance
+    <a href="/site-map/add-article?title=Hamming%20Distance" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11646651143.bfdc54352f235f3a3b213c2bc25d3db9">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11646651143.bfdc54352f235f3a3b213c2bc25d3db9">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

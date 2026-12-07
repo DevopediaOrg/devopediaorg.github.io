@@ -1,0 +1,1004 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, devbot5S">
+    <meta name="description" content="Building an app based on microservices architecture is not trivial. We would need to implement many specialized parts such as RPC safety, system observability, infrastructure integration, program design, and more. Go language's standard library itself isn't adequate to implement these easily. This is where Go kit becomes useful.">
+    <title>Go kit</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/go-kit" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Go kit">
+          <meta property="og:description" content="Building an app based on microservices architecture is not trivial. We would need to implement many specialized parts such as RPC safety, system observability, infrastructure integration, program design, and more. Go language's standard library itself isn't adequate to implement these easily. This is where Go kit becomes useful.">
+          <meta property="og:url" content="https://devopediaorg.github.io/go-kit">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2019-08-15T17:06:36Z">
+          <meta property="article:modified_time" content="2022-02-15T11:54:03Z">
+          <meta property="og:updated_time" content="2022-02-15T11:54:03Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/202/8602.1565888153.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/202/8602.1565888153.png">
+          <meta property="og:image:alt" content="Separation of concerns in Go kit.  Source: https://speakerdeck.com/peterbourgon/go-plus-microservices-equals-go-kit">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Building an app based on microservices architecture is not trivial. We would need to implement many specialized parts such as RPC safety, system observability, infrastructure integration, program design, and more. Go language's standard library itself isn't adequate to implement these easily. This is where Go kit becomes useful.">
+          <meta name="twitter:title" content="Go kit">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/202/8602.1565888153.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/go-kit"
+    },
+    "headline": "Go kit",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/202/8602.1565888153.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, devbot5S"
+    },
+    "keywords": "languages, distributed computing, microservices, library",
+    "wordcount": "1236",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/go-kit",
+    "datePublished": "2019-08-15T17:06:36Z",
+    "dateCreated": "2019-08-02T14:14:56Z",
+    "dateModified": "2022-02-15T11:54:03Z",
+    "description": "Building an app based on microservices architecture is not trivial. We would need to implement many specialized parts such as RPC safety, system observability, infrastructure integration, program design, and more. Go language's standard library itself isn't adequate to implement these easily. This is where Go kit becomes useful."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11642e6452a.f159057a325946820b4f75b513968b00">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11642e6452a.f159057a325946820b4f75b513968b00">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Go kit</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="202" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the relevance of Go kit in the context of microservices?</a></li>
+            <li><a href="#qst-ans-1">Which are the key components of Go kit?</a></li>
+            <li><a href="#qst-ans-2">What's the concept of middleware in Go kit?</a></li>
+            <li><a href="#qst-ans-3">Which are the packages available in Go kit?</a></li>
+            <li><a href="#qst-ans-4">Could you share some best practices for using Go kit?</a></li>
+            <li><a href="#qst-ans-5">What are some criticisms or limitations of Go kit?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/distributed%20computing">distributed computing</a>
+        <a href="/site-map/browse-articles/microservices">microservices</a>
+        <a href="/site-map/browse-articles/library">library</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/go-kit" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/go-language">Go (Language)</a>
+      </li>
+<li>
+      Concurrency in Go
+    <a href="/site-map/add-article?title=Concurrency%20in%20Go" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/microservices">Microservices</a>
+      </li>
+<li>
+      Service Discovery for Microservices
+    <a href="/site-map/add-article?title=Service%20Discovery%20for%20Microservices" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/inter-service-communication-for-microservices">Inter-Service Communication for Microservices</a>
+      </li>
+<li>
+      Remote Procedure Call
+    <a href="/site-map/add-article?title=Remote%20Procedure%20Call" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-02-15 11:54:03</span>
+    <div class="pull-right" data-id="202" data-vid="3367"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3367,1540</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3367</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-08-15 17:06:36</span>
+    <div class="pull-right" data-id="202" data-vid="1540"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1540,1523</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1540</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing content with images. No Sample Code for now.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-08-02 14:14:56</span>
+    <div class="pull-right" data-id="202" data-vid="1523"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1523</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version with only questions in Discussion.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3367" class="">2022-02-15 11:54:03 by devbot5S</option>
+                                <option value="1540" class="">2019-08-15 17:06:36 by arvindpdmn</option>
+                                <option value="1523" class="">2019-08-02 14:14:56 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 383px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the relevance of Go kit in the context of microservices?</a></li>
+            <li><a href="#qst-ans-1">Which are the key components of Go kit?</a></li>
+            <li><a href="#qst-ans-2">What's the concept of middleware in Go kit?</a></li>
+            <li><a href="#qst-ans-3">Which are the packages available in Go kit?</a></li>
+            <li><a href="#qst-ans-4">Could you share some best practices for using Go kit?</a></li>
+            <li><a href="#qst-ans-5">What are some criticisms or limitations of Go kit?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="100" height="100" src="/images/article/202/9883.1565888052.s.png" data-fullsrc="/images/article/202/9883.1565888052.png" title="Go kit logo. Source: Go kit 2019a." alt="Go kit logo. Source: Go kit 2019a."><div class="uk-thumbnail-caption">Go kit logo. Source: Go kit 2019a.<sup class="inline-citation"><a href="#Go-kit-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019a"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Building an app based on microservices architecture is not trivial. We would need to implement many specialized parts such as <abbr data-title="» Remote Procedure Call">RPC</abbr> safety, system observability, infrastructure integration, program design, and more. Go language's standard library itself isn't adequate to implement these easily. This is where Go kit becomes useful.<sup class="inline-citation"><a href="#Go-kit-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019a"></a></sup> 
+</p><p>Using Go kit means that developers can focus on their application rather than grapple with the challenges of building a distributed system. Go kit is positioned as a <strong>toolkit for microservices</strong>. It's not a framework. It doesn't force developers to use everything it provides. It's also lightly opinionated about what components or architecture that developers should use. Go kit is really a library. Developers can choose only what they want.<sup class="inline-citation"><a href="#Go-kit-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019a"></a></sup> <sup class="inline-citation"><a href="#Posener-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Posener 2017"></a></sup> 
+</p><p>Go kit is open source and follows the MIT License.<sup class="inline-citation"><a href="#Go-kit-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit GitHub 2019"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the relevance of Go kit in the context of microservices?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="938" height="590" src="/images/article/202/1811.1565888074.s.jpg" data-fullsrc="/images/article/202/1811.1565888074.jpg" title="Requirements or features of a microservices architecture. Source: Bourgon 2015, 15:30." alt="Requirements or features of a microservices architecture. Source: Bourgon 2015, 15:30."><div class="uk-thumbnail-caption">Requirements or features of a microservices architecture. Source: Bourgon 2015, 15:30.<sup class="inline-citation"><a href="#Bourgon-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bourgon 2015, 15:30"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>When an app is composed of dozens or even hundreds of microservices, there's lot more to be done than just defining and building those services. We need consistent logging across services. Metrics have to be collected both at infrastructure layer and application layer. When a request comes in, we may need to trace how this request moves across multiple services. For robustness, we need rate limiting and circuit breaking. Each service will likely be running multiple instances that are dynamically created and destroyed. Service discovery and load balancing are therefore essential.<sup class="inline-citation"><a href="#Bourgon-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bourgon 2015, 15:30-17:45"></a></sup> 
+</p><p>While Go has a much lower resource footprint compared to Ruby, Scala, Clojure or Node, back in 2014, it didn't have anything for a microservices architecture. Go kit's inventor, Peter Bourgon at SoundCloud, found that teams were choosing Scala and <abbr data-title="» Java Virtual Machine">JVM</abbr> because of better support for "microservices plumbing". In fact, SoundCloud adopted Twitter's Finagle. Go didn't have an equivalent to this. Thus was born the idea for Go kit. It's really,<sup class="inline-citation"><a href="#Bryant-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bryant 2015"></a></sup> 
+</p><blockquote>a set of standards, best practices, and usable components for doing microservices in Go</blockquote></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Which are the key components of Go kit?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="421" height="487" src="/images/article/202/9020.1565888124.s.png" data-fullsrc="/images/article/202/9020.1565888124.png" title="Transport layer does the encoding and decoding. Source: Bourgon 2017, slide 78." alt="Transport layer does the encoding and decoding. Source: Bourgon 2017, slide 78."><div class="uk-thumbnail-caption">Transport layer does the encoding and decoding. Source: Bourgon 2017, slide 78.<sup class="inline-citation"><a href="#Bourgon-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bourgon 2017, slide 78"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Go kit microservices have three layers: Transport, Endpoint, Service. Requests come in at transport layer, move through endpoint layer and arrive at service layer. Responses take the reverse route.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><p>Go kit supports a number of transports. Thus, legacy transports and modern transports can be supported within the same service.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> Some supported transports include NATS, gRPC, Thrift, <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>, <abbr data-title="» Advanced Message Queuing Protocol">AMQP</abbr> and <abbr data-title="» Amazon Web Services">AWS</abbr> Lambda.<sup class="inline-citation"><a href="#Go-kit-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit GitHub 2019, transport"></a></sup> 
+</p><p>The primary messaging in Go kit is <abbr data-title="» Remote Procedure Call">RPC</abbr>. An endpoint is an <abbr data-title="» Remote Procedure Call">RPC</abbr> method that maps to a service method. A single endpoint can be exposed via multiple transports.<sup class="inline-citation"><a href="#Varghese-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Varghese 2018"></a></sup> 
+</p><p>Service layer is where all the business logic resides. This is the concern of application developers who need not know anything about endpoints or transports, which are taken care of by Go kit. A service is modelled as an interface and its implementation contains the business logic.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><p>Due to this separation of concerns, Go kit encourages you to adopt SOLID design principles and clean architecture. In fact, Go kit can be used to build elegant monoliths as well.<sup class="inline-citation"><a href="#Varghese-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Varghese 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What's the concept of middleware in Go kit?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="678" height="411" src="/images/article/202/8602.1565888153.s.png" data-fullsrc="/images/article/202/8602.1565888153.png" title="Separation of concerns in Go kit. Source: Bourgon 2017, slide 51." alt="Separation of concerns in Go kit. Source: Bourgon 2017, slide 51."><div class="uk-thumbnail-caption">Separation of concerns in Go kit. Source: Bourgon 2017, slide 51.<sup class="inline-citation"><a href="#Bourgon-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bourgon 2017, slide 51"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Go kit takes the idea of "separation of concerns" further with the use of middleware. Rather than bloat core implementations with lots of functionality, additional functionality is provided through middleware using the <strong>decorator pattern</strong>. Go kit provides middleware for endpoint layer while application developers can write middleware for the service layer. We can also chain multiple middleware.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><p>Here's a sample of middleware:<sup class="inline-citation"><a href="#Bourgon-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bourgon 2017"></a></sup> <sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Endpoint: Load balancing, safety, operational metrics, circuit breaking, rate limiting.</li>
+<li>Service: Includes anything that needs knowledge of business domain including app-level logging, analytics, and instrumentation.</li></ul><p>As can be expected of the decorator pattern, an endpoint middleware accepts an endpoint and returns an endpoint.<sup class="inline-citation"><a href="#Bourgon-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bourgon 2017, slide 74"></a></sup> A service middleware accepts a service and returns a service.<sup class="inline-citation"><a href="#Bourgon-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bourgon 2017, slide 60"></a></sup> 
+</p><p>Go kit doesn't force you to use all the middleware the come with it. For example, if you're using Istio that already comes with circuit breaking and rate limiting, then you ignore their equivalent Go kit middleware.<sup class="inline-citation"><a href="#Varghese-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Varghese 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Which are the packages available in Go kit?</article-question>
+          <article-answer><p>Without being exhaustive, here are some Go kit packages:<sup class="inline-citation"><a href="#Go-kit-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit GitHub 2019"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Authentication</strong>: Basic, casbin, <abbr data-title="» JSON Web Token">JWT</abbr>.</li>
+<li><strong>Circuit Breaker</strong>: Hystrix, GoBreaker, and HandyBreaker.</li>
+<li><strong>Logging</strong>: Provide an interface for structured logging. Recognizes that logs are data. They need context and semantics to be useful for analysis. Supported formats are logfmt and <abbr data-title="» JavaScript Object Notation">JSON</abbr>.</li>
+<li><strong>Metrics</strong>: Provides uniform interfaces for service instrumentation. Comes with counters, gauges, and histograms. Has adapters for CloudWatch, Prometheus, Graphite, DogStatsD, StatsD, expvar, and more.</li>
+<li><strong>Rate Limit</strong>: Uses Go's token bucket implementation.</li>
+<li><strong>Service Discovery</strong>: Consul, <abbr data-title="» Domain Name System">DNS</abbr> SRV, etcd, Eureka, ZooKeeper, and more.</li>
+<li><strong>Tracing</strong>: OpenCensus, OpenTracing, and Zipkin.</li>
+<li><strong>Transport</strong>: <abbr data-title="» Advanced Message Queuing Protocol">AMQP</abbr>, <abbr data-title="» Amazon Web Services">AWS</abbr> Lambda, gRPC, <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>, NATS, Thrift.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you share some best practices for using Go kit?</article-question>
+          <article-answer><p>Don't change your platform or infrastructure to suit Go kit. Remember that Go kit is only lightly opinionated. It will integrate well with whatever platform or infrastructure you're already using.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><p>Go kit adopts domain-driven design and declarative composition. It uses interfaces as contracts. You should too when implementing your services.<sup class="inline-citation"><a href="#Klimenko-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Klimenko 2018"></a></sup> 
+</p><p>Each middleware should have a single responsibility.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><p>Other frameworks might use dependency injection. In Go kit, the preferred approach is to wire up the entire component graph in <code>func main</code>. This forces you to pass them explicitly to components via constructors. Avoid using global state.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><p>Errors can be encoded in two ways: as an error field in response struct, or an error return value. For services, prefer the former method. For endpoints, prefer the latter since these are recognized by middleware such as circuit breaker.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><p>Individual services should not collect or aggregate logs. This is the job of the platform. Your services should write to stdout/stderr.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> 
+</p><p>Access to databases will likely be in a service implementation. Better still, use an interface to model persistence operations while an implementation wraps the database handle.<sup class="inline-citation"><a href="#Go-kit-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit 2019b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are some criticisms or limitations of Go kit?</article-question>
+          <article-answer><p>It's been said that Go kit is <strong>too verbose</strong>. Adding an <abbr data-title="» Application Programming Interface">API</abbr> to a microservice involves a lot of boilerplate code. While Go kit nicely separates the business logic, endpoint and transport layers, this abstraction comes at a cost. The code is <strong>harder to understand</strong>.<sup class="inline-citation"><a href="#Posener-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Posener 2017"></a></sup> 
+</p><p>However, Developers who don't wish to write boilerplate code can make use of code generators. Two generators are <em>kitgen</em> and Kujtim Hoxha's <em>GoKit <abbr data-title="» Command Line Interface
+» Cross Link Interference">CLI</abbr></em>.<sup class="inline-citation"><a href="#Pliutau-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pliutau 2018"></a></sup> 
+</p><p>Inspired by Go kit, the engineering team at Grab created <strong>Grab-Kit</strong>. They felt that Go kit still requires a lot of manual work, something Grab-Kit aims for solve. The idea is to codify best practices. Grab-Kit standardizes <abbr data-title="» Application Programming Interface">API</abbr>s, <abbr data-title="» Software Development Kit">SDK</abbr>s, error handling, etc. It uses a consistent middleware stack across services including automatic profiling and execution traces.<sup class="inline-citation"><a href="#Kue-and-Cartmell-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kue and Cartmell 2018"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Peter Bourgon, while working at SoundCloud, makes the first commit of Go kit code. However, the codebase is not versioned at this point.<sup class="inline-citation"><a href="#Beyang-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Beyang 2017"></a></sup> First tagged version v0.1.0 happens only in June 2016.<sup class="inline-citation"><a href="#Go-kit-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit GitHub 2019, Releases"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="680" height="680" src="/images/article/202/2928.1565888179.s.png" data-fullsrc="/images/article/202/2928.1565888179.png" title="Go kit's popularity based on GitHub stars. Source: Ryan 2018." alt="Go kit's popularity based on GitHub stars. Source: Ryan 2018."><div class="uk-thumbnail-caption milestone-img-caption">Go kit's popularity based on GitHub stars. Source: Ryan 2018.<sup class="inline-citation"><a href="#Ryan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ryan 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Based on GitHub stars, Go kit is seen as the most popular toolkit, followed by Micro, Gizmo and Kite.<sup class="inline-citation"><a href="#Ryan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ryan 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Version 0.7.0 is released. This includes <strong>kitgen</strong> code generator, <strong><abbr data-title="» JavaScript Object Notation">JSON</abbr>-<abbr data-title="» Remote Procedure Call">RPC</abbr></strong> transport, and <strong>etcdv3</strong> support in service discovery.<sup class="inline-citation"><a href="#Go-kit-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit GitHub 2019, Releases"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Version 0.8.0 is released. This includes <strong>NATS</strong> and <strong>AMPQ</strong> transports.<sup class="inline-citation"><a href="#Go-kit-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit GitHub 2019, Releases"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Version 0.9.0 is released. This supports <strong><abbr data-title="» Amazon Web Services">AWS</abbr> Lambda</strong> as a transport.<sup class="inline-citation"><a href="#Go-kit-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Go kit GitHub 2019, Releases"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Beyang-2017">
+                  <a rel="nofollow" href="https://about.sourcegraph.com/go/peter-bourgon-on-the-history-of-go-kit-and-whats-next" data-archivedts="20200620143818">
+            Beyang. 2017. "Peter Bourgon on the history of Go kit and what's next." Sourcegraph, July 12. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143818/https://about.sourcegraph.com/go/peter-bourgon-on-the-history-of-go-kit-and-whats-next"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:38:18 UTC"></i></a></li>
+              <li id="Bourgon-2015">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=aL6sd4d4hxk" data-archivedts="20200620143802">
+            Bourgon, Peter. 2015. "Go Kit: A Toolkit for Microservices." GopherCon UK, via YouTube, September 10. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143802/https://www.youtube.com/watch?v=aL6sd4d4hxk"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:38:02 UTC"></i></a></li>
+              <li id="Bourgon-2017">
+                  <a rel="nofollow" href="https://speakerdeck.com/peterbourgon/go-plus-microservices-equals-go-kit" data-archivedts="20200620143812">
+            Bourgon, Peter. 2017. "Go + Microservices = Go kit." Cloud Native Con 2017, Berlin. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143812/https://speakerdeck.com/peterbourgon/go-plus-microservices-equals-go-kit"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:38:12 UTC"></i></a></li>
+              <li id="Bryant-2015">
+                  <a rel="nofollow" href="https://www.infoq.com/news/2015/09/microservices-with-go-kit/" data-archivedts="20200620143843">
+            Bryant, Daniel. 2015. "Building Microservices with Go and ‘Go kit’: Peter Bourgon Q&amp;A." InfoQ, September 02. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143843/https://www.infoq.com/news/2015/09/microservices-with-go-kit/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:38:43 UTC"></i></a></li>
+              <li id="Go-kit-2019a">
+                  <a rel="nofollow" href="https://gokit.io/" data-archivedts="20200620143741">
+            Go kit. 2019a. "Homepage." Go kit. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143741/https://gokit.io/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:37:41 UTC"></i></a></li>
+              <li id="Go-kit-2019b">
+                  <a rel="nofollow" href="https://gokit.io/faq/" data-archivedts="20200620143747">
+            Go kit. 2019b. "Frequently asked questions." Go kit. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143747/https://gokit.io/faq/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:37:47 UTC"></i></a></li>
+              <li id="Go-kit-GitHub-2019">
+                  <a rel="nofollow" href="https://github.com/go-kit/kit" data-archivedts="20200620143754">
+            Go kit GitHub. 2019. "go-kit/kit." August 12. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143754/https://github.com/go-kit/kit"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:37:54 UTC"></i></a></li>
+              <li id="Klimenko-2018">
+                  <a rel="nofollow" href="https://medium.com/seek-blog/microservices-in-go-2fc1570f6800" data-archivedts="20200620143913">
+            Klimenko, Anton. 2018. "Microservices in Go." Seek Blog, via Medium, June 04. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143913/https://medium.com/seek-blog/microservices-in-go-2fc1570f6800"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:39:13 UTC"></i></a></li>
+              <li id="Kue-and-Cartmell-2018">
+                  <a rel="nofollow" href="https://engineering.grab.com/introducing-grab-kit" data-archivedts="20200620143859">
+            Kue, Karen and Michael Cartmell. 2018. "Introducing Grab-Kit: Distributed Service Design at Grab." Tech Blog, Grab, June 08. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143859/https://engineering.grab.com/introducing-grab-kit"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:38:59 UTC"></i></a></li>
+              <li id="Pliutau-2018">
+                  <a rel="nofollow" href="https://pliutau.com/gi-kit-1/" data-archivedts="20200620143853">
+            Pliutau, Alex. 2018. "Microservices with go-kit. Part 1." July 30. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143853/https://pliutau.com/gi-kit-1/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:38:53 UTC"></i></a></li>
+              <li id="Posener-2017">
+                  <a rel="nofollow" href="https://gist.github.com/posener/330c2b08aaefdea6f900ff0543773b2e" data-archivedts="20200620143835">
+            Posener, Eyal. 2017. "Why I Recommend to Avoid Using the go-kit Library." Posener, on GitHub Gist, February 11. Updated 2018-01-13. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143835/https://gist.github.com/posener/330c2b08aaefdea6f900ff0543773b2e"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:38:35 UTC"></i></a></li>
+              <li id="Ryan-2018">
+                  <a rel="nofollow" href="https://redmonk.com/fryan/2018/02/07/language-framework-popularity-a-look-at-go/" data-archivedts="20200620143906">
+            Ryan, Fintan. 2018. "Language Framework Popularity: A Look at Go." RedMonk, February 07. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143906/https://redmonk.com/fryan/2018/02/07/language-framework-popularity-a-look-at-go/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:39:06 UTC"></i></a></li>
+              <li id="Varghese-2018">
+                  <a rel="nofollow" href="https://medium.com/@shijuvar/go-microservices-with-go-kit-introduction-43a757398183" data-archivedts="20200620143826">
+            Varghese, Shiju. 2018. "Go Microservices with Go kit: Introduction." Medium, November 17. Accessed 2019-08-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620143826/https://medium.com/@shijuvar/go-microservices-with-go-kit-introduction-43a757398183"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 14:38:26 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://gokit.io/examples/stringsvc.html">Go kit. 2019. "The stringsvc tutorial." Go kit. Accessed 2019-08-15.</a></li>
+                                      <li><a rel="nofollow" href="https://dev.to/napolux/how-to-write-a-microservice-in-go-with-go-kit-a66">Napoletano, Francesco. 2019. "How to write a microservice in Go with Go kit." Dev.to, April 15. Accessed 2019-08-15.</a></li>
+                                      <li><a rel="nofollow" href="https://medium.com/seek-blog/microservices-in-go-2fc1570f6800">Klimenko, Anton. 2018. "Microservices in Go." Seek Blog, via Medium, June 04. Accessed 2019-08-15.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1513
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 12
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1236
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              2
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              9738
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Go kit." Version 3, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/go-kit</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 373px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/distributed%20computing">distributed computing</a>
+        <a href="/site-map/browse-articles/microservices">microservices</a>
+        <a href="/site-map/browse-articles/library">library</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/go-kit" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/go-language">Go (Language)</a>
+      </li>
+<li>
+      Concurrency in Go
+    <a href="/site-map/add-article?title=Concurrency%20in%20Go" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/microservices">Microservices</a>
+      </li>
+<li>
+      Service Discovery for Microservices
+    <a href="/site-map/add-article?title=Service%20Discovery%20for%20Microservices" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/inter-service-communication-for-microservices">Inter-Service Communication for Microservices</a>
+      </li>
+<li>
+      Remote Procedure Call
+    <a href="/site-map/add-article?title=Remote%20Procedure%20Call" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11642e6452a.f159057a325946820b4f75b513968b00">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11642e6452a.f159057a325946820b4f75b513968b00">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

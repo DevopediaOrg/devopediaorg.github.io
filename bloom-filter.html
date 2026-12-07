@@ -1,0 +1,1224 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, devbot5S">
+    <meta name="description" content="Given a set of elements, suppose we wish to know if a particular element is present in this set. There are many searching algorithms to do this. When faced with a huge set (millions of elements), even with an efficient search algorithm, storage is a problem. There's also latency due to disk access. Bloom filter is one possible solution.">
+    <title>Bloom Filter</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/bloom-filter" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Bloom Filter">
+          <meta property="og:description" content="Given a set of elements, suppose we wish to know if a particular element is present in this set. There are many searching algorithms to do this. When faced with a huge set (millions of elements), even with an efficient search algorithm, storage is a problem. There's also latency due to disk access. Bloom filter is one possible solution.">
+          <meta property="og:url" content="https://devopediaorg.github.io/bloom-filter">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2020-05-12T09:04:31Z">
+          <meta property="article:modified_time" content="2022-02-15T11:55:34Z">
+          <meta property="og:updated_time" content="2022-02-15T11:55:34Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/270/1700.1589270137.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/270/1700.1589270137.png">
+          <meta property="og:image:alt" content="Bloom filter variants and their features.  Source: https://www.researchgate.net/publication/224230450_Theory_and_Practice_of_Bloom_Filters_for_Distributed_Systems">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Given a set of elements, suppose we wish to know if a particular element is present in this set. There are many searching algorithms to do this. When faced with a huge set (millions of elements), even with an efficient search algorithm, storage is a problem. There's also latency due to disk access. Bloom filter is one possible solution.">
+          <meta name="twitter:title" content="Bloom Filter">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/270/1700.1589270137.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/bloom-filter"
+    },
+    "headline": "Bloom Filter",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/270/1700.1589270137.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, devbot5S"
+    },
+    "keywords": "algorithms, searching, hashing, probabilistic",
+    "wordcount": "2016",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/bloom-filter",
+    "datePublished": "2020-05-12T09:04:31Z",
+    "dateCreated": "2020-05-11T06:23:50Z",
+    "dateModified": "2022-02-15T11:55:34Z",
+    "description": "Given a set of elements, suppose we wish to know if a particular element is present in this set. There are many searching algorithms to do this. When faced with a huge set (millions of elements), even with an efficient search algorithm, storage is a problem. There's also latency due to disk access. Bloom filter is one possible solution."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11658be812e.96d77b463b684a22f135d3079e76bc02">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11658be812e.96d77b463b684a22f135d3079e76bc02">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Bloom Filter</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="270" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain the Bloom filter with an example?</a></li>
+            <li><a href="#qst-ans-1">Under what conditions can I use the Bloom filter?</a></li>
+            <li><a href="#qst-ans-2">How do I select the parameters of the Bloom filter?</a></li>
+            <li><a href="#qst-ans-3">Which hash functions are suitable for use in a Bloom filter?</a></li>
+            <li><a href="#qst-ans-4">Which are some real-world applications of the Bloom filter?</a></li>
+            <li><a href="#qst-ans-5">How's the performance of the Bloom filter?</a></li>
+            <li><a href="#qst-ans-6">What are some variants of the Bloom filter?</a></li>
+            <li><a href="#qst-ans-7">Could you mention some useful resources on the Bloom filter?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/searching">searching</a>
+        <a href="/site-map/browse-articles/hashing">hashing</a>
+        <a href="/site-map/browse-articles/probabilistic">probabilistic</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/bloom-filter" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Probabilistic Data Structures
+    <a href="/site-map/add-article?title=Probabilistic%20Data%20Structures" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Count-Min Sketch
+    <a href="/site-map/add-article?title=Count-Min%20Sketch" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Hash Function
+    <a href="/site-map/add-article?title=Hash%20Function" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Feature Hashing
+    <a href="/site-map/add-article?title=Feature%20Hashing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Cuckoo Hashing
+    <a href="/site-map/add-article?title=Cuckoo%20Hashing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Bit Array
+    <a href="/site-map/add-article?title=Bit%20Array" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-02-15 11:55:34</span>
+    <div class="pull-right" data-id="270" data-vid="3382"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3382,2057</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3382</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2020-05-12 09:04:31</span>
+    <div class="pull-right" data-id="270" data-vid="2057"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2057,2056</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2057</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing the article and publishing.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2020-05-11 06:23:50</span>
+    <div class="pull-right" data-id="270" data-vid="2056"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2056</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3382" class="">2022-02-15 11:55:34 by devbot5S</option>
+                                <option value="2057" class="">2020-05-12 09:04:31 by arvindpdmn</option>
+                                <option value="2056" class="">2020-05-11 06:23:50 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain the Bloom filter with an example?</a></li>
+            <li><a href="#qst-ans-1">Under what conditions can I use the Bloom filter?</a></li>
+            <li><a href="#qst-ans-2">How do I select the parameters of the Bloom filter?</a></li>
+            <li><a href="#qst-ans-3">Which hash functions are suitable for use in a Bloom filter?</a></li>
+            <li><a href="#qst-ans-4">Which are some real-world applications of the Bloom filter?</a></li>
+            <li><a href="#qst-ans-5">How's the performance of the Bloom filter?</a></li>
+            <li><a href="#qst-ans-6">What are some variants of the Bloom filter?</a></li>
+            <li><a href="#qst-ans-7">Could you mention some useful resources on the Bloom filter?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="827" height="431" src="/images/article/270/1214.1589270040.s.jpg" data-fullsrc="/images/article/270/1214.1589270040.jpg" title="Bloom filter on k-mers in biological sequence analysis. Source: Pellow et al. 2017, fig. 1." alt="Bloom filter on k-mers in biological sequence analysis. Source: Pellow et al. 2017, fig. 1."><div class="uk-thumbnail-caption">Bloom filter on k-mers in biological sequence analysis. Source: Pellow et al. 2017, fig. 1.<sup class="inline-citation"><a href="#Pellow-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pellow et al. 2017, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Given a set of elements, suppose we wish to know if a particular element is present in this set. There are many searching algorithms to do this. When faced with a huge set (millions of elements), even with an efficient search algorithm, storage is a problem. There's also latency due to disk access. Bloom filter is one possible solution.
+</p><p>Bloom filter is a data structure that stores the original set in a more compact form with support for <strong>set membership queries</strong>, that is, to query if an element is a member of the set. Bloom filter is a <strong>space-efficient probabilistic data structure</strong>.<sup class="inline-citation"><a href="#Tarkoma-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tarkoma et al. 2012, sec. II"></a></sup> 
+</p><p>With the rise of big data since the mid-2000s, there's been increased interest in Bloom filter.<sup class="inline-citation"><a href="#Patgiri-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Patgiri et al. 2019"></a></sup> From the original Bloom filter (1970), many variants have been proposed for a diverse range of applications.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain the Bloom filter with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="822" height="617" src="/images/article/270/8742.1589270070.s.png" data-fullsrc="/images/article/270/8742.1589270070.png" title="Bloom filter with m=12 and k=3. Source: Luo et al. 2019, fig. 2." alt="Bloom filter with m=12 and k=3. Source: Luo et al. 2019, fig. 2."><div class="uk-thumbnail-caption">Bloom filter with m=12 and k=3. Source: Luo et al. 2019, fig. 2.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A Bloom filter is simply a <strong>bit array</strong> of length \(m\) for storing elements of set \(S=\{x_1,x_2,\ldots,x_n\}\). The filter starts with all zeros, meaning that the set is empty. When an element is added, it is hashed using \(k\) <strong>independent hash functions</strong>. Each function will output a bit position in the filter, which is then set to one. Thus, each element will set \(k\) bits of the filter.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, sec. II.A"></a></sup> 
+</p><p>When a query is made, the queried element is put through the \(k\) hash functions. The resulting bit positions are checked in the filter. If at least one of these is a zero, we're certain that the element is not in the set. If all bits are ones, then it <em>may be</em> in the set. Thus, the filter is probabilistic. The reason it's probabilistic is that a query may check against bit positions set by more than one stored element.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, sec. II.A"></a></sup> 
+</p><p>In the figure, we can say that \(x_4\) is definitely not in S but \(x_1\) (<em>true positive</em>) and \(x_5\) (<em>false positive</em>) are most probably in S.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, sec. II.A"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Under what conditions can I use the Bloom filter?</article-question>
+          <article-answer><p>Suppose the records of a large database table are stored on disk and need to be queried. To avoid slow disk access, a Bloom filter representation of the data is kept in fast memory. If the Bloom filter says that a record is absent, we're sure that it's absent and avoid disk access. If the Bloom filter says the record is present, we're not sure. We need to query the database to find out. <strong>False positive</strong> is when the filter says something is present when it's not. False positives should be at a level acceptable to the application.<sup class="inline-citation"><a href="#Wikipedia-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020a"></a></sup> When most queried records are absent in the database, Bloom filter gives performance gains.<sup class="inline-citation"><a href="#Bloom-1970" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bloom 1970"></a></sup> 
+</p><p>Back in 2003, Broder and Mitzenmacher stated the <em>Bloom filter principle</em>,<sup class="inline-citation"><a href="#Broder-and-Mitzenmacher-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Broder and Mitzenmacher 2003, sec. 1"></a></sup> 
+</p><blockquote>Wherever a list or set is used, and space is at a premium, consider using a Bloom filter if the effect of false positives can be mitigated.</blockquote><p>Multiple elements can set the same bit in the filter.<sup class="inline-citation"><a href="#Broder-and-Mitzenmacher-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Broder and Mitzenmacher 2003, sec. 2.5"></a></sup> Therefore, elements once added can't be removed from the filter. Neither can we obtain the list of elements added. Standard Bloom filter is not suited for applications that need these features.<sup class="inline-citation"><a href="#Davies-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Davies 2020"></a></sup> <sup class="inline-citation"><a href="#Akyildiz-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Akyildiz 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How do I select the parameters of the Bloom filter?</article-question>
+          <article-answer><p>There are essentially three parameters: filter size \(m\), number of hash functions \(k\) and number of elements to be stored \(n\).
+</p><p>For lower false positives, use higher values of \(m\) and \(k\) with a tradeoff. Higher \(m\) means more memory consumption. Higher \(k\) means more computation. Since higher \(k\) sets more bits, there's an optimal value \(k_{opt}\) beyond which false positives start to increase.<sup class="inline-citation"><a href="#Tarkoma-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tarkoma et al. 2012, table I"></a></sup> 
+</p><p>When adding elements beyond the design limit, false positives go up. To achieve a fixed false positive probability, we should linearly scale \(m\) as \(n\) increases. In fact, the bit-to-element ratio is bounded as \(m/n\geqslant1/ln(2)\).<sup class="inline-citation"><a href="#Tarkoma-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tarkoma et al. 2012, sec. II.A"></a></sup> 
+</p><p>In practice, we estimate \(n\) in advance for our application. We decide on the false positive probability we're willing to tolerate. We select \(m\) and calculate \(k\), or select \(k\) and calculate \(m\). A <a rel="nofollow" class="article-link" href="https://hur.st/bloomfilter/">handy calculator is available online</a>.<sup class="inline-citation"><a href="#Hurst-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hurst 2018"></a></sup> 
+</p><p>If parameters are not chosen correctly, an attacker can corrupt the filter with well-chosen inputs.<sup class="inline-citation"><a href="#Gerbet-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gerbet et al. 2014"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Which hash functions are suitable for use in a Bloom filter?</article-question>
+          <article-answer><p>Hash functions should ideally be independent, meaning that for the same input they set different bits of the filter. Otherwise, hash collisions become more common, leading to higher false positives. Functions should also distribute the input space uniformly.<sup class="inline-citation"><a href="#Akyildiz-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Akyildiz 2016"></a></sup> 
+</p><p>Hash functions should be fast. The use of cryptographic hash functions is possible but not really required.<sup class="inline-citation"><a href="#Fitzgerald-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fitzgerald 2011"></a></sup> Among the non-cryptographic hash functions suited for Bloom filter are MurmurHash, Fowler–Noll–Vo (FNV) and Jenkins.<sup class="inline-citation"><a href="#GeeksforGeeks-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="GeeksforGeeks 2017"></a></sup> One developer showed how replacing MD5 with MurmurHash brought performance improvements.<sup class="inline-citation"><a href="#Martí-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Martí 2012"></a></sup> 
+</p><p>It's possible to generate \(k\) hash functions from just two hash functions. One researcher pointed out that if the filter size is 32 bits, on a 64-bit machine a single hash function can give two 32-bit hash values, thus simulating two hash functions.<sup class="inline-citation"><a href="#Fitzgerald-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fitzgerald 2011"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Which are some real-world applications of the Bloom filter?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1791" height="637" src="/images/article/270/5569.1589270092.s.png" data-fullsrc="/images/article/270/5569.1589270092.png" title="Some applications of Bloom filter. Source: Patgiri et al. 2019, fig. 5." alt="Some applications of Bloom filter. Source: Patgiri et al. 2019, fig. 5."><div class="uk-thumbnail-caption">Some applications of Bloom filter. Source: Patgiri et al. 2019, fig. 5.<sup class="inline-citation"><a href="#Patgiri-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Patgiri et al. 2019, fig. 5"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>For network-related applications, Bloom filter is used to collaborate in peer-to-peer networks, resource routing, packet routing, and measurements.<sup class="inline-citation"><a href="#Broder-and-Mitzenmacher-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Broder and Mitzenmacher 2003, sec. 1"></a></sup> Content Delivery Networks (<abbr data-title="» Content Delivery Network">CDN</abbr>s) use Bloom filters to avoid caching files seen only once.<sup class="inline-citation"><a href="#Nilsson-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nilsson 2018"></a></sup> 
+</p><p>For applications that use databases, Bloom filter enables efficient searches, privacy preservation, content synchronization, and duplicate detection.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, sec. 1"></a></sup> 
+</p><p>Medium uses Bloom filter to deduplicate recommendations.<sup class="inline-citation"><a href="#Nath-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nath 2018"></a></sup> In a streaming application processing 17 million events per day per partition, Bloom filter was used to deduplicate events at scale. The filter needed 108Gb across 1024 partitions. Reads and writes were 20x and 3x faster respectively.<sup class="inline-citation"><a href="#Singh-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Singh 2019"></a></sup> 
+</p><p>Chrome browser uses the filter to represent a set of malicious <abbr data-title="» Uniform Resource Locator">URL</abbr>s. When user requests a <abbr data-title="» Uniform Resource Locator">URL</abbr>, if the filter indicates a probable match, the request is sent to a server to check if the <abbr data-title="» Uniform Resource Locator">URL</abbr> is indeed safe.<sup class="inline-citation"><a href="#Vallentin-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vallentin 2011"></a></sup> 
+</p><p>In a web application, Bloom filters could be used to keep count of visitors coming from a specific city accessing a webpage.<sup class="inline-citation"><a href="#Katsov-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Katsov 2012"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How's the performance of the Bloom filter?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="821" height="581" src="/images/article/270/6913.1589270114.s.png" data-fullsrc="/images/article/270/6913.1589270114.png" title="False positive rate (FPR) of the Bloom filter. Source: Tarkoma et al. 2012, fig. 3." alt="False positive rate (FPR) of the Bloom filter. Source: Tarkoma et al. 2012, fig. 3."><div class="uk-thumbnail-caption">False positive rate (<abbr data-title="» False Positive Rate">FPR</abbr>) of the Bloom filter. Source: Tarkoma et al. 2012, fig. 3.<sup class="inline-citation"><a href="#Tarkoma-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tarkoma et al. 2012, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A Bloom filter with one hash function is equivalent to ordinary hashing. Bloom filter is a generalization of hashing. It allows for more interesting design tradeoffs.<sup class="inline-citation"><a href="#Broder-and-Mitzenmacher-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Broder and Mitzenmacher 2003, sec. 2.3"></a></sup> 
+</p><p>The complexity to add an element or to query the filter is fixed at \(O(k)\). In other words, it's independent of how many items have been added to the filter.<sup class="inline-citation"><a href="#Singh-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Singh 2019"></a></sup> 
+</p><p>Bloom filter simplifies some operations. Suppose we have two filters to represents sets \(S_1\) and \(S_2\). The union of the these two sets is simply an <abbr data-title="» Operations Research">OR</abbr> operation of the two filters. Intersection of the two sets can also be approximated with the filters. Another trick is to half the size of the filter with an <abbr data-title="» Operations Research">OR</abbr> operation of the first and second halves of the filter.<sup class="inline-citation"><a href="#Broder-and-Mitzenmacher-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Broder and Mitzenmacher 2003, sec. 2.4"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are some variants of the Bloom filter?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1003" height="680" src="/images/article/270/1700.1589270137.s.png" data-fullsrc="/images/article/270/1700.1589270137.png" title="Bloom filter variants and their features. Source: Tarkoma et al. 2012, table II." alt="Bloom filter variants and their features. Source: Tarkoma et al. 2012, table II."><div class="uk-thumbnail-caption">Bloom filter variants and their features. Source: Tarkoma et al. 2012, table II.<sup class="inline-citation"><a href="#Tarkoma-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tarkoma et al. 2012, table II"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Bloom filter has inspired dozens of variants. One survey paper from 2019 mentioned more than 60 variants, their capabilities, performance and application areas.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, table IV"></a></sup> A variant might aim to reduce false positives, improve performance or provide additional features.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, fig. 13"></a></sup> 
+</p><p><strong>Counting Bloom filter</strong> allows us to implement a multiset so that multiple instances of the same element can be stored. Some of these support deletions as well but at the cost of false negatives. Bitwise Bloom filter and spectral Bloom filter improve on the counting Bloom filter.<sup class="inline-citation"><a href="#Vallentin-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vallentin 2011"></a></sup> 
+</p><p>When elements are added to a filter beyond it's designed capacity, false positives increase. <strong>Scalable Bloom filter</strong> allows us to grow the filter size as more items are added.<sup class="inline-citation"><a href="#Vallentin-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vallentin 2011"></a></sup> 
+</p><p>When filters have to be exchanged over a network (such as in web caching applications), <strong>Compressed Bloom filter</strong> saves on network bandwidth. By choosing the hash functions and thereby changing the way bits are distributed in the filter, better compression is achieved.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, sec. III.C"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>Could you mention some useful resources on the Bloom filter?</article-question>
+          <article-answer><p>Survey paper by <a rel="nofollow" class="article-link" href="https://arxiv.org/abs/1804.04777">Luo et al. (2019)</a> is worth reading. Jason Davies has published online an <a rel="nofollow" class="article-link" href="https://www.jasondavies.com/bloomfilter/">interactive visualization of the Bloom filter</a>. <a rel="nofollow" class="article-link" href="https://github.com/jasondavies/bloomfilter.js">JavaScript code</a> for this is also available.
+</p><p><a rel="nofollow" class="article-link" href="http://mavam.github.io/libbf">C++ library libbf</a> contains implementations of the Bloom filter and some of its variants.<sup class="inline-citation"><a href="#Vallentin-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vallentin 2011"></a></sup> 
+</p><p> A Java implementation of the filter (and other probabilistic data structures) can be found within <a rel="nofollow" class="article-link" href="https://github.com/addthis/stream-lib">stream-lib</a>.<sup class="inline-citation"><a href="#Katsov-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Katsov 2012"></a></sup> <a rel="nofollow" class="article-link" href="https://www.baeldung.com/guava-bloom-filter">Guava library in Java</a> also has an implementation.<sup class="inline-citation"><a href="#Nath-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nath 2018"></a></sup> 
+</p><p>Packages offering the filter are available in <a rel="nofollow" class="article-link" href="https://github.com/jaybaird/python-bloomfilter">Python</a> as well as in <a rel="nofollow" class="article-link" href="https://www.npmjs.com/package/bloomfilter">Node.js</a>.<sup class="inline-citation"><a href="#Akyildiz-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Akyildiz 2016"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1965</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In the construction of a symbol table in compiler design, Batson describes a method that does faster search for symbols. Rather than do a slow linear lookup, an arithmetic transformation is done on the symbol. The result gives the address where the symbol will be stored (or retrieved) in the table.<sup class="inline-citation"><a href="#Batson-1965" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Batson 1965"></a></sup> The term <strong>hashing</strong> becomes common by late 1960s for this sort of transformation on the input.<sup class="inline-citation"><a href="#Wikipedia-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020b, History"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1970</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="906" height="475" src="/images/article/270/2223.1589270157.s.png" data-fullsrc="/images/article/270/2223.1589270157.png" title="As hash area increases, errors and disk accesses decrease. Source: Bloom 1970, table I." alt="As hash area increases, errors and disk accesses decrease. Source: Bloom 1970, table I."><div class="uk-thumbnail-caption milestone-img-caption">As hash area increases, errors and disk accesses decrease. Source: Bloom 1970, table I.<sup class="inline-citation"><a href="#Bloom-1970" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bloom 1970, table I"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Burton H. Bloom publishes a paper titled <em>Space/Time Trade-offs in Hash Coding with Allowable Errors</em>. In conventional hash-coding methods, many lookups are needed when an element doesn't belong to the set. He therefore proposes a novel method to reduce the <em>reject time</em>, time taken to declare that an element is a non-member of the set. To allow for smaller hash area, he accepts some fraction of errors. With smaller hash area, hashes can be stored in core memory for faster access.<sup class="inline-citation"><a href="#Bloom-1970" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bloom 1970"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2000</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Fan et al. propose the <strong>Counting Bloom Filter</strong> in the context web proxy caching. Since caches have to be updated, they find it necessary to keep a count of how many times a bit position in the filter has been set. They propose 4 bits per filter bit while keeping false negatives low. When a request comes in, the proxy checks its own cache. If absent, it checks the Bloom filters of participating proxies. Based on the result, it decides whether to query another proxy. Bloom filters are updated among proxies based on defined thresholds.<sup class="inline-citation"><a href="#Fan-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fan et al. 2000"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2004</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Shanmugasundaram et al. propose the <strong>Hierarchical Bloom Filter</strong> to address the problem of substring matching. In addition to the substrings, the filter also stores concatenation of substrings, thus creating an hierarchy. It's applied in the context of <abbr data-title="» Internet Protocol">IP</abbr> traffic to attribute payloads to source and destination hosts.<sup class="inline-citation"><a href="#Luo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2019, sec. III.E"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2006</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Borrowing from standard hashing, Kirsch and Mitzenmacher propose how to simulate multiple hash functions for the Bloom filter from just two independent uniform random hash functions. Their \(k\) hash functions are of the form \(g_i(x) = h_1(x) + i \cdot h_2(x)\,mod\,p\), for \(i\) in range \([0,k-1]\) and where \(p\) is prime, the filter has \(kp\) bits and each function has range \([0,p-1]\).<sup class="inline-citation"><a href="#Kirsch-and-Mitzenmacher-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kirsch and Mitzenmacher 2006, sec. 2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2007</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Almeida et al propose the <strong>Scalable Bloom Filter</strong>. Sometimes it's difficult to estimate upfront the maximum number of elements that need to be stored in a Bloom filter. Designers therefore tend to waste space by overestimating, sometimes by orders of magnitude. By allowing the filter size to scale dynamically, the scalable Bloom filter guarantees that false positives don't exceed a defined design threshold. It's parameterized by initial size, error probability, growth rate and error probability tightening rate.<sup class="inline-citation"><a href="#Almeida-et-al.-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Almeida et al. 2007"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2008</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Bose et al. observe that the original analysis of false positive rate by Bloom and others is not exact. The give an exact formula for the false positive rate plus lower and upper bounds. The rate is slightly larger than originally calculated but the difference is negligible for large \(m\) and small \(k\).<sup class="inline-citation"><a href="#Bose-et-al.-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bose et al. 2008"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1389" height="349" src="/images/article/270/7758.1589270176.s.png" data-fullsrc="/images/article/270/7758.1589270176.png" title="Neural Bloom Filter architecture. Source: Rae et al. 2019, fig. 1." alt="Neural Bloom Filter architecture. Source: Rae et al. 2019, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Neural Bloom Filter architecture. Source: Rae et al. 2019, fig. 1.<sup class="inline-citation"><a href="#Rae-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rae et al. 2019, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Rae et al. propose the <strong>Neural Bloom Filter</strong> that uses an artificial neural network with one-shot meta-learning. Softmax is computed on content-based attention between the query <em>q</em> and a learned address matrix <em>A</em>. Thus the network learns where to store elements based on their content. This is more space efficient but at the cost of performance for a single query. It outperforms standard Bloom filter on batch queries parallelized on <abbr data-title="» Graphics Processing Unit">GPU</abbr>s.<sup class="inline-citation"><a href="#Rae-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rae et al. 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">python</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>python</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://www.kdnuggets.com/2016/08/gentle-introduction-bloom-filter.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2020-05-11</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> mmh3
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">class</span> BloomFilter<span style="color: black;">(</span><span style="color: #008000;">set</span><span style="color: black;">)</span>:
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__init__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> size<span style="color: #66cc66;">,</span> hash_count<span style="color: black;">)</span>:
+        <span style="color: #008000;">super</span><span style="color: black;">(</span>BloomFilter<span style="color: #66cc66;">,</span> <span style="color: #008000;">self</span><span style="color: black;">)</span>.<span style="color: #0000cd;">__init__</span><span style="color: black;">(</span><span style="color: black;">)</span>
+        <span style="color: #008000;">self</span>.<span style="color: black;">bit_array</span> <span style="color: #66cc66;">=</span> bitarray<span style="color: black;">(</span>size<span style="color: black;">)</span>
+        <span style="color: #008000;">self</span>.<span style="color: black;">bit_array</span>.<span style="color: black;">setall</span><span style="color: black;">(</span><span style="color: #ff4500;">0</span><span style="color: black;">)</span>
+        <span style="color: #008000;">self</span>.<span style="color: black;">size</span> <span style="color: #66cc66;">=</span> size
+        <span style="color: #008000;">self</span>.<span style="color: black;">hash_count</span> <span style="color: #66cc66;">=</span> hash_count
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__len__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: black;">)</span>:
+        <span style="color: #ff7700;font-weight:bold;">return</span> <span style="color: #008000;">self</span>.<span style="color: black;">size</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__iter__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: black;">)</span>:
+        <span style="color: #ff7700;font-weight:bold;">return</span> <span style="color: #008000;">iter</span><span style="color: black;">(</span><span style="color: #008000;">self</span>.<span style="color: black;">bit_array</span><span style="color: black;">)</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> add<span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> item<span style="color: black;">)</span>:
+        <span style="color: #ff7700;font-weight:bold;">for</span> ii <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #008000;">self</span>.<span style="color: black;">hash_count</span><span style="color: black;">)</span>:
+            index <span style="color: #66cc66;">=</span> mmh3.<span style="color: #008000;">hash</span><span style="color: black;">(</span>item<span style="color: #66cc66;">,</span> ii<span style="color: black;">)</span> % <span style="color: #008000;">self</span>.<span style="color: black;">size</span>
+            <span style="color: #008000;">self</span>.<span style="color: black;">bit_array</span><span style="color: black;">[</span>index<span style="color: black;">]</span> <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">1</span>
+&nbsp;
+        <span style="color: #ff7700;font-weight:bold;">return</span> <span style="color: #008000;">self</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__contains__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> item<span style="color: black;">)</span>:
+        out <span style="color: #66cc66;">=</span> <span style="color: #008000;">True</span>
+        <span style="color: #ff7700;font-weight:bold;">for</span> ii <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #008000;">self</span>.<span style="color: black;">hash_count</span><span style="color: black;">)</span>:
+            index <span style="color: #66cc66;">=</span> mmh3.<span style="color: #008000;">hash</span><span style="color: black;">(</span>item<span style="color: #66cc66;">,</span> ii<span style="color: black;">)</span> % <span style="color: #008000;">self</span>.<span style="color: black;">size</span>
+            <span style="color: #ff7700;font-weight:bold;">if</span> <span style="color: #008000;">self</span>.<span style="color: black;">bit_array</span><span style="color: black;">[</span>index<span style="color: black;">]</span> <span style="color: #66cc66;">==</span> <span style="color: #ff4500;">0</span>:
+                out <span style="color: #66cc66;">=</span> <span style="color: #008000;">False</span>
+&nbsp;
+        <span style="color: #ff7700;font-weight:bold;">return</span> out
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> main<span style="color: black;">(</span><span style="color: black;">)</span>:
+    bloom <span style="color: #66cc66;">=</span> BloomFilter<span style="color: black;">(</span><span style="color: #ff4500;">100</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">10</span><span style="color: black;">)</span>
+    animals <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">'dog'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'cat'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'giraffe'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'fly'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'mosquito'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'horse'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'eagle'</span><span style="color: #66cc66;">,</span>
+               <span style="color: #483d8b;">'bird'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'bison'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'boar'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'butterfly'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'ant'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'anaconda'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'bear'</span><span style="color: #66cc66;">,</span>
+               <span style="color: #483d8b;">'chicken'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'dolphin'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'donkey'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'crow'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'crocodile'</span><span style="color: black;">]</span>
+    <span style="color: #808080; font-style: italic;"># First insertion of animals into the bloom filter</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> animal <span style="color: #ff7700;font-weight:bold;">in</span> animals:
+        bloom.<span style="color: black;">add</span><span style="color: black;">(</span>animal<span style="color: black;">)</span>
+&nbsp;
+    <span style="color: #808080; font-style: italic;"># Membership existence for already inserted animals</span>
+    <span style="color: #808080; font-style: italic;"># There should not be any false negatives</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> animal <span style="color: #ff7700;font-weight:bold;">in</span> animals:
+        <span style="color: #ff7700;font-weight:bold;">if</span> animal <span style="color: #ff7700;font-weight:bold;">in</span> bloom:
+            <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'{} is in bloom filter as expected'</span>.<span style="color: black;">format</span><span style="color: black;">(</span>animal<span style="color: black;">)</span><span style="color: black;">)</span>
+        <span style="color: #ff7700;font-weight:bold;">else</span>:
+            <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'Something is terribly went wrong for {}'</span>.<span style="color: black;">format</span><span style="color: black;">(</span>animal<span style="color: black;">)</span><span style="color: black;">)</span>
+            <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'FALSE NEGATIVE!'</span><span style="color: black;">)</span>
+&nbsp;
+    <span style="color: #808080; font-style: italic;"># Membership existence for not inserted animals</span>
+    <span style="color: #808080; font-style: italic;"># There could be false positives</span>
+    other_animals <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">'badger'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'cow'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'pig'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'sheep'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'bee'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'wolf'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'fox'</span><span style="color: #66cc66;">,</span>
+                     <span style="color: #483d8b;">'whale'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'shark'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'fish'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'turkey'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'duck'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'dove'</span><span style="color: #66cc66;">,</span>
+                     <span style="color: #483d8b;">'deer'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'elephant'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'frog'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'falcon'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'goat'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'gorilla'</span><span style="color: #66cc66;">,</span>
+                     <span style="color: #483d8b;">'hawk'</span> <span style="color: black;">]</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> other_animal <span style="color: #ff7700;font-weight:bold;">in</span> other_animals:
+        <span style="color: #ff7700;font-weight:bold;">if</span> other_animal <span style="color: #ff7700;font-weight:bold;">in</span> bloom:
+            <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'{} is not in the bloom, but a false positive'</span>.<span style="color: black;">format</span><span style="color: black;">(</span>other_animal<span style="color: black;">)</span><span style="color: black;">)</span>
+        <span style="color: #ff7700;font-weight:bold;">else</span>:
+            <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'{} is not in the bloom filter as expected'</span>.<span style="color: black;">format</span><span style="color: black;">(</span>other_animal<span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">if</span> __name__ <span style="color: #66cc66;">==</span> <span style="color: #483d8b;">'__main__'</span>:
+    main<span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Akyildiz-2016">
+                  <a rel="nofollow" href="https://www.kdnuggets.com/2016/08/gentle-introduction-bloom-filter.html" data-archivedts="20200620110028">
+            Akyildiz, Bugra. 2016. "A Gentle Introduction to Bloom Filter." KDNuggets, August. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110028/https://www.kdnuggets.com/2016/08/gentle-introduction-bloom-filter.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:00:28 UTC"></i></a></li>
+              <li id="Almeida-et-al.-2007">
+                  <a rel="nofollow" href="http://gsd.di.uminho.pt/members/cbm/ps/dbloom.pdf" data-archivedts="20200620110113">
+            Almeida, Paulo Sérgio, Carlos Baquero, Nuno Preguiça, and David Hutchison. 2007. "Scalable Bloom Filters." Information Processing Letters, Elsevier, vol. 101, no. 6, pp. 255-261, March 31. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110113/http://gsd.di.uminho.pt/members/cbm/ps/dbloom.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:01:13 UTC"></i></a></li>
+              <li id="Batson-1965">
+                  <a rel="nofollow" href="https://dl.acm.org/doi/10.1145/363744.363776">
+            Batson, Alan. 1965. "The organization of symbol tables." Communications of the ACM, vol. 8, no. 2, pp. 111-112, February. Accessed 2020-05-12.
+          </a>
+                </li>
+              <li id="Bloom-1970">
+                  <a rel="nofollow" href="https://dl.acm.org/doi/pdf/10.1145/362686.362692">
+            Bloom, Burton H. 1970. "Space/Time Trade-offs in Hash Coding with Allowable Errors." Communications of the ACM, vol. 13, no. 7, pp. 422-426, July. Accessed 2020-05-11.
+          </a>
+                </li>
+              <li id="Bose-et-al.-2008">
+                  <a rel="nofollow" href="http://people.scs.carleton.ca/~kranakis/Papers/TR-07-07.pdf" data-archivedts="20200620105904">
+            Bose, Prosenjit, Hua Guo, Evangelos Kranakis, Anil Maheshwari, Pat Morin, Jason Morrison, Michiel Smid, and Yihui Tang. 2008. "On the false-positive rate of Bloom filters." Information Processing Letters, Elsevier, vol. 108, no. 4, pp. 210-213, October 31. doi:10.1016/j.ipl.2008.05.018. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105904/http://people.scs.carleton.ca/~kranakis/Papers/TR-07-07.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:59:04 UTC"></i></a></li>
+              <li id="Broder-and-Mitzenmacher-2003">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/220465609_Survey_Network_Applications_of_Bloom_Filters_A_Survey" data-archivedts="20200620105931">
+            Broder, Andrei, and Michael Mitzenmacher. 2003. "Network Applications of Bloom Filters: A Survey." Internet Mathematics, vol. 1, no. 4, pp. 485-509, November. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105931/https://www.researchgate.net/publication/220465609_Survey_Network_Applications_of_Bloom_Filters_A_Survey"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:59:31 UTC"></i></a></li>
+              <li id="Davies-2020">
+                  <a rel="nofollow" href="https://www.jasondavies.com/bloomfilter/" data-archivedts="20200620110003">
+            Davies, Jason. 2020. "Bloom Filters." Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110003/https://www.jasondavies.com/bloomfilter/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:00:03 UTC"></i></a></li>
+              <li id="Fan-et-al.-2000">
+                  <a rel="nofollow" href="http://pages.cs.wisc.edu/~jussara/papers/00ton.pdf" data-archivedts="20200620105817">
+            Fan, Li, Pei Cao, Jussara Almeida, and Andrei Z. Broder. 2000. "Summary cache: a scalable wide-area web cache sharing protocol." IEEE/ACM Transactions on Networking, vol. 8, no. 3, pp. 281-293, June. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105817/http://pages.cs.wisc.edu/~jussara/papers/00ton.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:58:17 UTC"></i></a></li>
+              <li id="Fitzgerald-2011">
+                  <a rel="nofollow" href="http://willwhim.wpengine.com/2011/09/03/producing-n-hash-functions-by-hashing-only-once/" data-archivedts="20200620110009">
+            Fitzgerald, William. 2011. "Producing n hash functions by hashing only once." Will.Whim blog, September 3. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110009/http://willwhim.wpengine.com/2011/09/03/producing-n-hash-functions-by-hashing-only-once/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:00:09 UTC"></i></a></li>
+              <li id="GeeksforGeeks-2017">
+                  <a rel="nofollow" href="https://www.geeksforgeeks.org/bloom-filters-introduction-and-python-implementation/" data-archivedts="20200620110058">
+            GeeksforGeeks. 2017. "Bloom Filters – Introduction and Python Implementation." GeeksforGeeks, April 17. Updated 2018-02-08. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110058/https://www.geeksforgeeks.org/bloom-filters-introduction-and-python-implementation/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:00:58 UTC"></i></a></li>
+              <li id="Gerbet-et-al.-2014">
+                  <a rel="nofollow" href="https://hal.inria.fr/hal-01082158/document">
+            Gerbet, Thomas, Amrit Kumar, and Cédric Lauradoux. 2014. "The Power of Evil Choices in Bloom Filters." Research Report RR-8627, INRIA Grenoble, hal-01082158v2, November. Accessed 2020-05-11.
+          </a>
+                </li>
+              <li id="Hurst-2018">
+                  <a rel="nofollow" href="https://hur.st/bloomfilter/" data-archivedts="20200620110020">
+            Hurst, Thomas. 2018. "Bloom Filter Calculator." October 15. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110020/https://hur.st/bloomfilter/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:00:20 UTC"></i></a></li>
+              <li id="Katsov-2012">
+                  <a rel="nofollow" href="https://highlyscalable.wordpress.com/2012/05/01/probabilistic-structures-web-analytics-data-mining/" data-archivedts="20200620110050">
+            Katsov, Ilya. 2012. "Probabilistic Data Structures for Web Analytics and Data Mining." Highly Scalable Blog, May 1. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110050/https://highlyscalable.wordpress.com/2012/05/01/probabilistic-structures-web-analytics-data-mining/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:00:50 UTC"></i></a></li>
+              <li id="Kirsch-and-Mitzenmacher-2006">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/220770131_Less_Hashing_Same_Performance_Building_a_Better_Bloom_Filter" data-archivedts="20200620110041">
+            Kirsch, Adam, and Michael Mitzenmacher. 2006. "Less Hashing, Same Performance: Building a Better Bloom Filter." In Y. Azar and T. Erlebach (Eds.), Proc. of European Symposium on Algorithms (ESA), Springer-Verlag Berlin, Heidelberg, LNCS 4168, pp. 456–467, September 11-13. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110041/https://www.researchgate.net/publication/220770131_Less_Hashing_Same_Performance_Building_a_Better_Bloom_Filter"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:00:41 UTC"></i></a></li>
+              <li id="Luo-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1804.04777" data-archivedts="20200620105912">
+            Luo, Lailong, Deke Guo, Richard T.B. Ma, Ori Rottenstreich, and Xueshan Luo. 2019. "Optimizing Bloom Filter: Challenges, Solutions, and Comparisons." arXiv, v2, January 7. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105912/https://arxiv.org/abs/1804.04777"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:59:12 UTC"></i></a></li>
+              <li id="Martí-2012">
+                  <a rel="nofollow" href="https://github.com/bitly/dablooms/pull/19" data-archivedts="20200620105840">
+            Martí, Vicent. 2012. "Some performance tweaks." bitly/dablooms, on GitHub, August 5. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105840/https://github.com/bitly/dablooms/pull/19"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:58:40 UTC"></i></a></li>
+              <li id="Nath-2018">
+                  <a rel="nofollow" href="https://medium.com/datadriveninvestor/bloom-filter-a-simple-but-interesting-data-structure-37fd53b11606" data-archivedts="20200620110105">
+            Nath, Kousik. 2018. "Bloom Filter: A simple but interesting data structure." Data Driven Investor, on Medium, September 23. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110105/https://medium.com/datadriveninvestor/bloom-filter-a-simple-but-interesting-data-structure-37fd53b11606"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:01:05 UTC"></i></a></li>
+              <li id="Nilsson-2018">
+                  <a rel="nofollow" href="https://yourbasic.org/algorithms/your-basic-int/" data-archivedts="20200620105956">
+            Nilsson, Stefan. 2018. "Your basic int: a most powerful data type." Yourbasic.org, February 21. Updated 2019-05-14. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105956/https://yourbasic.org/algorithms/your-basic-int/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:59:56 UTC"></i></a></li>
+              <li id="Patgiri-et-al.-2019">
+                  <a rel="nofollow" href="https://www.hindawi.com/journals/jcnc/2019/2712417/" data-archivedts="20200620105939">
+            Patgiri, Ripon, Sabuzima Nayak, and Samir Kumar Borgohain. 2019. "Hunting the Pertinency of Bloom Filter in Computer Networking and Beyond: A Survey." Journal of Computer Networks and Communications, Hindawi, February 5. doi:10.1155/2019/2712417. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105939/https://www.hindawi.com/journals/jcnc/2019/2712417/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:59:39 UTC"></i></a></li>
+              <li id="Pellow-et-al.-2017">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5467106/" data-archivedts="20200620105948">
+            Pellow, David, Darya Filippova, and Carl Kingsford. 2017. "Improving Bloom Filter Performance on Sequence Data Using k-mer Bloom Filters." Journal of Computational Biology, 24(6): 547–557, June. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105948/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5467106/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:59:48 UTC"></i></a></li>
+              <li id="Rae-et-al.-2019">
+                  <a rel="nofollow" href="http://proceedings.mlr.press/v97/rae19a/rae19a.pdf" data-archivedts="20200620105830">
+            Rae, Jack W, Sergey Bartunov, and Timothy P Lillicrap. 2019. "Meta-Learning Neural Bloom Filters." Proceedings of the 36th International Conference on Machine Learning, Long Beach, California, PMLR 97. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105830/http://proceedings.mlr.press/v97/rae19a/rae19a.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:58:30 UTC"></i></a></li>
+              <li id="Singh-2019">
+                  <a rel="nofollow" href="https://amplitude.engineering/dedupe-events-at-scale-f9e416e46ca9">
+            Singh, Gurminder. 2019. "Deduplication at Scale." Amplitude Blog, on Medium, May 24. Accessed 2020-05-11.
+          </a>
+                </li>
+              <li id="Tarkoma-et-al.-2012">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/224230450_Theory_and_Practice_of_Bloom_Filters_for_Distributed_Systems" data-archivedts="20200620105919">
+            Tarkoma, Sasu, Christian Esteve Rothenberg, and Eemil Lagerspetz. 2012. "Theory and Practice of Bloom Filters for Distributed Systems." IEEE Communications Surveys &amp; Tutorials, vol. 14, no. 1, pp. 131-155, March. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105919/https://www.researchgate.net/publication/224230450_Theory_and_Practice_of_Bloom_Filters_for_Distributed_Systems"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:59:19 UTC"></i></a></li>
+              <li id="Vallentin-2011">
+                  <a rel="nofollow" href="http://matthias.vallentin.net/blog/2011/06/a-garden-variety-of-bloom-filters/" data-archivedts="20200620110035">
+            Vallentin, Matthias. 2011. "A Garden Variety of Bloom Filters." Blog, June 14. Updated 2013-07-17. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620110035/http://matthias.vallentin.net/blog/2011/06/a-garden-variety-of-bloom-filters/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:00:35 UTC"></i></a></li>
+              <li id="Wikipedia-2020a">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Bloom_filter" data-archivedts="20200620105850">
+            Wikipedia. 2020a. "Bloom filter." Wikipedia, April 29. Accessed 2020-05-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105850/https://en.wikipedia.org/wiki/Bloom_filter"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:58:50 UTC"></i></a></li>
+              <li id="Wikipedia-2020b">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Hash_function" data-archivedts="20200620105857">
+            Wikipedia. 2020b. "Hash function." Wikipedia, May 6. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620105857/https://en.wikipedia.org/wiki/Hash_function"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:58:57 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://dl.acm.org/doi/pdf/10.1145/362686.362692">Bloom, Burton H. 1970. "Space/Time Trade-offs in Hash Coding with Allowable Errors." Communications of the ACM, vol. 13, no. 7, pp. 422-426, July. Accessed 2020-05-11.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1804.04777">Luo, Lailong, Deke Guo, Richard T.B. Ma, Ori Rottenstreich, and Xueshan Luo. 2019. "Optimizing Bloom Filter: Challenges, Solutions, and Comparisons." arXiv, v2, January 7. Accessed 2020-05-11.</a></li>
+                                      <li><a rel="nofollow" href="https://www.researchgate.net/publication/224230450_Theory_and_Practice_of_Bloom_Filters_for_Distributed_Systems">Tarkoma, Sasu, Christian Esteve Rothenberg, and Eemil Lagerspetz. 2012. "Theory and Practice of Bloom Filters for Distributed Systems." IEEE Communications Surveys &amp; Tutorials, vol. 14, no. 1, pp. 131-155, March. Accessed 2020-05-11.</a></li>
+                                      <li><a rel="nofollow" href="https://hur.st/bloomfilter/">Hurst, Thomas. 2018. "Bloom Filter Calculator." October 15. Accessed 2020-05-11.</a></li>
+                                      <li><a rel="nofollow" href="http://matthias.vallentin.net/blog/2011/06/a-garden-variety-of-bloom-filters/">Vallentin, Matthias. 2011. "A Garden Variety of Bloom Filters." Blog, June 14. Updated 2013-07-17. Accessed 2020-05-11.</a></li>
+                                      <li><a rel="nofollow" href="https://llimllib.github.io/bloomfilter-tutorial/">Mill, Bill. 2017. "Bloom Filters by Example." September 27. Accessed 2020-05-11.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2230
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 16
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2016
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              2
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              14K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Bloom Filter." Version 3, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/bloom-filter</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 298px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/searching">searching</a>
+        <a href="/site-map/browse-articles/hashing">hashing</a>
+        <a href="/site-map/browse-articles/probabilistic">probabilistic</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/bloom-filter" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Probabilistic Data Structures
+    <a href="/site-map/add-article?title=Probabilistic%20Data%20Structures" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Count-Min Sketch
+    <a href="/site-map/add-article?title=Count-Min%20Sketch" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Hash Function
+    <a href="/site-map/add-article?title=Hash%20Function" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Feature Hashing
+    <a href="/site-map/add-article?title=Feature%20Hashing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Cuckoo Hashing
+    <a href="/site-map/add-article?title=Cuckoo%20Hashing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Bit Array
+    <a href="/site-map/add-article?title=Bit%20Array" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+<div id="improve-msgs-modal" class="uk-modal">
+  <div class="improve-msgs-modal uk-modal-dialog">
+    <a class="uk-modal-close uk-close"></a>    
+    <h2>Article Warnings</h2>
+    <a href=""></a>    
+    <ul>
+            <li>In References, replace these sub-standard sources: geeksforgeeks.org</li>
+          </ul>
+  </div>
+</div>
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11658be812e.96d77b463b684a22f135d3079e76bc02">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11658be812e.96d77b463b684a22f135d3079e76bc02">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

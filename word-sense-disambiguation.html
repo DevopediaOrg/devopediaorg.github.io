@@ -1,0 +1,1212 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Many words have multiple meanings or senses. For example, the word bass has at least eight different senses. The correct sense can be established by looking at the context of use. This is easy for humans because we know from experience how the world works. Word Sense Disambiguation (WSD) is about enabling computers to do the same.">
+    <title>Word Sense Disambiguation</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/word-sense-disambiguation" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Word Sense Disambiguation">
+          <meta property="og:description" content="Many words have multiple meanings or senses. For example, the word bass has at least eight different senses. The correct sense can be established by looking at the context of use. This is easy for humans because we know from experience how the world works. Word Sense Disambiguation (WSD) is about enabling computers to do the same.">
+          <meta property="og:url" content="https://devopediaorg.github.io/word-sense-disambiguation">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2019-12-28T08:24:24Z">
+          <meta property="article:modified_time" content="2021-06-28T15:59:55Z">
+          <meta property="og:updated_time" content="2021-06-28T15:59:55Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/248/4275.1577520192.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/248/4275.1577520192.jpg">
+          <meta property="og:image:alt" content="Unsupervised WSD for the word 'plant'.  Source: https://www.aclweb.org/anthology/P95-1026/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Many words have multiple meanings or senses. For example, the word bass has at least eight different senses. The correct sense can be established by looking at the context of use. This is easy for humans because we know from experience how the world works. Word Sense Disambiguation (WSD) is about enabling computers to do the same.">
+          <meta name="twitter:title" content="Word Sense Disambiguation">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/248/4275.1577520192.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/word-sense-disambiguation"
+    },
+    "headline": "Word Sense Disambiguation",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/248/4275.1577520192.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, natural language processing, word embedding",
+    "wordcount": "2429",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/word-sense-disambiguation",
+    "datePublished": "2019-12-28T08:24:24Z",
+    "dateCreated": "2019-12-25T12:33:18Z",
+    "dateModified": "2021-06-28T15:59:55Z",
+    "description": "Many words have multiple meanings or senses. For example, the word bass has at least eight different senses. The correct sense can be established by looking at the context of use. This is easy for humans because we know from experience how the world works. Word Sense Disambiguation (WSD) is about enabling computers to do the same."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11651d46960.1e41c140675e13636e247face276fa42">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11651d46960.1e41c140675e13636e247face276fa42">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Word Sense Disambiguation</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="248" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain Word Sense Disambiguation with an example?</a></li>
+            <li><a href="#qst-ans-1">Could you mention some applications of WSD?</a></li>
+            <li><a href="#qst-ans-2">What are some essential terms to know about word senses?</a></li>
+            <li><a href="#qst-ans-3">Which are the essential elements for doing WSD?</a></li>
+            <li><a href="#qst-ans-4">Could you describe some algorithms for WSD?</a></li>
+            <li><a href="#qst-ans-5">How are word embeddings relevant to the problem of WSD?</a></li>
+            <li><a href="#qst-ans-6">What are some neural network approaches to WSD?</a></li>
+            <li><a href="#qst-ans-7">What are some resources to do WSD?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    28 Jun 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/word%20embedding">word embedding</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/word-sense-disambiguation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      SemEval
+    <a href="/site-map/add-article?title=SemEval" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Lesk Algorithm
+    <a href="/site-map/add-article?title=Lesk%20Algorithm" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/semantic-role-labelling">Semantic Role Labelling</a>
+      </li>
+<li>
+          <a href="/natural-language-parsing">Natural Language Parsing</a>
+      </li>
+<li>
+          <a href="/information-retrieval">Information Retrieval</a>
+      </li>
+<li>
+          <a href="/text-classification">Text Classification</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-06-28 15:59:55</span>
+    <div class="pull-right" data-id="248" data-vid="2596"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2596,1832</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2596</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Spelling correction.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-12-28 08:24:24</span>
+    <div class="pull-right" data-id="248" data-vid="1832"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1832,1830</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1832</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Lots of images. Completing article.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-12-25 12:33:18</span>
+    <div class="pull-right" data-id="248" data-vid="1830"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1830</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version, no content yet.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2596" class="">2021-06-28 15:59:55 by arvindpdmn</option>
+                                <option value="1832" class="">2019-12-28 08:24:24 by arvindpdmn</option>
+                                <option value="1830" class="">2019-12-25 12:33:18 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="619.0" class="last-one " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 404 HTTP response: http://www.mt-archive.info/Weaver-1949.pdf
+
+Redirected URLs:
+References: https://pdfs.semanticscholar.org/ef4d/af53dec306dce0a0cca39d6de15116e7e580.pdf &amp;amp;rarr; https://www.semanticscholar.org/paper/Using-Bilingual-Materials-to-Develop-Word-Sense-Gale-Church/809d6ee2b1a1dfa1623360ee94cd4efacbd7edf1?p2df
+References: https://pdfs.semanticscholar.org/066e/1392a24c4faea32021bc736bc7c95e856ad1.pdf &amp;amp;rarr; https://www.semanticscholar.org/paper/A-figure-of-merit-technique-for-the-resolution-of-Madhu-Lytle/066e1392a24c4faea32021bc736bc7c95e856ad1?p2df
+References: https://pdfs.semanticscholar.org/e3c1/4fe0366b8045a3acba9bfd2396f0f99dc853.pdf &amp;amp;rarr; https://www.semanticscholar.org/paper/The-thesaurus-in-syntax-and-semantics-Masterman/e3c14fe0366b8045a3acba9bfd2396f0f99dc853?p2df
+References: https://www.researchgate.net/profile/Roberto_Navigli/publication/220566219 &amp;amp;rarr; https://www.researchgate.net/publication/220566219_Word_Sense_Disambiguation_A_Survey
+References: https://papers.nips.cc/paper/3860-filtering-abstract-senses-from-image-search-results &amp;amp;rarr; https://papers.nips.cc/paper/2009/hash/208e43f0e45c4c78cafadb83d2888cb6-Abstract.html
+Further Reading: https://pdfs.semanticscholar.org/8546/07e1032c46a2a80b438ff2f3dc5024ede530.pdf &amp;amp;rarr; https://www.semanticscholar.org/paper/Corpus-Based-Approaches-to-Semantic-Interpretation-Ng-Zelle/854607e1032c46a2a80b438ff2f3dc5024ede530?p2df
+">
+  <div class="item-head">
+        <span class="">2021-06-28 16:00:39</span>
+    <div class="pull-right" data-id="619" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://www.mt-archive.info/Weaver-1949.pdf" target="_blank">http://www.mt-archive.info/Weaver-1949.pdf</a>
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://pdfs.semanticscholar.org/ef4d/af53dec306dce0a0cca39d6de15116e7e580.pdf" target="_blank">https://pdfs.semanticscholar.org/ef4d/af53dec306dce0a0cca39d6de15116e7e580.pdf</a> → <a rel="nofollow noopener" href="https://www.semanticscholar.org/paper/Using-Bilingual-Materials-to-Develop-Word-Sense-Gale-Church/809d6ee2b1a1dfa1623360ee94cd4efacbd7edf1?p2df" target="_blank">https://www.semanticscholar.org/paper/Using-Bilingual-Materials-to-Develop-Word-Sense-Gale-Church/809d6ee2b1a1dfa1623360ee94cd4efacbd7edf1?p2df</a>
+<br>References: <a rel="nofollow noopener" href="https://pdfs.semanticscholar.org/066e/1392a24c4faea32021bc736bc7c95e856ad1.pdf" target="_blank">https://pdfs.semanticscholar.org/066e/1392a24c4faea32021bc736bc7c95e856ad1.pdf</a> → <a rel="nofollow noopener" href="https://www.semanticscholar.org/paper/A-figure-of-merit-technique-for-the-resolution-of-Madhu-Lytle/066e1392a24c4faea32021bc736bc7c95e856ad1?p2df" target="_blank">https://www.semanticscholar.org/paper/A-figure-of-merit-technique-for-the-resolution-of-Madhu-Lytle/066e1392a24c4faea32021bc736bc7c95e856ad1?p2df</a>
+<br>References: <a rel="nofollow noopener" href="https://pdfs.semanticscholar.org/e3c1/4fe0366b8045a3acba9bfd2396f0f99dc853.pdf" target="_blank">https://pdfs.semanticscholar.org/e3c1/4fe0366b8045a3acba9bfd2396f0f99dc853.pdf</a> → <a rel="nofollow noopener" href="https://www.semanticscholar.org/paper/The-thesaurus-in-syntax-and-semantics-Masterman/e3c14fe0366b8045a3acba9bfd2396f0f99dc853?p2df" target="_blank">https://www.semanticscholar.org/paper/The-thesaurus-in-syntax-and-semantics-Masterman/e3c14fe0366b8045a3acba9bfd2396f0f99dc853?p2df</a>
+<br>References: <a rel="nofollow noopener" href="https://www.researchgate.net/profile/Roberto_Navigli/publication/220566219" target="_blank">https://www.researchgate.net/profile/Roberto_Navigli/publication/220566219</a> → <a rel="nofollow noopener" href="https://www.researchgate.net/publication/220566219_Word_Sense_Disambiguation_A_Survey" target="_blank">https://www.researchgate.net/publication/220566219_Word_Sense_Disambiguation_A_Survey</a>
+<br>References: <a rel="nofollow noopener" href="https://papers.nips.cc/paper/3860-filtering-abstract-senses-from-image-search-results" target="_blank">https://papers.nips.cc/paper/3860-filtering-abstract-senses-from-image-search-results</a> → <a rel="nofollow noopener" href="https://papers.nips.cc/paper/2009/hash/208e43f0e45c4c78cafadb83d2888cb6-Abstract.html" target="_blank">https://papers.nips.cc/paper/2009/hash/208e43f0e45c4c78cafadb83d2888cb6-Abstract.html</a>
+<br>Further Reading: <a rel="nofollow noopener" href="https://pdfs.semanticscholar.org/8546/07e1032c46a2a80b438ff2f3dc5024ede530.pdf" target="_blank">https://pdfs.semanticscholar.org/8546/07e1032c46a2a80b438ff2f3dc5024ede530.pdf</a> → <a rel="nofollow noopener" href="https://www.semanticscholar.org/paper/Corpus-Based-Approaches-to-Semantic-Interpretation-Ng-Zelle/854607e1032c46a2a80b438ff2f3dc5024ede530?p2df" target="_blank">https://www.semanticscholar.org/paper/Corpus-Based-Approaches-to-Semantic-Interpretation-Ng-Zelle/854607e1032c46a2a80b438ff2f3dc5024ede530?p2df</a>
+<br><br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain Word Sense Disambiguation with an example?</a></li>
+            <li><a href="#qst-ans-1">Could you mention some applications of WSD?</a></li>
+            <li><a href="#qst-ans-2">What are some essential terms to know about word senses?</a></li>
+            <li><a href="#qst-ans-3">Which are the essential elements for doing WSD?</a></li>
+            <li><a href="#qst-ans-4">Could you describe some algorithms for WSD?</a></li>
+            <li><a href="#qst-ans-5">How are word embeddings relevant to the problem of WSD?</a></li>
+            <li><a href="#qst-ans-6">What are some neural network approaches to WSD?</a></li>
+            <li><a href="#qst-ans-7">What are some resources to do WSD?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="674" height="680" src="/images/article/248/1748.1577519589.s.png" data-fullsrc="/images/article/248/1748.1577519589.png" title="Different senses of four words. Source: Liu et al. 2004, table 3." alt="Different senses of four words. Source: Liu et al. 2004, table 3."><div class="uk-thumbnail-caption">Different senses of four words. Source: Liu et al. 2004, table 3.<sup class="inline-citation"><a href="#Liu-et-al.-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liu et al. 2004, table 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Many words have multiple meanings or senses. For example, the word <em>bass</em> has at least eight different senses.<sup class="inline-citation"><a href="#Jurafsky-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2015, slide 8"></a></sup> The correct sense can be established by looking at the context of use. This is easy for humans because we know from experience how the world works. <strong>Word Sense Disambiguation (<abbr data-title="» Word Sense Disambiguation">WSD</abbr>)</strong> is about enabling computers to do the same.<sup class="inline-citation"><a href="#Evans-and-Yuan-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Evans and Yuan 2017"></a></sup> 
+</p><p><abbr data-title="» Word Sense Disambiguation">WSD</abbr> involves the use of syntax, semantics and word meanings in context. It's therefore a part of <strong>computational lexical semantics</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, sec. 20"></a></sup> <abbr data-title="» Word Sense Disambiguation">WSD</abbr> is considered an <abbr data-title="» Artificial Intelligence">AI</abbr>-complete problem, which means that it's as hard as the most difficult problems in <abbr data-title="» Artificial Intelligence">AI</abbr>.<sup class="inline-citation"><a href="#Navigli-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navigli 2009, Abstract"></a></sup> 
+</p><p>Both supervised and unsupervised algorithms are available. The term <strong>Word Sense Induction (<abbr data-title="» Word Sense Induction">WSI</abbr>)</strong> is sometimes used for unsupervised algorithms. In the 2010s, word embeddings became popular. Such embeddings used with neural network models represent the current state-of-the-art models for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>.<sup class="inline-citation"><a href="#Ruder-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2019"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain Word Sense Disambiguation with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1318" height="270" src="/images/article/248/6793.1577519616.s.png" data-fullsrc="/images/article/248/6793.1577519616.png" title="In English-to-Spanish machine translation, we need the correct sense of 'bass'. Source: Jurafsky 2015, slide 9." alt="In English-to-Spanish machine translation, we need the correct sense of 'bass'. Source: Jurafsky 2015, slide 9."><div class="uk-thumbnail-caption">In English-to-Spanish machine translation, we need the correct sense of 'bass'. Source: Jurafsky 2015, slide 9.<sup class="inline-citation"><a href="#Jurafsky-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2015, slide 9"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider sentences "I can hear bass sounds" and "They liked grilled bass". The meaning or sense of the word 'bass' is low frequency tones or a type of fish respectively. The word alone is not sufficient to determine the correct sense. When we consider the word in the context of surrounding words, the sense becomes clear. Using <abbr data-title="» Word Sense Disambiguation">WSD</abbr>, the second sentence can be <strong>sense-tagged</strong> as "They like/ENJOY grilled/COOKED bass/FISH".<sup class="inline-citation"><a href="#Navigli-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navigli 2009, sec. 1.1"></a></sup> 
+</p><p>Context comes from the words 'sounds' or 'grilled'. It's also helpful to know that these collocated words are noun and adjective respectively. One comes after 'bass' and the other comes before 'bass'. These syntactic relations give additional information. In general, pre-processing steps such as <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging and parsing help <abbr data-title="» Word Sense Disambiguation">WSD</abbr>.<sup class="inline-citation"><a href="#Navigli-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navigli 2009, fig. 6"></a></sup> 
+</p><p>A difficult example is "the astronomer married the star".<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 2.2.2"></a></sup> 
+</p><p>There's no universally agreed senses for a word. Senses can also vary with domains. <abbr data-title="» Word Sense Disambiguation">WSD</abbr> also relies on knowledge. Without knowledge, it's impossible to determine the correct sense. It's expensive to build knowledge resources. Back in the 1990s, this was seen as the <em>knowledge acquisition bottleneck</em>.<sup class="inline-citation"><a href="#Navigli-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navigli 2009, sec. 1.1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Could you mention some applications of <abbr data-title="» Word Sense Disambiguation">WSD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1111" height="535" src="/images/article/248/2696.1577519638.s.jpg" data-fullsrc="/images/article/248/2696.1577519638.jpg" title="WSD applied to image retrieval for the word 'cup'. Source: Saenko and Darrell 2009, fig. 1." alt="WSD applied to image retrieval for the word 'cup'. Source: Saenko and Darrell 2009, fig. 1."><div class="uk-thumbnail-caption"><abbr data-title="» Word Sense Disambiguation">WSD</abbr> applied to image retrieval for the word 'cup'. Source: Saenko and Darrell 2009, fig. 1.<sup class="inline-citation"><a href="#Saenko-and-Darrell-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Saenko and Darrell 2009, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Word Sense Disambiguation">WSD</abbr> is usually seen as an "intermediate task", as a means to an end. Obtaining the correct word sense is helpful in many <abbr data-title="» Natural Language Processing">NLP</abbr> applications.<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998"></a></sup> Exactly how <abbr data-title="» Word Sense Disambiguation">WSD</abbr> is used is application specific.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, sec. 20.1"></a></sup> 
+</p><p>Here are some examples:<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Machine Translation</strong>: An English translation of the French word 'grille' can be railings, bar, grid, scale, schedule, etc. Correct word sense disambiguation is therefore necessary.</li>
+<li><strong>Information Retrieval</strong>: When searching for judicial references with the word 'court', we wish to avoid matches pertaining to royalty.</li>
+<li><strong>Thematic Analysis</strong>: Themes are identified based on word distribution but we include only words of the relevant sense.</li>
+<li><strong>Grammatical Analysis</strong>: In <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging or syntactic analysis, <abbr data-title="» Word Sense Disambiguation">WSD</abbr> is useful. In the French sentence "L'étagère plie sous les livres", livres refers to 'books' and not 'pounds'.</li>
+<li><strong>Speech Processing</strong>: <abbr data-title="» Word Sense Disambiguation">WSD</abbr> helps in obtaining the correct phonetization in speech synthesis.</li>
+<li><strong>Text Processing</strong>: For inserting diacritics, <abbr data-title="» Word Sense Disambiguation">WSD</abbr> helps in correcting the French word 'comte' to 'comté'. For case changes, <abbr data-title="» Word Sense Disambiguation">WSD</abbr> corrects '<abbr data-title="» Home Environment">HE</abbr> READ THE TIMES' to 'He read the Times'. To "Wikify" online documents, <abbr data-title="» Word Sense Disambiguation">WSD</abbr> helps.<sup class="inline-citation"><a href="#Mihalcea-and-Csomai-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mihalcea and Csomai 2007"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are some essential terms to know about word senses?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1272" height="680" src="/images/article/248/1947.1577519662.s.png" data-fullsrc="/images/article/248/1947.1577519662.png" title="Example noun and verb senses in WordNet. Source: Jurafsky and Martin 2009a, fig. 19.2-19.3." alt="Example noun and verb senses in WordNet. Source: Jurafsky and Martin 2009a, fig. 19.2-19.3."><div class="uk-thumbnail-caption">Example noun and verb senses in WordNet. Source: Jurafsky and Martin 2009a, fig. 19.2-19.3.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009a, fig. 19.2-19.3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider the word 'bank'. This can refer to a financial institution or a sloping mound. These two senses of the same word are unrelated but they look and sound the same. We call them <strong>homonyms</strong>. The sense relation is called <strong>homonymy</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009a, sec. 19.1"></a></sup> Typically, homonyms have different origins and different dictionary entries.<sup class="inline-citation"><a href="#Hasa-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hasa 2016"></a></sup> 
+</p><p>A bank can also refer to the building that houses the financial institution. These senses are semantically related. The sense relation is called <strong>polysemy</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009a, sec. 19.1"></a></sup> 
+</p><p><strong>Synonyms</strong> are different words with same or nearly same meaning. <strong>Antonyms</strong> are words with opposite meaning.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009a, sec. 19.1"></a></sup> 
+</p><p>Consider two words in which one is a subclass of the other, a type-of relation, such as mango and fruit. Mango is a <strong>hyponym</strong> of fruit. Fruit is a <strong>hypernym</strong> of mango.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009a, sec. 19.2"></a></sup> 
+</p><p>Consider two words that form a part-whole relation, such as wheel and car. Wheel is a <strong>meronym</strong> of car. Car is a <strong>holonym</strong> of wheel.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009a, sec. 19.2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Which are the essential elements for doing <abbr data-title="» Word Sense Disambiguation">WSD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="971" height="656" src="/images/article/248/7261.1577519683.s.png" data-fullsrc="/images/article/248/7261.1577519683.png" title="A co-occurrence graph for the word 'bar'. Source: Navigli 2009, fig. 7." alt="A co-occurrence graph for the word 'bar'. Source: Navigli 2009, fig. 7."><div class="uk-thumbnail-caption">A co-occurrence graph for the word 'bar'. Source: Navigli 2009, fig. 7.<sup class="inline-citation"><a href="#Navigli-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navigli 2009, fig. 7"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Word Sense Disambiguation">WSD</abbr> requires two main sources of information: <strong>context</strong> and <strong>knowledge</strong>. Context is established from neighbouring words and the domain of discourse. Sense-tagged corpora provide knowledge, leading to data-driven or corpus-based <abbr data-title="» Word Sense Disambiguation">WSD</abbr>. Use of lexicons or encyclopaedia lead to knowledge-driven <abbr data-title="» Word Sense Disambiguation">WSD</abbr>.<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 2"></a></sup> 
+</p><p>We also need to know possible word senses. These can be <strong>enumerative</strong>, with WordNet being an example. A <strong>generative</strong> model underspecifies senses until context is considered.<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 3.2.4"></a></sup> Rules generate senses. These rules capture regularities in the creation of senses.<sup class="inline-citation"><a href="#Navigli-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navigli 2009, sec. 2.1"></a></sup> 
+</p><p>In <strong>lexical sample</strong> task, <abbr data-title="» Word Sense Disambiguation">WSD</abbr> is applied for a sample of pre-selected words. Supervised <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> approach is possible based on hand-labelled corpus. In <strong>all-words</strong> task, <abbr data-title="» Word Sense Disambiguation">WSD</abbr> is applied for all words, for which supervised <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> approach is not practical. Dictionary-based approaches or bootstrapping techniques are more suitable.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, sec. 20.1"></a></sup> 
+</p><p>A <strong>bag-of-words</strong> approach can be used for context. To preserve word ordering, <strong>collocation</strong> can be used when forming feature vectors. Such a vector might include the word's root form and its <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, sec. 20.2.1"></a></sup> Syntactic relations, distance from target and selectional preferences are other approaches.<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 3.1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you describe some algorithms for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1197" height="498" src="/images/article/248/6317.1577519703.s.png" data-fullsrc="/images/article/248/6317.1577519703.png" title="Simplified Lesk Algorithm looks at overlapping words. Source: Jurafsky 2015, slide 32." alt="Simplified Lesk Algorithm looks at overlapping words. Source: Jurafsky 2015, slide 32."><div class="uk-thumbnail-caption">Simplified Lesk Algorithm looks at overlapping words. Source: Jurafsky 2015, slide 32.<sup class="inline-citation"><a href="#Jurafsky-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2015, slide 32"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A simple supervised approach is to use a <strong>naive Bayes classifier</strong>. We maximize the probability of word sense given a feature vector. The problem is simplified by using Bayes' Rule and assuming features are independent of one another. Another approach is <strong>decision list classifier</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, sec. 20.4.1"></a></sup> 
+</p><p>The <strong>Corpus Lesk</strong> algorithm uses a sense-tagged corpus. We also use the definition or gloss of each sense from a dictionary. Examples from the corpus and the gloss become the signature of the sense. Then we compute the number of overlapping words between the signature and the context. Inverse Document Frequency (<abbr data-title="» Inverse Document Frequency">IDF</abbr>) weighting is applied to discount function words (the, of, etc.). The simplified Lesk algorithm uses only the gloss for signature and doesn't use weights.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, sec. 20.4.1"></a></sup> 
+</p><p>For evaluation, <strong>most frequent sense</strong> is used as a baseline. Frequencies can be taken from a sense-tagged corpus such as SemCor. Lesk algorithm is also a suitable baseline. <em>Senseval</em> and <em>SemEval</em> have standardized sense evaluation.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, sec. 20.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How are word embeddings relevant to the problem of <abbr data-title="» Word Sense Disambiguation">WSD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="702" height="459" src="/images/article/248/5895.1577519722.s.png" data-fullsrc="/images/article/248/5895.1577519722.png" title="F1 scores on different all-words WSD datasets. Source: Iacobacci et al. 2016, table 3." alt="F1 scores on different all-words WSD datasets. Source: Iacobacci et al. 2016, table 3."><div class="uk-thumbnail-caption">F1 scores on different all-words <abbr data-title="» Word Sense Disambiguation">WSD</abbr> datasets. Source: Iacobacci et al. 2016, table 3.<sup class="inline-citation"><a href="#Iacobacci-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iacobacci et al. 2016, table 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Schütze (1998) proposed the use of word vectors and context vectors. These are large dimensional vectors and often sparse. To make them practical for computation, Singular Value Decomposition (<abbr data-title="» Singular Value Decomposition">SVD</abbr>) reduces the number of dimensions.<sup class="inline-citation"><a href="#Schütze-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schütze 1998"></a></sup> Within such a vector space model, Latent Semantic Analysis (<abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr>) helps to determine semantic relations. Word embeddings is a modern alternative.<sup class="inline-citation"><a href="#Orkphol-and-Yang-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Orkphol and Yang 2019"></a></sup> 
+</p><p>Word embeddings were proposed by Bengio et al. (2003). These are low-dimensional dense vectors that capture semantic information. However, words with multiple senses are reduced to a single vector. This is not directly useful for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>. To overcome this, Trask et al. (2015) proposed <strong>sense2vec</strong>, where representations are of senses, not words. Sense2vec improved the accuracy of other <abbr data-title="» Natural Language Processing">NLP</abbr> tasks such as named entity recognition and neural dependency parsing.<sup class="inline-citation"><a href="#Trask-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Trask et al. 2015"></a></sup> 
+</p><p>Iacobacci et al. (2016) explored the direct use of word embeddings.  Using <em>It Makes Sense (<abbr data-title="» IP Multimedia Subsystem
+» It Makes Sense">IMS</abbr>)</em> framework along with Word2vec, they improved F1 scores on various <abbr data-title="» Word Sense Disambiguation">WSD</abbr> datasets. Word embeddings of target word and its surrounding words are converted into "sense vectors" using various methods: concatenation, average, fractional decay, exponential decay.<sup class="inline-citation"><a href="#Iacobacci-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iacobacci et al. 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are some neural network approaches to <abbr data-title="» Word Sense Disambiguation">WSD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1333" height="680" src="/images/article/248/9385.1577519747.s.jpg" data-fullsrc="/images/article/248/9385.1577519747.jpg" title="Seq2seq architecture with multiple attentions. Source: Ahmed et al. 2018, fig. 3." alt="Seq2seq architecture with multiple attentions. Source: Ahmed et al. 2018, fig. 3."><div class="uk-thumbnail-caption">Seq2seq architecture with multiple attentions. Source: Ahmed et al. 2018, fig. 3.<sup class="inline-citation"><a href="#Ahmed-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2018, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Neural network approaches to <abbr data-title="» Word Sense Disambiguation">WSD</abbr> have become popular in the 2010s. Wiriyathammabhum et al. (2012) applied <strong>Deep Belief Networks (<abbr data-title="» Deep Belief Networks">DBN</abbr>)</strong>. They pre-trained the hidden layers using various knowledge sources, layer by layer. They then used a separate fine tuning step for better discrimination.<sup class="inline-citation"><a href="#Wiriyathammabhum-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wiriyathammabhum et al. 2012"></a></sup> 
+</p><p>We lose sequential and syntactic information when averaging word vectors. Instead, Yuan et al. (2016) proposed a semi-supervised <strong><abbr data-title="» Long Short Term Memory">LSTM</abbr></strong> model with label propagation.<sup class="inline-citation"><a href="#Yuan-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yuan et al. 2016"></a></sup> To capture contexts from both sides, Kågebäck and Salomonsson (2016) applied <strong>Bidirectional <abbr data-title="» Long Short Term Memory">LSTM</abbr></strong>.<sup class="inline-citation"><a href="#Luo-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2018, sec. 2"></a></sup> 
+</p><p>Many models consider only context. Knowledge sources such as WordNet are ignored. <strong>Gloss-Augmented <abbr data-title="» Word Sense Disambiguation">WSD</abbr> (<abbr data-title="» Generic Advertisement Service">GAS</abbr>)</strong> considers both context and glosses (sense definitions) and uses BiLSTM.<sup class="inline-citation"><a href="#Luo-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luo et al. 2018"></a></sup> 
+</p><p>One attention-based approach is a <strong>encoder-decoder model</strong> with multiple attentions on different linguistic features.<sup class="inline-citation"><a href="#Ahmed-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2018"></a></sup> Another is <strong>GlossBERT</strong>. It uses <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>, encodes context-gloss pairs of all possible senses, and treats <abbr data-title="» Word Sense Disambiguation">WSD</abbr> as a sentence-pair classification problem.<sup class="inline-citation"><a href="#Huang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Huang et al. 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some resources to do <abbr data-title="» Word Sense Disambiguation">WSD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1482" height="541" src="/images/article/248/6241.1577519768.s.png" data-fullsrc="/images/article/248/6241.1577519768.png" title="It Makes Sense (IMS): a flexible framework for WSD. Source: Zhong and Ng 2010, fig. 1." alt="It Makes Sense (IMS): a flexible framework for WSD. Source: Zhong and Ng 2010, fig. 1."><div class="uk-thumbnail-caption">It Makes Sense (<abbr data-title="» IP Multimedia Subsystem
+» It Makes Sense">IMS</abbr>): a flexible framework for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>. Source: Zhong and Ng 2010, fig. 1.<sup class="inline-citation"><a href="#Zhong-and-Ng-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhong and Ng 2010, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A number of datasets and sense-annotated corpora are available to train <abbr data-title="» Word Sense Disambiguation">WSD</abbr> models: Senseval and SemEval tasks (all-words, lexical sample, <abbr data-title="» Word Sense Induction">WSI</abbr>), AIDA CoNLL-YAGO, MASC, SemCor, and WebCAGe. Likewise, word sense inventories include WordNet, TWSI, Wiktionary, Wikipedia, FrameNet, OmegaWiki, VerbNet, and more. These are supported by the modular Java framework <strong>DKPro <abbr data-title="» Word Sense Disambiguation">WSD</abbr></strong>.<sup class="inline-citation"><a href="#DKPro-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DKPro 2015"></a></sup> 
+</p><p><strong>UKB</strong> is an open-source toolkit that can be used for knowledge-based <abbr data-title="» Word Sense Disambiguation">WSD</abbr>. It should be used with optimal default parameters.<sup class="inline-citation"><a href="#Agirre-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Agirre et al. 2018"></a></sup> 
+</p><p>In January 2017, Google released <a rel="nofollow" class="article-link" href="https://github.com/dmorr-google/word_sense_disambigation_corpora">word sense annotations on MASC and SemCor datasets</a>. Senses are from New Oxford American Dictionary (<abbr data-title="» New Oxford American Dictionary">NOAD</abbr>). <abbr data-title="» New Oxford American Dictionary">NOAD</abbr> senses are also mapped to WordNet.<sup class="inline-citation"><a href="#Evans-and-Yuan-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Evans and Yuan 2017"></a></sup> 
+</p><p>ACLWiki has curated <a rel="nofollow" class="article-link" href="https://aclweb.org/aclwiki/Word_sense_disambiguation_resources">a list of useful <abbr data-title="» Word Sense Disambiguation">WSD</abbr> resources</a>. This includes papers, inventories, annotated corpora and software.<sup class="inline-citation"><a href="#ACLWiki-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ACLWiki 2014"></a></sup> 
+</p><p>Ruder captures the <a rel="nofollow" class="article-link" href="http://nlpprogress.com/english/word_sense_disambiguation.html">current state of the art in <abbr data-title="» Word Sense Disambiguation">WSD</abbr></a> with links to relevant papers.<sup class="inline-citation"><a href="#Ruder-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2019"></a></sup> Papers With Code also maintains a list of <a rel="nofollow" class="article-link" href="https://paperswithcode.com/task/word-sense-disambiguation/latest">recent papers on <abbr data-title="» Word Sense Disambiguation">WSD</abbr></a>.</p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>1949</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Warren Weaver considers the task of using computers to <strong>translate</strong> text from one language to another. He recognizes the importance of context and meaning. He makes references to cryptography and statistical semantic studies as possible approaches to obtaining the correct meaning of a word. Weaver also notes that a word mostly has only one meaning within a particular domain.<sup class="inline-citation"><a href="#Weaver-1949" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weaver 1949"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1953</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Oswald and Lawson propose <strong>microglossaries</strong> for machine translation. These are glossaries assembled for a particular domain. Through the 1950s, researchers produce many such domain-specific glossaries to aid machine translation. For example, a microglossary for mathematics would define 'triangle' as a geometric shape and not as a musical instrument.<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 2.1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1955</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Erwin Reifler defines what he calls <em>semantic coincidences</em> between a word and its context. He also notes that <strong>syntactic relations</strong> can be used to disambiguate. For example, the word 'kept' can have an object that's gerund (He kept eating), adjectival phrase (He kept calm), or noun phrase (He kept a record).<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 2.1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1957</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Masterman makes use of synonyms, near synonyms and associated words from Roget's Thesaurus. She gives the example of "flowering plant". Using the <strong>thesaurus</strong>, we can determine that 'vegetable' is the only common sense for the words 'flowering' and 'plant'. This is therefore the correct sense of the word 'plant' in this context.<sup class="inline-citation"><a href="#Masterman-1957" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Masterman 1957, pp. 35-36"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1965</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Madhu and Lytle propose the use of what they call <strong>Figure of Merit</strong>. This is a probabilistic measure that's useful when grammatical structure alone is unable to disambiguate. They focus on scientific and engineering literature and identify ten groups. The group or context is determined using words with single meaning. Then the most probable meaning of words with multiple meanings is selected given the context.<sup class="inline-citation"><a href="#Madhu-and-Lytle-1965" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Madhu and Lytle 1965"></a></sup> Paradoxically, this is also the time when interest in machine translation declines.<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 2.1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1970</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="967" height="680" src="/images/article/248/3203.1577519789.s.png" data-fullsrc="/images/article/248/3203.1577519789.png" title="An example semantic network from WordNet. Source: Navigli 2009, fig. 3." alt="An example semantic network from WordNet. Source: Navigli 2009, fig. 3."><div class="uk-thumbnail-caption milestone-img-caption">An example semantic network from WordNet. Source: Navigli 2009, fig. 3.<sup class="inline-citation"><a href="#Navigli-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Navigli 2009, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In the 1970s, some notable approaches include <strong>Semantic Networks</strong> of Quillian and Simmons; <strong>Preferential Semantics</strong> of Wilks; word-based understanding of Riesbeck.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, Historical Notes"></a></sup> Early semantic networks can be traced to the late 1950s.<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 2.2.1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1986</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Lesk uses a <strong>machine-readable dictionary (<abbr data-title="» Machine-readable Dictionary">MRD</abbr>)</strong> for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009b, Historical Notes"></a></sup> In general, the 1980s sees large-scale lexical resources (such as WordNet) for automated knowledge extraction. This is also when focus shifts from linguistic theories to empirical methods.<sup class="inline-citation"><a href="#Ide-and-Véronis-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ide and Véronis 1998, sec. 2.3"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1990</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="771" height="680" src="/images/article/248/4205.1577519808.s.png" data-fullsrc="/images/article/248/4205.1577519808.png" title="Network topology for the word 'pen'. Source: Véronis and Ide 1990, fig. 2." alt="Network topology for the word 'pen'. Source: Véronis and Ide 1990, fig. 2."><div class="uk-thumbnail-caption milestone-img-caption">Network topology for the word 'pen'. Source: Véronis and Ide 1990, fig. 2.<sup class="inline-citation"><a href="#Véronis-and-Ide-1990" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Véronis and Ide 1990"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The use of neural networks had been suggested in the early 1980s but was limited to a few words and hand-coded. Véronis and Ide extend this idea by using a machine-readable Collins English Dictionary. Network is formed using dictionary entries and words used to define them. Word nodes activate sense nodes. Feedback allows competing senses to inhibit one another.<sup class="inline-citation"><a href="#Véronis-and-Ide-1990" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Véronis and Ide 1990"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1991</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1096" height="465" src="/images/article/248/3957.1577519829.s.png" data-fullsrc="/images/article/248/3957.1577519829.png" title="Aligning sentences between English and French to aid WSD. Source: Brown et al. 1991, fig. 1." alt="Aligning sentences between English and French to aid WSD. Source: Brown et al. 1991, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Aligning sentences between English and French to aid <abbr data-title="» Word Sense Disambiguation">WSD</abbr>. Source: Brown et al. 1991, fig. 1.<sup class="inline-citation"><a href="#Brown-et-al.-1991" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brown et al. 1991, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Brown et al. show that it's possible to disambiguate by aligning sentences in two languages. A word in one language might translate into different words in another language, each with a unique sense.<sup class="inline-citation"><a href="#Brown-et-al.-1991" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brown et al. 1991"></a></sup> In 1992, Gale et al. extend this idea by using  Canadian Hansards (parliamentary debates) that's available in more than one language. This avoids expensive hand-labelled corpus.<sup class="inline-citation"><a href="#Gale-et-al.-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gale et al. 1992"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1995</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1391" height="513" src="/images/article/248/4275.1577520192.s.jpg" data-fullsrc="/images/article/248/4275.1577520192.jpg" title="Unsupervised WSD for the word 'plant'. Source: Yarowsky 1995, fig. 1-3." alt="Unsupervised WSD for the word 'plant'. Source: Yarowsky 1995, fig. 1-3."><div class="uk-thumbnail-caption milestone-img-caption">Unsupervised <abbr data-title="» Word Sense Disambiguation">WSD</abbr> for the word 'plant'. Source: Yarowsky 1995, fig. 1-3.<sup class="inline-citation"><a href="#Yarowsky-1995" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yarowsky 1995, fig. 1-3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Supervised <abbr data-title="» Word Sense Disambiguation">WSD</abbr> algorithms have the problem of requiring sense-annotated corpora, which is expensive and laborious to create. Yarowsky proposes an <strong>unsupervised</strong> <abbr data-title="» Word Sense Disambiguation">WSD</abbr> algorithm. The algorithm uses two useful constraints: one sense per collocation, one sense per discourse. It's a bootstrapping procedure that seeds a small number of sense annotations. The algorithm then determines and iteratively improves on the senses for other occurrences of the word. An example is to disambiguate 'plant', which can be about plant life or a manufacturing plant.<sup class="inline-citation"><a href="#Yarowsky-1995" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yarowsky 1995"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1512" height="680" src="/images/article/248/9824.1577520254.s.png" data-fullsrc="/images/article/248/9824.1577520254.png" title="Word vector space and clustering for WSD. Source: Schütze 1998, fig. 2-3." alt="Word vector space and clustering for WSD. Source: Schütze 1998, fig. 2-3."><div class="uk-thumbnail-caption milestone-img-caption">Word vector space and clustering for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>. Source: Schütze 1998, fig. 2-3.<sup class="inline-citation"><a href="#Schütze-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schütze 1998, fig. 2-3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Schütze proposes a vector space approach to <abbr data-title="» Word Sense Disambiguation">WSD</abbr> via <strong>clustering</strong>. Senses are seen as clusters of similar contexts. A sense of a particular word is the cluster to which it's closest. Since the technique is unsupervised, senses are induced from a corpus. Word vectors are calculated using cooccurrences. Word vectors are sparse but context vectors are dense. The dimensions of both vectors are reduced using Singular Value Decomposition (<abbr data-title="» Singular Value Decomposition">SVD</abbr>).<sup class="inline-citation"><a href="#Schütze-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schütze 1998"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1999</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Mihalcea and Moldovan make use of <strong>WordNet</strong> for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>. They rank different senses using WordNet's semantic density for a word-pair and <strong>web mining</strong> for word pair cooccurrences.<sup class="inline-citation"><a href="#Mihalcea-and-Moldovan-1999" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mihalcea and Moldovan 1999"></a></sup> In 2004, Peter Turney also employs web mining to calculate cooccurrence probabilities that are used to generate semantic features for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>.<sup class="inline-citation"><a href="#Turney-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Turney 2004"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>This decade sees an increasing use of word embeddings and neural network models for <abbr data-title="» Word Sense Disambiguation">WSD</abbr>. Some of these include Gloss-Augmented <abbr data-title="» Word Sense Disambiguation">WSD</abbr> (<abbr data-title="» Generic Advertisement Service">GAS</abbr>), GlossBERT, and use of BiLSTM.<sup class="inline-citation"><a href="#Ruder-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1280" height="512" src="/images/article/248/6533.1577520277.s.jpg" data-fullsrc="/images/article/248/6533.1577520277.jpg" title="Evolution of word senses for the word 'game'. Source: Ramiro et al. 2018, fig. 5." alt="Evolution of word senses for the word 'game'. Source: Ramiro et al. 2018, fig. 5."><div class="uk-thumbnail-caption milestone-img-caption">Evolution of word senses for the word 'game'. Source: Ramiro et al. 2018, fig. 5.<sup class="inline-citation"><a href="#Ramiro-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramiro et al. 2018, fig. 5"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Ramiro et al. study the evolution of word senses. They note that cognitive efficiency drives this evolution through a process called <strong>nearest-neighbour chaining</strong>. For new word senses, reuse of existing words (polysemy) is more common than new word forms.<sup class="inline-citation"><a href="#Ramiro-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramiro et al. 2018"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="ACLWiki-2014">
+                  <a rel="nofollow" href="https://aclweb.org/aclwiki/Word_sense_disambiguation_resources" data-archivedts="20200621063238">
+            ACLWiki. 2014. "Word sense disambiguation resources." ACLWiki, December 12. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063238/https://aclweb.org/aclwiki/Word_sense_disambiguation_resources"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:32:38 UTC"></i></a></li>
+              <li id="Agirre-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W18-2505/" data-archivedts="20200621063041">
+            Agirre, Eneko, Oier López de Lacalle, and Aitor Soroa. 2018. "The risk of sub-optimal use of Open Source NLP Software: UKB is inadvertently state-of-the-art in knowledge-based WSD." Proceedings of Workshop for NLP Open Source Software (NLP-OSS), ACL, pp. 29-33, July. Accessed 2019-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063041/https://www.aclweb.org/anthology/W18-2505/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:30:41 UTC"></i></a></li>
+              <li id="Ahmed-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1809.01074" data-archivedts="20200621063028">
+            Ahmed, Mahtab, Muhammad Rifayat Samee, and Robert E. Mercer. 2018. "A Novel Neural Sequence Model with Multiple Attentions for Word Sense Disambiguation." arXiv, v1, September 4. Accessed 2019-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063028/https://arxiv.org/abs/1809.01074"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:30:28 UTC"></i></a></li>
+              <li id="Brown-et-al.-1991">
+                  <a rel="nofollow" href="http://www2.denizyuret.com/ref/brown/brown1991-acl.pdf" data-archivedts="20200621063132">
+            Brown, Peter F., Stephen A. Della Pietra, Vincent J. Della Pietra, and Robert L. Mercer. 1991. "Word sense disambiguation using statistical methods." Proceedings of Annual Meeting of the Association for Computational Linguistics, pp. 264-270 Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063132/http://www2.denizyuret.com/ref/brown/brown1991-acl.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:32 UTC"></i></a></li>
+              <li id="DKPro-2015">
+                  <a rel="nofollow" href="https://dkpro.github.io/dkpro-wsd/" data-archivedts="20200621063408">
+            DKPro. 2015. "DKPro WSD - Welcome." V1.2.0, March 03. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063408/https://dkpro.github.io/dkpro-wsd/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:34:08 UTC"></i></a></li>
+              <li id="Evans-and-Yuan-2017">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2017/01/a-large-corpus-for-supervised-word.html" data-archivedts="20200621063307">
+            Evans, Colin and Dayu Yuan. 2017. "A Large Corpus for Supervised Word-Sense Disambiguation." Google AI Blog, January 18. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063307/https://ai.googleblog.com/2017/01/a-large-corpus-for-supervised-word.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:33:07 UTC"></i></a></li>
+              <li id="Gale-et-al.-1992">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/ef4d/af53dec306dce0a0cca39d6de15116e7e580.pdf" data-archivedts="20200621063143">
+            Gale, William A., Kenneth W. Church, and David Yarowsky. 1992. "Using Bilingual Materials to Develop Word Sense Disambiguation Methods." Proceedings of International Conference on Theoretical and Methodological Issues in Machine Translation, pp. 101-112. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063143/https://pdfs.semanticscholar.org/ef4d/af53dec306dce0a0cca39d6de15116e7e580.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:43 UTC"></i></a></li>
+              <li id="Hasa-2016">
+                  <a rel="nofollow" href="https://pediaa.com/difference-between-polysemy-and-homonymy/" data-archivedts="20200621063245">
+            Hasa. 2016. "Difference Between Polysemy and Homonymy." Pediaa, July 7. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063245/https://pediaa.com/difference-between-polysemy-and-homonymy/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:32:45 UTC"></i></a></li>
+              <li id="Huang-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1908.07245" data-archivedts="20200621063022">
+            Huang, Luyao, Chi Sun, Xipeng Qiu, and Xuanjing Huang. 2019. "GlossBERT: BERT for Word Sense Disambiguation with Gloss Knowledge." arXiv, v3, November 9. Accessed 2019-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063022/https://arxiv.org/abs/1908.07245"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:30:22 UTC"></i></a></li>
+              <li id="Iacobacci-et-al.-2016">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P16-1085/" data-archivedts="20200621063107">
+            Iacobacci, Ignacio, Mohammad Taher Pilehvar, and Roberto Navigli. 2016. "Embeddings for Word Sense Disambiguation: An Evaluation Study." Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL, pp. 897-907, August. Accessed 2019-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063107/https://www.aclweb.org/anthology/P16-1085/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:07 UTC"></i></a></li>
+              <li id="Ide-and-Véronis-1998">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/J98-1001/" data-archivedts="20200621063301">
+            Ide, Nancy and Jean Véronis. 1998. "Introduction to the Special Issue on Word Sense Disambiguation: The State of the Art." Computational Linguistics, vol. 24, no. 1, pp. 1-40, March. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063301/https://www.aclweb.org/anthology/J98-1001/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:33:01 UTC"></i></a></li>
+              <li id="Jurafsky-2015">
+                  <a rel="nofollow" href="https://web.stanford.edu/~jurafsky/slp3/slides/Chapter18.wsd.pdf" data-archivedts="20200621063315">
+            Jurafsky, Daniel. 2015. "Word Sense Disambiguation." Slides, Stanford University, August. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063315/https://web.stanford.edu/~jurafsky/slp3/slides/Chapter18.wsd.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:33:15 UTC"></i></a></li>
+              <li id="Jurafsky-and-Martin-2009a">
+                  <a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B19%5D%20Lexical%20Semantics.pdf" data-archivedts="20200621063327">
+            Jurafsky, Daniel and James H. Martin. 2009a. "Lexical Semantics." Chapter 19 in Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063327/https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B19%5D%20Lexical%20Semantics.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:33:27 UTC"></i></a></li>
+              <li id="Jurafsky-and-Martin-2009b">
+                  <a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B20%5D%20Computational%20Lexical%20Semantics.pdf" data-archivedts="20200621063334">
+            Jurafsky, Daniel and James H. Martin. 2009b. "Computational Lexical Semantics." Chapter 20 in Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063334/https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B20%5D%20Computational%20Lexical%20Semantics.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:33:34 UTC"></i></a></li>
+              <li id="Liu-et-al.-2004">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC436083/" data-archivedts="20200621063253">
+            Liu, Hongfang, Virginia Teller, and Carol Friedman. 2004. "A Multi-aspect Comparison Study of Supervised Word Sense Disambiguation." J Am Med Inform Assoc, vol. 11, no. 4, pp. 320–331, Jul-Aug. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063253/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC436083/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:32:53 UTC"></i></a></li>
+              <li id="Luo-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P18-1230/" data-archivedts="20200621063035">
+            Luo, Fuli, Tianyu Liu, Qiaolin Xia, Baobao Chang, and Zhifang Sui. 2018. "Incorporating Glosses into Neural Word Sense Disambiguation." Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL, pp. 2473-2482, July. Accessed 2019-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063035/https://www.aclweb.org/anthology/P18-1230/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:30:35 UTC"></i></a></li>
+              <li id="Madhu-and-Lytle-1965">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/066e/1392a24c4faea32021bc736bc7c95e856ad1.pdf" data-archivedts="20200621063210">
+            Madhu, Swaminathan and Dean W. Lytle. 1965. "A Figure of Merit Technique for the Resolution of Non-Grammatical Ambiguity." Mechanical Translation, vol. 8, no. 2, pp. 9-13, February. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063210/https://pdfs.semanticscholar.org/066e/1392a24c4faea32021bc736bc7c95e856ad1.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:32:10 UTC"></i></a></li>
+              <li id="Masterman-1957">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/e3c1/4fe0366b8045a3acba9bfd2396f0f99dc853.pdf" data-archivedts="20200621063218">
+            Masterman, M.M. 1957. "The Thesaurus in Syntax and Semantics." Mechanical Translation, vol. 4, nos. 1 and 2, pp. 35-43, November. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063218/https://pdfs.semanticscholar.org/e3c1/4fe0366b8045a3acba9bfd2396f0f99dc853.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:32:18 UTC"></i></a></li>
+              <li id="Mihalcea-and-Csomai-2007">
+                  <a rel="nofollow" href="http://web.eecs.umich.edu/~mihalcea/papers/mihalcea.cikm07.pdf" data-archivedts="20200621063347">
+            Mihalcea, Rada and Andras Csomai. 2007. "Wikify! Linking Documents to Encyclopedic Knowledge." CIKM'07, November 6-8. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063347/http://web.eecs.umich.edu/~mihalcea/papers/mihalcea.cikm07.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:33:47 UTC"></i></a></li>
+              <li id="Mihalcea-and-Moldovan-1999">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P99-1020.pdf" data-archivedts="20200621063159">
+            Mihalcea, Rada and Dan I. Moldovan. 1999. "A Method for Word Sense Disambiguation of Unrestricted Text." Proceedings of the 37th Annual Meeting of the Association for Computational Linguistics, pp. 152-158, June. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063159/https://www.aclweb.org/anthology/P99-1020.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:59 UTC"></i></a></li>
+              <li id="Navigli-2009">
+                  <a rel="nofollow" href="https://www.researchgate.net/profile/Roberto_Navigli/publication/220566219">
+            Navigli, Roberto. 2009. "Word Sense Disambiguation: A Survey." ACM Computing Surveys, vol. 41, no. 2, article 10, February. Accessed 2019-12-26.
+          </a>
+                </li>
+              <li id="Orkphol-and-Yang-2019">
+                  <a rel="nofollow" href="https://www.mdpi.com/1999-5903/11/5/114" data-archivedts="20200621063415">
+            Orkphol, Korawit and Wu Yang. 2019. "Word Sense Disambiguation Using Cosine Similarity Collaborates with Word2vec and WordNet." Future Internet, 11(5), 114. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063415/https://www.mdpi.com/1999-5903/11/5/114"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:34:15 UTC"></i></a></li>
+              <li id="Ramiro-et-al.-2018">
+                  <a rel="nofollow" href="https://www.pnas.org/content/115/10/2323" data-archivedts="20200621063424">
+            Ramiro, Christian, Mahesh Srinivasan, Barbara C. Malt, and Yang Xu. 2018. "Algorithms in the historical emergence of word senses." PNAS, 115(10), March 6. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063424/https://www.pnas.org/content/115/10/2323"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:34:24 UTC"></i></a></li>
+              <li id="Ruder-2019">
+                  <a rel="nofollow" href="http://nlpprogress.com/english/word_sense_disambiguation.html" data-archivedts="20200621063341">
+            Ruder, Sebastian. 2019. "Word Sense Disambiguation." NLP-progress, October 24. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063341/http://nlpprogress.com/english/word_sense_disambiguation.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:33:41 UTC"></i></a></li>
+              <li id="Saenko-and-Darrell-2009">
+                  <a rel="nofollow" href="https://papers.nips.cc/paper/3860-filtering-abstract-senses-from-image-search-results" data-archivedts="20200621063402">
+            Saenko, Kate and Trevor Darrell. 2009. "Filtering Abstract Senses From Image Search Results." Advances in Neural Information Processing Systems 22, pp. 1589-1597. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063402/https://papers.nips.cc/paper/3860-filtering-abstract-senses-from-image-search-results"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:34:02 UTC"></i></a></li>
+              <li id="Schütze-1998">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/J98-1004/" data-archivedts="20200621063125">
+            Schütze, Hinrich. 1998. "Automatic Word Sense Discrimination." Computational Linguistics, vol. 24, no. 1, pp. 97-123. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063125/https://www.aclweb.org/anthology/J98-1004/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:25 UTC"></i></a></li>
+              <li id="Trask-et-al.-2015">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1511.06388" data-archivedts="20200621063100">
+            Trask, Andrew, Phil Michalak, and John Liu. 2015. "sense2vec - A Fast and Accurate Method for Word Sense Disambiguation In Neural Word Embeddings." arXiv, v1, November 19. Accessed 2019-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063100/https://arxiv.org/abs/1511.06388"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:00 UTC"></i></a></li>
+              <li id="Turney-2004">
+                  <a rel="nofollow" href="https://arxiv.org/abs/cs/0407065" data-archivedts="20200621063152">
+            Turney, Peter D. 2004. "Word Sense Disambiguation by Web Mining for Word Co-occurrence Probabilities." arXiv, v1, July 29. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063152/https://arxiv.org/abs/cs/0407065"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:52 UTC"></i></a></li>
+              <li id="Véronis-and-Ide-1990">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/C90-2067/" data-archivedts="20200621063119">
+            Véronis, Jean, and Nancy M. Ide. 1990. "Word Sense Disambiguation with Very Large Neural Networks Extracted from Machine Readable Dictionaries." COLING 1990 Volume 2: Papers presented to the 13th International Conference on Computational Linguistics, pp. 389-394. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063119/https://www.aclweb.org/anthology/C90-2067/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:19 UTC"></i></a></li>
+              <li id="Weaver-1949">
+                  <a rel="nofollow" href="http://www.mt-archive.info/Weaver-1949.pdf">
+            Weaver, Warren. 1949. "Translation." The Rockefeller Foundation, July 15. Accessed 2019-12-26.
+          </a>
+                </li>
+              <li id="Wiriyathammabhum-et-al.-2012">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1207.0396" data-archivedts="20200621063054">
+            Wiriyathammabhum, Peratham, Boonserm Kijsirikul, Hiroya Takamura, and Manabu Okumura. 2012. "Applying Deep Belief Networks to Word Sense Disambiguation." arXiv, v1, July 2. Accessed 2019-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063054/https://arxiv.org/abs/1207.0396"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:30:54 UTC"></i></a></li>
+              <li id="Yarowsky-1995">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P95-1026/" data-archivedts="20200621063356">
+            Yarowsky, David. 1995. "Unsupervised Word Sense Disambiguation Rivaling Supervised Methods." 33rd Annual Meeting of the Association for Computational Linguistics, pp. 189-195, June. Accessed 2019-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063356/https://www.aclweb.org/anthology/P95-1026/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:33:56 UTC"></i></a></li>
+              <li id="Yuan-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1603.07012" data-archivedts="20200621063047">
+            Yuan, Dayu, Julian Richardson, Ryan Doherty, Colin Evans, and Eric Altendorf. 2016. "Semi-supervised Word Sense Disambiguation with Neural Models." arXiv, v2, November 5. Accessed 2019-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063047/https://arxiv.org/abs/1603.07012"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:30:47 UTC"></i></a></li>
+              <li id="Zhong-and-Ng-2010">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P10-4014/" data-archivedts="20200621063113">
+            Zhong, Zhi and Hwee Tou Ng. 2010. "It Makes Sense: A Wide-Coverage Word Sense Disambiguation System for Free Text." Proceedings of the ACL 2010 System Demonstrations, ACL, pp. 78-83, July. Accessed 2019-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621063113/https://www.aclweb.org/anthology/P10-4014/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:31:13 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.researchgate.net/profile/Roberto_Navigli/publication/220566219">Navigli, Roberto. 2009. "Word Sense Disambiguation: A Survey." ACM Computing Surveys, vol. 41, no. 2, article 10, February. Accessed 2019-12-26.</a></li>
+                                      <li><a rel="nofollow" href="https://www.aclweb.org/anthology/J98-1001/">Ide, Nancy and Jean Véronis. 1998. "Introduction to the Special Issue on Word Sense Disambiguation: The State of the Art." Computational Linguistics, vol. 24, no. 1, pp. 1-40, March. Accessed 2019-12-25.</a></li>
+                                      <li><a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B20%5D%20Computational%20Lexical%20Semantics.pdf">Jurafsky, Daniel and James H. Martin. 2009b. "Computational Lexical Semantics." Chapter 20 in Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-12-25.</a></li>
+                                      <li><a rel="nofollow" href="https://pdfs.semanticscholar.org/8546/07e1032c46a2a80b438ff2f3dc5024ede530.pdf">Ng, Hwee Tou and John Zelle. 1997. "Corpus-Based Approaches to Semantic Interpretation in Natural Language Processing." AI Magazine, vol. 18, no. 4, pp. 45-64, American Association for Artificial Intelligence. Accessed 2019-12-26.</a></li>
+                                      <li><a rel="nofollow" href="https://aclweb.org/aclwiki/Word_sense_disambiguation_resources">ACLWiki. 2014. "Word sense disambiguation resources." ACLWiki, December 12. Accessed 2019-12-26.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2404
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2429
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                1
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              2
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              12K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2021. "Word Sense Disambiguation." Version 3, June 28. Accessed 2026-11-29. https://devopediaorg.github.io/word-sense-disambiguation</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    28 Jun 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/word%20embedding">word embedding</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/word-sense-disambiguation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      SemEval
+    <a href="/site-map/add-article?title=SemEval" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Lesk Algorithm
+    <a href="/site-map/add-article?title=Lesk%20Algorithm" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/semantic-role-labelling">Semantic Role Labelling</a>
+      </li>
+<li>
+          <a href="/natural-language-parsing">Natural Language Parsing</a>
+      </li>
+<li>
+          <a href="/information-retrieval">Information Retrieval</a>
+      </li>
+<li>
+          <a href="/text-classification">Text Classification</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11651d46960.1e41c140675e13636e247face276fa42">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11651d46960.1e41c140675e13636e247face276fa42">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

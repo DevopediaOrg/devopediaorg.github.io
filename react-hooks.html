@@ -1,0 +1,1141 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, devbot5S">
+    <meta name="description" content="React is based on components. The logic to manage component state and update the user interface is encapsulated with the component. But what if we wish to reuse stateful logic across components, such as for logging or authentication? React allows this via mixins, higher-order components and render props. However, these complicate the component hierarchy. React Hooks provide a cleaner and more elegant way of doing this.">
+    <title>React Hooks</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/react-hooks" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="React Hooks">
+          <meta property="og:description" content="React is based on components. The logic to manage component state and update the user interface is encapsulated with the component. But what if we wish to reuse stateful logic across components, such as for logging or authentication? React allows this via mixins, higher-order components and render props. However, these complicate the component hierarchy. React Hooks provide a cleaner and more elegant way of doing this.">
+          <meta property="og:url" content="https://devopediaorg.github.io/react-hooks">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2022-01-17T07:15:43Z">
+          <meta property="article:modified_time" content="2022-02-15T11:57:41Z">
+          <meta property="og:updated_time" content="2022-02-15T11:57:41Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/392/4077.1642402434.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/392/4077.1642402434.jpg">
+          <meta property="og:image:alt" content="Hooks help organize code into separate logical units (eg. theme, names, width).  Source: https://twitter.com/threepointone/status/1056594421079261185">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="React is based on components. The logic to manage component state and update the user interface is encapsulated with the component. But what if we wish to reuse stateful logic across components, such as for logging or authentication? React allows this via mixins, higher-order components and render props. However, these complicate the component hierarchy. React Hooks provide a cleaner and more elegant way of doing this.">
+          <meta name="twitter:title" content="React Hooks">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/392/4077.1642402434.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/react-hooks"
+    },
+    "headline": "React Hooks",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/392/4077.1642402434.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, devbot5S"
+    },
+    "keywords": "web, mobile, javascript, react",
+    "wordcount": "1926",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/react-hooks",
+    "datePublished": "2022-01-17T07:15:43Z",
+    "dateCreated": "2022-01-15T15:22:28Z",
+    "dateModified": "2022-02-15T11:57:41Z",
+    "description": "React is based on components. The logic to manage component state and update the user interface is encapsulated with the component. But what if we wish to reuse stateful logic across components, such as for logging or authentication? React allows this via mixins, higher-order components and render props. However, these complicate the component hierarchy. React Hooks provide a cleaner and more elegant way of doing this."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1167d65e78e.d4cf17b755fccb3104d9f951197f745d">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1167d65e78e.d4cf17b755fccb3104d9f951197f745d">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">React Hooks</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="392" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the advantages of using React Hooks?</a></li>
+            <li><a href="#qst-ans-1">Could you explain React Hooks with an example?</a></li>
+            <li><a href="#qst-ans-2">Which are the Hooks that React provides?</a></li>
+            <li><a href="#qst-ans-3">What's the React Hooks lifecycle?</a></li>
+            <li><a href="#qst-ans-4">Could you describe the State Hook?</a></li>
+            <li><a href="#qst-ans-5">Could you describe the Effect Hook?</a></li>
+            <li><a href="#qst-ans-6">What are the rules of Hooks?</a></li>
+            <li><a href="#qst-ans-7">Can class components interoperate with React Hooks?</a></li>
+            <li><a href="#qst-ans-8">What are some criticisms of React Hooks?</a></li>
+            <li><a href="#qst-ans-9">Where can I learn more about React Hooks?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/web">web</a>
+        <a href="/site-map/browse-articles/mobile">mobile</a>
+        <a href="/site-map/browse-articles/javascript">javascript</a>
+        <a href="/site-map/browse-articles/react">react</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/react-hooks" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      React
+    <a href="/site-map/add-article?title=React" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/react-native">React Native</a>
+      </li>
+<li>
+          <a href="/web-components">Web Components</a>
+      </li>
+<li>
+      Virtual DOM
+    <a href="/site-map/add-article?title=Virtual%20DOM" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Styled Component
+    <a href="/site-map/add-article?title=Styled%20Component" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Frontend Framework
+    <a href="/site-map/add-article?title=Frontend%20Framework" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-02-15 11:57:41</span>
+    <div class="pull-right" data-id="392" data-vid="3401"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3401,3135</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3401</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2022-01-17 07:15:43</span>
+    <div class="pull-right" data-id="392" data-vid="3135"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3135,3127</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,3135</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing all content. Could add code in Sample Code later.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2022-01-15 15:22:28</span>
+    <div class="pull-right" data-id="392" data-vid="3127"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,3127</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version with some questions
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3401" class="">2022-02-15 11:57:41 by devbot5S</option>
+                                <option value="3135" class="">2022-01-17 07:15:43 by arvindpdmn</option>
+                                <option value="3127" class="">2022-01-15 15:22:28 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the advantages of using React Hooks?</a></li>
+            <li><a href="#qst-ans-1">Could you explain React Hooks with an example?</a></li>
+            <li><a href="#qst-ans-2">Which are the Hooks that React provides?</a></li>
+            <li><a href="#qst-ans-3">What's the React Hooks lifecycle?</a></li>
+            <li><a href="#qst-ans-4">Could you describe the State Hook?</a></li>
+            <li><a href="#qst-ans-5">Could you describe the Effect Hook?</a></li>
+            <li><a href="#qst-ans-6">What are the rules of Hooks?</a></li>
+            <li><a href="#qst-ans-7">Can class components interoperate with React Hooks?</a></li>
+            <li><a href="#qst-ans-8">What are some criticisms of React Hooks?</a></li>
+            <li><a href="#qst-ans-9">Where can I learn more about React Hooks?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>React is based on components. The logic to manage component state and update the user interface is encapsulated with the component.<sup class="inline-citation"><a href="#React-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React 2022"></a></sup> But what if we wish to reuse stateful logic across components, such as for logging or authentication? React allows this via mixins, higher-order components and render props. However, these complicate the component hierarchy. React Hooks provide a cleaner and more elegant way of doing this.<sup class="inline-citation"><a href="#Cowan-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cowan 2021"></a></sup> <sup class="inline-citation"><a href="#React-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021a"></a></sup> 
+</p><p>React's function components are stateless and without side effects. React Hooks combines the simpler syntax of function components but allows for states and side effects.<sup class="inline-citation"><a href="#Cowan-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cowan 2021"></a></sup> <sup class="inline-citation"><a href="#ACM-Hack-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ACM Hack 2019"></a></sup> 
+</p><p>Class components continue to be available in React. Hooks can coexist with class components, although they can't be used inside a class. In fact, React concepts such as props, state, context, refs and lifecycle are still relevant in Hooks.<sup class="inline-citation"><a href="#React-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021a"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are the advantages of using React Hooks?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="766" height="680" src="/images/article/392/4077.1642402434.s.jpg" data-fullsrc="/images/article/392/4077.1642402434.jpg" title="Hooks help organize code into separate logical units (eg. theme, names, width). Source: Pai 2018." alt="Hooks help organize code into separate logical units (eg. theme, names, width). Source: Pai 2018."><div class="uk-thumbnail-caption">Hooks help organize code into separate logical units (eg. theme, names, width). Source: Pai 2018.<sup class="inline-citation"><a href="#Pai-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pai 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>React Hooks solves the problems of class components. With Hooks, we can reuse stateful logic without complicating component hierarchy.<sup class="inline-citation"><a href="#React-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021a"></a></sup> 
+</p><p>Class components may have code repetition. For example, code may be repeated in lifecycle events <code>componentDidMount</code> and <code>componentDidUpdate</code>.<sup class="inline-citation"><a href="#Cowan-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cowan 2021"></a></sup> Custom Hooks enable easy code reuse.<sup class="inline-citation"><a href="#Abramov-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Abramov 2018"></a></sup> 
+</p><p>Developers coming from other languages have a hard time understanding the <code>this</code> reference. Class components tend to be verbose. They don't minify well. Hot reloading is unreliable. Hooks offer developers a way to more effectively use React's features.<sup class="inline-citation"><a href="#React-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021a"></a></sup> 
+</p><p>Code is harder to organize logically in class components. For example, fetching data and setting up event listeners are doing different things but they're probably mixed together in the same lifecycle method. Fetching data and its clean up is also likely to be split between <code>componentDidMount</code> and <code>componentWillUnmount</code>. With Hooks, we can organize logical units of code into functions.<sup class="inline-citation"><a href="#React-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021a"></a></sup> For this reason, Dan Abramov noted,<sup class="inline-citation"><a href="#Abramov-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Abramov 2018"></a></sup> 
+</p><blockquote>Hooks apply the React philosophy (explicit data flow and composition) <em>inside</em> a component, rather than just <em>between</em> the components.</blockquote></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Could you explain React Hooks with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/392/4416.1642402450.svg" data-fullsrc="/images/article/392/4416.1642402450.svg" title="A simple React Hooks example. Source: Adapted from React Docs 2019b." alt="A simple React Hooks example. Source: Adapted from React Docs 2019b."><div class="uk-thumbnail-caption">A simple React Hooks example. Source: Adapted from React Docs 2019b.<sup class="inline-citation"><a href="#React-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The figure shows an example that uses two types of Hooks: <code>useState</code> and <code>useEffect</code>. We note that Hooks are used within a function component, not a class component. Instead of the <code>render()</code> method found in class components, we simply return the component at the end, whose syntax is in JSX format. We no longer use the <code>this</code> variable that was common in class components.<sup class="inline-citation"><a href="#React-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019b"></a></sup> 
+</p><p>This component maintains a state called <code>count</code> that can be set with a function named <code>setCount()</code>. Both these are returned by <code>useState</code>. <code>setCount()</code> is triggered when the button is clicked. This updates the state, which in turn triggers a re-rendering of the component.<sup class="inline-citation"><a href="#React-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019b"></a></sup> 
+</p><p>After the component is rendered or re-rendered, the <code>useEffect</code> Hook is triggered. This simply updates the document title in this example.<sup class="inline-citation"><a href="#React-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019b"></a></sup> 
+</p><p>Finally, we observe that Hooks are called in response to <abbr data-title="» Understemming Index
+» User Interface">UI</abbr> events, <abbr data-title="» Document Object Model">DOM</abbr> rendering, etc. Therefore, they're not independent of React lifecycle methods. React Hooks "hook into" React state and lifecycle features from function components.<sup class="inline-citation"><a href="#React-Docs-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2020a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Which are the Hooks that React provides?</article-question>
+          <article-answer><p>Among the basic Hooks are <code>useState</code>, <code>useEffect</code>, and <code>useContext</code>. Additional Hooks include <code>useReducer</code>, <code>useCallback</code>, <code>useMemo</code>, <code>useRef</code>, <code>useImperativeHandle</code>, <code>useLayoutEffect</code>, and <code>useDebugValue</code>. We briefly describe these (refer to the <a rel="nofollow" class="article-link" href="https://reactjs.org/docs/hooks-reference.html">Hooks <abbr data-title="» Application Programming Interface">API</abbr></a> for more details):<sup class="inline-citation"><a href="#React-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021c"></a></sup> 
+</p><ul class="list-in-ans">
+<li><code>useState</code>: Initializes and manages component state.</li>
+<li><code>useEffect</code>: Called after <abbr data-title="» Document Object Model">DOM</abbr> is rendered to the screen. Side effects such as logging or timers can be executed here.</li>
+<li><code>useContext</code>: Accepts a context object and returns its current context value based on the nearest ancestor's value prop.</li>
+<li><code>useReducer</code>: Better than <code>useState</code> for managing complex state logic.</li>
+<li><code>useCallback</code>: Given a callback and its dependencies, obtain a memoized callback. Useful to prevent unnecessary rerenders.</li>
+<li><code>useMemo</code>: Optimize expensive computations by returning a memoized value. Recomputes happen only when dependencies change.</li>
+<li><code>useRef</code>: Create a container to hold a mutable value. Useful for accessing child elements imperatively.</li>
+<li><code>useImperativeHandle</code>: Customize instance value that's exposed to parent components. However, prefer to avoid imperative code.</li>
+<li><code>useLayoutEffect</code>: Like <code>useEffect</code> but called synchronously before browser "paints" the screen. Useful to avoid flicker when an effect manipulates <abbr data-title="» Document Object Model">DOM</abbr>.<sup class="inline-citation"><a href="#Dodds-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dodds 2020"></a></sup> </li>
+<li><code>useDebugValue</code>: Display a label for custom Hooks in React DevTools. Useful when such Hooks are part of shared libraries.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What's the React Hooks lifecycle?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="516" height="680" src="/images/article/392/1657.1642402467.s.jpg" data-fullsrc="/images/article/392/1657.1642402467.jpg" title="React Hooks lifecycle. Source: West 2019." alt="React Hooks lifecycle. Source: West 2019."><div class="uk-thumbnail-caption">React Hooks lifecycle. Source: West 2019.<sup class="inline-citation"><a href="#West-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="West 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Function components with Hooks can be mounted, updated and unmounted. Each of these go through the render phase and commit phase. During the latter the <abbr data-title="» Document Object Model">DOM</abbr> is updated.<sup class="inline-citation"><a href="#Weber-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weber 2020"></a></sup> 
+</p><p>Different Hooks are called at different phases of the React Hooks lifecycle. <code>useMemo</code> is called during the render phase when the component is mounted. <code>useState</code>, <code>useReducer</code>, <code>useContext</code> and <code>useCallback</code> are called during the render phase when component state is updated.<sup class="inline-citation"><a href="#Weber-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weber 2020"></a></sup> Render phase is not the place for executing side effects.<sup class="inline-citation"><a href="#React-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021c"></a></sup> 
+</p><p><code>useLayoutEffect</code> and <code>useEffect</code> are called after React has updated the <abbr data-title="» Document Object Model">DOM</abbr> but there's an important difference. <code>useLayoutEffect</code> is called synchronously. It will block the browser before browser has had a chance to "paint" the screen. <code>useEffect</code> is called after browser has painted the screen. Generally, <code>useEffect</code> is preferred unless the Hook makes visual updates to the <abbr data-title="» Document Object Model">DOM</abbr>.<sup class="inline-citation"><a href="#West-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="West 2019"></a></sup> 
+</p><p>Both <code>useLayoutEffect</code> and <code>useEffect</code> are also called when the component is unmounted,<sup class="inline-citation"><a href="#West-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="West 2019"></a></sup> provided these Hooks return a callback function.<sup class="inline-citation"><a href="#React-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you describe the State Hook?</article-question>
+          <article-answer><p>The most basic Hook is <code>useState</code>. This takes an initial value and returns a stateful value plus a function to update it. When the component first renders, returned value is same as initial value. Next time the component renders, the current state is available, that is, it's not initialized again. This is what React Hooks enables. For expensive computation, a function can be passed into <code>useState</code>.<sup class="inline-citation"><a href="#React-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019a"></a></sup> <sup class="inline-citation"><a href="#React-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021c"></a></sup> 
+</p><p>For updating state, a value can be passed to the update function, <code>fn(val)</code>. If current value is needed for the update, a function can be passed, <code>fn((c) =&gt; c+1)</code>. Where state contains sub-values such as <code>{name: 'john', age: 22}</code>, <code>useState</code> doesn't merge the values. We need to use the spread syntax, <code>{...prevState, ...updatedValues}</code>.<sup class="inline-citation"><a href="#React-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019a"></a></sup> <sup class="inline-citation"><a href="#React-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021c"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Could you describe the Effect Hook?</article-question>
+          <article-answer><p>Hook <code>useEffect</code> allows us to perform side effects, such as fetching data or updating <abbr data-title="» Document Object Model">DOM</abbr>. Having these side effects inside the main body of the function component (used during the render phase) can result in <abbr data-title="» Understemming Index
+» User Interface">UI</abbr> bugs and inconsistencies. Hence, use this Hook to implement side effects.<sup class="inline-citation"><a href="#React-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021c"></a></sup> <sup class="inline-citation"><a href="#React-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019b"></a></sup> 
+</p><p>This Hook enables imperative programming, as a feature that complements React's purely functional programming approach. It accepts a function as an argument and optionally a second argument. Without the second argument, the Hook is called after every render. If the second argument is an empty array, the Hook is called only once. If array is non-empty, the Hook is called conditionally only when those dependencies change.<sup class="inline-citation"><a href="#React-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021c"></a></sup> 
+</p><p>The Hook can also return a function, which is called when the component unmounts.<sup class="inline-citation"><a href="#React-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021c"></a></sup> 
+</p><p>Having this Hook inside the component allows it to access component state. This state is never stale since with each render we recreate the function wired to the Hook.<sup class="inline-citation"><a href="#React-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2019b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are the rules of Hooks?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1062" height="483" src="/images/article/392/3189.1642402498.s.png" data-fullsrc="/images/article/392/3189.1642402498.png" title="ESLint configuration for React Hooks. Source: React Docs 2021b." alt="ESLint configuration for React Hooks. Source: React Docs 2021b."><div class="uk-thumbnail-caption">ESLint configuration for React Hooks. Source: React Docs 2021b.<sup class="inline-citation"><a href="#React-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>React Hooks have only two essential rules that developers need to follow. Hooks should be called only at the top level within the component. Don't call them within loops, conditions or nested functions. This is because React Hooks expects that Hooks are always called in the same order whenever the component renders.<sup class="inline-citation"><a href="#React-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021b"></a></sup> <sup class="inline-citation"><a href="#Yardley-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yardley 2018"></a></sup> 
+</p><p>The second rule is that don't call Hooks from regular JavaScript functions. Call them only from React function components or from custom Hooks. This ensures that all stateful logic is visible within the component's source code.<sup class="inline-citation"><a href="#React-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021b"></a></sup> 
+</p><p>To ensure that components meet these rules, developers can install the <em>React Hooks ESLint Plugin</em>, aka <code>eslint-plugin-react-hooks</code> on <abbr data-title="» Node Package Manager">NPM</abbr>. The plugin will warn developers when these rules are violated. When we create the default React app, this plugin is installed by default.</p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>Can class components interoperate with React Hooks?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/392/1497.1642402525.svg" data-fullsrc="/images/article/392/1497.1642402525.svg" title="Some React lifecycle methods and their equivalents in React Hooks. Source: Adapted from React Docs 2021d and Makadia 2020." alt="Some React lifecycle methods and their equivalents in React Hooks. Source: Adapted from React Docs 2021d and Makadia 2020."><div class="uk-thumbnail-caption">Some React lifecycle methods and their equivalents in React Hooks. Source: Adapted from React Docs 2021d and Makadia 2020.<sup class="inline-citation"><a href="#React-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021d"></a></sup> <sup class="inline-citation"><a href="#Makadia-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Makadia 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>React Hooks don't replace class components. An application can use class components, function components and Hooks. In fact, these approaches can be used in the same <abbr data-title="» Document Object Model">DOM</abbr> tree. However, at code level, it's not possible to use React Hooks within a class.<sup class="inline-citation"><a href="#React-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021d"></a></sup> 
+</p><p>Developers can adopt Hooks for new components. Legacy components could be migrated to Hooks incrementally. Particularly for render props and higher-order components, Hooks offer a simpler approach and reduce nesting of <abbr data-title="» Document Object Model">DOM</abbr> elements.<sup class="inline-citation"><a href="#React-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021d"></a></sup> 
+</p><p>To relate to component lifecycle methods, we note the following:<sup class="inline-citation"><a href="#React-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021d"></a></sup> <sup class="inline-citation"><a href="#Makadia-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Makadia 2020"></a></sup> 
+</p><ul class="list-in-ans">
+<li><code>constructor</code>: Not required in Hooks. Initialization can be done with <code>useState</code>.</li>
+<li><code>getDerivedStateFromProps</code>: Update component while it's being rendered.</li>
+<li><code>shouldComponentUpdate</code>: Wrap a function component within <code>React.memo</code>, a higher-order component.<sup class="inline-citation"><a href="#React-Docs-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021e"></a></sup> This is not exactly a Hook. Compares props (not states) in a shallow manner.</li>
+<li><code>render</code>: Function component body is returned.</li>
+<li><code>componentDidMount</code>, <code>componentDidUpdate</code>, <code>componentWillUnmount</code>: <code>useEffect</code> Hook can implement all three.</li>
+<li><code>getSnapshotBeforeUpdate</code>, <code>componentDidCatch</code>, <code>getDerivedStateFromError</code>: No equivalent in Hooks.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What are some criticisms of React Hooks?</article-question>
+          <article-answer><p>For someone used to class components, React Hooks is something new to learn.<sup class="inline-citation"><a href="#Cowan-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cowan 2021"></a></sup> Learning fatigue is common among JavaScript developers. The new knowledge is React-specific and can't be reused anywhere else.<sup class="inline-citation"><a href="#Shook-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shook 2020"></a></sup> 
+</p><p>React Hooks can't be used with class components. This means that legacy code needs to be migrated, which presents the risk of introducing bugs. Developers can't also opt-out, despite what the documentation claims.<sup class="inline-citation"><a href="#React-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021a"></a></sup> There's a good chance that the ecosystem and dependencies will move to React Hooks. When that happens, our own projects will have no choice but to adopt it.<sup class="inline-citation"><a href="#Shook-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shook 2020"></a></sup> 
+</p><p>Some may find that the rules of React Hooks are rather limiting. Reading and understanding component code and its control flow can be hard when a component uses many types of Hooks. Control flow is determined by component lifecycle and not the ordering in the source code.<sup class="inline-citation"><a href="#Shook-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shook 2020"></a></sup> 
+</p><p>Where dependencies are passed to a Hook, object comparison works as intended for primitive types but not for arrays or other objects. Comparison is by reference and developers can't customize this.<sup class="inline-citation"><a href="#Cowan-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cowan 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-9">
+          <article-question>Where can I learn more about React Hooks?</article-question>
+          <article-answer><p>The <a rel="nofollow" class="article-link" href="https://reactjs.org/docs/hooks-intro.html">section on React Hooks</a> in the React official documentation is a good place to start.<sup class="inline-citation"><a href="#React-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021a"></a></sup> The same documentation also has the <a rel="nofollow" class="article-link" href="https://reactjs.org/docs/hooks-reference.html">Hooks <abbr data-title="» Application Programming Interface">API</abbr> Reference</a>.<sup class="inline-citation"><a href="#React-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021c"></a></sup> There's a section on <a rel="nofollow" class="article-link" href="https://reactjs.org/docs/hooks-custom.html">building custom Hooks</a>.<sup class="inline-citation"><a href="#React-Docs-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2020b"></a></sup> 
+</p><p>Those who like to learn from examples, can visit the <a rel="nofollow" class="article-link" href="https://usehooks.com/">useHooks website</a>. Some examples include show/hide <abbr data-title="» Understemming Index
+» User Interface">UI</abbr> elements, subscribe to Firestore data, handle asynchronous calls, render component based on current state of user authentication, sync state to local storage, and more.<sup class="inline-citation"><a href="#useHooks-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="useHooks 2022"></a></sup> 
+</p><p>Xebia has published a useful <a rel="nofollow" class="article-link" href="https://blog.engineering.publicissapient.fr/wp-content/uploads/2019/06/cheat-sheet-xebia.pdf">React Hooks cheat sheet</a>. This includes class-style and Hooks-style code for comparison.<sup class="inline-citation"><a href="#Xebia-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xebia 2019"></a></sup> <a rel="nofollow" class="article-link" href="https://react-hooks-cheatsheet.com/">Emmanuel's cheat sheet</a> is also worth reading.
+</p><p>Gunawardhana has shared a list of ten useful <a rel="nofollow" class="article-link" href="https://blog.bitsrc.io/top-10-react-hook-libraries-ca284ab3ae1d">React Hooks libraries</a>. Mostly, these are custom Hooks built on top of the built-in React Hooks.<sup class="inline-citation"><a href="#Gunawardhana-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gunawardhana 2021"></a></sup> 
+</p><p>Aryan's shares one approach to <a rel="nofollow" class="article-link" href="https://www.toptal.com/react/testing-react-hooks-tutorial">testing React Hooks</a>.<sup class="inline-citation"><a href="#Aryan-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aryan 2020"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">May<br>2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Facebook <strong>open sources React</strong> at the JSConf US. An earlier prototype of this can be traced to 2011 and then developed within Facebook during 2012.<sup class="inline-citation"><a href="#RisingStack-Engineering-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="RisingStack Engineering 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>React v16.8.0 is released. This introduces <strong>React Hooks</strong>. In the change log, it's described as "a way to use state and other React features without writing a class." This change affects React <abbr data-title="» Document Object Model">DOM</abbr>, React <abbr data-title="» Document Object Model">DOM</abbr> Server, React Test Renderer and React Shallow Renderer.<sup class="inline-citation"><a href="#React-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React Docs 2021d"></a></sup> All of these must be at least version 16.8 to use React Hooks. This release also includes the <strong>React Hooks ESLint Plugin</strong> for linting.<sup class="inline-citation"><a href="#React-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React 2021"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>React Hooks becomes available in <strong>React Native v0.59</strong>.<sup class="inline-citation"><a href="#Turner-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Turner 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>React v16.9.0 is released. The React Hooks ESLint Plugin is updated to treat the use of Hooks at module level (outside a function component) as a violation.<sup class="inline-citation"><a href="#React-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React 2021"></a></sup> <sup class="inline-citation"><a href="#Abramov-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Abramov 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>React v17.0.0 is released. As an experimental Hook, <code>unstable_useOpaqueIdentifier</code> is added.<sup class="inline-citation"><a href="#React-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="React 2021"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="ACM-Hack-2019">
+                  <a rel="nofollow" href="https://hack.uclaacm.com/posts/fall2019/js-chats-3/" data-archivedts="20220117072018">
+            ACM Hack. 2019. "A Gentle Introduction to React Hooks." ACM Hack, UCLA, October 22. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072018/https://hack.uclaacm.com/posts/fall2019/js-chats-3/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:20:18 UTC"></i></a></li>
+              <li id="Abramov-2018">
+                  <a rel="nofollow" href="https://medium.com/@dan_abramov/making-sense-of-react-hooks-fdbde8803889" data-archivedts="20220117071938">
+            Abramov, Dan. 2018. "Making Sense of React Hooks." On Medium, October 30. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071938/https://medium.com/@dan_abramov/making-sense-of-react-hooks-fdbde8803889"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:19:38 UTC"></i></a></li>
+              <li id="Abramov-2019">
+                  <a rel="nofollow" href="https://github.com/facebook/react/pull/16455">
+            Abramov, Dan. 2019. "[ESLint] Forbid top-level use*() calls." Issue #16455, React on GitHub, Facebook, August 20. Accessed 2022-01-17.
+          </a>
+                </li>
+              <li id="Aryan-2020">
+                  <a rel="nofollow" href="https://www.toptal.com/react/testing-react-hooks-tutorial">
+            Aryan, Avi. 2020. "A Complete Guide to Testing React Hooks." Toptal, July 23. Accessed 2022-01-16.
+          </a>
+                </li>
+              <li id="Cowan-2021">
+                  <a rel="nofollow" href="https://blog.logrocket.com/react-hooks-frustrations/" data-archivedts="20210830125042">
+            Cowan, Paul. 2021. "Frustrations with React Hooks." Blog, LogRocket, April 26. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210830125042/https://blog.logrocket.com/react-hooks-frustrations/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-30 12:50:42 UTC"></i></a></li>
+              <li id="Dodds-2020">
+                  <a rel="nofollow" href="https://kentcdodds.com/blog/useeffect-vs-uselayouteffect" data-archivedts="20220117072250">
+            Dodds, Kent C. 2020. "useEffect vs useLayoutEffect." Blog, December 1. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072250/https://kentcdodds.com/blog/useeffect-vs-uselayouteffect"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:22:50 UTC"></i></a></li>
+              <li id="Gunawardhana-2021">
+                  <a rel="nofollow" href="https://blog.bitsrc.io/top-10-react-hook-libraries-ca284ab3ae1d" data-archivedts="20220117072218">
+            Gunawardhana, Piumi Liyana. 2021. "Top 10 React Hook Libraries." Blog, Bits and Pieces, on Medium, May 11. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072218/https://blog.bitsrc.io/top-10-react-hook-libraries-ca284ab3ae1d"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:22:18 UTC"></i></a></li>
+              <li id="Makadia-2020">
+                  <a rel="nofollow" href="https://javascript.plainenglish.io/lifecycle-methods-substitute-with-react-hooks-b173073052a" data-archivedts="20220117072138">
+            Makadia, Harsh. 2020. "Replacing Lifecycle methods with React Hooks." JavaScript in Plain English, on Medium, April 26. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072138/https://javascript.plainenglish.io/lifecycle-methods-substitute-with-react-hooks-b173073052a"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:21:38 UTC"></i></a></li>
+              <li id="Pai-2018">
+                  <a rel="nofollow" href="https://twitter.com/threepointone/status/1056594421079261185" data-archivedts="20220114093712">
+            Pai, Sunil. 2018. "ok so - I took dan's classes/hooks code from react conf, blacked out..." Tweet, on Twitter, October 28. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220114093712/https://twitter.com/threepointone/status/1056594421079261185"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-14 09:37:12 UTC"></i></a></li>
+              <li id="React-2021">
+                  <a rel="nofollow" href="https://github.com/facebook/react/blob/main/CHANGELOG.md" data-archivedts="20220117071828">
+            React. 2021. "CHANGELOG.md." facebook/react, on GitHub, June 29. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071828/https://github.com/facebook/react/blob/main/CHANGELOG.md"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:18:28 UTC"></i></a></li>
+              <li id="React-2022">
+                  <a rel="nofollow" href="https://reactjs.org/" data-archivedts="20220117071830">
+            React. 2022. "Homepage." React. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071830/https://reactjs.org/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:18:30 UTC"></i></a></li>
+              <li id="React-Docs-2019a">
+                  <a rel="nofollow" href="https://reactjs.org/docs/hooks-state.html" data-archivedts="20220117071658">
+            React Docs. 2019a. "Using the State Hook." Documentation, React, May 3. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071658/https://reactjs.org/docs/hooks-state.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:16:58 UTC"></i></a></li>
+              <li id="React-Docs-2019b">
+                  <a rel="nofollow" href="https://reactjs.org/docs/hooks-effect.html" data-archivedts="20220117071703">
+            React Docs. 2019b. "Using the Effect Hook." Documentation, React, August 12. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071703/https://reactjs.org/docs/hooks-effect.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:17:03 UTC"></i></a></li>
+              <li id="React-Docs-2020a">
+                  <a rel="nofollow" href="https://reactjs.org/docs/hooks-overview.html" data-archivedts="20220117071639">
+            React Docs. 2020a. "Hooks at a Glance." Documentation, React, July 27. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071639/https://reactjs.org/docs/hooks-overview.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:16:39 UTC"></i></a></li>
+              <li id="React-Docs-2020b">
+                  <a rel="nofollow" href="https://reactjs.org/docs/hooks-custom.html" data-archivedts="20220117071737">
+            React Docs. 2020b. "Building Your Own Hooks." Documentation, React, March 9. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071737/https://reactjs.org/docs/hooks-custom.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:17:37 UTC"></i></a></li>
+              <li id="React-Docs-2021a">
+                  <a rel="nofollow" href="https://reactjs.org/docs/hooks-intro.html" data-archivedts="20211229105528">
+            React Docs. 2021a. "Introducing Hooks." Documentation, React, July 26. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211229105528/https://reactjs.org/docs/hooks-intro.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-29 10:55:28 UTC"></i></a></li>
+              <li id="React-Docs-2021b">
+                  <a rel="nofollow" href="https://reactjs.org/docs/hooks-rules.html" data-archivedts="20220117071735">
+            React Docs. 2021b. "Rules of Hooks." Documentation, React, February 27. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071735/https://reactjs.org/docs/hooks-rules.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:17:35 UTC"></i></a></li>
+              <li id="React-Docs-2021c">
+                  <a rel="nofollow" href="https://reactjs.org/docs/hooks-reference.html" data-archivedts="20220117071804">
+            React Docs. 2021c. "Hooks API Reference." Documentation, React, October 11. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071804/https://reactjs.org/docs/hooks-reference.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:18:04 UTC"></i></a></li>
+              <li id="React-Docs-2021d">
+                  <a rel="nofollow" href="https://reactjs.org/docs/hooks-faq.html" data-archivedts="20220117071801">
+            React Docs. 2021d. "Hooks FAQ." Documentation, React, April 22. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071801/https://reactjs.org/docs/hooks-faq.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:18:01 UTC"></i></a></li>
+              <li id="React-Docs-2021e">
+                  <a rel="nofollow" href="https://reactjs.org/docs/react-api.html" data-archivedts="20220117071858">
+            React Docs. 2021e. "React Top-Level API." API Reference, React, August 9. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071858/https://reactjs.org/docs/react-api.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:18:58 UTC"></i></a></li>
+              <li id="RisingStack-Engineering-2018">
+                  <a rel="nofollow" href="https://blog.risingstack.com/the-history-of-react-js-on-a-timeline/" data-archivedts="20220117072118">
+            RisingStack Engineering. 2018. "The History of React.js on a Timeline." Blog, RisingStack Engineering, April 4. Updated 2021-10-11. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072118/https://blog.risingstack.com/the-history-of-react-js-on-a-timeline/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:21:18 UTC"></i></a></li>
+              <li id="Shook-2020">
+                  <a rel="nofollow" href="https://dillonshook.com/a-critique-of-react-hooks/" data-archivedts="20220117072209">
+            Shook, Dillon. 2020. "A Critique of React Hooks." Blog, April 27. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072209/https://dillonshook.com/a-critique-of-react-hooks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:22:09 UTC"></i></a></li>
+              <li id="Turner-2019">
+                  <a rel="nofollow" href="https://reactnative.dev/blog/2019/03/12/releasing-react-native-059" data-archivedts="20220117071903">
+            Turner, Ryan. 2019. "Releasing React Native 0.59." Blog, React Native, March 12. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117071903/https://reactnative.dev/blog/2019/03/12/releasing-react-native-059"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:19:03 UTC"></i></a></li>
+              <li id="Weber-2020">
+                  <a rel="nofollow" href="https://blog.logrocket.com/guide-to-react-useeffect-hook/" data-archivedts="20211028210701">
+            Weber, Sebastian. 2020. "The last guide to the useEffect Hook you’ll ever need." Blog, LogRocket, November 4. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211028210701/https://blog.logrocket.com/guide-to-react-useeffect-hook/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-28 21:07:01 UTC"></i></a></li>
+              <li id="West-2019">
+                  <a rel="nofollow" href="https://twitter.com/donavon/status/1104765084377800706" data-archivedts="20220117072043">
+            West, Donavan. 2019. "Hook Flow Diagram." Tweet, on Twitter, March 10. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072043/https://twitter.com/donavon/status/1104765084377800706"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:20:43 UTC"></i></a></li>
+              <li id="Xebia-2019">
+                  <a rel="nofollow" href="https://blog.engineering.publicissapient.fr/wp-content/uploads/2019/06/cheat-sheet-xebia.pdf" data-archivedts="20210519065434">
+            Xebia. 2019. "React Hooks Cheat Sheet." Xebia. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210519065434/https://blog.engineering.publicissapient.fr/wp-content/uploads/2019/06/cheat-sheet-xebia.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-19 06:54:34 UTC"></i></a></li>
+              <li id="Yardley-2018">
+                  <a rel="nofollow" href="https://medium.com/@ryardley/react-hooks-not-magic-just-arrays-cd4f1857236e" data-archivedts="20220117072001">
+            Yardley, Rudi. 2018. "React hooks: not magic, just arrays." On Medium, November 1. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072001/https://medium.com/@ryardley/react-hooks-not-magic-just-arrays-cd4f1857236e"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:20:01 UTC"></i></a></li>
+              <li id="useHooks-2022">
+                  <a rel="nofollow" href="https://usehooks.com/" data-archivedts="20220117072007">
+            useHooks. 2022. "Homepage." useHooks. Accessed 2022-01-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220117072007/https://usehooks.com/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-17 07:20:07 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://reactjs.org/docs/hooks-intro.html">React Docs. 2021a. "Introducing Hooks." Documentation, React, July 26. Accessed 2022-01-16.</a></li>
+                                      <li><a rel="nofollow" href="https://reactjs.org/docs/hooks-reference.html">React Docs. 2021c. "Hooks API Reference." Documentation, React, October 11. Accessed 2022-01-16.</a></li>
+                                      <li><a rel="nofollow" href="https://hack.uclaacm.com/posts/fall2019/js-chats-3/">ACM Hack. 2019. "A Gentle Introduction to React Hooks." ACM Hack, UCLA, October 22. Accessed 2022-01-16.</a></li>
+                                      <li><a rel="nofollow" href="https://medium.com/@dan_abramov/making-sense-of-react-hooks-fdbde8803889">Abramov, Dan. 2018. "Making Sense of React Hooks." On Medium, October 30. Accessed 2022-01-16.</a></li>
+                                      <li><a rel="nofollow" href="https://overreacted.io/how-are-function-components-different-from-classes/">Abramov, Dan. 2019. "How Are Function Components Different from Classes?" Blog, Overreacted, March 3. Accessed 2022-01-16.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2379
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 19
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1926
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              0
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              14K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "React Hooks." Version 3, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/react-hooks</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 298px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/web">web</a>
+        <a href="/site-map/browse-articles/mobile">mobile</a>
+        <a href="/site-map/browse-articles/javascript">javascript</a>
+        <a href="/site-map/browse-articles/react">react</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/react-hooks" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      React
+    <a href="/site-map/add-article?title=React" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/react-native">React Native</a>
+      </li>
+<li>
+          <a href="/web-components">Web Components</a>
+      </li>
+<li>
+      Virtual DOM
+    <a href="/site-map/add-article?title=Virtual%20DOM" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Styled Component
+    <a href="/site-map/add-article?title=Styled%20Component" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Frontend Framework
+    <a href="/site-map/add-article?title=Frontend%20Framework" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1167d65e78e.d4cf17b755fccb3104d9f951197f745d">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1167d65e78e.d4cf17b755fccb3104d9f951197f745d">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

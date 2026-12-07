@@ -1,0 +1,1500 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, Padma-Jyothi, devbot5S">
+    <meta name="description" content="In some applications, there's a need to compare two questions and determine how similar they are. In Information Retrieval (IR), it may be necessary to compare the incoming query against questions stored in the system database. This helps the IR system give a suitable response.">
+    <title>Question Similarity</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/question-similarity" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Question Similarity">
+          <meta property="og:description" content="In some applications, there's a need to compare two questions and determine how similar they are. In Information Retrieval (IR), it may be necessary to compare the incoming query against questions stored in the system database. This helps the IR system give a suitable response.">
+          <meta property="og:url" content="https://devopediaorg.github.io/question-similarity">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, Padma-Jyothi, devbot5S">
+          <meta property="article:published_time" content="2021-05-03T06:27:16Z">
+          <meta property="article:modified_time" content="2022-02-15T11:56:35Z">
+          <meta property="og:updated_time" content="2022-02-15T11:56:35Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/335/9977.1619703761.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/335/9977.1619703761.jpg">
+          <meta property="og:image:alt" content="Application of question similarity in StackOverflow.  Source: https://stackoverflow.com/questions/1514553/how-to-declare-an-array-in-python">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="In some applications, there's a need to compare two questions and determine how similar they are. In Information Retrieval (IR), it may be necessary to compare the incoming query against questions stored in the system database. This helps the IR system give a suitable response.">
+          <meta name="twitter:title" content="Question Similarity">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/335/9977.1619703761.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/question-similarity"
+    },
+    "headline": "Question Similarity",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/335/9977.1619703761.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, Padma-Jyothi, devbot5S"
+    },
+    "keywords": "algorithms, natural language processing, question answering",
+    "wordcount": "2489",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/question-similarity",
+    "datePublished": "2021-05-03T06:27:16Z",
+    "dateCreated": "2021-04-24T05:41:15Z",
+    "dateModified": "2022-02-15T11:56:35Z",
+    "description": "In some applications, there's a need to compare two questions and determine how similar they are. In Information Retrieval (IR), it may be necessary to compare the incoming query against questions stored in the system database. This helps the IR system give a suitable response."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1166d1991ef.e6a6f84ad083d2cb3232ed0cfaaa56f0">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1166d1991ef.e6a6f84ad083d2cb3232ed0cfaaa56f0">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Question Similarity</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="335" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain question similarity with some examples?</a></li>
+            <li><a href="#qst-ans-1">What are some applications of question similarity?</a></li>
+            <li><a href="#qst-ans-2">How should I prepare the data for question similarity?</a></li>
+            <li><a href="#qst-ans-3">How can I represent questions for the task of question similarity?</a></li>
+            <li><a href="#qst-ans-4">How should I select features for text similarity?</a></li>
+            <li><a href="#qst-ans-5">When are two questions said to be semantically equivalent?</a></li>
+            <li><a href="#qst-ans-6">Which datasets are useful for benchmarking or training Question Similarity models?</a></li>
+            <li><a href="#qst-ans-7">What are some classical machine learning techniques used in question similarity?</a></li>
+            <li><a href="#qst-ans-8">What are some neural network approaches used in question similarity?</a></li>
+            <li><a href="#qst-ans-9">What tools or libraries are available for question similarity?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/question%20answering">question answering</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/question-similarity" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/question-answering">Question Answering</a>
+      </li>
+<li>
+      Vector Similarity Measures
+    <a href="/site-map/add-article?title=Vector%20Similarity%20Measures" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/word-sense-disambiguation">Word Sense Disambiguation</a>
+      </li>
+<li>
+          <a href="/information-retrieval">Information Retrieval</a>
+      </li>
+<li>
+          <a href="/wordnet">WordNet</a>
+      </li>
+<li>
+      Faiss
+    <a href="/site-map/add-article?title=Faiss" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">11</span>
+    <span class="">2022-02-15 11:56:35</span>
+    <div class="pull-right" data-id="335" data-vid="3393"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3393,2539</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">11,3393</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2021-05-03 06:27:16</span>
+    <div class="pull-right" data-id="335" data-vid="2539"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2539,2538</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,2539</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Reorganized content. Process question distributed to other answers. New image added.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2021-05-02 15:17:21</span>
+    <div class="pull-right" data-id="335" data-vid="2538"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2538,2537</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,2538</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding Summary text.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2021-05-02 13:43:23</span>
+    <div class="pull-right" data-id="335" data-vid="2537"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2537,2536</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,2537</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing Milestones.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2021-05-02 04:28:29</span>
+    <div class="pull-right" data-id="335" data-vid="2536"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2536,2535</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,2536</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Corrections/improvements to references and citations.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2021-05-02 02:47:05</span>
+    <div class="pull-right" data-id="335" data-vid="2535"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2535,2534</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2535</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Padma-Jyothi" rel="nofollow noindex">Padma-Jyothi</a><br>
+      </div>
+      Feature to be considered in Question similarity
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2021-05-01 09:25:17</span>
+    <div class="pull-right" data-id="335" data-vid="2534"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2534,2533</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2534</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Answered more questions. Reorganized content. Improved formatting of some refs. More work to be done. See Also added.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-05-01 05:28:41</span>
+    <div class="pull-right" data-id="335" data-vid="2533"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2533,2532</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2533</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Padma-Jyothi" rel="nofollow noindex">Padma-Jyothi</a><br>
+      </div>
+      prepare data for similarity
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-04-29 13:45:32</span>
+    <div class="pull-right" data-id="335" data-vid="2532"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2532,2527</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2532</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Applications answer added with image. Image for summary.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-04-28 15:03:42</span>
+    <div class="pull-right" data-id="335" data-vid="2527"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2527,2512</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2527</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Padma-Jyothi" rel="nofollow noindex">Padma-Jyothi</a><br>
+      </div>
+      QS
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-04-24 05:41:15</span>
+    <div class="pull-right" data-id="335" data-vid="2512"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2512</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Padma-Jyothi" rel="nofollow noindex">Padma-Jyothi</a><br>
+      </div>
+      Article on Question similarity
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3393" class="">2022-02-15 11:56:35 by devbot5S</option>
+                                <option value="2539" class="">2021-05-03 06:27:16 by arvindpdmn</option>
+                                <option value="2538" class="">2021-05-02 15:17:21 by arvindpdmn</option>
+                                <option value="2537" class="">2021-05-02 13:43:23 by arvindpdmn</option>
+                                <option value="2536" class="">2021-05-02 04:28:29 by arvindpdmn</option>
+                                <option value="2535" class="">2021-05-02 02:47:05 by Padma-Jyothi</option>
+                                <option value="2534" class="">2021-05-01 09:25:17 by arvindpdmn</option>
+                                <option value="2533" class="">2021-05-01 05:28:41 by Padma-Jyothi</option>
+                                <option value="2532" class="">2021-04-29 13:45:32 by arvindpdmn</option>
+                                <option value="2527" class="">2021-04-28 15:03:42 by Padma-Jyothi</option>
+                                <option value="2512" class="">2021-04-24 05:41:15 by Padma-Jyothi</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="568.2535" class=" " data-edittext="[Draft Approval Comment]
+Needs editing but approving for now.">
+  <div class="item-head">
+        <span class="">2021-05-02 02:47:06</span>
+    <div class="pull-right" data-id="568" data-vid="2535">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Needs editing but approving for now.<br>
+</li>
+<li id="567.2533" class=" " data-edittext="[Draft Approval Comment]
+Approving but need reorganization.">
+  <div class="item-head">
+        <span class="">2021-05-01 05:28:42</span>
+    <div class="pull-right" data-id="567" data-vid="2533">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Approving but need reorganization.<br>
+</li>
+<li id="564.2527" class=" " data-edittext="[Draft Approval Comment]
+Good. Will do detailed review later.">
+  <div class="item-head">
+        <span class="">2021-04-28 15:03:43</span>
+    <div class="pull-right" data-id="564" data-vid="2527">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Good. Will do detailed review later.<br>
+</li>
+<li id="558.2512" class="last-one " data-edittext="[Draft Approval Comment]
+Approving first version of article. More work to be done.">
+  <div class="item-head">
+        <span class="">2021-04-24 05:41:15</span>
+    <div class="pull-right" data-id="558" data-vid="2512">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Approving first version of article. More work to be done.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain question similarity with some examples?</a></li>
+            <li><a href="#qst-ans-1">What are some applications of question similarity?</a></li>
+            <li><a href="#qst-ans-2">How should I prepare the data for question similarity?</a></li>
+            <li><a href="#qst-ans-3">How can I represent questions for the task of question similarity?</a></li>
+            <li><a href="#qst-ans-4">How should I select features for text similarity?</a></li>
+            <li><a href="#qst-ans-5">When are two questions said to be semantically equivalent?</a></li>
+            <li><a href="#qst-ans-6">Which datasets are useful for benchmarking or training Question Similarity models?</a></li>
+            <li><a href="#qst-ans-7">What are some classical machine learning techniques used in question similarity?</a></li>
+            <li><a href="#qst-ans-8">What are some neural network approaches used in question similarity?</a></li>
+            <li><a href="#qst-ans-9">What tools or libraries are available for question similarity?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1280" height="497" src="/images/article/335/8300.1619703777.s.png" data-fullsrc="/images/article/335/8300.1619703777.png" title="An overview of techniques used in question similarity. Source: Surabathula 2019." alt="An overview of techniques used in question similarity. Source: Surabathula 2019."><div class="uk-thumbnail-caption">An overview of techniques used in question similarity. Source: Surabathula 2019.<sup class="inline-citation"><a href="#Surabathula-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Surabathula 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In some applications, there's a need to compare two questions and determine how similar they are. In Information Retrieval (<abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>), it may be necessary to compare the incoming query against questions stored in the system database. This helps the <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> system give a suitable response.<sup class="inline-citation"><a href="#Burke-et-al.-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Burke et al. 1997"></a></sup> <sup class="inline-citation"><a href="#Zola-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zola 2020"></a></sup> 
+</p><p>Question similarity involves a few basic aspects: pre-processing to reduce words and phrases to a form suited to the task, representing questions in efficient vector forms, defining features and selecting models to bring out the similarity, and defining a similarity measure to objectively compare the questions.<sup class="inline-citation"><a href="#Surabathula-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Surabathula 2019"></a></sup> <sup class="inline-citation"><a href="#Intellica.AI-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Intellica.AI 2019"></a></sup> The task benefits from lexical, syntactic and semantic features.<sup class="inline-citation"><a href="#Dey-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dey et al. 2016, sec. 3.2"></a></sup> 
+</p><p>Question similarity is part of a more general <abbr data-title="» Natural Language Processing">NLP</abbr> task called <strong>Semantic Textual Similarity (<abbr data-title="» Semantic Textual Similarity">STS</abbr>)</strong>. <abbr data-title="» Semantic Textual Similarity">STS</abbr> involves comparing two sentences, two paragraphs or even two documents.<sup class="inline-citation"><a href="#Yang-and-Tar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang and Tar 2018"></a></sup> Question similarity is also closely related to the task of question answering.<sup class="inline-citation"><a href="#Majumder-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majumder et al. 2016"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain question similarity with some examples?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="400" height="191" src="/images/article/335/2726.1619805175.s.png" data-fullsrc="/images/article/335/2726.1619805175.png" title="Examples illustrating semantic equivalence. Source: Yang and Tar 2018." alt="Examples illustrating semantic equivalence. Source: Yang and Tar 2018."><div class="uk-thumbnail-caption">Examples illustrating semantic equivalence. Source: Yang and Tar 2018.<sup class="inline-citation"><a href="#Yang-and-Tar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang and Tar 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider the pair "How old are you?" and "What is your age?" These are semantically equivalent. Consider the pair "How are you?" and "How old are you?" These are semantically different even when they differ by only one word.<sup class="inline-citation"><a href="#Yang-and-Tar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang and Tar 2018"></a></sup> Thus, question similarity is usually about the meaning or intent of the questions, not about how many common words they share. A useful definition is,<sup class="inline-citation"><a href="#Bogdanova-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bogdanova et al. 2015, sec. 2"></a></sup> 
+</p><blockquote>Two questions are semantically equivalent if they can be adequately answered by the exact same answer.</blockquote><p>Determining semantic equivalent is a challenging problem. Consider the pair "Which Star Wars episode should I watch?" and "I have so much of a life that I'm at home watching Star Wars." Topic "Star Wars" can mislead a model into thinking these two are similar.<sup class="inline-citation"><a href="#Dey-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dey et al. 2016, sec. 3.1"></a></sup> 
+</p><p>Another example is the pair "How to declare an array in Python?" and "How to create a fix size list in python?" In Python terminology, arrays are often referred to as lists. A model that lacks this knowledge, when asked the first question, might instead match "How do I declare and initialize an array in Java?"<sup class="inline-citation"><a href="#pynewbie-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="pynewbie 2009"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are some applications of question similarity?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1292" height="680" src="/images/article/335/9977.1619703761.s.jpg" data-fullsrc="/images/article/335/9977.1619703761.jpg" title="Application of question similarity in StackOverflow. Source: Adapted from pynewbie 2009." alt="Application of question similarity in StackOverflow. Source: Adapted from pynewbie 2009."><div class="uk-thumbnail-caption">Application of question similarity in StackOverflow. Source: Adapted from pynewbie 2009.<sup class="inline-citation"><a href="#pynewbie-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="pynewbie 2009"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>On <strong>knowledge-sharing platforms</strong> such as Quora and StackExchange, people post questions. Question similarity detects similar questions, possibly already answered. Moderators may review this information to mark duplicates. These sites also list related questions as a useful feature for readers.<sup class="inline-citation"><a href="#Surabathula-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Surabathula 2019"></a></sup> <sup class="inline-citation"><a href="#Sharma-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sharma 2020"></a></sup> 
+</p><p>In <strong>chatbot applications</strong> or with <strong>voice assistants</strong>, a user may ask a question but that exact question may be unavailable in the system. Question similarity identifies questions that're closest in terms of semantics or user intent. The user is then presented these interpretations or if possible directly give an answer.<sup class="inline-citation"><a href="#Zola-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zola 2020"></a></sup> 
+</p><p>In general, any <strong>Information Retrieval (<abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>)</strong> system can benefit from question similarity.<sup class="inline-citation"><a href="#Burke-et-al.-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Burke et al. 1997"></a></sup> <sup class="inline-citation"><a href="#Zola-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zola 2020"></a></sup> For example, when a user asks Google "how to bake a cake", Google will provide search results but also include a section titled <em>People also ask</em>. This section lists a handful of related questions such as "How do you bake a cake in 10 steps?" and "What are the ingredients used in baking cake?"<sup class="inline-citation"><a href="#Google-Search-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Search 2021"></a></sup> 
+</p><p>Where <strong>exam papers</strong> use automatically generated questions or pick questions from a question bank, question similarity ensures that similar questions are not picked for the same paper.<sup class="inline-citation"><a href="#Yu-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yu et al. 2014"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How should I prepare the data for question similarity?</article-question>
+          <article-answer><p>Like other <abbr data-title="» Natural Language Processing">NLP</abbr> tasks, question similarity involves data collection, exploratory data analysis, pre-processing, feature extraction, model training and evaluation. The idea of pre-processing data is to make it suitable for a given task and also remove unclean or wrong data.<sup class="inline-citation"><a href="#Vadlamani-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vadlamani 2020"></a></sup> Other steps of the process might also influence the selection of pre-processing steps.
+</p><p>For example, if Jaccard similarity measure is used, we may do case normalization, tokenization, stopwords removal, punctuation removal, and lemmatization.<sup class="inline-citation"><a href="#Nishimura-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nishimura 2020"></a></sup> Where there are many stopwords, Soft Cosine similarity will be higher if they're not removed. However, removing stopwords gives poorer results with BM25 (used in <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> applications) and Translation-Based Language Model.<sup class="inline-citation"><a href="#Kunneman-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kunneman et al. 2019"></a></sup> 
+</p><p>On short form Twitter data, Dey et al. suggested topic phrase removal, slang normalization (eg. aaf vs as a friend), named entity boundary correction (eg. Colorado Ravens and Ravens are probably the same concept), named entity tag cleaning, and synonym/hypernym replacement using WordNet (eg. quick vs fast).<sup class="inline-citation"><a href="#Dey-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dey et al. 2016, sec. 3.1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>How can I represent questions for the task of question similarity?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="2544" height="560" src="/images/article/335/6241.1620021874.s.png" data-fullsrc="/images/article/335/6241.1620021874.png" title="Embeddings help represent the questions into vectors. Source: TensorFlow Hub 2021." alt="Embeddings help represent the questions into vectors. Source: TensorFlow Hub 2021."><div class="uk-thumbnail-caption">Embeddings help represent the questions into vectors. Source: TensorFlow Hub 2021.<sup class="inline-citation"><a href="#TensorFlow-Hub-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="TensorFlow Hub 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Before questions can be compared, we need to represent them in a form that algorithms can efficiently process and compare. This is done after data pre-processing. The simplest techniques are <abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr>, bag-of-words model,<sup class="inline-citation"><a href="#Vadlamani-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vadlamani 2020"></a></sup> and n-gram model.<sup class="inline-citation"><a href="#Wikipedia-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2021"></a></sup> 
+</p><p>Since the mid-2010s, word embeddings are popular. Word embeddings are multi-dimensional vectors containing real values. Words that are similar tend to occur close to one another in the vector space. Such embeddings are learned by training on huge amounts of real-world text.<sup class="inline-citation"><a href="#Raghav-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Raghav 2019"></a></sup> <abbr data-title="» Global Vectors">GloVe</abbr> and word2vec are well-known word embeddings. <strong>Contextualized word embeddings</strong> such as <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> and ELMo capture context as well.<sup class="inline-citation"><a href="#Laskar-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Laskar et al. 2019"></a></sup> 
+</p><p><strong>Sentence embeddings</strong> can be learned from a weighted sum of word embeddings. By using Principal Component Analysis (<abbr data-title="» Principal Component Analysis">PCA</abbr>) and removing the projections of the average vectors on their first principal components, embeddings have shown to perform better on text similarity tasks.<sup class="inline-citation"><a href="#Hazem-and-Hernandez-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hazem and Hernandez 2019, sec. 2"></a></sup> 
+</p><p>Universal Sentence Encoder is another approach to sentence or question embeddings. Cer et al. have shown that transfer learning via sentence embeddings perform better than via word embeddings.<sup class="inline-citation"><a href="#Cer-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cer et al. 2018"></a></sup> Sentence-<abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> used <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> to learn sentence embeddings.<sup class="inline-citation"><a href="#Reimers-and-Gurevych-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reimers and Gurevych 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>How should I select features for text similarity?</article-question>
+          <article-answer><p>Features can be lexical, either character-level or word-level n-grams. Syntactic features include words along with their <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tags, named entities and verb similarity. Semantic features include words and phrases that semantically overlap, with help from WordNet.<sup class="inline-citation"><a href="#Dey-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dey et al. 2016, sec. 3.2"></a></sup> 
+</p><p>Some basic features could include number of words or characters, uppercase words, last words, first words, adjectives, nouns, ratio of the common words to words, fuzz ratio (from Python's FuzzyWuzzy package), etc.<sup class="inline-citation"><a href="#Vadlamani-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vadlamani 2020"></a></sup> <sup class="inline-citation"><a href="#Ansari-and-Sharma-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ansari and Sharma 2020, sec. 4.1"></a></sup> Exploratory data analysis may show that only some of these are actually useful. Such features are commonly employed with traditional <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> models such as <abbr data-title="» Support Vector Machines">SVM</abbr>.<sup class="inline-citation"><a href="#Sharma-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sharma 2020"></a></sup> 
+</p><p>With neural networks, extensive feature engineering is not required. For example, when using Sentence-<abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>, the sentence embeddings are used as features.<sup class="inline-citation"><a href="#Reimers-and-Gurevych-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reimers and Gurevych 2019"></a></sup> In fact, these embeddings and neural networks are meant to capture context and semantics effectively. However, enabling neural networks to use syntactic information is an ongoing research.<sup class="inline-citation"><a href="#Uva-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Uva et al. 2018"></a></sup> <sup class="inline-citation"><a href="#Tziafas-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tziafas et al. 2021"></a></sup> 
+</p><p>Where embeddings such as <abbr data-title="» Global Vectors">GloVe</abbr> are used, correcting spelling errors may give poorer results since the embeddings themselves were trained without correcting for spelling.<sup class="inline-citation"><a href="#Homma-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Homma et al. 2016, sec. 4.2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>When are two questions said to be semantically equivalent?</article-question>
+          <article-answer><p>Various similarity measures, also called <strong>distance measures</strong>, exist to compare two vectors, each representing one question: cosine distance, Euclidean distance, Word mover's distance, Minkowski distance, Jaccard distance, and many more.<sup class="inline-citation"><a href="#Ansari-and-Sharma-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ansari and Sharma 2020, sec. 4.1"></a></sup> We note the calculations for cosine, Euclidean and weighted Manhattan:<sup class="inline-citation"><a href="#Homma-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Homma et al. 2016"></a></sup> 
+</p><p>$$d_{cos}(h_1, h_2) =\frac{h_1 . h_2}{||h_1||  ||h_2||}$$
+</p><p>$$d_{euc}(h_1, h_2) = ||h_1 − h_2||$$
+</p><p>$$d_{w−man}(h_1, h_2) = w · |h_1 − h_2|$$
+</p><p>More generally, in <abbr data-title="» Semantic Textual Similarity">STS</abbr>, many methodologies are available to calculate semantic similarity:<sup class="inline-citation"><a href="#Majumder-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majumder et al. 2016"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Knowledge-based</strong>: Such as the use of WordNet and distance measures associated with WordNet graph nodes.</li>
+<li><strong>Statistical or Corpus-based</strong>: Techniques include Latent Semantic Analysis (<abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr>), Pointwise Mutual Information-Information Retrieval (<abbr data-title="» Pointwise Mutual Information
+» Precision Medicine Initiative
+» Project Management Institute">PMI</abbr>-<abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>), Normalized Google Distance (<abbr data-title="» Normalized Google Distance">NGD</abbr>).</li>
+<li><strong>Character-based</strong>: Longest Common Substring (<abbr data-title="» Longest Common Subsequence
+» Longest Common Substring">LCS</abbr>), Damerau-Levenshtein, Jaro, Needleman-Wunsch, Smith-Waterman, n-gram.</li>
+<li><strong>Term-based</strong>: Manhattan,  Euclidean, Jaccard, Cosine similarity, Soft Cosine Similarity, Sorensen-Dice index, Simple Matching Coefficient (<abbr data-title="» Security Mode Command
+» Simple Matching Coefficient">SMC</abbr>).</li></ul><p>While different distance measures are available, it's hard to know which of these is ideal for measuring semantic similarity. Homma et al. addressed this with a 2-layer neural network that learned the correct distance function.<sup class="inline-citation"><a href="#Homma-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Homma et al. 2016, sec. 3.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Which datasets are useful for benchmarking or training Question Similarity models?</article-question>
+          <article-answer><p>We note a few of these:
+</p><ul class="list-in-ans">
+<li><strong><a rel="nofollow" class="article-link" href="http://nlp.cis.unimelb.edu.au/resources/cqadupstack/">CQADupStack</a></strong>: Questions and answers from 12 subforums of StackExchange, each subforum with at least 10,000 threads and 500 duplicate questions.<sup class="inline-citation"><a href="#Hoogeveen-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hoogeveen et al. 2015"></a></sup> Another <a rel="nofollow" class="article-link" href="https://github.com/hazemAmir/StackExchange">StackExchange dataset</a> covering 19 domains is also available.<sup class="inline-citation"><a href="#Hazem-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hazem et al. 2018"></a></sup> <a rel="nofollow" class="article-link" href="https://archive.org/details/stackexchange">StackExchange data dump</a> is also useful. This dataset is part of <a rel="nofollow" class="article-link" href="https://alt.qcri.org/semeval2017/task3/">SemEval-2017 Task 3</a>.</li>
+<li><strong>glue/qqp</strong>: General Language Understanding Evaluation (<abbr data-title="» General Language Understanding Evaluation">GLUE</abbr>) is a benchmark for many <abbr data-title="» Natural Language Processing">NLP</abbr> tasks.<sup class="inline-citation"><a href="#McCormick-and-Ryan-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCormick and Ryan 2019"></a></sup> One of them involves Quora Question Pairs2 dataset of about 364K training, 40K validation and 391K testing data samples. <abbr data-title="» General Language Understanding Evaluation">GLUE</abbr>'s <em>glue/stsb</em> dataset might also be useful.<sup class="inline-citation"><a href="#Tensorflow-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tensorflow 2021"></a></sup> The <a rel="nofollow" class="article-link" href="https://quoradata.quora.com/First-Quora-Dataset-Release-Question-Pairs">first Quora dataset</a> is also available.</li>
+<li><strong>MQS</strong>: Medical Question Similarity dataset related to COVID-19. Contains 3,048 labelled medical questions pairs.<sup class="inline-citation"><a href="#McCreery-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCreery et al. 2020"></a></sup> </li>
+<li><strong>Microsoft Research Paraphrase Corpus</strong>: 5,800 pairs of sentences from web news sources including annotations to indicate semantic similarity.<sup class="inline-citation"><a href="#Microsoft-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft 2016"></a></sup> </li></ul><p>Since question answering (<abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>) is a closely related task, <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> datasets can also be used. 719 <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> pairs from the web apps domain of StackExchange is one such dataset.<sup class="inline-citation"><a href="#Karan-and-Snajder-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karan and Snajder 2018"></a></sup> <sup class="inline-citation"><a href="#Sakata-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sakata et al. 2019, sec. 3"></a></sup> Google's Natural Questions has 307,373 training examples, 7,830 development examples, and 7,842 test examples.<sup class="inline-citation"><a href="#Google-AI-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google AI 2019"></a></sup> <sup class="inline-citation"><a href="#Kwiatkowski-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kwiatkowski et al. 2019"></a></sup> <sup class="inline-citation"><a href="#Das-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Das 2020"></a></sup> 
+</p><p>Other datasets include <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr>,<sup class="inline-citation"><a href="#SQuAD-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SQuAD 2021"></a></sup> <sup class="inline-citation"><a href="#Vespa-Docs-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vespa Docs 2021"></a></sup> SuperGLUE,<sup class="inline-citation"><a href="#Wang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang et al. 2019"></a></sup> , TriviaQA,<sup class="inline-citation"><a href="#Joshi-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Joshi et al. 2017"></a></sup> TREC-<abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>, WikiQA, YahooCQA, and SemEval CQA (2015, 2016, 2017).<sup class="inline-citation"><a href="#Laskar-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Laskar et al. 2019, table 2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some classical machine learning techniques used in question similarity?</article-question>
+          <article-answer><p>Question similarity can be seen as a classification problem. Many classical <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> techniques have been applied to this problem including Support Vector Machine (<abbr data-title="» Support Vector Machines">SVM</abbr>), Decision Tree, Logistic Regression, Extreme Gradient Boosting, Random Forests, and Adaptive Boosting.<sup class="inline-citation"><a href="#Hammad-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hammad et al. 2020"></a></sup> <sup class="inline-citation"><a href="#Wang-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang et al. 2017"></a></sup> Dey et al. (2016) showed good results using <abbr data-title="» Support Vector Machines">SVM</abbr>s with hand-picked features and pre-processed data.<sup class="inline-citation"><a href="#Homma-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Homma et al. 2016, sec. 2"></a></sup> 
+</p><p>Similarity is determined either statistically (<abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr>) or semantically (meaning and context). Semantic similarity requires knowledge representation for which WordNet can provide shallow lexical semantics.<sup class="inline-citation"><a href="#Burke-et-al.-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Burke et al. 1997"></a></sup> Other <abbr data-title="» Natural Language Processing">NLP</abbr> tasks such as word sense disambiguation and relation extraction can also be useful.</p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What are some neural network approaches used in question similarity?</article-question>
+          <article-answer><p>Till the mid-2010s, neural networks performed worse than <abbr data-title="» Support Vector Machines">SVM</abbr>s due to limited training on noisy datasets. Subsequently, neutral networks started to perform better. One approach is to use "Siamese" neural network architecture based on <abbr data-title="» Convolutional Neural Network">CNN</abbr>, <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> or <abbr data-title="» Gated Recurrent Unit">GRU</abbr>. Each question is encoded individually using the same network and then compared. For better interaction between the questions, bilateral multi-perspective matching <abbr data-title="» Long Short Term Memory">LSTM</abbr> model is an option.<sup class="inline-citation"><a href="#Homma-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Homma et al. 2016, sec. 2"></a></sup> 
+</p><p>Where sufficient labelled data is not available, domain adaptation is possible. Shah et al. did this for some StackExchange forums using labelled data from other forums.<sup class="inline-citation"><a href="#Shah-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shah et al. 2018"></a></sup> Joty et al. used Adversarial Neural Networks across languages English and Arabic.<sup class="inline-citation"><a href="#Joty-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Joty et al. 2017"></a></sup> Hazem et al. built a multi-domain framework using a StackExchange dataset covering 19 domains.<sup class="inline-citation"><a href="#Hazem-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hazem et al. 2018"></a></sup> 
+</p><p>Transformer models such as <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> have been used for question similarity.<sup class="inline-citation"><a href="#Sakata-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sakata et al. 2019"></a></sup> In general, model training benefits from not just question-question pairs but also question-answer pairs and other <abbr data-title="» Natural Language Processing">NLP</abbr> tasks.<sup class="inline-citation"><a href="#McCreery-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCreery et al. 2020"></a></sup> <sup class="inline-citation"><a href="#Bonadiman-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bonadiman et al. 2017"></a></sup> 
+</p><p>Papers With Code curates the <a rel="nofollow" class="article-link" href="https://paperswithcode.com/task/question-similarity">latest developments in Question Similarity</a>.<sup class="inline-citation"><a href="#Papers-With-Code-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Papers With Code 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-9">
+          <article-question>What tools or libraries are available for question similarity?</article-question>
+          <article-answer><p>In Python, NumPy, Pandas and Scikit-Learn are commonly used libraries for machine learning. NLTK, TextBlob, spaCy, Gensim, Pattern, and Stanford CoreNLP (in Java with Python wrappers) are more specific to <abbr data-title="» Natural Language Processing">NLP</abbr>.<sup class="inline-citation"><a href="#Goyal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goyal 2021"></a></sup> A GitHub repo has a <a rel="nofollow" class="article-link" href="https://github.com/ml-tooling/best-of-ml-python#text-data--nlp">curated list of Python <abbr data-title="» Natural Language Processing">NLP</abbr> libraries</a>.<sup class="inline-citation"><a href="#Machine-Learning-Tooling-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Machine Learning Tooling 2021"></a></sup> 
+</p><p>For neural network models, PyTorch or TensorFlow libraries are commonly used. <a rel="nofollow" class="article-link" href="https://huggingface.co">Hugging Face</a> is an active community and library that bundles PyTorch, TensorFlow, and models based on them. Embeddings, <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> and its many variants are available within Hugging Face.<sup class="inline-citation"><a href="#Hugging-Face-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hugging Face 2021"></a></sup> 
+</p><p>For semantic similarity, Java libraries such as Semantic Measures Library, SEMILAR and SEMILAT, and DISCO Builder/<abbr data-title="» Application Programming Interface">API</abbr> could be useful. There's a Perl module for WordNet-based similarity. UMLS is another Perl module specific to medical domain.<sup class="inline-citation"><a href="#Majumder-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majumder et al. 2016"></a></sup> RxNLP has an <abbr data-title="» Application Programming Interface">API</abbr> for text similarity.<sup class="inline-citation"><a href="#RxNLP-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="RxNLP 2021"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1993</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="678" height="680" src="/images/article/335/4818.1619962354.s.png" data-fullsrc="/images/article/335/4818.1619962354.png" title="Comparing two signatures using a Siamese neural network. Source: Bromley et al. 1993, fig. 1." alt="Comparing two signatures using a Siamese neural network. Source: Bromley et al. 1993, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Comparing two signatures using a Siamese neural network. Source: Bromley et al. 1993, fig. 1.<sup class="inline-citation"><a href="#Bromley-et-al.-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bromley et al. 1993, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>To compare the similarity of two signatures, Bromley et al. propose using two identical time delay neural networks that share one output that captures the similarity of the two inputs. They call this the <strong>Siamese Neural Network</strong>.<sup class="inline-citation"><a href="#Bromley-et-al.-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bromley et al. 1993"></a></sup> This technique of combining two neural networks is later used specifically for the task of question similarity.<sup class="inline-citation"><a href="#Reimers-and-Gurevych-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reimers and Gurevych 2019"></a></sup> <sup class="inline-citation"><a href="#Homma-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Homma et al. 2016, sec. 2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Bogdanova et al. compare Support Vector Machine (<abbr data-title="» Support Vector Machines">SVM</abbr>) with their proposed approach of <strong>Convolutional Neural Network (<abbr data-title="» Convolutional Neural Network">CNN</abbr>)</strong>. They train their <abbr data-title="» Convolutional Neural Network">CNN</abbr> with positive and negative pairs of semantically equivalent questions. The dataset is <em>Ask Ubuntu</em> forum on StackExchange. Their definition of a question consists of both title and body. <abbr data-title="» Convolutional Neural Network">CNN</abbr> captures local features around each word, which are then combined to produce a fixed-size vector representation for each question. Their results show that <abbr data-title="» Convolutional Neural Network">CNN</abbr> outperforms <abbr data-title="» Support Vector Machines">SVM</abbr>. Moreover, results are better when embeddings are learned from in-domain data.<sup class="inline-citation"><a href="#Bogdanova-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bogdanova et al. 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Sanborn and Skryzalin try out both <strong>Recurrent Neural Network (<abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>)</strong> and <strong>Recursive Neural Network</strong> within a Siamese architecture. They use SemEval-2015 Task 2 as the dataset. For baselines, they use cosine similarity between bag-of-words vectors, cosine similarity between <abbr data-title="» Global Vectors">GloVe</abbr>-based sentence vectors, and Jaccard similarity between sets of words. They find that <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> with 100-dimensional word vectors and 20% dropout gives best performance, although not the state of the art.<sup class="inline-citation"><a href="#Sanborn-and-Skryzalin-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sanborn and Skryzalin 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Dey et al. apply <strong><abbr data-title="» Support Vector Machines">SVM</abbr></strong> to short-text Twitter data based on a SemEval 2015 dataset. They obtain an F1-score of 0.741 for semantic similarity.<sup class="inline-citation"><a href="#Dey-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dey et al. 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="612" height="680" src="/images/article/335/2180.1619962375.s.png" data-fullsrc="/images/article/335/2180.1619962375.png" title="Multi-Task Learning architecture for three tasks including question-question similarity. Source: Bonadiman et al. 2017, fig. 2." alt="Multi-Task Learning architecture for three tasks including question-question similarity. Source: Bonadiman et al. 2017, fig. 2."><div class="uk-thumbnail-caption milestone-img-caption">Multi-Task Learning architecture for three tasks including question-question similarity. Source: Bonadiman et al. 2017, fig. 2.<sup class="inline-citation"><a href="#Bonadiman-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bonadiman et al. 2017, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Bonadiman et al. recognize that question-question similarity relates to question-comment similarity and new question-comment similarity. They therefore train a deep neural network jointly on these three tasks of SemEval 2016 Task 3, a technique that's called <strong>Multi-Task Learning (<abbr data-title="» Multi-Task Learning">MTL</abbr>)</strong>. They use <abbr data-title="» Convolutional Neural Network">CNN</abbr> with max pooling as the sentence model. This is followed by a Multi-Layer Perceptron (<abbr data-title="» Multi-layer Perceptron">MLP</abbr>) with sigmoid output layer. For feature embedding, they use word overlap.<sup class="inline-citation"><a href="#Bonadiman-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bonadiman et al. 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Conneau et al. show that <abbr data-title="» Natural Language Processing">NLP</abbr> tasks can benefit from <strong>pre-trained sentence level embeddings</strong> rather than just word embeddings as in <abbr data-title="» Global Vectors">GloVe</abbr> or word2vec.<sup class="inline-citation"><a href="#Cer-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cer et al. 2018, sec. 1"></a></sup> They consider seven different encoder architectures and find best performance with BiLSTM with max pooling with embeddings trained in a supervised manner on Natural Language Inference datasets. They obtain better results than earlier sentence embeddings obtained via unsupervised methods such as SkipThought (2015) and FastSent (2016).<sup class="inline-citation"><a href="#Conneau-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conneau et al. 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Cer et al. propose the <strong>Universal Sentence Encoder (<abbr data-title="» Universal Sentence Encoder">USE</abbr>)</strong> via transformer-based encoding with multi-task learning. They also propose a simpler Deep Averaging Network (<abbr data-title="» Deep Averaging Network">DAN</abbr>). The former gives better performance at the cost of higher compute. They also find that transfer learning via sentence embeddings performs better than via word embeddings. For sentence embeddings, <abbr data-title="» Universal Sentence Encoder">USE</abbr> is publicly available via TensorFlow Hub. It can be fine tuned for specific tasks.<sup class="inline-citation"><a href="#Cer-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cer et al. 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1316" height="680" src="/images/article/335/3386.1619962392.s.png" data-fullsrc="/images/article/335/3386.1619962392.png" title="BERT within a Siamese architecture for fine tuning (left) and inference (right). Source: Reimers and Gurevych 2019, figs. 1 and 2." alt="BERT within a Siamese architecture for fine tuning (left) and inference (right). Source: Reimers and Gurevych 2019, figs. 1 and 2."><div class="uk-thumbnail-caption milestone-img-caption"><abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> within a Siamese architecture for fine tuning (left) and inference (right). Source: Reimers and Gurevych 2019, figs. 1 and 2.<sup class="inline-citation"><a href="#Reimers-and-Gurevych-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reimers and Gurevych 2019, figs. 1 and 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Reimers and Gurevych propose <strong>Sentence-<abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> (SBERT)</strong> as a modification of pretrained <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> to train sentence embeddings. They use a Siamese network architecture and fine tune SBERT using Natural Language Inference (<abbr data-title="» Natural Language Inference
+» Natural Language Interaction">NLI</abbr>) data. On seven Semantic Textual Similarity (<abbr data-title="» Semantic Textual Similarity">STS</abbr>) tasks and also SentEval, they achieve better performance than Universal Sentence Encoder.<sup class="inline-citation"><a href="#Reimers-and-Gurevych-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reimers and Gurevych 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1033" height="546" src="/images/article/335/1690.1619962410.s.png" data-fullsrc="/images/article/335/1690.1619962410.png" title="Double fine-tuning of BERT on four different intermediate tasks. Source: McCreery et al. 2020, fig. 2." alt="Double fine-tuning of BERT on four different intermediate tasks. Source: McCreery et al. 2020, fig. 2."><div class="uk-thumbnail-caption milestone-img-caption">Double fine-tuning of <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> on four different intermediate tasks. Source: McCreery et al. 2020, fig. 2.<sup class="inline-citation"><a href="#McCreery-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCreery et al. 2020, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In medical domain, specifically COVID-19 FAQs, McCreery et al. show that double fine-tuning during pretraining yields good performance. They try four different pretraining tasks: question-question pairs, question-answer pairs, answer-answer pairs and question-category pairs. They observe best results when the network is pretrained with medical question-answer pairs and then fine tuned on medical question-question pairs. On question similarity task, the model gives 84.5% accuracy. Even with much smaller training set, it achieves 80% accuracy.<sup class="inline-citation"><a href="#McCreery-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCreery et al. 2020"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Ansari-and-Sharma-2020">
+                  <a rel="nofollow" href="https://arxiv.org/ftp/arxiv/papers/2004/2004.11694.pdf" data-archivedts="20210502151737">
+            Ansari, Navedanjum, and Rajesh Sharma. 2020. "Identifying Semantically Duplicate Questions Using Data Science Approach: A Quora Case Study." arXiv, v1, April 18. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502151737/https://arxiv.org/ftp/arxiv/papers/2004/2004.11694.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 15:17:37 UTC"></i></a></li>
+              <li id="Bogdanova-et-al.-2015">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/K15-1013.pdf" data-archivedts="20210502134508">
+            Bogdanova, Dasha, Cícero dos Santos, Luciano Barbosa, and Bianca Zadrozny. 2015. "Detecting Semantically Equivalent Questions in Online User Forums." Proceedings of the Nineteenth Conference on Computational Natural Language Learning, ACL, pp.123-131, July. Accessed 2021-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502134508/https://www.aclweb.org/anthology/K15-1013.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 13:45:08 UTC"></i></a></li>
+              <li id="Bonadiman-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1702.03706.pdf" data-archivedts="20210501092906">
+            Bonadiman, Daniele, Antonio Uva, and Alessandro Moschitti. 2017. "Multitask Learning with Deep Neural Networks for Community Question Answering." arXiv, v1, February 13. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092906/https://arxiv.org/pdf/1702.03706.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:29:06 UTC"></i></a></li>
+              <li id="Bromley-et-al.-1993">
+                  <a rel="nofollow" href="https://papers.nips.cc/paper/1993/file/288cc0ff022877bd3df94bc9360b9c5d-Paper.pdf" data-archivedts="20210502151802">
+            Bromley, Jane, James W. Bentz, Leon Bottou, Isabelle Guyon, Yann LeCun, Cliff Moore, Eduard Sackinger, and Roopak Shah. 1993. "Signature Verification using a 'Siamese' Time Delay Neural Network."  NIPS'93: Proceedings of the 6th International Conference on Neural Information Processing Systems, pp. 737-744, November. Accessed 2021-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502151802/https://papers.nips.cc/paper/1993/file/288cc0ff022877bd3df94bc9360b9c5d-Paper.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 15:18:02 UTC"></i></a></li>
+              <li id="Burke-et-al.-1997">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/220605295_Question_Answering_from_Frequently_Asked_Question_Files_Experiences_with_the_FAQ_FINDER_System" data-archivedts="20210429134635">
+            Burke, Robin, Kristian Hammond, Vladimir A. Kulyukin, Steven L. Lytinen, Noriko Tomuro, and Scott Schoenberg. 1997. "Question Answering from Frequently Asked Question Files: Experiences with the FAQ FINDER System." AI Magazine, vo. 18, no. 2, pp. 57-66. Accessed 2021-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210429134635/https://www.researchgate.net/publication/220605295_Question_Answering_from_Frequently_Asked_Question_Files_Experiences_with_the_FAQ_FINDER_System"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-29 13:46:35 UTC"></i></a></li>
+              <li id="Cer-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1803.11175.pdf">
+            Cer, Daniel, Yinfei Yang, Sheng-yi Kong, Nan Hua, Nicole Limtiaco, Rhomni St. John, Noah Constant, Mario Guajardo-Cespedes, Steve Yuan, Chris Tar, Yun-Hsuan Sung, Brian Strope, and Ray Kurzweil. 2018. "Universal Sentence Encoder." arXiv, v2, April 12. Accessed 2021-04-30.
+          </a>
+                </li>
+              <li id="Conneau-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1705.02364.pdf">
+            Conneau, Alexis, Douwe Kiela, Holger Schwenk, Loic Barrault, and Antoine  Bordes. 2017. "Supervised Learning of Universal Sentence Representations from Natural Language Inference Data." arXiv, v5, July 8. Accessed 2021-05-01.
+          </a>
+                </li>
+              <li id="Das-2020">
+                  <a rel="nofollow" href="https://analyticsindiamag.com/most-benchmarked-datasets-for-question-answering-in-nlp-with-implementation-in-pytorch-keras-and-tensorflow/" data-archivedts="20210501052919">
+            Das, Ankit. 2020. "Most Benchmarked Datasets for Question Answering in NLP with implementation in PyTorch, Keras, and TensorFlow." Analytics Magazine, November 24. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501052919/https://analyticsindiamag.com/most-benchmarked-datasets-for-question-answering-in-nlp-with-implementation-in-pytorch-keras-and-tensorflow/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:29:19 UTC"></i></a></li>
+              <li id="Dey-et-al.-2016">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/C16-1271.pdf" data-archivedts="20210502134551">
+            Dey, Kuntal, Ritvik Shrivastava, and Saroj Kaushik. 2016. "A paraphrase and semantic similarity detection system for user generated short-text content on microblogs." Proceedings of COLING 2016, the 26th International Conference on Computational Linguistics: Technical Papers, pp. 2880-2890, December. Accessed 2021-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502134551/https://www.aclweb.org/anthology/C16-1271.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 13:45:51 UTC"></i></a></li>
+              <li id="Google-AI-2019">
+                  <a rel="nofollow" href="https://ai.google.com/research/NaturalQuestions/download" data-archivedts="20210501053041">
+            Google AI. 2019. "Natural Questions Data." Google AI. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501053041/https://ai.google.com/research/NaturalQuestions/download"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:30:41 UTC"></i></a></li>
+              <li id="Google-Search-2021">
+                  <a rel="nofollow" href="https://www.google.com/search?q=how+to+bake+a+cake" data-archivedts="20210429134628">
+            Google Search. 2021. "Google search for 'how to bake a cake'." Google Search. Accessed 2021-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210429134628/https://www.google.com/search?q=how+to+bake+a+cake"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-29 13:46:28 UTC"></i></a></li>
+              <li id="Goyal-2021">
+                  <a rel="nofollow" href="https://www.upgrad.com/blog/python-nlp-libraries-and-applications/">
+            Goyal, Kechit. 2021. "Top 7 Python NLP Libraries [And Their Applications in 2021]." Blog, upGrad, January 5. Accessed 2021-04-30.
+          </a>
+                </li>
+              <li id="Hammad-et-al.-2020">
+                  <a rel="nofollow" href="http://www.jucs.org/jucs_26_6/question_to_question_similarity/jucs_26_06_0671_0697_hammad.pdf" data-archivedts="20210501092705">
+            Hammad, Mahmoud M., Mohammad AL-Smadi, Qanita Bani Baker, Muntaha Al-asa’d, Nour Al-khdour, Mutaz Bni Younes, and Enas Khwaileh. 2020. "Question to Question Similarity Analysis UsingMorphological, Syntactic, Semantic, and Lexical Features." Journal of Universal Computer Science, vol. 26, no. 6, pp. 671-697. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092705/http://www.jucs.org/jucs_26_6/question_to_question_similarity/jucs_26_06_0671_0697_hammad.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:27:05 UTC"></i></a></li>
+              <li id="Hazem-and-Hernandez-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/R19-1055.pdf" data-archivedts="20210501092745">
+            Hazem, Amir and Nicolas Hernandez. 2019. "Meta-Embedding Sentence Representation for Textual Similarity." Proceedings of Recent Advances in Natural Language Processing, pp. 465–473, September 2–4. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092745/https://www.aclweb.org/anthology/R19-1055.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:27:45 UTC"></i></a></li>
+              <li id="Hazem-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/L18-1432.pdf" data-archivedts="20210501092823">
+            Hazem, Amir, Basma El Amal Boussaha, and Nicolas Hernandez. 2018. "A Multi-Domain Framework for Textual Similarity. A Case Study on Question-to-Question and Question-Answering Similarity Tasks." Proceedings of the Eleventh International Conference on Language Resources and Evaluation (LREC 2018), May. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092823/https://www.aclweb.org/anthology/L18-1432.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:28:23 UTC"></i></a></li>
+              <li id="Homma-et-al.-2016">
+                  <a rel="nofollow" href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1174/reports/2748045.pdf" data-archivedts="20210424054135">
+            Homma, Yushi, Stuart Sy, and Christopher Yeh. 2016. "Detecting Duplicate Questions with Deep Learning." 30th Conference on Neural Information Processing Systems (NIPS 2016), Barcelona, Spain. Accessed 2021-04-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210424054135/https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1174/reports/2748045.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-24 05:41:35 UTC"></i></a></li>
+              <li id="Hoogeveen-et-al.-2015">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/296699072_CQADupStack_A_Benchmark_Data_Set_for_Community_Question-Answering_Research" data-archivedts="20210502042838">
+            Hoogeveen, Doris, Karin M. Verspoor, and Timothy Baldwin. 2015. "CQADupStack: A Benchmark Data Set for Community Question-Answering Research." Proceedings of the 20th Australasian Document Computing Symposium, December. doi: 10.1145/2838931.2838934. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502042838/https://www.researchgate.net/publication/296699072_CQADupStack_A_Benchmark_Data_Set_for_Community_Question-Answering_Research"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 04:28:38 UTC"></i></a></li>
+              <li id="Hugging-Face-2021">
+                  <a rel="nofollow" href="https://huggingface.co/transformers/" data-archivedts="20210502042910">
+            Hugging Face. 2021. "Transformers." Docs, v4.5.1, Hugging Face. Accessed 2021-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502042910/https://huggingface.co/transformers/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 04:29:10 UTC"></i></a></li>
+              <li id="Intellica.AI-2019">
+                  <a rel="nofollow" href="https://intellica-ai.medium.com/comparison-of-different-word-embeddings-on-text-similarity-a-use-case-in-nlp-e83e08469c1c" data-archivedts="20210501053104">
+            Intellica.AI. 2019. "Comparison of different Word Embeddings on Text Similarity — A use case in NLP." Intellica.AI, October 4. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501053104/https://intellica-ai.medium.com/comparison-of-different-word-embeddings-on-text-similarity-a-use-case-in-nlp-e83e08469c1c"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:31:04 UTC"></i></a></li>
+              <li id="Joshi-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1705.03551.pdf">
+            Joshi, Mandar, Eunsol Choi, Daniel S. Weld and Luke Zettlemoyer. 2017. "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension." arXiv, v2, May 13. Accessed 2021-05-01.
+          </a>
+                </li>
+              <li id="Joty-et-al.-2017">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/K17-1024.pdf" data-archivedts="20210501092810">
+            Joty, Shafiq, Preslav Nakov, Lluís Màrquez, and Israa Jaradat. 2017. "Cross-language Learning with Adversarial Neural Networks." Proceedings of the 21st Conference on Computational Natural Language Learning (CoNLL 2017), ACL, pp. 226-237, August. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092810/https://www.aclweb.org/anthology/K17-1024.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:28:10 UTC"></i></a></li>
+              <li id="Karan-and-Snajder-2018">
+                  <a rel="nofollow" href="https://daneshyari.com/article/preview/4942944.pdf" data-archivedts="20210502024826">
+            Karan, Mladen and Jan Snajder. 2018. "Paraphrase-focused learning to rank for domain-specific frequently asked questions retrieval." Expert Systems with Applications, Elsevier Ltd., vol. 91, pp. 418–433. Accessed 2021-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502024826/https://daneshyari.com/article/preview/4942944.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 02:48:26 UTC"></i></a></li>
+              <li id="Kunneman-et-al.-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/R19-1070.pdf" data-archivedts="20210501053144">
+            Kunneman, Florian, Thiago Castro Ferreira, Emiel Krahmer, and Antal van den Bosch. 2019. "Question Similarity in Community Question Answering: A Systematic Exploration of Preprocessing Methods and Models." Proceedings of Recent Advances in Natural Language Processing, pp. 593–601, September 2–4. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501053144/https://www.aclweb.org/anthology/R19-1070.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:31:44 UTC"></i></a></li>
+              <li id="Kwiatkowski-et-al.-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/Q19-1026.pdf" data-archivedts="20210502042852">
+            Kwiatkowski, Tom, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin, Kenton Lee, Kristina Toutanova, Llion Jones, Matthew Kelcey, Ming-Wei Chang, Andrew M. Dai, Jakob Uszkoreit, Quoc Le, and Slav Petrov. 2019. "Natural Questions: a Benchmark for Question Answering Research." Transactions of the Association for Computational Linguistics, vol. 7, pp. 452-466. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502042852/https://www.aclweb.org/anthology/Q19-1026.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 04:28:52 UTC"></i></a></li>
+              <li id="Laskar-et-al.-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/2020.lrec-1.676.pdf" data-archivedts="20210501053047">
+            Laskar, Md Tahmid Rahman, Jimmy Huang, and Enamul Hoque. 2019. "Contextualized Embeddings based Transformer Encoder for Sentence Similarity Modeling in Answer Selection Task." Proc. of the 12th Conference on Language Resources and Evaluation (LREC 2020), pp. 5505–5514, May 11–16. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501053047/https://www.aclweb.org/anthology/2020.lrec-1.676.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:30:47 UTC"></i></a></li>
+              <li id="Machine-Learning-Tooling-2021">
+                  <a rel="nofollow" href="https://github.com/ml-tooling/best-of-ml-python" data-archivedts="20210501092653">
+            Machine Learning Tooling. 2021. "Best-of Machine Learning with Python." ml-tooling/best-of-ml-python, on GitHub, April 29. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092653/https://github.com/ml-tooling/best-of-ml-python"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:26:53 UTC"></i></a></li>
+              <li id="Majumder-et-al.-2016">
+                  <a rel="nofollow" href="http://www.scielo.org.mx/scielo.php?script=sci_arttext&amp;pid=S1405-55462016000400647" data-archivedts="20210501092634">
+            Majumder, Goutam, Partha Pakray, Alexander Gelbukh, and David Pinto. 2016. "Semantic Textual Similarity Methods, Tools, and Applications: A Survey." Computación y Sistemas, vol. 20, no. 4. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092634/http://www.scielo.org.mx/scielo.php?script=sci_arttext&amp;pid=S1405-55462016000400647"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:26:34 UTC"></i></a></li>
+              <li id="McCormick-and-Ryan-2019">
+                  <a rel="nofollow" href="https://mccormickml.com/2019/11/05/GLUE/" data-archivedts="20210501052934">
+            McCormick, Chris and Nick Ryan. 2019. "GLUE Explained: Understanding BERT Through Benchmarks." November 5. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501052934/https://mccormickml.com/2019/11/05/GLUE/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:29:34 UTC"></i></a></li>
+              <li id="McCreery-et-al.-2020">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/2008.13546v1.pdf" data-archivedts="20210502042946">
+            McCreery, Clara H., Namit Katariya, Anitha Kannan, Manish Chablani, and Xavier Amatriain. 2020. "Effective Transfer Learning for Identifying Similar Questions: Matching User Questions to COVID-19 FAQs." arXiv, v1, August 4. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502042946/https://arxiv.org/pdf/2008.13546v1.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 04:29:46 UTC"></i></a></li>
+              <li id="Microsoft-2016">
+                  <a rel="nofollow" href="https://www.microsoft.com/en-us/download/details.aspx?id=52398" data-archivedts="20210502134607">
+            Microsoft. 2016. "Microsoft Research Paraphrase Corpus." Download Center, Microsoft, May 12. Accessed 2021-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502134607/https://www.microsoft.com/en-us/download/details.aspx?id=52398"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 13:46:07 UTC"></i></a></li>
+              <li id="Nishimura-2020">
+                  <a rel="nofollow" href="https://towardsdatascience.com/the-best-document-similarity-algorithm-in-2020-a-beginners-guide-a01b9ef8cf05" data-archivedts="20210501053132">
+            Nishimura, Masatoshi. 2020. "The Best Document Similarity Algorithm in 2020: A Beginner’s Guide." Towards Data Science, on Medium, August 26. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501053132/https://towardsdatascience.com/the-best-document-similarity-algorithm-in-2020-a-beginners-guide-a01b9ef8cf05"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:31:32 UTC"></i></a></li>
+              <li id="Papers-With-Code-2021">
+                  <a rel="nofollow" href="https://paperswithcode.com/task/question-similarity" data-archivedts="20210501092731">
+            Papers With Code. 2021. "Question Similarity." Papers With Code. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092731/https://paperswithcode.com/task/question-similarity"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:27:31 UTC"></i></a></li>
+              <li id="Raghav-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/understanding-nlp-word-embeddings-text-vectorization-1a23744f7223" data-archivedts="20210501092550">
+            Raghav, Prabhu. 2019. "Understanding NLP Word Embeddings — Text Vectorization." Towards Data Science, on Medium, November 11. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092550/https://towardsdatascience.com/understanding-nlp-word-embeddings-text-vectorization-1a23744f7223"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:25:50 UTC"></i></a></li>
+              <li id="Reimers-and-Gurevych-2019">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1908.10084.pdf" data-archivedts="20210502151834">
+            Reimers, Nils and Iryna Gurevych. 2019. "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks." arXiv, v1, August 27. Accessed 2021-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502151834/https://arxiv.org/pdf/1908.10084.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 15:18:34 UTC"></i></a></li>
+              <li id="RxNLP-2021">
+                  <a rel="nofollow" href="http://rxnlp.com/api-reference/" data-archivedts="20210501092629">
+            RxNLP. 2021. "RxNLP Web APIs." RxNLP. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092629/http://rxnlp.com/api-reference/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:26:29 UTC"></i></a></li>
+              <li id="SQuAD-2021">
+                  <a rel="nofollow" href="https://rajpurkar.github.io/SQuAD-explorer/" data-archivedts="20210502024840">
+            SQuAD. 2021. "SQuAD 2.0: The Stanford Question Answering Dataset." Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502024840/https://rajpurkar.github.io/SQuAD-explorer/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 02:48:40 UTC"></i></a></li>
+              <li id="Sakata-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1905.02851" data-archivedts="20210501092839">
+            Sakata, Wataru, Tomohide Shibata, Ribeka Tanaka, and Sadao Kurohashi. 2019. "FAQ Retrieval using Query-Question Similarity and BERT-Based Query-Answer Relevance." arXiv, v2, May 24. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501092839/https://arxiv.org/abs/1905.02851"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 09:28:39 UTC"></i></a></li>
+              <li id="Sanborn-and-Skryzalin-2015">
+                  <a rel="nofollow" href="https://cs224d.stanford.edu/reports/SanbornAdrian.pdf" data-archivedts="20210502151817">
+            Sanborn, Adrian, and Jacek Skryzalin. 2015. "Deep Learning for Semantic Similarity." CS224d, Stanford University, September. Accessed 2021-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502151817/https://cs224d.stanford.edu/reports/SanbornAdrian.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 15:18:17 UTC"></i></a></li>
+              <li id="Shah-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D18-1131.pdf">
+            Shah, Darsh, Tao Lei, Alessandro Moschitti, Salvatore Romeo, and Preslav Nakov. 2018. "Adversarial Domain Adaptation for Duplicate Question Detection." Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, ACL, pp. 1056-1063, October-November. Accessed 2021-04-30.
+          </a>
+                </li>
+              <li id="Sharma-2020">
+                  <a rel="nofollow" href="https://medium.com/analytics-vidhya/quora-question-pairs-similarity-problem-8e3ae90441f0" data-archivedts="20210429134723">
+            Sharma, Vedansh. 2020. "Quora Question Pairs Similarity Problem." Analytics Vidhya, on Medium, June 4. Accessed 2021-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210429134723/https://medium.com/analytics-vidhya/quora-question-pairs-similarity-problem-8e3ae90441f0"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-29 13:47:23 UTC"></i></a></li>
+              <li id="Surabathula-2019">
+                  <a rel="nofollow" href="https://medium.springboard.com/identifying-duplicate-questions-a-machine-learning-case-study-37117723844" data-archivedts="20210429134548">
+            Surabathula, Siri. 2019. "Identifying Duplicate Questions: A Machine Learning Case Study." Springboard, on Medium, April 4. Accessed 2021-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210429134548/https://medium.springboard.com/identifying-duplicate-questions-a-machine-learning-case-study-37117723844"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-29 13:45:48 UTC"></i></a></li>
+              <li id="TensorFlow-Hub-2021">
+                  <a rel="nofollow" href="https://tfhub.dev/google/universal-sentence-encoder/2" data-archivedts="20210503062957">
+            TensorFlow Hub. 2021. "universal-sentence-encoder." TensorFlow Hub, Google, May 1. Accessed 2021-05-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210503062957/https://tfhub.dev/google/universal-sentence-encoder/2"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-03 06:29:57 UTC"></i></a></li>
+              <li id="Tensorflow-2021">
+                  <a rel="nofollow" href="https://www.tensorflow.org/datasets/catalog/glue" data-archivedts="20210501052949">
+            Tensorflow. 2021. "glue." Datasets Catalog, TensorFlow, April 9. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501052949/https://www.tensorflow.org/datasets/catalog/glue"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:29:49 UTC"></i></a></li>
+              <li id="Tziafas-et-al.-2021">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/2104.10516.pdf">
+            Tziafas, Giorgos, Konstantinos Kogkalidis, Gijs Wijnholds, and Michael Moortgat. 2021. "Improving BERT Pretraining with Syntactic Supervision." arXiv, v1, April 21. Accessed 2021-05-03.
+          </a>
+                </li>
+              <li id="Uva-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P18-2046.pdf" data-archivedts="20210503062914">
+            Uva, Antonio, Daniele Bonadiman, and Alessandro Moschitti. 2018. "Injecting Relational Structural Representation in Neural Networks for Question Similarity." Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers), ACL, pp. 285-291, July. Accessed 2021-05-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210503062914/https://www.aclweb.org/anthology/P18-2046.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-03 06:29:14 UTC"></i></a></li>
+              <li id="Vadlamani-2020">
+                  <a rel="nofollow" href="https://towardsdatascience.com/quora-question-pairs-similarity-tackling-a-real-life-nlp-problem-ab55c5da2e84" data-archivedts="20210428150447">
+            Vadlamani, Sourab. 2020. "Quora Question Pairs Similarity: Tackling a Real-Life NLP Problem." Towards Data Science, on Medium, October 20. Accessed 2021-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210428150447/https://towardsdatascience.com/quora-question-pairs-similarity-tackling-a-real-life-nlp-problem-ab55c5da2e84"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-28 15:04:47 UTC"></i></a></li>
+              <li id="Vespa-Docs-2021">
+                  <a rel="nofollow" href="https://docs.vespa.ai/documentation/semantic-qa-retrieval.html" data-archivedts="20210503062941">
+            Vespa Docs. 2021. "Semantic Retrieval for Question Answering Applications." Documentation, Vespa, January 26. Accessed 2021-05-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210503062941/https://docs.vespa.ai/documentation/semantic-qa-retrieval.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-03 06:29:41 UTC"></i></a></li>
+              <li id="Wang-et-al.-2017">
+                  <a rel="nofollow" href="https://ieeexplore.ieee.org/document/8964380" data-archivedts="20210501053213">
+            Wang, Liting, Li Zhang, and Jing Jiang. 2017. "Duplicate Question Detection with Deep Learning in Stack Overflow." IEEE Access, vol. 8, pp. 25964-25975, January. Accessed 2021-04-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210501053213/https://ieeexplore.ieee.org/document/8964380"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-01 05:32:13 UTC"></i></a></li>
+              <li id="Wang-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1905.00537.pdf" data-archivedts="20210502024923">
+            Wang, Alex, Yada Pruksachatkun, Nikita Nangia, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy and Samuel R. Bowman. 2019. "SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems." arXiv, v3, Feb 13. Accessed 2021-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210502024923/https://arxiv.org/pdf/1905.00537.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-02 02:49:23 UTC"></i></a></li>
+              <li id="Wikipedia-2021">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Bag-of-words_model" data-archivedts="20210503062904">
+            Wikipedia. 2021. "Bag-of-words model." Wikipedia, January 3. Accessed 2021-05-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210503062904/https://en.wikipedia.org/wiki/Bag-of-words_model"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-03 06:29:04 UTC"></i></a></li>
+              <li id="Yang-and-Tar-2018">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2018/05/advances-in-semantic-textual-similarity.html" data-archivedts="20210424054122">
+            Yang, Yinfei and Chris Tar. 2018. "Advances in Semantic Textual Similarity." Google AI Blog, May 17. Accessed 2021-04-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210424054122/https://ai.googleblog.com/2018/05/advances-in-semantic-textual-similarity.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-24 05:41:22 UTC"></i></a></li>
+              <li id="Yu-et-al.-2014">
+                  <a rel="nofollow" href="https://benthamopen.com/contents/pdf/TOAUTOCJ/TOAUTOCJ-6-262.pdf" data-archivedts="20210429134558">
+            Yu, Jing, Dongmei Li, Jiajia Hou, Ying Liu and Zhaoying Yang. 2014. "Similarity Measure of Test Questions Based on Ontology and VSM." The Open Automation and Control Systems Journal, vol. 6, pp. 262-267. Accessed 2021-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210429134558/https://benthamopen.com/contents/pdf/TOAUTOCJ/TOAUTOCJ-6-262.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-29 13:45:58 UTC"></i></a></li>
+              <li id="Zola-2020">
+                  <a rel="nofollow" href="https://www.kdnuggets.com/2020/04/simple-question-answering-systems-text-similarity-python.html" data-archivedts="20210429134705">
+            Zola, Andrew. 2020. "Simple Question Answering (QA) Systems That Use Text Similarity Detection in Python." KDNuggets, April. Accessed 2021-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210429134705/https://www.kdnuggets.com/2020/04/simple-question-answering-systems-text-similarity-python.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-29 13:47:05 UTC"></i></a></li>
+              <li id="pynewbie-2009">
+                  <a rel="nofollow" href="https://stackoverflow.com/questions/1514553/how-to-declare-an-array-in-python" data-archivedts="20210429134740">
+            pynewbie. 2009. "How to declare an array in Python?" StackOverflow, October 3. Accessed 2021-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210429134740/https://stackoverflow.com/questions/1514553/how-to-declare-an-array-in-python"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-04-29 13:47:40 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1174/reports/2748045.pdf">Homma, Yushi, Stuart Sy, and Christopher Yeh. 2016. "Detecting Duplicate Questions with Deep Learning." 30th Conference on Neural Information Processing Systems (NIPS 2016), Barcelona, Spain. Accessed 2021-04-23.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/pdf/1908.10084.pdf">Reimers, Nils and Iryna Gurevych. 2019. "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks." arXiv, v1, August 27. Accessed 2021-05-01.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1905.02851">Sakata, Wataru, Tomohide Shibata, Ribeka Tanaka, and Sadao Kurohashi. 2019. "FAQ Retrieval using Query-Question Similarity and BERT-Based Query-Answer Relevance." arXiv, v2, May 24. Accessed 2021-04-30.</a></li>
+                                      <li><a rel="nofollow" href="https://www.aclweb.org/anthology/K15-1013.pdf">Bogdanova, Dasha, Cícero dos Santos, Luciano Barbosa, and Bianca Zadrozny. 2015. "Detecting Semantically Equivalent Questions in Online User Forums." Proceedings of the Nineteenth Conference on Computational Natural Language Learning, ACL, pp.123-131, July. Accessed 2021-05-01.</a></li>
+                                      <li><a rel="nofollow" href="https://ieeexplore.ieee.org/abstract/document/9074471">Vekariya, Darshana V. and Nivid R. Limbasiya. 2020. "A Novel Approach for Semantic Similarity Measurement for High Quality Answer Selection in Question Answering using Deep Learning Methods." 6th International Conference on Advanced Computing and Communication Systems (ICACCS), March 6-7. Accessed 2021-04-30.</a></li>
+                                      <li><a rel="nofollow" href="https://ieeexplore.ieee.org/document/8964380">Wang, Liting, Li Zhang, and Jing Jiang. 2017. "Duplicate Question Detection with Deep Learning in Stack Overflow." IEEE Access, vol. 8, pp. 25964-25975, January. Accessed 2021-04-30.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 6
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2818
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="Padma-Jyothi" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/Padma-Jyothi" rel="nofollow noindex">Padma-Jyothi</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1030
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 7
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2489
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                3
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                11
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                4
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              0
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              12K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Question Similarity." Version 11, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/question-similarity</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/question%20answering">question answering</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/question-similarity" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/question-answering">Question Answering</a>
+      </li>
+<li>
+      Vector Similarity Measures
+    <a href="/site-map/add-article?title=Vector%20Similarity%20Measures" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/word-sense-disambiguation">Word Sense Disambiguation</a>
+      </li>
+<li>
+          <a href="/information-retrieval">Information Retrieval</a>
+      </li>
+<li>
+          <a href="/wordnet">WordNet</a>
+      </li>
+<li>
+      Faiss
+    <a href="/site-map/add-article?title=Faiss" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1166d1991ef.e6a6f84ad083d2cb3232ed0cfaaa56f0">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1166d1991ef.e6a6f84ad083d2cb3232ed0cfaaa56f0">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

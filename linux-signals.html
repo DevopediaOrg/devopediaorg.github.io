@@ -1,0 +1,1139 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="vpandey, arvindpdmn, devbot5S">
+    <meta name="description" content="A Linux computer system has many processes in different states. These processes belong to either user applications or the operating system. We need a mechanism for the kernel and these processes to coordinate their activities. One way to do this is for a process to inform others when something important happens. This is why we have signals.">
+    <title>Linux Signals</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/linux-signals" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Linux Signals">
+          <meta property="og:description" content="A Linux computer system has many processes in different states. These processes belong to either user applications or the operating system. We need a mechanism for the kernel and these processes to coordinate their activities. One way to do this is for a process to inform others when something important happens. This is why we have signals.">
+          <meta property="og:url" content="https://devopediaorg.github.io/linux-signals">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="vpandey, arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2019-07-09T16:52:58Z">
+          <meta property="article:modified_time" content="2022-02-15T11:53:52Z">
+          <meta property="og:updated_time" content="2022-02-15T11:53:52Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/197/3990.1562685570.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/197/3990.1562685570.png">
+          <meta property="og:image:alt" content="Listing Linux signals using the kill command.  Source: https://www.geeksforgeeks.org/kill-command-in-linux-with-examples/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="A Linux computer system has many processes in different states. These processes belong to either user applications or the operating system. We need a mechanism for the kernel and these processes to coordinate their activities. One way to do this is for a process to inform others when something important happens. This is why we have signals.">
+          <meta name="twitter:title" content="Linux Signals">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/197/3990.1562685570.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/linux-signals"
+    },
+    "headline": "Linux Signals",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/197/3990.1562685570.png",
+    "author": {
+        "@type": "Person",
+        "name": "vpandey, arvindpdmn, devbot5S"
+    },
+    "keywords": "system, signalling, interprocess",
+    "wordcount": "1264",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/linux-signals",
+    "datePublished": "2019-07-09T16:52:58Z",
+    "dateCreated": "2019-07-08T16:21:35Z",
+    "dateModified": "2022-02-15T11:53:52Z",
+    "description": "A Linux computer system has many processes in different states. These processes belong to either user applications or the operating system. We need a mechanism for the kernel and these processes to coordinate their activities. One way to do this is for a process to inform others when something important happens. This is why we have signals."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11641dd16ea.ded5dac26dc9d64b4231037baa07e3e7">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11641dd16ea.ded5dac26dc9d64b4231037baa07e3e7">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Linux Signals</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="197" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the essential facts about Linux signals?</a></li>
+            <li><a href="#qst-ans-1">How does a signal affect the state of a Linux process?</a></li>
+            <li><a href="#qst-ans-2">Aren't signals similar to exceptions?</a></li>
+            <li><a href="#qst-ans-3">Are Linux signals synchronous or asynchronous?</a></li>
+            <li><a href="#qst-ans-4">What's the typical lifecycle of a signal?</a></li>
+            <li><a href="#qst-ans-5">Could you explain the concept of blocking and unblocking signals?</a></li>
+            <li><a href="#qst-ans-6">Can we have more than one signal pending for a process?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/signalling">signalling</a>
+        <a href="/site-map/browse-articles/interprocess">interprocess</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/linux-signals" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Interprocess Communication in Linux
+    <a href="/site-map/add-article?title=Interprocess%20Communication%20in%20Linux" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Linux Process
+    <a href="/site-map/add-article?title=Linux%20Process" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Real-Time Linux
+    <a href="/site-map/add-article?title=Real-Time%20Linux" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/linux">Linux</a>
+      </li>
+<li>
+      UNIX
+    <a href="/site-map/add-article?title=UNIX" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      POSIX
+    <a href="/site-map/add-article?title=POSIX" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2022-02-15 11:53:52</span>
+    <div class="pull-right" data-id="197" data-vid="3365"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3365,1489</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,3365</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-07-09 16:52:58</span>
+    <div class="pull-right" data-id="197" data-vid="1489"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1489,1488</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1489</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Good work. Publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-07-09 16:38:53</span>
+    <div class="pull-right" data-id="197" data-vid="1488"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1488,1487</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1488</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/vpandey" rel="nofollow noindex">vpandey</a><br>
+      </div>
+      One more image. Added a quote. Milestones and other sections done. Not discussing old Unix history.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-07-09 15:23:09</span>
+    <div class="pull-right" data-id="197" data-vid="1487"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1487,1486</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1487</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/vpandey" rel="nofollow noindex">vpandey</a><br>
+      </div>
+      Content for Summary and Discussion. Milestones to do.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-07-08 16:21:35</span>
+    <div class="pull-right" data-id="197" data-vid="1486"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1486</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/vpandey" rel="nofollow noindex">vpandey</a><br>
+      </div>
+      First version with tags and questions.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3365" class="">2022-02-15 11:53:52 by devbot5S</option>
+                                <option value="1489" class="">2019-07-09 16:52:58 by arvindpdmn</option>
+                                <option value="1488" class="">2019-07-09 16:38:53 by vpandey</option>
+                                <option value="1487" class="">2019-07-09 15:23:09 by vpandey</option>
+                                <option value="1486" class="">2019-07-08 16:21:35 by vpandey</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 456.25px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the essential facts about Linux signals?</a></li>
+            <li><a href="#qst-ans-1">How does a signal affect the state of a Linux process?</a></li>
+            <li><a href="#qst-ans-2">Aren't signals similar to exceptions?</a></li>
+            <li><a href="#qst-ans-3">Are Linux signals synchronous or asynchronous?</a></li>
+            <li><a href="#qst-ans-4">What's the typical lifecycle of a signal?</a></li>
+            <li><a href="#qst-ans-5">Could you explain the concept of blocking and unblocking signals?</a></li>
+            <li><a href="#qst-ans-6">Can we have more than one signal pending for a process?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="600" height="463" src="/images/article/197/5091.1562685662.s.png" data-fullsrc="/images/article/197/5091.1562685662.png" title="Common sources of Linux signals. Source: Brown 2015." alt="Common sources of Linux signals. Source: Brown 2015."><div class="uk-thumbnail-caption">Common sources of Linux signals. Source: Brown 2015.<sup class="inline-citation"><a href="#Brown-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brown 2015"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A Linux computer system has many processes in different states. These processes belong to either user applications or the operating system. We need a mechanism for the kernel and these processes to coordinate their activities. One way to do this is for a process to inform others when something important happens. This is why we have <strong>signals</strong>.<sup class="inline-citation"><a href="#Hong-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hong 2018"></a></sup> 
+</p><p>A signal is basically a one-way notification. A signal can be sent by the kernel to a process, by a process to another process, or a process to itself.<sup class="inline-citation"><a href="#Hong-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hong 2018"></a></sup> 
+</p><p>Linux signals trace their origins to Unix signals. In later Linux versions, real-time signals were added. Signals are a simple and lightweight form of interprocess communication, and therefore suited for embedded systems.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are the essential facts about Linux signals?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="834" height="228" src="/images/article/197/5924.1562685604.s.jpg" data-fullsrc="/images/article/197/5924.1562685604.jpg" title="Describing a few important Linux signals. Source: Walberg and Brunson 2015, table 7-2." alt="Describing a few important Linux signals. Source: Walberg and Brunson 2015, table 7-2."><div class="uk-thumbnail-caption">Describing a few important Linux signals. Source: Walberg and Brunson 2015, table 7-2.<sup class="inline-citation"><a href="#Walberg-and-Brunson-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Walberg and Brunson 2015, table 7-2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>There are 31 standard signals, numbered 1-31. Each signal is named as "<abbr data-title="» Special Interest Group">SIG</abbr>" followed by a suffix. Starting from version 2.2, the Linux kernel supports 33 different real-time signals. These have numbers 32-64 but programmers should instead use <code>SIGRTMIN+n</code> notation. Standard signals have specific purposes but the use of SIGUSR1 and SIGUSR2 can be defined by applications. Real-time signals are also defined by applications.<sup class="inline-citation"><a href="#Kerrisk-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerrisk 2008"></a></sup> 
+</p><p>Signal number 0, which POSIX.1 calls <em>null signal</em>, is generally not used but <code>kill</code> function uses this as a special case. No signal is sent but it can be used (rather unreliably) to check if the process still exists.<sup class="inline-citation"><a href="#Stevens-and-Rago-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stevens and Rago 2013, sec. 10.9"></a></sup> 
+</p><p>Linux implementation of signals is fully POSIX compliant. Newer implementation should prefer to use <code>sigaction</code> rather than the traditional <code>signal</code> interface.<sup class="inline-citation"><a href="#Bar-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bar 2000"></a></sup> 
+</p><p>Just as hardware subsystems can interrupt the processor, signals interrupt process execution. They are therefore seen as <em>software interrupts</em>. While interrupt handlers process hardware interrupts, signal handlers process signals.<sup class="inline-citation"><a href="#Bar-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bar 2000"></a></sup> 
+</p><p>Some signals are mapped to specific key inputs: SIGINT for <code>ctrl+c</code>, SIGSTOP for <code>ctrl+z</code>, SIGQUIT for <code>ctrl+\</code>.<sup class="inline-citation"><a href="#A-Cloud-Chef-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="A Cloud Chef 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>How does a signal affect the state of a Linux process?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="339" height="373" src="/images/article/197/8283.1562685627.s.png" data-fullsrc="/images/article/197/8283.1562685627.png" title="Example exchange of signals between parent and child processes. Source: Marek 2012." alt="Example exchange of signals between parent and child processes. Source: Marek 2012."><div class="uk-thumbnail-caption">Example exchange of signals between parent and child processes. Source: Marek 2012.<sup class="inline-citation"><a href="#Marek-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marek 2012"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Some signals terminate the receiving process: SIGHUP, SIGINT, SIGTERM, SIGKILL. There are signals that terminate the process along with a core dump to help programmers debug what went wrong: SIGABRT (abort signal), SIGBUS (bus error), SIGILL (illegal instruction), SIGSEGV (invalid memory reference), SIGSYS (bad system call). Other signals stop the process: SIGSTOP, SIGTSTP. SIGCONT is a signal that resumes a stopped process.<sup class="inline-citation"><a href="#Kerrisk-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerrisk 2008"></a></sup> <sup class="inline-citation"><a href="#A-Cloud-Chef-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="A Cloud Chef 2018"></a></sup> 
+</p><p>A program could override default behaviour. For example, an interactive program could be written to ignore SIGINT (generated by <code>ctrl+c</code> input). Two notable exceptions are SIGKILL and SIGSTOP signals, which can't be ignored, blocked or overridden this way.<sup class="inline-citation"><a href="#FSF-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="FSF 2019"></a></sup> 
+</p><p>Let's consider the example of a parent process and its child process. Suppose the child sends SIGSTOP to itself, child process will be stopped. This in turns triggers SIGCHLD to the parent. Parent can then signal the child to continue using SIGCONT. When child comes out of stopped state, another SIGCHLD is sent to parent. If later, the child process exits, the final SIGCHLD is sent to parent.<sup class="inline-citation"><a href="#Marek-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marek 2012"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Aren't signals similar to exceptions?</article-question>
+          <article-answer><p>Some programming languages are capable of exceptions using constructs such as <code>try-throw-catch</code>. Signals are not similar to exceptions. Instead, failed system or library calls return non-zero exit codes. When a process is terminated, it's exit code will be 128 plus signal number. For example, a process killed by SIGKILL will return 137 (128+9).<sup class="inline-citation"><a href="#Brown-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brown 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Are Linux signals synchronous or asynchronous?</article-question>
+          <article-answer><p>When signals are generated, they can be considered as synchronous or asynchronous.
+</p><p><strong>Synchronous</strong> signals occur as a result of instructions that have led to an unrecoverable error such as an illegal address access. These signals are sent to the thread that caused it. These are also called <em>traps</em>, since they also cause a trap into the kernel trap handler.<sup class="inline-citation"><a href="#Bar-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bar 2000"></a></sup> 
+</p><p><strong>Asynchronous</strong> signals are external to the current execution context. Sending SIGKILL from an another process is an example of this. These are also called <em>software interrupts</em>.<sup class="inline-citation"><a href="#Bar-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bar 2000"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What's the typical lifecycle of a signal?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="600" height="443" src="/images/article/197/9373.1562685696.s.png" data-fullsrc="/images/article/197/9373.1562685696.png" title="Signals when handled interrupt program execution. Source: Brown 2015." alt="Signals when handled interrupt program execution. Source: Brown 2015."><div class="uk-thumbnail-caption">Signals when handled interrupt program execution. Source: Brown 2015.<sup class="inline-citation"><a href="#Brown-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brown 2015"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A signal goes through three stages:
+</p><ul class="list-in-ans">
+<li><strong>Generation</strong>: A signal can be generated by the kernel or any of the processes.<sup class="inline-citation"><a href="#Hong-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hong 2018"></a></sup> Whoever generates the signal, addresses it to a specific process.<sup class="inline-citation"><a href="#Choudhary-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Choudhary 2018"></a></sup> A signal is represented by its number and has no extra data or arguments. Thus, signals are lightweight. However, extra data can be passed along for POSIX real-time signals. System calls and functions that can generate signals include <code>raise</code>, <code>kill</code>, <code>killpg</code>, <code>pthread_kill</code>, <code>tgkill</code>, and <code>sigqueue</code>.<sup class="inline-citation"><a href="#Kerrisk-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerrisk 2008"></a></sup> </li>
+<li><strong>Delivery</strong>: A signal is said to be <em>pending</em> until it's delivered. Normally a signal is delivered to a process as soon as possible by the kernel. However, if the process has blocked the signal, it will remain pending until unblocked.</li>
+<li><strong>Processing</strong>: Once a signal is delivered, it is processed in one of many ways. Every signal has an associated default action: ignore the signal; or terminate the process, sometimes with a core dump; or stop/continue the process. For non-default behaviour, <em>handler function</em> can be called. Exactly which of these happens is specified via <code>sigaction</code> function.<sup class="inline-citation"><a href="#Ingargiola-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ingargiola 2009"></a></sup> <sup class="inline-citation"><a href="#Hong-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hong 2018"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Could you explain the concept of blocking and unblocking signals?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="279" height="193" src="/images/article/197/4148.1562685717.s.gif" data-fullsrc="/images/article/197/4148.1562685717.gif" title="Signals remain pending until they are unblocked for delivery. Source: Lynx 2019." alt="Signals remain pending until they are unblocked for delivery. Source: Lynx 2019."><div class="uk-thumbnail-caption">Signals remain pending until they are unblocked for delivery. Source: Lynx 2019.<sup class="inline-citation"><a href="#Lynx-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynx 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Signals interrupt the normal flow of program execution. This is undesirable when the process is executing some critical code or updating data that's shared with signal handlers. Blocking solves this problem. The tradeoff is that signal handling is delayed.<sup class="inline-citation"><a href="#codingfreak-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="codingfreak 2009"></a></sup> 
+</p><p>Every process can specify if it wants to block a specific signal. If blocked and the signal does occur, the operating system will hold the signal as pending. The signal will be delivered once the process unblocks it. The set of currently blocked signals is called <strong>signal mask</strong>.<sup class="inline-citation"><a href="#codingfreak-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="codingfreak 2009"></a></sup> 
+</p><p>There's no point blocking a signal indefinitely. For this purpose, the process can instead ignore the signal once it's delivered.<sup class="inline-citation"><a href="#codingfreak-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="codingfreak 2009"></a></sup> 
+</p><p>A signal blocked by one processes doesn't affect other processes, who can receive the signal normally.
+</p><p>Signal mask can be set using <code>sigprocmask</code> (single-threaded) or <code>pthread_sigmask</code> (multi-threaded).<sup class="inline-citation"><a href="#codingfreak-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="codingfreak 2009"></a></sup> <sup class="inline-citation"><a href="#FSF-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="FSF 2019"></a></sup> When a process has multiple threads, a signal can be blocked on a per thread basis. Signal will be delivered to any one thread that hasn't blocked it. Essentially,<sup class="inline-citation"><a href="#Haim-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Haim 2017"></a></sup> 
+</p><blockquote>Signal handlers are per process, signal masks are per thread.</blockquote></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Can we have more than one signal pending for a process?</article-question>
+          <article-answer><p>Yes, many standard signals can be pending for a process. However, only one instance of a given signal type can be pending. This is because pending and blocking of signals are implemented as bitmasks, with one bit per signal type. For example, we can have SIGALRM and SIGTERM pending at the same time but we can't have two SIGALRM signals pending. The process will receive only one SIGALRM signal even if raised multiple times.<sup class="inline-citation"><a href="#Kerrisk-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerrisk 2008"></a></sup> 
+</p><p>With real-time signals, signals can be queued along with data,<sup class="inline-citation"><a href="#vasanth2001-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="vasanth2001 2008"></a></sup> <sup class="inline-citation"><a href="#Lynx-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynx 2019"></a></sup> so that each instance of the signal can individually delivered and handled.<sup class="inline-citation"><a href="#Fusco-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fusco 2007, sec. 7.4.4"></a></sup> 
+</p><p>POSIX doesn't specify the order of delivery for standard signals, or what happens if both standard and real-time signals are pending. Linux gives priority to standard signals. For real-time signals, lower numbered signals are delivered first, and if many are queued for a signal type, earliest one is delivered first.<sup class="inline-citation"><a href="#Kerrisk-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerrisk 2008"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1990</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Signals are described in the POSIX.1-1990 standard.<sup class="inline-citation"><a href="#Kerrisk-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerrisk 2008"></a></sup> These can be traced to the <abbr data-title="» Institute of Electrical and Electronics Engineers">IEEE</abbr> Std 1003.1-1988.<sup class="inline-citation"><a href="#Wikipedia-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1993</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Real-time extensions are released as POSIX.1b. This includes real-time signals.<sup class="inline-citation"><a href="#Wikipedia-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1999</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Linux starts supporting real-time signals with the release of kernel version 2.2.<sup class="inline-citation"><a href="#Kernel-1999" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kernel 1999"></a></sup> <sup class="inline-citation"><a href="#Kerrisk-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerrisk 2008"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2001</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1630" height="680" src="/images/article/197/3990.1562685570.s.png" data-fullsrc="/images/article/197/3990.1562685570.png" title="Listing Linux signals using the kill command. Source: Choudhary 2018." alt="Listing Linux signals using the kill command. Source: Choudhary 2018."><div class="uk-thumbnail-caption milestone-img-caption">Listing Linux signals using the kill command. Source: Choudhary 2018.<sup class="inline-citation"><a href="#Choudhary-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Choudhary 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>More signals are added in the POSIX.1-2001 standard: SIGBUS, SIGPOLL, SIGPROF, SIGSYS, SIGTRAP, SIGURG, SIGVTALRM, SIGXCPU, SIGXFSZ.<sup class="inline-citation"><a href="#Kerrisk-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerrisk 2008"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">c</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>c</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="c" style="font-family:monospace;"><span style="color: #666666; font-style: italic;">// Adapted from source: http://www.firmcodes.com/signals-in-linux/</span>
+<span style="color: #666666; font-style: italic;">// Accessed: 2019-07-09</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Example shows a custom handler for SIGINT</span>
+<span style="color: #666666; font-style: italic;">// but the handler reverts to default action for future signals.</span>
+<span style="color: #666666; font-style: italic;">// Thus, first ctrl+c will allow program to continue </span>
+<span style="color: #666666; font-style: italic;">// and second ctrl+c will terminate the program.</span>
+&nbsp;
+<span style="color: #339933;">#include &lt;unistd.h&gt;</span>
+<span style="color: #339933;">#include &lt;stdio.h&gt;</span>
+<span style="color: #339933;">#include &lt;signal.h&gt;</span>
+&nbsp;
+<span style="color: #993333;">void</span> sig_handler1<span style="color: #009900;">(</span><span style="color: #993333;">int</span> num<span style="color: #009900;">)</span>
+<span style="color: #009900;">{</span>
+	<span style="color: #000066;">printf</span><span style="color: #009900;">(</span><span style="color: #ff0000;">"You are here becoz of signal: %d<span style="color: #000099; font-weight: bold;">\n</span>"</span><span style="color: #339933;">,</span> num<span style="color: #009900;">)</span><span style="color: #339933;">;</span>	
+	signal<span style="color: #009900;">(</span>SIGINT<span style="color: #339933;">,</span> SIG_DFL<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #993333;">int</span> main<span style="color: #009900;">(</span><span style="color: #009900;">)</span>
+<span style="color: #009900;">{</span>
+	signal<span style="color: #009900;">(</span>SIGINT<span style="color: #339933;">,</span> sig_handler1<span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+	<span style="color: #b1b100;">while</span><span style="color: #009900;">(</span><span style="color: #0000dd;">1</span><span style="color: #009900;">)</span>
+	<span style="color: #009900;">{</span>
+		<span style="color: #000066;">printf</span><span style="color: #009900;">(</span><span style="color: #ff0000;">"Hello<span style="color: #000099; font-weight: bold;">\n</span>"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+		sleep<span style="color: #009900;">(</span><span style="color: #0000dd;">2</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+	<span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="A-Cloud-Chef-2018">
+                  <a rel="nofollow" href="https://medium.com/@cloudchef/linux-process-states-and-signals-a967d18fab64" data-archivedts="20200620164355">
+            A Cloud Chef. 2018. "Linux Process States and Signals." Medium, August 27. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164355/https://medium.com/@cloudchef/linux-process-states-and-signals-a967d18fab64"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:43:55 UTC"></i></a></li>
+              <li id="Bar-2000">
+                  <a rel="nofollow" href="https://www.linuxjournal.com/article/3985" data-archivedts="20200620164411">
+            Bar, Moshe. 2000. "The Linux Signals Handling Model." Linux Journal, May 01. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164411/https://www.linuxjournal.com/article/3985"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:44:11 UTC"></i></a></li>
+              <li id="Brown-2015">
+                  <a rel="nofollow" href="https://www.linuxvoice.com/core-technology-signals/">
+            Brown, Chris. 2015. "Core Technology: Signals." Linux Voice, November 18. Accessed 2019-07-09.
+          </a>
+                </li>
+              <li id="Choudhary-2018">
+                  <a rel="nofollow" href="https://www.geeksforgeeks.org/kill-command-in-linux-with-examples/" data-archivedts="20200620164255">
+            Choudhary, Ajay. 2018. "kill command in Linux with Examples." GeeksforGeeks, December 21. Updated 2019-05-22. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164255/https://www.geeksforgeeks.org/kill-command-in-linux-with-examples/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:42:55 UTC"></i></a></li>
+              <li id="FSF-2019">
+                  <a rel="nofollow" href="https://www.gnu.org/software/libc/manual/html_node/Process-Signal-Mask.html" data-archivedts="20200620164348">
+            FSF. 2019. "Process Signal Mask." Section 24.7.3 in The GNU C Library, glibc 2.29, Free Software Foundation. Updated 2019-02-01. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164348/https://www.gnu.org/software/libc/manual/html_node/Process-Signal-Mask.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:43:48 UTC"></i></a></li>
+              <li id="Fusco-2007">
+                  <a rel="nofollow" href="https://books.google.co.in/books?id=5fgn7Tg4Lt8C" data-archivedts="20200620164339">
+            Fusco, John. 2007. "The Linux Programmer's Toolbox." Pearson Education. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164339/https://books.google.co.in/books?id=5fgn7Tg4Lt8C"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:43:39 UTC"></i></a></li>
+              <li id="Haim-2017">
+                  <a rel="nofollow" href="https://devarea.com/linux-handling-signals-in-a-multithreaded-application/" data-archivedts="20200620164432">
+            Haim, Liran Ben. 2017. "Linux – Handling Signals in a Multithreaded Application." Developers Area, November 30. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164432/https://devarea.com/linux-handling-signals-in-a-multithreaded-application/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:44:32 UTC"></i></a></li>
+              <li id="Hong-2018">
+                  <a rel="nofollow" href="https://www.bogotobogo.com/Linux/linux_process_and_signals.php" data-archivedts="20200620164246">
+            Hong, K. 2018. "Linux Processes and Signals." BogoToBogo. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164246/https://www.bogotobogo.com/Linux/linux_process_and_signals.php"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:42:46 UTC"></i></a></li>
+              <li id="Ingargiola-2009">
+                  <a rel="nofollow" href="https://cis.temple.edu/~ingargio/cis307/readings/signals.html">
+            Ingargiola, Giorgio. 2009. "Unix Signals." CIS4307 Introduction to Distributed Systems and Networks, College of Science and Technology, Temple University. Accessed 2019-07-09.
+          </a>
+                </li>
+              <li id="Kernel-1999">
+                  <a rel="nofollow" href="https://mirrors.edge.kernel.org/pub/linux/kernel/v2.2/" data-archivedts="20200620164426">
+            Kernel. 1999. "Index of /pub/linux/kernel/v2.2/" Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164426/https://mirrors.edge.kernel.org/pub/linux/kernel/v2.2/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:44:26 UTC"></i></a></li>
+              <li id="Kerrisk-2008">
+                  <a rel="nofollow" href="http://man7.org/linux/man-pages/man7/signal.7.html" data-archivedts="20200620164325">
+            Kerrisk, Michael. 2008. "signal(7) - overview of signals." Linux Programmer's Manual, Linux Foundation. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164325/http://man7.org/linux/man-pages/man7/signal.7.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:43:25 UTC"></i></a></li>
+              <li id="Lynx-2019">
+                  <a rel="nofollow" href="https://www.lynx.com/posix-signals-for-embedded-and-real-time-developers/">
+            Lynx. 2019. "POSIX Signals for Embedded and Real-Time Developers." Lynx Software Technologies. Accessed 2019-07-09.
+          </a>
+                </li>
+              <li id="Marek-2012">
+                  <a rel="nofollow" href="https://idea.popcount.org/2012-12-11-linux-process-states/" data-archivedts="20200620164318">
+            Marek. 2012. "Linux process states." Idea of the day, December 11. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164318/https://idea.popcount.org/2012-12-11-linux-process-states/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:43:18 UTC"></i></a></li>
+              <li id="Stevens-and-Rago-2013">
+                  <a rel="nofollow" href="https://zodml.org/sites/default/files/Advanced_Programming_in_the_UNIX_Environment%2C_3rd_Edition.pdf">
+            Stevens, W. Richard and Stephen A. Rago. 2013. "Advanced Programming in the UNIX® Environment." Third Edition, Addison-Wesley, Pearson Education, Inc. Accessed 2019-07-09.
+          </a>
+                </li>
+              <li id="Walberg-and-Brunson-2015">
+                  <a rel="nofollow" href="https://www.oreilly.com/library/view/comptia-linux/9780134085777/" data-archivedts="20200620164402">
+            Walberg, Sean, and Ross Brunson. 2015. "CompTIA® Linux+ / LPIC-1 Cert Guide: (Exams LX0-103 &amp; LX0-104/101-400 &amp; 102-400)." Pearson IT Certification, December. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164402/https://www.oreilly.com/library/view/comptia-linux/9780134085777/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:44:02 UTC"></i></a></li>
+              <li id="Wikipedia-2019">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/POSIX" data-archivedts="20200620164418">
+            Wikipedia. 2019. "POSIX." Wikipedia, June 25. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164418/https://en.wikipedia.org/wiki/POSIX"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:44:18 UTC"></i></a></li>
+              <li id="codingfreak-2009">
+                  <a rel="nofollow" href="https://codingfreak.blogspot.com/2009/10/signals-in-linux-blocking-signals.html" data-archivedts="20200620164309">
+            codingfreak. 2009. "Signals in Linux - Blocking Signals." Blog, codingfreak, April 10. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164309/https://codingfreak.blogspot.com/2009/10/signals-in-linux-blocking-signals.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:43:09 UTC"></i></a></li>
+              <li id="vasanth2001-2008">
+                  <a rel="nofollow" href="https://www.linuxquestions.org/questions/programming-9/how-to-pass-input-to-a-signal-handler-665810/" data-archivedts="20200620164302">
+            vasanth2001. 2008. "How to pass input to a signal handler?" LinuxQuestions.org, August 27. Accessed 2019-07-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164302/https://www.linuxquestions.org/questions/programming-9/how-to-pass-input-to-a-signal-handler-665810/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:43:02 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="http://man7.org/linux/man-pages/man7/signal.7.html">Kerrisk, Michael. 2008. "signal(7) - overview of signals." Linux Programmer's Manual, Linux Foundation. Accessed 2019-07-09.</a></li>
+                                      <li><a rel="nofollow" href="https://zodml.org/sites/default/files/Advanced_Programming_in_the_UNIX_Environment%2C_3rd_Edition.pdf">Stevens, W. Richard and Stephen A. Rago. 2013. "Chapter 10: Signals." Advanced Programming in the UNIX® Environment, Third Edition, Addison-Wesley, Pearson Education, Inc. Accessed 2019-07-09.</a></li>
+                                      <li><a rel="nofollow" href="https://www.linuxvoice.com/core-technology-signals/">Brown, Chris. 2015. "Core Technology: Signals." Linux Voice, November 18. Accessed 2019-07-09.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="vpandey" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/vpandey" rel="nofollow noindex">vpandey</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3962
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 36
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 33
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1264
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                3
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                5
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              10
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              44K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Linux Signals." Version 5, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/linux-signals</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 320.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/signalling">signalling</a>
+        <a href="/site-map/browse-articles/interprocess">interprocess</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/linux-signals" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Interprocess Communication in Linux
+    <a href="/site-map/add-article?title=Interprocess%20Communication%20in%20Linux" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Linux Process
+    <a href="/site-map/add-article?title=Linux%20Process" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Real-Time Linux
+    <a href="/site-map/add-article?title=Real-Time%20Linux" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/linux">Linux</a>
+      </li>
+<li>
+      UNIX
+    <a href="/site-map/add-article?title=UNIX" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      POSIX
+    <a href="/site-map/add-article?title=POSIX" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+<div id="improve-msgs-modal" class="uk-modal">
+  <div class="improve-msgs-modal uk-modal-dialog">
+    <a class="uk-modal-close uk-close"></a>    
+    <h2>Article Warnings</h2>
+    <a href=""></a>    
+    <ul>
+            <li>In References, replace these sub-standard sources: geeksforgeeks.org</li>
+          </ul>
+  </div>
+</div>
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11641dd16ea.ded5dac26dc9d64b4231037baa07e3e7">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11641dd16ea.ded5dac26dc9d64b4231037baa07e3e7">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

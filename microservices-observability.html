@@ -1,0 +1,1237 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="With traditional monolithic applications, troubleshooting problems was easier compared to the more recent microservices architecture. Log files captured information for debugging and analysis. Monitoring highlighted problems via static dashboards and alerts. The application itself was generally well understood.">
+    <title>Microservices Observability</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/microservices-observability" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Microservices Observability">
+          <meta property="og:description" content="With traditional monolithic applications, troubleshooting problems was easier compared to the more recent microservices architecture. Log files captured information for debugging and analysis. Monitoring highlighted problems via static dashboards and alerts. The application itself was generally well understood.">
+          <meta property="og:url" content="https://devopediaorg.github.io/microservices-observability">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2023-06-09T08:58:34Z">
+          <meta property="article:modified_time" content="2023-06-11T04:06:11Z">
+          <meta property="og:updated_time" content="2023-06-11T04:06:11Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/460/6814.1686300128.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/460/6814.1686300128.png">
+          <meta property="og:image:alt" content="Vendors in the cloud observability space.  Source: https://research.gigaom.com/reprint/gigaom-radar-for-cloud-observability-2248351-newrelic/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="With traditional monolithic applications, troubleshooting problems was easier compared to the more recent microservices architecture. Log files captured information for debugging and analysis. Monitoring highlighted problems via static dashboards and alerts. The application itself was generally well understood.">
+          <meta name="twitter:title" content="Microservices Observability">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/460/6814.1686300128.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/microservices-observability"
+    },
+    "headline": "Microservices Observability",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/460/6814.1686300128.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "tools, system, distributed computing, microservices, cloud, debugging",
+    "wordcount": "2110",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/microservices-observability",
+    "datePublished": "2023-06-09T08:58:34Z",
+    "dateCreated": "2023-06-05T11:37:42Z",
+    "dateModified": "2023-06-11T04:06:11Z",
+    "description": "With traditional monolithic applications, troubleshooting problems was easier compared to the more recent microservices architecture. Log files captured information for debugging and analysis. Monitoring highlighted problems via static dashboards and alerts. The application itself was generally well understood."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11691d9a559.03d302b7a8d7c070c1c12b1cda227c6c">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11691d9a559.03d302b7a8d7c070c1c12b1cda227c6c">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Microservices Observability</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="460" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">How does observability differ from monitoring?</a></li>
+            <li><a href="#qst-ans-1">What are the main benefits of observability?</a></li>
+            <li><a href="#qst-ans-2">What are the key pillars of observability?</a></li>
+            <li><a href="#qst-ans-3">What's the typical pipeline for microservices observability?</a></li>
+            <li><a href="#qst-ans-4">What design patterns are available for microservices observability?</a></li>
+            <li><a href="#qst-ans-5">As a developer, should I care about observability?</a></li>
+            <li><a href="#qst-ans-6">What are the best practices when implementing observability?</a></li>
+            <li><a href="#qst-ans-7">What tools are available for observability?</a></li>
+            <li><a href="#qst-ans-8">What are some challenges with observability?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    11 Jun 2023</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/distributed%20computing">distributed computing</a>
+        <a href="/site-map/browse-articles/microservices">microservices</a>
+        <a href="/site-map/browse-articles/cloud">cloud</a>
+        <a href="/site-map/browse-articles/debugging">debugging</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/microservices-observability" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Distributed Tracing
+    <a href="/site-map/add-article?title=Distributed%20Tracing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Cloud Monitoring
+    <a href="/site-map/add-article?title=Cloud%20Monitoring" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Log Analytics
+    <a href="/site-map/add-article?title=Log%20Analytics" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/log-aggregation">Log Aggregation</a>
+      </li>
+<li>
+      Microservices Frameworks
+    <a href="/site-map/add-article?title=Microservices%20Frameworks" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Data Observability
+    <a href="/site-map/add-article?title=Data%20Observability" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2023-06-11 04:06:11</span>
+    <div class="pull-right" data-id="460" data-vid="3983"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3983,3982</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3983</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added info related to ViperProbe.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2023-06-09 08:58:34</span>
+    <div class="pull-right" data-id="460" data-vid="3982"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3982,3981</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,3982</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing content. Publishing.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2023-06-05 11:37:42</span>
+    <div class="pull-right" data-id="460" data-vid="3981"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,3981</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Initial questions.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3983" class="">2023-06-11 04:06:11 by arvindpdmn</option>
+                                <option value="3982" class="">2023-06-09 08:58:34 by arvindpdmn</option>
+                                <option value="3981" class="">2023-06-05 11:37:42 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">How does observability differ from monitoring?</a></li>
+            <li><a href="#qst-ans-1">What are the main benefits of observability?</a></li>
+            <li><a href="#qst-ans-2">What are the key pillars of observability?</a></li>
+            <li><a href="#qst-ans-3">What's the typical pipeline for microservices observability?</a></li>
+            <li><a href="#qst-ans-4">What design patterns are available for microservices observability?</a></li>
+            <li><a href="#qst-ans-5">As a developer, should I care about observability?</a></li>
+            <li><a href="#qst-ans-6">What are the best practices when implementing observability?</a></li>
+            <li><a href="#qst-ans-7">What tools are available for observability?</a></li>
+            <li><a href="#qst-ans-8">What are some challenges with observability?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="823" height="680" src="/images/article/460/8788.1686299768.s.png" data-fullsrc="/images/article/460/8788.1686299768.png" title="An overview of observability. Source: APM Experts 2020." alt="An overview of observability. Source: APM Experts 2020."><div class="uk-thumbnail-caption">An overview of observability. Source: APM Experts 2020.<sup class="inline-citation"><a href="#APM-Experts-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="APM Experts 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>With traditional monolithic applications, troubleshooting problems was easier compared to the more recent microservices architecture. Log files captured information for debugging and analysis. Monitoring highlighted problems via static dashboards and alerts. The application itself was generally well understood.<sup class="inline-citation"><a href="#Majors-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majors et al. 2022, sec. 1"></a></sup> <sup class="inline-citation"><a href="#Treat-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Treat 2019"></a></sup> 
+</p><p>With microservices, there are more moving parts. The system is dynamic and heterogenous. It's parts are loosely coupled and transient. The system could fail in many different and unpredictable ways. It's necessary to monitor the application, the network and the infrastructure. It's in this context that observability (aka <em>o11y</em>)<sup class="inline-citation"><a href="#Basteri-and-Brabham-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basteri and Brabham 2022"></a></sup> <sup class="inline-citation"><a href="#Reinholds-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reinholds 2021"></a></sup> becomes important.<sup class="inline-citation"><a href="#Majors-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majors et al. 2022, sec. 1"></a></sup> <sup class="inline-citation"><a href="#Treat-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Treat 2019"></a></sup> 
+</p><p>Can we understand the inner workings of the system? Can we correlate the outputs with the inputs? Can we explain unexpected behaviour? Can data help us achieve business goals? A system that answers these questions effectively is said to be <strong>observable</strong>.<sup class="inline-citation"><a href="#Majors-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majors et al. 2022, sec. 1"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>How does observability differ from monitoring?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="806" height="498" src="/images/article/460/1322.1686299797.s.jpg" data-fullsrc="/images/article/460/1322.1686299797.jpg" title="Monitoring versus observability. Source: Usman et al. 2022, fig. 2." alt="Monitoring versus observability. Source: Usman et al. 2022, fig. 2."><div class="uk-thumbnail-caption">Monitoring versus observability. Source: Usman et al. 2022, fig. 2.<sup class="inline-citation"><a href="#Usman-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Usman et al. 2022, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>IT systems have been monitoring performance since the early 2000s. They sample and aggregate important data points such as system downtime, response time and memory usage. These are compared against expectations. Anomalies and violations are thrown up as alerts for support teams. Monitoring focuses on overall system health and business KPIs.<sup class="inline-citation"><a href="#Treat-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Treat 2019"></a></sup> <sup class="inline-citation"><a href="#IBM-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IBM 2023"></a></sup> 
+</p><p>Observability goes deeper with the aim of capturing system behaviour in greater detail and context. An application composed of many interacting microservices can fail in unpredictable ways. So it's not sufficient to focus on specific failures or scenarios. While monitoring deals with known unknowns, observability deals with unknown unknowns.<sup class="inline-citation"><a href="#Treat-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Treat 2019"></a></sup> Data analysis is an essential aspect of observability. Failures are traced back to root causes. To put it simply,<sup class="inline-citation"><a href="#Reinholds-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reinholds 2021"></a></sup> 
+</p><blockquote>Monitoring tells you <strong>when</strong> something is wrong. Observability lets you ask <strong>why</strong>.</blockquote><p>Observability doesn't replace monitoring. Monitoring is essential to observability. We may even view observability as a superset of monitoring.<sup class="inline-citation"><a href="#Sridharan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sridharan 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the main benefits of observability?</article-question>
+          <article-answer><p>Observability leads to better visibility into the system dynamics. We can identify bottlenecks and optimize workflows.<sup class="inline-citation"><a href="#Sindhu-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sindhu 2021"></a></sup> It creates a culture of innovation, improves operational efficiency and enables data-driven business decisions.<sup class="inline-citation"><a href="#Reinholds-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reinholds 2021"></a></sup> DevSecOps teams can use the insights from observability to build more secure applications.<sup class="inline-citation"><a href="#Darrington-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Darrington 2022"></a></sup> 
+</p><p>Because observability helps us understand the system better, engineers can more confidently update and release software. Release cycles can be shorter. Quality can be improved. Problems that you we didn't know existed in the system ("unknown unknowns") become visible. We can find and fix issues earlier in the software development phase. When combined with AIOps, issues can be solved automatically without human intervention.<sup class="inline-citation"><a href="#IBM-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IBM 2023"></a></sup> <sup class="inline-citation"><a href="#Reinholds-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reinholds 2021"></a></sup> 
+</p><p>For any organization moving from monoliths to microservices, observability helps in this transition. It can help them better manage their cloud-native applications.<sup class="inline-citation"><a href="#Van-der-Linde-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Van der Linde 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the key pillars of observability?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="639" height="519" src="/images/article/460/2924.1686299828.s.png" data-fullsrc="/images/article/460/2924.1686299828.png" title="The three pillars of observability. Source: Fernandes 2019." alt="The three pillars of observability. Source: Fernandes 2019."><div class="uk-thumbnail-caption">The three pillars of observability. Source: Fernandes 2019.<sup class="inline-citation"><a href="#Fernandes-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fernandes 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Observability has three key pillars:<sup class="inline-citation"><a href="#Sindhu-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sindhu 2021"></a></sup> <sup class="inline-citation"><a href="#IBM-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IBM 2023"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Logs</strong>: Capture individual events. Logs are granular, timestamped and immutable. When things go wrong, logs are invaluable in determining the root cause. A good practice is to log in structured formats such as <abbr data-title="» JavaScript Object Notation">JSON</abbr>. Structured logging enables easy visualization, search and analysis.<sup class="inline-citation"><a href="#Majors-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majors et al. 2022, sec. 5"></a></sup> </li>
+<li><strong>Metrics</strong>: Data aggregated over time. Monitoring solutions rely on metrics. Uptime, <abbr data-title="» Central Processing Unit">CPU</abbr> utilization, system load, memory usage,<sup class="inline-citation"><a href="#Twitter-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Twitter 2013"></a></sup> throughput, response time and error rate are some examples of metrics.<sup class="inline-citation"><a href="#Conran-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conran 2022"></a></sup> </li>
+<li><strong>Traces</strong>: Sequence of calls triggered by an event. In the world of microservices, a failure can be traced back to an offending microservice or an <abbr data-title="» Application Programming Interface">API</abbr> call.</li></ul><p><strong>Events</strong> and <strong>exceptions</strong>  can be seen as special cases of logs.<sup class="inline-citation"><a href="#Van-der-Linde-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Van der Linde 2020"></a></sup> <sup class="inline-citation"><a href="#Kushwaha-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kushwaha 2022"></a></sup> Some identify <strong>dependencies</strong> as another pillar. This captures how components depend on one another.<sup class="inline-citation"><a href="#IBM-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IBM 2023"></a></sup> 
+</p><p>Historically (in 2016), engineers at Twitter identified these four pillars: monitoring, alerting/visualization, distributed systems tracing infrastructure, and log aggregation/analytics.<sup class="inline-citation"><a href="#Twitter-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Twitter 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What's the typical pipeline for microservices observability?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1235" height="255" src="/images/article/460/9738.1686299848.s.png" data-fullsrc="/images/article/460/9738.1686299848.png" title="Microservices observability pipeline. Source: Li et al. 2022, fig. 1." alt="Microservices observability pipeline. Source: Li et al. 2022, fig. 1."><div class="uk-thumbnail-caption">Microservices observability pipeline. Source: Li et al. 2022, fig. 1.<sup class="inline-citation"><a href="#Li-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2022, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A logger produces logs within each service instance. A centralized collector collects the logs. Data is then pre-processed and stored to ease later analysis. Pre-processing might include cleaning, formatting, sampling and aggregating (for metrics).<sup class="inline-citation"><a href="#Li-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2022, sec. 4.3"></a></sup> Analysts may run ad hoc queries to explore and visualize data, and to solve problems.<sup class="inline-citation"><a href="#Li-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2022, sec. 1"></a></sup> 
+</p><p>Each logger might be part of the main service or deployed as a sidecar container within the same Kubernetes pod of the main container.<sup class="inline-citation"><a href="#Dapr-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dapr 2022"></a></sup> <sup class="inline-citation"><a href="#Dhamija-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dhamija et al. 2022"></a></sup> More generally, an agent pull logs from services or log files and then pushes them to the collector. Alternatively, log collection is agent-less, that is, services themselves push logs to the collector. The latter is easier to deploy but requires developers to integrate logging functionality into the service code.<sup class="inline-citation"><a href="#Li-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2022, sec. 4.2"></a></sup> 
+</p><p>Different types of analysis are possible: timeline analysis, service dependency analysis, aggregation analysis, root cause analysis and anomaly detection. Analysis is enabled by the use of statistics, rules and visualization.<sup class="inline-citation"><a href="#Li-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2022, sec. 4.5"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What design patterns are available for microservices observability?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1024" height="576" src="/images/article/460/3282.1686299877.s.png" data-fullsrc="/images/article/460/3282.1686299877.png" title="Illustrating distributed tracing. Source: Conran 2022." alt="Illustrating distributed tracing. Source: Conran 2022."><div class="uk-thumbnail-caption">Illustrating distributed tracing. Source: Conran 2022.<sup class="inline-citation"><a href="#Conran-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conran 2022"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Among the design patterns are:<sup class="inline-citation"><a href="#Richardson-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Richardson 2023"></a></sup> <sup class="inline-citation"><a href="#Lumigo-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lumigo 2022"></a></sup> <sup class="inline-citation"><a href="#Dhaduk-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dhaduk 2023"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Application Metrics</strong>: Gives a complete picture of the application. Includes infrastructure, application and end user metrics.</li>
+<li><strong>Audit Logging</strong>: Record all user or service account actions. Needed for regulatory compliance. Event sourcing is one approach to capturing audit logs. Likewise, changes to deployment ought to be logged.</li>
+<li><strong>Distributed Tracing</strong>: Helps with performance profiling and root cause analysis. A sequence of <abbr data-title="» Application Programming Interface">API</abbr> calls triggered by a user request is a trace. A trace is composed of spans. Each span records a unit of work within the trace. For example, user request, <abbr data-title="» Application Programming Interface">API</abbr> gateway processing, service processing and database access are all spans within a trace.<sup class="inline-citation"><a href="#Conran-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conran 2022"></a></sup> Distributed tracing requires context or correlation <abbr data-title="» Intrusion Detection">ID</abbr>s passed from one service to the next.<sup class="inline-citation"><a href="#Microsoft-Docs-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft Docs 2022"></a></sup> </li>
+<li><strong>Health Check</strong>: An unhealthy service is one that's running but has problems. Health check <abbr data-title="» Application Programming Interface">API</abbr> can assess current system health. It can trigger alerts, recovery, service restarts, etc.</li>
+<li><strong>Exception Tracking</strong>: Includes error messages, error codes and stack traces.</li>
+<li><strong>Log Aggregation</strong>: Logs from various microservices are sent to a centralized log server.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>As a developer, should I care about observability?</article-question>
+          <article-answer><p>Observability is not just the concern of operations. Observability must be considered at the design stage itself. System should be designed to be testable. It should be incrementally deployable with support for rollback. System should collect detailed runtime data.<sup class="inline-citation"><a href="#Sridharan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sridharan 2018, sec. 1"></a></sup> 
+</p><p>Logs should be designed to support data with high cardinality and high dimensionality. This makes it possible to query the log data effectively to bring out patterns and root causes. A useful query such as "list all 502 errors in the last 20 minutes from host foobar.com" becomes possible.<sup class="inline-citation"><a href="#Majors-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majors et al. 2022, pp. 13-14"></a></sup> 
+</p><p>Developers must acknowledge that complex systems are unpredictable and failures are inevitable. They should proactively instrument their code, rather than rely on automatic instrumentation.<sup class="inline-citation"><a href="#Majors-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majors et al. 2022, p. 11"></a></sup> <sup class="inline-citation"><a href="#Dapr-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dapr 2022"></a></sup> Even controlled testing in production may be permitted. Developers should consider the operational semantics and dependencies of their software. For example, developers should understand how services start/shutdown, their static/dynamic configurations, service discovery, concurrency, etc.<sup class="inline-citation"><a href="#Sridharan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sridharan 2018, sec. 3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are the best practices when implementing observability?</article-question>
+          <article-answer><p>Monitor essential metrics such as latency, traffic, error rate and saturation. Collect metrics along with contextual metadata.<sup class="inline-citation"><a href="#Conran-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conran 2022"></a></sup> Configure and prioritize alerts correctly. For example, an alert for every 500 status code is a bad thing.<sup class="inline-citation"><a href="#Microsoft-Docs-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft Docs 2022"></a></sup> Create specialized dashboard rather than overwhelming everyone with all the data.<sup class="inline-citation"><a href="#Lumigo-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lumigo 2022"></a></sup> 
+</p><p>Rules that detect incidents should be simple, predictable, reliable and actionable. Monitoring systems can become complex over time. They could end up collecting lots of metrics that are never used or complex rules that are never triggered.<sup class="inline-citation"><a href="#Sridharan-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sridharan 2017"></a></sup> Data should lead to actionable insights. Data should create effective feedback loops.<sup class="inline-citation"><a href="#Van-der-Linde-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Van der Linde 2020"></a></sup> 
+</p><p>Investing in observability tools matters, but tools alone will not solve problems. Teams must come with a mindset towards making their systems observable, from design to deployment.<sup class="inline-citation"><a href="#Sridharan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sridharan 2018, p. 2"></a></sup> 
+</p><p>An observability framework can serve as a reference for implementations. To be effective, observability must be guided by business goals such as Service Level Objectives (<abbr data-title="» Service Level Objective">SLO</abbr>s).<sup class="inline-citation"><a href="#Van-der-Linde-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Van der Linde 2020"></a></sup> <sup class="inline-citation"><a href="#Microsoft-Docs-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft Docs 2023"></a></sup> Look at observability from the perspective of end users (response times, failed purchases) and backend applications (slow queries, container restarts).<sup class="inline-citation"><a href="#Jagannathan-and-McDonough-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jagannathan and McDonough 2022, 12:30"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What tools are available for observability?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1367" height="468" src="/images/article/460/4563.1686299902.s.jpg" data-fullsrc="/images/article/460/4563.1686299902.jpg" title="Illustrating observability in AWS. Source: Dhamija et al. 2022, fig. 4." alt="Illustrating observability in AWS. Source: Dhamija et al. 2022, fig. 4."><div class="uk-thumbnail-caption">Illustrating observability in <abbr data-title="» Amazon Web Services">AWS</abbr>. Source: Dhamija et al. 2022, fig. 4.<sup class="inline-citation"><a href="#Dhamija-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dhamija et al. 2022, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Many frameworks (eg. <abbr data-title="» Active Server Pages">ASP</abbr>.NET and Spring Boot) have libraries or plugins that implement OpenTelemetry. Pick one that supports W3C Trace Context.<sup class="inline-citation"><a href="#Chevre-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chevre 2019"></a></sup> Select tools that support automation and are easy to maintain.<sup class="inline-citation"><a href="#Lumigo-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lumigo 2022"></a></sup> 
+</p><p>Some have proposed observability stacks that combine analysis, logging and visualization: <abbr data-title="» Elasticsearch, Logstash, and Kibana">ELK</abbr> (Elasticsearch, Logstash, and Kibana), <abbr data-title="» Elasticsearch, Fluentd, and Kibana">EFK</abbr> (Elasticsearch, Fluentd, and Kibana), or <abbr data-title="» Promtail, Loki, Grafana">PLG</abbr> (Promtail, Loki, Grafana).<sup class="inline-citation"><a href="#Parkinson-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Parkinson 2022"></a></sup> 
+</p><p>For logging from microservices we have Splunk, Loggly, Sumologic, Logstash, Beats,<sup class="inline-citation"><a href="#Conran-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conran 2022"></a></sup> Fluent Bit,<sup class="inline-citation"><a href="#Dhamija-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dhamija et al. 2022"></a></sup> and more.
+</p><p>Time-series data can be stored in Atlas, InfluxDB and Prometheus. Databases (such as Oracle) provide exporters and make data accessible to the observability stack.<sup class="inline-citation"><a href="#Parkinson-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Parkinson 2022"></a></sup> Prometheus helps with monitoring containers. Jaeger offers a visual representation of traces and dependencies. Dashboards can be created with Grafana.<sup class="inline-citation"><a href="#Conran-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conran 2022"></a></sup> 
+</p><p>A few others include Chronosphere, Cisco AppDynamics, Datadog, Dynatrace, Honeycomb, IBM Instana, Lumigo,<sup class="inline-citation"><a href="#Lumigo-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lumigo 2022"></a></sup> New Relic, Sensu, Sentry, SolarWinds, Serverless360,<sup class="inline-citation"><a href="#Wiggers-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wiggers 2022"></a></sup> and Zipkin.<sup class="inline-citation"><a href="#Dapr-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dapr 2022"></a></sup> <sup class="inline-citation"><a href="#Kanjilal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kanjilal 2021"></a></sup> <sup class="inline-citation"><a href="#Williams-and-Clarke-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Williams and Clarke 2023"></a></sup> 
+</p><p>Cloud providers offer managed services for observability.<sup class="inline-citation"><a href="#Google-Cloud-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud 2022"></a></sup> <sup class="inline-citation"><a href="#Microsoft-Docs-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft Docs 2023"></a></sup> For example, <abbr data-title="» Amazon Web Services">AWS</abbr> has managed services for Grafana, Prometheus and OpenTelemetry (Java <abbr data-title="» Software Development Kit">SDK</abbr> + collector implementation). It also offers its proprietary <abbr data-title="» Amazon Web Services">AWS</abbr> X-Ray and Amazon CloudWatch.<sup class="inline-citation"><a href="#Dhamija-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dhamija et al. 2022"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What are some challenges with observability?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="2103" height="491" src="/images/article/460/8863.1686299922.s.png" data-fullsrc="/images/article/460/8863.1686299922.png" title="Observability in 2022 is far from mature. Source: Basteri and Brabham 2022." alt="Observability in 2022 is far from mature. Source: Basteri and Brabham 2022."><div class="uk-thumbnail-caption">Observability in 2022 is far from mature. Source: Basteri and Brabham 2022.<sup class="inline-citation"><a href="#Basteri-and-Brabham-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basteri and Brabham 2022"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A New Relic survey from 2022 showed that observability is far from mature. Many problems are still detected manually. Organizations use too many tools.<sup class="inline-citation"><a href="#Basteri-and-Brabham-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basteri and Brabham 2022"></a></sup> Some tools require developers to instrument their code with calls to tracing libraries. Some tools can monitor microservices but not monoliths. Some tools are <abbr data-title="» Software-as-a-Service">SaaS</abbr> only. Some tools sample data while others don't.<sup class="inline-citation"><a href="#APM-Experts-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="APM Experts 2020"></a></sup> 
+</p><p>Large volumes of data can be overwhelming.<sup class="inline-citation"><a href="#Lumigo-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lumigo 2022"></a></sup> Many tools may not scale well when data has high cardinality. Reducing the cardinality will make the system less observable. Designers must therefore consider this tradeoff until better tools become available.<sup class="inline-citation"><a href="#Conran-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conran 2022"></a></sup> 
+</p><p>Where service meshes are used, observability is harder due to increased variety of services, data volume and complex request paths. Often systems collect all metrics and later determine the relevant ones to analyze. It would be better to determine upfront the most relevant metrics and collect only those. ViperProbe can do this.<sup class="inline-citation"><a href="#Levin-and-Benson-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Levin and Benson 2020"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1960</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Rudolf E. Kálmán coins the term <strong>observability</strong> in the domain of control theory. It's "a measure of how well internal states of a system can be inferred from knowledge of its external outputs." Five decades later, this term gets repurposed towards distributed software systems. In the latter case, observability is the ability to understand and explain any system state, no matter how unusual or unexpected it may be.<sup class="inline-citation"><a href="#Majors-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majors et al. 2022, sec. 1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1988</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At <abbr data-title="» Internet Engineering Task Force">IETF</abbr>, <abbr data-title="» Request for Comments">RFC</abbr> 1067 titled <em>A Simple Network Management Protocol</em> is published.<sup class="inline-citation"><a href="#Case-et-al.-1988" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Case et al. 1988"></a></sup> In subsequent years, this becomes the essential protocol for monitoring network infrastructure via <strong>metrics</strong>. Time-series databases and dashboards are later born out of metrics. But engineers reach for low-level tools (<code>strace</code>, <code>tcpdump</code>) when metrics fall short for debugging complex systems.<sup class="inline-citation"><a href="#Majors-et-al.-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Majors et al. 2022, p. 9"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1999</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Engineers at Sun Microsystems use the term "observability" as something that enables application performance monitoring and capacity planning. At this time, there are no microservices. Hence this definition of observability is rather narrow and closer to the modern use of the term "monitoring".<sup class="inline-citation"><a href="#Tozzi-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tozzi 2022"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The term <strong>microservices</strong> gets discussed at a workshop of software architects near Venice, to describe a common architectural style that several of them were exploring at the time.<sup class="inline-citation"><a href="#Lewis-and-Fowler-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lewis and Fowler 2014"></a></sup> By 2015, microservices become mainstream as per a survey by NGINX.<sup class="inline-citation"><a href="#NGINX-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="NGINX 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="766" height="600" src="/images/article/460/9367.1686300045.s.png" data-fullsrc="/images/article/460/9367.1686300045.png" title="The observability stack at Twitter. Source: Twitter 2013." alt="The observability stack at Twitter. Source: Twitter 2013."><div class="uk-thumbnail-caption milestone-img-caption">The observability stack at Twitter. Source: Twitter 2013.<sup class="inline-citation"><a href="#Twitter-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Twitter 2013"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Twitter publishes on its engineering blog an article titled <em>Observability at Twitter</em>. The article describes the elements of observability as practised at Twitter as they moved from a monolithic architecture to a microservices architecture. The article uses the terms "observability team" and "observability stack". Beyond just traditional monitoring, the stack includes time-series database, dashboards and ability to run ad hoc queries.<sup class="inline-citation"><a href="#Twitter-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Twitter 2013"></a></sup> This extension of traditional monitoring has been called <strong>whitebox monitoring</strong>.<sup class="inline-citation"><a href="#Sridharan-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sridharan 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>By mid-2010s, the term "observability" becomes more common.<sup class="inline-citation"><a href="#Tozzi-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tozzi 2022"></a></sup> By 2018, it's commonly used in conferences and blog posts.<sup class="inline-citation"><a href="#Tozzi-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tozzi 2022"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>OpenTelemetry</strong> is formed by merging two earlier projects named OpenTracing and OpenCensus. It's an incubation project at <abbr data-title="» Cloud Native Computing Foundation">CNCF</abbr>.<sup class="inline-citation"><a href="#Hamric-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hamric 2022"></a></sup> It collects logs, traces and metrics from services, and sends them to analysis tools. It integrates easily with popular frameworks and libraries.<sup class="inline-citation"><a href="#OpenTelemetry-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OpenTelemetry 2023"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1331" height="510" src="/images/article/460/4478.1686300073.s.jpg" data-fullsrc="/images/article/460/4478.1686300073.jpg" title="Trace contexts are passed across microservices to help correlate events. Source: Anand 2023." alt="Trace contexts are passed across microservices to help correlate events. Source: Anand 2023."><div class="uk-thumbnail-caption milestone-img-caption">Trace contexts are passed across microservices to help correlate events. Source: Anand 2023.<sup class="inline-citation"><a href="#Anand-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Anand 2023"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>W3C publishes <em>Trace Context</em> as a W3C Recommendation. This standardizes new <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> header names and formats that allow context information to be propagated across <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> clients and servers in any distributed system.<sup class="inline-citation"><a href="#Kanzhelev-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kanzhelev et al. 2021"></a></sup> It's worth noting that OpenTelemetry supports W3C Trace Context format.<sup class="inline-citation"><a href="#OpenTelemetry-2023a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OpenTelemetry 2023a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2023</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="803" height="680" src="/images/article/460/6814.1686300128.s.png" data-fullsrc="/images/article/460/6814.1686300128.png" title="Vendors in the cloud observability space. Source: Williams and Clarke 2023, fig. 1." alt="Vendors in the cloud observability space. Source: Williams and Clarke 2023, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Vendors in the cloud observability space. Source: Williams and Clarke 2023, fig. 1.<sup class="inline-citation"><a href="#Williams-and-Clarke-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Williams and Clarke 2023, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>GigaOm publishes a research finding on the current state of the market in the cloud observability space. The study considers supported deployment models: <abbr data-title="» Software-as-a-Service">SaaS</abbr>, on-premise or hybrid. It considers many features: dashboards, user interaction performance monitoring, predictive analysis, microservices detection, etc. It's likely that no single platform is the best fit for every use case.<sup class="inline-citation"><a href="#Williams-and-Clarke-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Williams and Clarke 2023"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="APM-Experts-2020">
+                  <a rel="nofollow" href="https://www.apmexperts.com/observability/what-is-observability-and-how-to-implement-it/" data-archivedts="20230611041319">
+            APM Experts. 2020. "What is Observability and How to Implement it." APM Experts, March 1. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041319/https://www.apmexperts.com/observability/what-is-observability-and-how-to-implement-it/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:13:19 UTC"></i></a></li>
+              <li id="Anand-2023">
+                  <a rel="nofollow" href="https://signoz.io/blog/context-propagation-in-distributed-tracing/" data-archivedts="20230611041713">
+            Anand, A. 2023. "What is Context Propagation in Distributed Tracing?" Blog, SigNoz, April 3. Accessed 2023-06-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041713/https://signoz.io/blog/context-propagation-in-distributed-tracing/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:17:13 UTC"></i></a></li>
+              <li id="Basteri-and-Brabham-2022">
+                  <a rel="nofollow" href="https://newrelic.com/observability-forecast/2022/about-this-report" data-archivedts="20230611041655">
+            Basteri, A., and D. Brabham. 2022. "2022 Observability Forecast." Research paper, New Relic, September. Accessed 2023-06-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041655/https://newrelic.com/observability-forecast/2022/about-this-report"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:16:55 UTC"></i></a></li>
+              <li id="Case-et-al.-1988">
+                  <a rel="nofollow" href="https://datatracker.ietf.org/doc/rfc1067/" data-archivedts="20230611041716">
+            Case, J., M. Fedor, M. Schoffstall, and J. Davin. 1988. "A Simple Network Management Protocol." RFC 1067, IETF, August. Accessed 2023-06-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041716/https://datatracker.ietf.org/doc/rfc1067/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:17:16 UTC"></i></a></li>
+              <li id="Chevre-2019">
+                  <a rel="nofollow" href="https://www.dynatrace.com/news/blog/distributed-tracing-with-w3c-trace-context-for-improved-end-to-end-visibility/" data-archivedts="20230401142711">
+            Chevre, S. 2019. "Distributed tracing with W3C Trace Context for improved end-to-end visibility." Blog, Dynatrace, May 17. Updated 2022-11-22. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230401142711/https://www.dynatrace.com/news/blog/distributed-tracing-with-w3c-trace-context-for-improved-end-to-end-visibility/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-04-01 14:27:11 UTC"></i></a></li>
+              <li id="Conran-2022">
+                  <a rel="nofollow" href="https://network-insight.net/2022/08/16/microservices-observability/" data-archivedts="20230611041234">
+            Conran, M. 2022. "Microservices Observability." The Visual Age, Blog, Network Insight, August 16. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041234/https://network-insight.net/2022/08/16/microservices-observability/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:12:34 UTC"></i></a></li>
+              <li id="Dapr-2022">
+                  <a rel="nofollow" href="https://docs.dapr.io/concepts/observability-concept/" data-archivedts="20230611040844">
+            Dapr. 2022. "Observability." Documentation, Dapr, October 12. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611040844/https://docs.dapr.io/concepts/observability-concept/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:08:44 UTC"></i></a></li>
+              <li id="Darrington-2022">
+                  <a rel="nofollow" href="https://www.graylog.org/post/why-observability-is-important-for-it-ops/" data-archivedts="20230611040922">
+            Darrington, J. 2022. "Why Observability is Important for IT Ops." Blog, Graylog, December 9. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611040922/https://www.graylog.org/post/why-observability-is-important-for-it-ops/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:09:22 UTC"></i></a></li>
+              <li id="Dhaduk-2023">
+                  <a rel="nofollow" href="https://www.simform.com/blog/observability-design-patterns-for-microservices/" data-archivedts="20230611041050">
+            Dhaduk, H. 2023. "6 Observability Design Patterns for Microservices Every CTO Should Know." Blog, Simform, January 12. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041050/https://www.simform.com/blog/observability-design-patterns-for-microservices/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:10:50 UTC"></i></a></li>
+              <li id="Dhamija-et-al.-2022">
+                  <a rel="nofollow" href="https://aws.amazon.com/blogs/mt/build-an-observability-solution-using-managed-aws-services-and-the-opentelemetry-standard/" data-archivedts="20230611041250">
+            Dhamija, G., V. Mehto, and Y. Sethi. 2022. "Build an observability solution using managed AWS services and the OpenTelemetry standard." Blog, AWS Cloud Operations &amp; Migrations, January 20. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041250/https://aws.amazon.com/blogs/mt/build-an-observability-solution-using-managed-aws-services-and-the-opentelemetry-standard/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:12:50 UTC"></i></a></li>
+              <li id="Fernandes-2019">
+                  <a rel="nofollow" href="https://laredoute.io/blog/observability-at-la-redoute/" data-archivedts="20230611040908">
+            Fernandes, I. 2019. "Observability at La Redoute." Blog, La Redoute, September 18. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611040908/https://laredoute.io/blog/observability-at-la-redoute/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:09:08 UTC"></i></a></li>
+              <li id="Google-Cloud-2022">
+                  <a rel="nofollow" href="https://services.google.com/fh/files/misc/observability_in_google_cloud_one_pager.pdf" data-archivedts="20220705070330">
+            Google Cloud. 2022. "Observability in Google Cloud." White paper, Google Cloud, May 4. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220705070330/https://services.google.com/fh/files/misc/observability_in_google_cloud_one_pager.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-07-05 07:03:30 UTC"></i></a></li>
+              <li id="Hamric-2022">
+                  <a rel="nofollow" href="https://tracetest.io/blog/tracing-the-history-of-distributed-tracing-opentelemetry" data-archivedts="20230611041617">
+            Hamric, K. 2022. "Tracing the History of Distributed Tracing &amp; OTel." Blog, Tracetest, May 26. Accessed 2023-06-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041617/https://tracetest.io/blog/tracing-the-history-of-distributed-tracing-opentelemetry"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:16:17 UTC"></i></a></li>
+              <li id="IBM-2023">
+                  <a rel="nofollow" href="https://www.ibm.com/topics/observability" data-archivedts="20230611040942">
+            IBM. 2023. "What is observability?" IBM. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611040942/https://www.ibm.com/topics/observability"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:09:42 UTC"></i></a></li>
+              <li id="Jagannathan-and-McDonough-2022">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=or7uFFyHIX0" data-archivedts="20230609090207">
+            Jagannathan, I. K., and R. McDonough. 2022. "Full-stack observability and application monitoring with AWS." AWS Summit SF 2022, AWS Events, on YouTube, August 8. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230609090207/https://www.youtube.com/watch?v=or7uFFyHIX0"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-09 09:02:07 UTC"></i></a></li>
+              <li id="Kanjilal-2021">
+                  <a rel="nofollow" href="https://www.developer.com/design/microservices-monitoring/" data-archivedts="20230611041213">
+            Kanjilal, J. 2021. "Microservices Observability and Monitoring." Developer.com, October 8. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041213/https://www.developer.com/design/microservices-monitoring/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:12:13 UTC"></i></a></li>
+              <li id="Kanzhelev-et-al.-2021">
+                  <a rel="nofollow" href="https://www.w3.org/TR/trace-context/" data-archivedts="20230527025151">
+            Kanzhelev, S., M. McLean, A. Reitbauer, B. Drutu, N. Molnar, and Y. Shkuro (eds). 2021. "Trace Context." W3C Recommendation, November 23. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230527025151/https://www.w3.org/TR/trace-context/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-05-27 02:51:51 UTC"></i></a></li>
+              <li id="Kushwaha-2022">
+                  <a rel="nofollow" href="https://www.learncsdesign.com/microservices-observability-design-patterns/" data-archivedts="20230611041135">
+            Kushwaha, N. 2022. "Microservices Observability Design Patterns." LEARNCSDESIGN, July 1. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041135/https://www.learncsdesign.com/microservices-observability-design-patterns/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:11:35 UTC"></i></a></li>
+              <li id="Levin-and-Benson-2020">
+                  <a rel="nofollow" href="https://sci-hub.hkvisa.net/10.1109/cloudnet51028.2020.9335808" data-archivedts="20230611041757">
+            Levin, J. and T. A. Benson. 2020. "ViperProbe: Rethinking Microservice Observability with eBPF." 2020 IEEE 9th International Conference on Cloud Networking (CloudNet), Piscataway, NJ, USA, pp. 1-8. doi: 10.1109/CloudNet51028.2020.9335808. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041757/https://sci-hub.hkvisa.net/10.1109/cloudnet51028.2020.9335808"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:17:57 UTC"></i></a></li>
+              <li id="Lewis-and-Fowler-2014">
+                  <a rel="nofollow" href="https://martinfowler.com/articles/microservices.html" data-archivedts="20230608133603">
+            Lewis, James and Martin Fowler. 2014. "Microservices." March 10. Updated 2014-03-25. Accessed 2023-06-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230608133603/https://martinfowler.com/articles/microservices.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-08 13:36:03 UTC"></i></a></li>
+              <li id="Li-et-al.-2022">
+                  <a rel="nofollow" href="https://link.springer.com/content/pdf/10.1007/s10664-021-10063-9.pdf" data-archivedts="20211216011121">
+            Li, B., X. Peng, Q. Xiang, H. Wang, T. Xie, J. Sun, and X. Liu. 2022. "Enjoy your observability: an industrial survey of microservice tracing and analysis." Empirical Software Engineering, vol. 27, article no. 25. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216011121/https://link.springer.com/content/pdf/10.1007/s10664-021-10063-9.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 01:11:21 UTC"></i></a></li>
+              <li id="Lumigo-2022">
+                  <a rel="nofollow" href="https://lumigo.io/microservices-monitoring/microservices-observability/" data-archivedts="20230609090024">
+            Lumigo. 2022. "Microservices Observability: 3 Pillars and 6 Design Patterns." Lumigo, August 31. Updated 2022-11-30. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230609090024/https://lumigo.io/microservices-monitoring/microservices-observability/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-09 09:00:24 UTC"></i></a></li>
+              <li id="Majors-et-al.-2022">
+                  <a rel="nofollow" href="https://em360tech.com/sites/default/files/2023-01/Honeycomb-OReilly-Book-on-Observability-Engineering.pdf" data-archivedts="20230611040742">
+            Majors, C., L. Fong-Jones, and G. Miranda. 2022. "Observability Engineering." First Edition, O'Reilly Media, May. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611040742/https://em360tech.com/sites/default/files/2023-01/Honeycomb-OReilly-Book-on-Observability-Engineering.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:07:42 UTC"></i></a></li>
+              <li id="Microsoft-Docs-2022">
+                  <a rel="nofollow" href="https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/observability-patterns" data-archivedts="20230609090122">
+            Microsoft Docs. 2022. "Observability patterns." .NET Documentation, Microsoft, April 7. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230609090122/https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/observability-patterns"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-09 09:01:22 UTC"></i></a></li>
+              <li id="Microsoft-Docs-2023">
+                  <a rel="nofollow" href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/monitor/observability" data-archivedts="20230609090102">
+            Microsoft Docs. 2023. "Cloud monitoring guide: Observability." Documentation, Azure, Microsoft, March 21. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230609090102/https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/monitor/observability"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-09 09:01:02 UTC"></i></a></li>
+              <li id="NGINX-2015">
+                  <a rel="nofollow" href="https://www.nginx.com/resources/library/app-dev-survey/" data-archivedts="20230611041420">
+            NGINX. 2015. "The Future of Application Development and Delivery Is Now." NGINX. Accessed 2018-11-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041420/https://www.nginx.com/resources/library/app-dev-survey/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:14:20 UTC"></i></a></li>
+              <li id="OpenTelemetry-2023">
+                  <a rel="nofollow" href="https://opentelemetry.io/" data-archivedts="20230611041535">
+            OpenTelemetry. 2023. "Homepage." OpenTelemetry. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041535/https://opentelemetry.io/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:15:35 UTC"></i></a></li>
+              <li id="OpenTelemetry-2023a">
+                  <a rel="nofollow" href="https://opentelemetry.io/docs/concepts/signals/traces/" data-archivedts="20230611041555">
+            OpenTelemetry. 2023a. "Traces." Documentation, OpenTelemetry, May 12. Accessed 2023-06-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041555/https://opentelemetry.io/docs/concepts/signals/traces/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:15:55 UTC"></i></a></li>
+              <li id="Parkinson-2022">
+                  <a rel="nofollow" href="https://dzone.com/articles/unified-observability-metrics-logs-and-tracing-of" data-archivedts="20230611041151">
+            Parkinson, P. 2022. "Unified Observability: Metrics, Logs, and Tracing of App and Database Tiers in a Single Grafana Console." DZone, February 9. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041151/https://dzone.com/articles/unified-observability-metrics-logs-and-tracing-of"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:11:51 UTC"></i></a></li>
+              <li id="Reinholds-2021">
+                  <a rel="nofollow" href="https://newrelic.com/blog/best-practices/what-is-observability" data-archivedts="20230611041007">
+            Reinholds, A. 2021. "What is observability?" Blog, New Relic, November 30. Updated 2022-12-12. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041007/https://newrelic.com/blog/best-practices/what-is-observability"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:10:07 UTC"></i></a></li>
+              <li id="Richardson-2023">
+                  <a rel="nofollow" href="https://microservices.io/tags/observability" data-archivedts="20230611041358">
+            Richardson, C. 2023. "tagged with: observability." Microservices.io. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041358/https://microservices.io/tags/observability"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:13:58 UTC"></i></a></li>
+              <li id="Sindhu-2021">
+                  <a rel="nofollow" href="https://www.atatus.com/blog/observability-vs-monitoring/">
+            Sindhu. 2021. "Observability Vs Monitoring: Key Differences You should know." Blog, Atatus, December 10. Accessed 2023-06-05.
+          </a>
+                </li>
+              <li id="Sridharan-2017">
+                  <a rel="nofollow" href="https://copyconstruct.medium.com/monitoring-and-observability-8417d1952e1c" data-archivedts="20230611041736">
+            Sridharan, C. 2017. "Monitoring and Observability." On Medium, September 5. Accessed 2023-06-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041736/https://copyconstruct.medium.com/monitoring-and-observability-8417d1952e1c"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:17:36 UTC"></i></a></li>
+              <li id="Sridharan-2018">
+                  <a rel="nofollow" href="https://unlimited.humio.com/rs/756-LMY-106/images/Distributed-Systems-Observability-eBook.pdf" data-archivedts="20230119012525">
+            Sridharan, C. 2018. "Distributed Systems Observability." First Edition, O'Reilly Media, May. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230119012525/https://unlimited.humio.com/rs/756-LMY-106/images/Distributed-Systems-Observability-eBook.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-19 01:25:25 UTC"></i></a></li>
+              <li id="Tozzi-2022">
+                  <a rel="nofollow" href="https://academy.broadcom.com/blog/aiops/from-kalman-to-kubernetes-a-history-of-observability-in-it" data-archivedts="20230611041518">
+            Tozzi, C. 2022. "From Kálmán to Kubernetes: A History of Observability in IT." Blog, Broadcom, January 31. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041518/https://academy.broadcom.com/blog/aiops/from-kalman-to-kubernetes-a-history-of-observability-in-it"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:15:18 UTC"></i></a></li>
+              <li id="Treat-2019">
+                  <a rel="nofollow" href="https://bravenewgeek.com/microservice-observability-part-1-disambiguating-observability-and-monitoring/" data-archivedts="20230611041057">
+            Treat, T. 2019. "Microservice Observability, Part 1: Disambiguating Observability and Monitoring." Brave New Geek, October 3. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041057/https://bravenewgeek.com/microservice-observability-part-1-disambiguating-observability-and-monitoring/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:10:57 UTC"></i></a></li>
+              <li id="Twitter-2013">
+                  <a rel="nofollow" href="https://blog.twitter.com/engineering/en_us/a/2013/observability-at-twitter" data-archivedts="20230611041436">
+            Twitter. 2013. "Observability at Twitter." Blog, Twitter, September 9. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041436/https://blog.twitter.com/engineering/en_us/a/2013/observability-at-twitter"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:14:36 UTC"></i></a></li>
+              <li id="Twitter-2016">
+                  <a rel="nofollow" href="https://blog.twitter.com/engineering/en_us/a/2016/observability-at-twitter-technical-overview-part-i" data-archivedts="20230611041455">
+            Twitter. 2016. "Observability at Twitter: technical overview, part I." Blog, Twitter, March 18. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041455/https://blog.twitter.com/engineering/en_us/a/2016/observability-at-twitter-technical-overview-part-i"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:14:55 UTC"></i></a></li>
+              <li id="Usman-et-al.-2022">
+                  <a rel="nofollow" href="https://ieeexplore.ieee.org/document/9837035" data-archivedts="20230611040844">
+            Usman, M., S. Ferlin, A. Brunstrom, and J. Taheri. 2022. "A Survey on Observability of Distributed Edge &amp; Container-Based Microservices." IEEE Access, vol. 10, pp. 86904-86919. doi: 10.1109/ACCESS.2022.3193102. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611040844/https://ieeexplore.ieee.org/document/9837035"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:08:44 UTC"></i></a></li>
+              <li id="Van-der-Linde-2020">
+                  <a rel="nofollow" href="https://octo.vmware.com/cloud-observability-framework/" data-archivedts="20230611041113">
+            Van der Linde, H. 2020. "Understanding Observability: A Cloud Observability Framework." Blog, VMware, September 17. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230611041113/https://octo.vmware.com/cloud-observability-framework/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-11 04:11:13 UTC"></i></a></li>
+              <li id="Wiggers-2022">
+                  <a rel="nofollow" href="https://blog.steef-jan-wiggers.com/2022/11/top-5-azure-observability-tools-in-2023/" data-archivedts="20230609090042">
+            Wiggers, S-J. 2022. "Top 5 Azure Observability Tools in 2023." Blog, November 28. Accessed 2023-06-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230609090042/https://blog.steef-jan-wiggers.com/2022/11/top-5-azure-observability-tools-in-2023/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-06-09 09:00:42 UTC"></i></a></li>
+              <li id="Williams-and-Clarke-2023">
+                  <a rel="nofollow" href="https://research.gigaom.com/reprint/gigaom-radar-for-cloud-observability-2248351-newrelic/">
+            Williams, R. and S. Clarke. 2023. "GigaOm Radar for Cloud Observability." White paper, v3.02, GigaOm, March 10. Accessed 2023-06-05.
+          </a>
+                </li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://link.springer.com/content/pdf/10.1007/s10664-021-10063-9.pdf">Li, B., X. Peng, Q. Xiang, H. Wang, T. Xie, J. Sun, and X. Liu. 2022. "Enjoy your observability: an industrial survey of microservice tracing and analysis." Empirical Software Engineering, vol. 27, article no. 25. Accessed 2023-06-05.</a></li>
+                                      <li><a rel="nofollow" href="https://copyconstruct.medium.com/monitoring-and-observability-8417d1952e1c">Sridharan, C. 2017. "Monitoring and Observability." On Medium, September 5. Accessed 2023-06-07.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.twitter.com/engineering/en_us/a/2013/observability-at-twitter">Twitter. 2013. "Observability at Twitter." Blog, Twitter, September 9. Accessed 2023-06-05.</a></li>
+                                      <li><a rel="nofollow" href="https://em360tech.com/sites/default/files/2023-01/Honeycomb-OReilly-Book-on-Observability-Engineering.pdf">Majors, C., L. Fong-Jones, and G. Miranda. 2022. "Observability Engineering." First Edition, O'Reilly Media, May. Accessed 2023-06-05.</a></li>
+                                      <li><a rel="nofollow" href="https://signoz.io/blog/context-propagation-in-distributed-tracing/">Anand, A. 2023. "What is Context Propagation in Distributed Tracing?" Blog, SigNoz, April 3. Accessed 2023-06-07.</a></li>
+                                      <li><a rel="nofollow" href="https://bravenewgeek.com/microservice-observability-part-2-evolutionary-patterns-for-solving-observability-problems/">Treat, T. 2020. "Microservice Observability, Part 2: Evolutionary Patterns for Solving Observability Problems." Brave New Geek, January 3. Accessed 2023-06-05.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2238
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2110
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              2
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              8590
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2023. "Microservices Observability." Version 3, June 11. Accessed 2026-11-29. https://devopediaorg.github.io/microservices-observability</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    11 Jun 2023</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 358px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/distributed%20computing">distributed computing</a>
+        <a href="/site-map/browse-articles/microservices">microservices</a>
+        <a href="/site-map/browse-articles/cloud">cloud</a>
+        <a href="/site-map/browse-articles/debugging">debugging</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/microservices-observability" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Distributed Tracing
+    <a href="/site-map/add-article?title=Distributed%20Tracing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Cloud Monitoring
+    <a href="/site-map/add-article?title=Cloud%20Monitoring" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Log Analytics
+    <a href="/site-map/add-article?title=Log%20Analytics" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/log-aggregation">Log Aggregation</a>
+      </li>
+<li>
+      Microservices Frameworks
+    <a href="/site-map/add-article?title=Microservices%20Frameworks" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Data Observability
+    <a href="/site-map/add-article?title=Data%20Observability" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+<div id="improve-msgs-modal" class="uk-modal">
+  <div class="improve-msgs-modal uk-modal-dialog">
+    <a class="uk-modal-close uk-close"></a>    
+    <h2>Article Warnings</h2>
+    <a href=""></a>    
+    <ul>
+            <li><a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests" target="_blank" rel="nofollow noopener">Readability score</a> of this article is below 50 (48.4). Use shorter sentences. Use simpler words.</li>
+          </ul>
+  </div>
+</div>
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11691d9a559.03d302b7a8d7c070c1c12b1cda227c6c">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11691d9a559.03d302b7a8d7c070c1c12b1cda227c6c">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

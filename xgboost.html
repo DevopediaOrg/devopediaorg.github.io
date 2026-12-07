@@ -1,0 +1,1509 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="Bhavani vangipurapu, arvindpdmn">
+    <meta name="description" content="Ensemble learning is the basis for XGBoost. Ensemble learning is a method for combining the predictive abilities of numerous learners in a systematic way. The result is a single model that aggregates the results of several models.In Ensemble Learning, XGBoost stands for Extreme Gradient Boosting, is a scalable, distributed gradient-boosted decision tree (GBDT) machine learning library. It provides parallel tree boosting and the term gradient boosting refers to single weak model by combining it with a number of other weak models to create a collectively strong model.">
+    <title>XGBoost</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/xgboost" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="XGBoost">
+          <meta property="og:description" content="Ensemble learning is the basis for XGBoost. Ensemble learning is a method for combining the predictive abilities of numerous learners in a systematic way. The result is a single model that aggregates the results of several models.In Ensemble Learning, XGBoost stands for Extreme Gradient Boosting, is a scalable, distributed gradient-boosted decision tree (GBDT) machine learning library. It provides parallel tree boosting and the term gradient boosting refers to single weak model by combining it with a number of other weak models to create a collectively strong model.">
+          <meta property="og:url" content="https://devopediaorg.github.io/xgboost">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="Bhavani vangipurapu, arvindpdmn">
+          <meta property="article:published_time" content="2022-01-12T15:08:03Z">
+          <meta property="article:modified_time" content="2022-01-12T15:08:03Z">
+          <meta property="og:updated_time" content="2022-01-12T15:08:03Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/375/1272.1641355829.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/375/1272.1641355829.png">
+          <meta property="og:image:alt" content="Evolution of XGBoost.  Source: https://towardsdatascience.com/https-medium-com-vishalmorde-xgboost-algorithm-long-she-may-rein-edd9f99be63d">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Ensemble learning is the basis for XGBoost. Ensemble learning is a method for combining the predictive abilities of numerous learners in a systematic way. The result is a single model that aggregates the results of several models.In Ensemble Learning, XGBoost stands for Extreme Gradient Boosting, is a scalable, distributed gradient-boosted decision tree (GBDT) machine learning library. It provides parallel tree boosting and the term gradient boosting refers to single weak model by combining it with a number of other weak models to create a collectively strong model.">
+          <meta name="twitter:title" content="XGBoost">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/375/1272.1641355829.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/xgboost"
+    },
+    "headline": "XGBoost",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/375/1272.1641355829.png",
+    "author": {
+        "@type": "Person",
+        "name": "Bhavani vangipurapu, arvindpdmn"
+    },
+    "keywords": "algorithms, machine learning, random forest, boosting",
+    "wordcount": "1307",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/xgboost",
+    "datePublished": "2022-01-12T15:08:03Z",
+    "dateCreated": "2021-12-26T02:47:34Z",
+    "dateModified": "2022-01-12T15:08:03Z",
+    "description": "Ensemble learning is the basis for XGBoost. Ensemble learning is a method for combining the predictive abilities of numerous learners in a systematic way. The result is a single model that aggregates the results of several models.In Ensemble Learning, XGBoost stands for Extreme Gradient Boosting, is a scalable, distributed gradient-boosted decision tree (GBDT) machine learning library. It provides parallel tree boosting and the term gradient boosting refers to single weak model by combining it with a number of other weak models to create a collectively strong model."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11679e50fbc.4616d55e1467b987b170a98dd4945ac0">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11679e50fbc.4616d55e1467b987b170a98dd4945ac0">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">XGBoost</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="375" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">How does XGBoost works?</a></li>
+            <li><a href="#qst-ans-1">How does XGBoost determine features?</a></li>
+            <li><a href="#qst-ans-2">How XGBoost handles missing values in a given dataset?</a></li>
+            <li><a href="#qst-ans-3">What are the XGB data pre-processing steps?</a></li>
+            <li><a href="#qst-ans-4">What does the XGBoost leaf node weight mean, and how do you figure it out?</a></li>
+            <li><a href="#qst-ans-5">What makes XGboost better than gradient boosting?</a></li>
+            <li><a href="#qst-ans-6">Is XGBoost more efficient than a random forest?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    12 Jan 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/random%20forest">random forest</a>
+        <a href="/site-map/browse-articles/boosting">boosting</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/xgboost" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Boosting (Machine Learning)
+    <a href="/site-map/add-article?title=Boosting%20%28Machine%20Learning%29" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Ensemble Learning
+    <a href="/site-map/add-article?title=Ensemble%20Learning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/decision-trees-for-machine-learning">Decision Trees for Machine Learning </a>
+      </li>
+<li>
+      Random Forests
+    <a href="/site-map/add-article?title=Random%20Forests" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      CatBoost
+    <a href="/site-map/add-article?title=CatBoost" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/supervised-vs-unsupervised-learning">Supervised vs Unsupervised Learning </a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">19</span>
+    <span class="">2022-01-12 15:08:03</span>
+    <div class="pull-right" data-id="375" data-vid="3088"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3088,3083</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">19,3088</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Spelling error in tag. Applied correct tags. Correct formatting of image citations. Updated See Also.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">18</span>
+    <span class="">2022-01-12 05:27:40</span>
+    <div class="pull-right" data-id="375" data-vid="3083"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3083,3078</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">18,3083</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      checking the article
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">17</span>
+    <span class="">2022-01-11 17:40:27</span>
+    <div class="pull-right" data-id="375" data-vid="3078"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3078,3077</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">17,3078</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      Checking the article
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">16</span>
+    <span class="">2022-01-11 17:20:55</span>
+    <div class="pull-right" data-id="375" data-vid="3077"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3077,3076</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">16,3077</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      checking the article
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">15</span>
+    <span class="">2022-01-11 16:57:41</span>
+    <div class="pull-right" data-id="375" data-vid="3076"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3076,3075</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">15,3076</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      Checking the article
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">14</span>
+    <span class="">2022-01-11 16:54:21</span>
+    <div class="pull-right" data-id="375" data-vid="3075"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3075,3073</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">14,3075</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      checking the content
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">13</span>
+    <span class="">2022-01-11 16:50:48</span>
+    <div class="pull-right" data-id="375" data-vid="3073"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3073,3072</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">13,3073</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      checking the article
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">12</span>
+    <span class="">2022-01-11 15:59:34</span>
+    <div class="pull-right" data-id="375" data-vid="3072"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3072,3071</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">12,3072</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      checking the article
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">11</span>
+    <span class="">2022-01-11 15:55:04</span>
+    <div class="pull-right" data-id="375" data-vid="3071"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3071,2995</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">11,3071</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      adding the changes
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2022-01-07 08:41:59</span>
+    <div class="pull-right" data-id="375" data-vid="2995"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2995,2955</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,2995</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      Doing the changes
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2022-01-05 06:13:00</span>
+    <div class="pull-right" data-id="375" data-vid="2955"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2955,2953</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,2955</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      Rewriting the content in simpler form
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2022-01-05 05:30:02</span>
+    <div class="pull-right" data-id="375" data-vid="2953"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2953,2952</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,2953</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      REwriting summary in a simple manner.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2022-01-05 05:04:07</span>
+    <div class="pull-right" data-id="375" data-vid="2952"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2952,2950</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,2952</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      Typeo error
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2022-01-05 04:15:59</span>
+    <div class="pull-right" data-id="375" data-vid="2950"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2950,2933</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2950</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      changing changes in the summary
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2022-01-03 13:13:25</span>
+    <div class="pull-right" data-id="375" data-vid="2933"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2933,2894</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2933</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      changed the references
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-12-29 05:34:26</span>
+    <div class="pull-right" data-id="375" data-vid="2894"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2894,2893</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2894</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      checking the content
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-12-29 04:53:41</span>
+    <div class="pull-right" data-id="375" data-vid="2893"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2893,2883</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2893</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      writing the content
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-12-28 12:45:14</span>
+    <div class="pull-right" data-id="375" data-vid="2883"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2883,2836</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2883</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      writing the content
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-12-26 02:47:34</span>
+    <div class="pull-right" data-id="375" data-vid="2836"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2836</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+      </div>
+      writing the article
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3088" class="">2022-01-12 15:08:03 by arvindpdmn</option>
+                                <option value="3083" class="">2022-01-12 05:27:40 by Bhavani vangipurapu</option>
+                                <option value="3078" class="">2022-01-11 17:40:27 by Bhavani vangipurapu</option>
+                                <option value="3077" class="">2022-01-11 17:20:55 by Bhavani vangipurapu</option>
+                                <option value="3076" class="">2022-01-11 16:57:41 by Bhavani vangipurapu</option>
+                                <option value="3075" class="">2022-01-11 16:54:21 by Bhavani vangipurapu</option>
+                                <option value="3073" class="">2022-01-11 16:50:48 by Bhavani vangipurapu</option>
+                                <option value="3072" class="">2022-01-11 15:59:34 by Bhavani vangipurapu</option>
+                                <option value="3071" class="">2022-01-11 15:55:04 by Bhavani vangipurapu</option>
+                                <option value="2995" class="">2022-01-07 08:41:59 by Bhavani vangipurapu</option>
+                                <option value="2955" class="">2022-01-05 06:13:00 by Bhavani vangipurapu</option>
+                                <option value="2953" class="">2022-01-05 05:30:02 by Bhavani vangipurapu</option>
+                                <option value="2952" class="">2022-01-05 05:04:07 by Bhavani vangipurapu</option>
+                                <option value="2950" class="">2022-01-05 04:15:59 by Bhavani vangipurapu</option>
+                                <option value="2933" class="">2022-01-03 13:13:25 by Bhavani vangipurapu</option>
+                                <option value="2894" class="">2021-12-29 05:34:26 by Bhavani vangipurapu</option>
+                                <option value="2893" class="">2021-12-29 04:53:41 by Bhavani vangipurapu</option>
+                                <option value="2883" class="">2021-12-28 12:45:14 by Bhavani vangipurapu</option>
+                                <option value="2836" class="">2021-12-26 02:47:34 by Bhavani vangipurapu</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="946.0" class=" " data-edittext="Will publish shortly. Saw the new milestones. It&amp;#039;s better. Explanations are better than your earlier versions. I may edit them further to simplify for the reader. You can study my changes later. It will help you improve your grammar and writing.">
+  <div class="item-head">
+        <span class="">2022-01-12 15:01:05</span>
+    <div class="pull-right" data-id="946" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Will publish shortly. Saw the new milestones. It's better. Explanations are better than your earlier versions. I may edit them further to simplify for the reader. You can study my changes later. It will help you improve your grammar and writing.<br>
+</li>
+<li id="934.0" class=" " data-edittext="Hi sir,
+
+Done all the changes except that JVM  which Iam unable to find it sir.
+
+This article is ready for another review.">
+  <div class="item-head">
+        <span class="">2022-01-11 17:43:25</span>
+    <div class="pull-right" data-id="934" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  Hi sir,<br><br>Done all the changes except that JVM  which Iam unable to find it sir.<br><br>This article is ready for another review.<br>
+</li>
+<li id="913.0" class=" " data-edittext="1. &amp;quot;it has recently been expanded to ...[2016]&amp;quot;: original paper from 2016 only says R, Python and Julia. I think JVM support came later but when? Try to find out.
+2. Images in the source are higher quality. What tool are you using? It&amp;#039;s reducing the image quality.
+3. Attribution should be Morde 2019.[(Morde 2019)]
+4. Give a space after period at the end of a sentence. Generally, a space is needed after , ; : ? ! and . punctuation marks. Summary sentences don&amp;#039;t have this space.
+5. Grammar check &amp;quot;How does XGBoost works?&amp;quot;
+6. &amp;quot;XGBoost is a gradient boosting-based decision-tree-based ensemble Machine Learning technique.&amp;quot; No need to repeat what&amp;#039;s already covered in Summary.
+7. You commented: &amp;quot;xgboost.readthedocs.io explains the code&amp;quot;. This is exactly why we have Devopedia. It&amp;#039;s the authors job to read into the code and see how it can be explained in the article. XGBoost documentation is the most important source for this article.
+8. First answer: lot of repetition from Summary. Plus, &amp;quot;loss gradient&amp;quot;, &amp;quot;differentiable loss function&amp;quot; are tech jargon. Reader will be lost here and will not read the rest of the article. Explanation makes no reference to the figure. Because this figure is quite complex, it needs explanation.
+9. Summary image says: parallel processing, tree pruning, missing values, regularization. Are these the main techniques used in XGBoost that makes it better than Gradient Boosting? If so, one question should explain these features.
+10. Since XGBoost is an evolution of gradient boosting, it&amp;#039;s important to cover what it does better than gradient boosting.
+11. Not reviewing the rest of the article. 
+12. Use of PCA: the reference is shady because the writer appears to be a beginner, the article is too short and he/she does give an reference. Also the author say PCA &amp;quot;may help&amp;quot;. This is not a good reference. Need a better source to claim that PCA helps XGBoost.
+13. &amp;quot;target and our base predictions&amp;quot;: don&amp;#039;t understand this.
+14. &amp;quot;fitting no decision trees on different subsamples&amp;quot;: is there a mistake here? &amp;quot;we have to take a Restaurant&amp;quot; is not correct expression. The analogy makes no sense to me. In fact, first para can be removed. &amp;quot;fails to forecast the inconsistency&amp;quot; is confusing. Then suddenly class imbalance is mentioned.
+15. Last milestone on XGBoost is okay. Earlier milestones actually belong to a separate article on boosting. For this article, combine them into one.
+16. Does XGBoost have multiple releases? We want to know the evolution of XGBoost. This should be the main focus. Look at the release notes.
+17. &amp;quot;How LightGBM differs from XGBoost?&amp;quot; Remove this from this article. Create a new article LightGBM and add this into the new article. A volunteer will complete that article.">
+  <div class="item-head">
+        <span class="">2022-01-11 05:57:02</span>
+    <div class="pull-right" data-id="913" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. "it has recently been expanded to ...[2016]": original paper from 2016 only says R, Python and Julia. I think JVM support came later but when? Try to find out.<br>2. Images in the source are higher quality. What tool are you using? It's reducing the image quality.<br>3. Attribution should be Morde 2019.[(Morde 2019)]<br>4. Give a space after period at the end of a sentence. Generally, a space is needed after , ; : ? ! and . punctuation marks. Summary sentences don't have this space.<br>5. Grammar check "How does XGBoost works?"<br>6. "XGBoost is a gradient boosting-based decision-tree-based ensemble Machine Learning technique." No need to repeat what's already covered in Summary.<br>7. You commented: "xgboost.readthedocs.io explains the code". This is exactly why we have Devopedia. It's the authors job to read into the code and see how it can be explained in the article. XGBoost documentation is the most important source for this article.<br>8. First answer: lot of repetition from Summary. Plus, "loss gradient", "differentiable loss function" are tech jargon. Reader will be lost here and will not read the rest of the article. Explanation makes no reference to the figure. Because this figure is quite complex, it needs explanation.<br>9. Summary image says: parallel processing, tree pruning, missing values, regularization. Are these the main techniques used in XGBoost that makes it better than Gradient Boosting? If so, one question should explain these features.<br>10. Since XGBoost is an evolution of gradient boosting, it's important to cover what it does better than gradient boosting.<br>11. Not reviewing the rest of the article. <br>12. Use of PCA: the reference is shady because the writer appears to be a beginner, the article is too short and he/she does give an reference. Also the author say PCA "may help". This is not a good reference. Need a better source to claim that PCA helps XGBoost.<br>13. "target and our base predictions": don't understand this.<br>14. "fitting no decision trees on different subsamples": is there a mistake here? "we have to take a Restaurant" is not correct expression. The analogy makes no sense to me. In fact, first para can be removed. "fails to forecast the inconsistency" is confusing. Then suddenly class imbalance is mentioned.<br>15. Last milestone on XGBoost is okay. Earlier milestones actually belong to a separate article on boosting. For this article, combine them into one.<br>16. Does XGBoost have multiple releases? We want to know the evolution of XGBoost. This should be the main focus. Look at the release notes.<br>17. "How LightGBM differs from XGBoost?" Remove this from this article. Create a new article LightGBM and add this into the new article. A volunteer will complete that article.<br>
+</li>
+<li id="880.0" class=" " data-edittext="Q. What are the XGB data pre-processing steps? 
+How is this different from pre-processing for other methods?  That has not come clear
+No reference to substantiate PCA to be part of pre-processing
+
+Some images do not have reference links">
+  <div class="item-head">
+        <span class="">2022-01-09 12:55:27</span>
+    <div class="pull-right" data-id="880" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/raam.raam" rel="nofollow noindex">raam.raam</a><br>
+  </div>
+  Q. What are the XGB data pre-processing steps? <br>How is this different from pre-processing for other methods?  That has not come clear<br>No reference to substantiate PCA to be part of pre-processing<br><br>Some images do not have reference links<br>
+</li>
+<li id="825.0" class=" " data-edittext="Continuing improving it. I will not be reviewing this before Monday due to other pending reviews.">
+  <div class="item-head">
+        <span class="">2022-01-07 09:39:34</span>
+    <div class="pull-right" data-id="825" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Continuing improving it. I will not be reviewing this before Monday due to other pending reviews.<br>
+</li>
+<li id="824.0" class=" " data-edittext="1) Done Changes according to the suggestions.
+2)xgboost.readthedocs.io explains the code and does not have any theory in it and I mentioned in further reading.
+3) Explained difficult terms  in the simplest ways.
+4) changed the questions and added some more content
+5) Milestones latest ones Iam unable to find it.
+ 
+This article is ready for a second review.">
+  <div class="item-head">
+        <span class="">2022-01-07 09:33:23</span>
+    <div class="pull-right" data-id="824" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  1) Done Changes according to the suggestions.<br>2)xgboost.readthedocs.io explains the code and does not have any theory in it and I mentioned in further reading.<br>3) Explained difficult terms  in the simplest ways.<br>4) changed the questions and added some more content<br>5) Milestones latest ones Iam unable to find it.<br> <br>This article is ready for a second review.<br>
+</li>
+<li id="816.0" class=" " data-edittext="Sure, sir,I will make the changes">
+  <div class="item-head">
+        <span class="">2022-01-06 16:21:30</span>
+    <div class="pull-right" data-id="816" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  Sure, sir,I will make the changes<br>
+</li>
+<li id="815.0" class=" " data-edittext="We&amp;#039;ll revisit the summary later. Also put a space after the period ending a sentence. Other comments below.
+
+Discussion
+5. XGB: not a common term: not used in official docs: use XGBoost in full. &amp;quot;xbg&amp;quot; is used in code when importing but that&amp;#039;s okay.
+6. The most important source for this topic is xgboost.readthedocs.io. However, this is not used as a reference! Always prefer primary sources rather than secondary sources. Revisit all your sources, don&amp;#039;t remove them but try to add another citation from the official docs.
+7. Q1: did not understand much from this. Going directly into features when reader doesn&amp;#039;t have much idea of XGBoost is not a good idea. Perhaps Q2 should come first.
+8. How it works: image at AWS is good quality but image uploaded to article is poor. Download the image from source and upload the same.
+9. &amp;quot;a set of smaller, weaker models is combined&amp;quot;: grammatically incorrect. Again explanation is too heavy for a beginner. Has to be rewritten. Too tech heavy. Same problems with other answers as well. In fact, you can ask some beginners to read this article and explain XGBoost. If they can do it, then we can say that the article is well written.
+10. Pre-processing steps: poor image quality. PCA: expand to full form. Otherwise, this answer is okay.
+11. &amp;quot;What does the weight of the XGB leaf nodes indicate? How do you figure it out?&amp;quot; Reduce to a single question. Example is okay but it doesn&amp;#039;t answer the question. Also, a tree will help here. Most of second para is explaining how a decision tree works, which can in fact be part of an earlier question explaining how XGBoost works.
+12. GOSS? XGBoost and LightGBM: hard to follow since XGBoost is not understood in the first place.
+13. Last question: gradient boost data and gradient boost decision trees: what are these? Is gradient boost decision trees same as decision trees? What is &amp;quot;high gradient data&amp;quot;? 
+
+Milestones
+14. Last milestone on XGBoost is okay. Earlier milestones actually belong to a separate article on boosting. For this article, combine them into one.
+15. Does XGBoost have multiple releases? We want to know the evolution of XGBoost. This should be the main focus. Look at the release notes.">
+  <div class="item-head">
+        <span class="">2022-01-06 15:54:59</span>
+    <div class="pull-right" data-id="815" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  We'll revisit the summary later. Also put a space after the period ending a sentence. Other comments below.<br><br>Discussion<br>5. XGB: not a common term: not used in official docs: use XGBoost in full. "xbg" is used in code when importing but that's okay.<br>6. The most important source for this topic is xgboost.readthedocs.io. However, this is not used as a reference! Always prefer primary sources rather than secondary sources. Revisit all your sources, don't remove them but try to add another citation from the official docs.<br>7. Q1: did not understand much from this. Going directly into features when reader doesn't have much idea of XGBoost is not a good idea. Perhaps Q2 should come first.<br>8. How it works: image at AWS is good quality but image uploaded to article is poor. Download the image from source and upload the same.<br>9. "a set of smaller, weaker models is combined": grammatically incorrect. Again explanation is too heavy for a beginner. Has to be rewritten. Too tech heavy. Same problems with other answers as well. In fact, you can ask some beginners to read this article and explain XGBoost. If they can do it, then we can say that the article is well written.<br>10. Pre-processing steps: poor image quality. PCA: expand to full form. Otherwise, this answer is okay.<br>11. "What does the weight of the XGB leaf nodes indicate? How do you figure it out?" Reduce to a single question. Example is okay but it doesn't answer the question. Also, a tree will help here. Most of second para is explaining how a decision tree works, which can in fact be part of an earlier question explaining how XGBoost works.<br>12. GOSS? XGBoost and LightGBM: hard to follow since XGBoost is not understood in the first place.<br>13. Last question: gradient boost data and gradient boost decision trees: what are these? Is gradient boost decision trees same as decision trees? What is "high gradient data"? <br><br>Milestones<br>14. Last milestone on XGBoost is okay. Earlier milestones actually belong to a separate article on boosting. For this article, combine them into one.<br>15. Does XGBoost have multiple releases? We want to know the evolution of XGBoost. This should be the main focus. Look at the release notes.<br>
+</li>
+<li id="801.0" class=" " data-edittext="Rewritten the summary in a simpler form.">
+  <div class="item-head">
+        <span class="">2022-01-05 06:14:55</span>
+    <div class="pull-right" data-id="801" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  Rewritten the summary in a simpler form.<br>
+</li>
+<li id="799.0" class=" " data-edittext="Sure sir  I will do the changes.">
+  <div class="item-head">
+        <span class="">2022-01-05 05:08:09</span>
+    <div class="pull-right" data-id="799" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  Sure sir  I will do the changes.<br>
+</li>
+<li id="798.0" class=" " data-edittext="Agreed but the description in Summary needs to be improved. Sentences need to be simplified. And there&amp;#039;s repetition between first and second paragraphs.">
+  <div class="item-head">
+        <span class="">2022-01-05 05:04:06</span>
+    <div class="pull-right" data-id="798" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Agreed but the description in Summary needs to be improved. Sentences need to be simplified. And there's repetition between first and second paragraphs.<br>
+</li>
+<li id="797.0" class=" " data-edittext="In the image, they explained the terms of bagging, boosting ...etc which I feel don&amp;#039;t require for the XGBoost as it is mainly of XGBoost which is under the part of ensemble learning.">
+  <div class="item-head">
+        <span class="">2022-01-05 05:01:11</span>
+    <div class="pull-right" data-id="797" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  In the image, they explained the terms of bagging, boosting ...etc which I feel don't require for the XGBoost as it is mainly of XGBoost which is under the part of ensemble learning.<br>
+</li>
+<li id="796.0" class=" " data-edittext="Image is good but quality is poor. The quality at the source is much better. Please rewrite the Summary. All the info is the image. How can you summarize it?">
+  <div class="item-head">
+        <span class="">2022-01-05 04:52:49</span>
+    <div class="pull-right" data-id="796" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Image is good but quality is poor. The quality at the source is much better. Please rewrite the Summary. All the info is the image. How can you summarize it?<br>
+</li>
+<li id="795.0" class=" " data-edittext="Hi sir,
+
+1)Instead of explaining all the terms, I employed the diagram which explains all the terms.
+2) Added the year
+3) changed the content in the second paragraph
+4) Added new picture 
+
+Thank you.">
+  <div class="item-head">
+        <span class="">2022-01-05 04:20:04</span>
+    <div class="pull-right" data-id="795" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  Hi sir,<br><br>1)Instead of explaining all the terms, I employed the diagram which explains all the terms.<br>2) Added the year<br>3) changed the content in the second paragraph<br>4) Added new picture <br><br>Thank you.<br>
+</li>
+<li id="793.0" class=" " data-edittext="I have reviewed the article but since there are too many comments, I am sharing only comments on the Summary. Let&amp;#039;s improve the Summary first. After that I can share the other comments.
+
+Summary
+1. Heavy on tech jargon: ensemble, tree-based (sequential decision trees), etc. I don&amp;#039;t think a beginner will understand. We don&amp;#039;t want to explain everything but at least summary should start with a one-line description of what is ensemble and gradient boosting and why it matters. Then introduce XGBoost.
+2. Second para: nothing wrong but too long winded. Also, use active voice rather than passive voice. See examples from the intro session. 
+3. Tianqi Chen designed XGBoost: not important to be mentioned in Summary. Most developers don&amp;#039;t care who invented it. If required, mention in milestones.
+4. &amp;quot;recently been expanded&amp;quot;: recent is relative: mention in bracket the year
+5. Image is poor quality: it&amp;#039;s blurry.">
+  <div class="item-head">
+        <span class="">2022-01-04 13:29:47</span>
+    <div class="pull-right" data-id="793" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  I have reviewed the article but since there are too many comments, I am sharing only comments on the Summary. Let's improve the Summary first. After that I can share the other comments.<br><br>Summary<br>1. Heavy on tech jargon: ensemble, tree-based (sequential decision trees), etc. I don't think a beginner will understand. We don't want to explain everything but at least summary should start with a one-line description of what is ensemble and gradient boosting and why it matters. Then introduce XGBoost.<br>2. Second para: nothing wrong but too long winded. Also, use active voice rather than passive voice. See examples from the intro session. <br>3. Tianqi Chen designed XGBoost: not important to be mentioned in Summary. Most developers don't care who invented it. If required, mention in milestones.<br>4. "recently been expanded": recent is relative: mention in bracket the year<br>5. Image is poor quality: it's blurry.<br>
+</li>
+<li id="786.0" class=" " data-edittext="Done changes according to the new method and it is ready for review.">
+  <div class="item-head">
+        <span class="">2022-01-04 04:06:05</span>
+    <div class="pull-right" data-id="786" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  Done changes according to the new method and it is ready for review.<br>
+</li>
+<li id="766.0" class="last-one " data-edittext="This article is ready for the first review.">
+  <div class="item-head">
+        <span class="">2021-12-29 05:36:25</span>
+    <div class="pull-right" data-id="766" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a><br>
+  </div>
+  This article is ready for the first review.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 443.5px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">How does XGBoost works?</a></li>
+            <li><a href="#qst-ans-1">How does XGBoost determine features?</a></li>
+            <li><a href="#qst-ans-2">How XGBoost handles missing values in a given dataset?</a></li>
+            <li><a href="#qst-ans-3">What are the XGB data pre-processing steps?</a></li>
+            <li><a href="#qst-ans-4">What does the XGBoost leaf node weight mean, and how do you figure it out?</a></li>
+            <li><a href="#qst-ans-5">What makes XGboost better than gradient boosting?</a></li>
+            <li><a href="#qst-ans-6">Is XGBoost more efficient than a random forest?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="674" height="391" src="/images/article/375/1272.1641355829.s.png" data-fullsrc="/images/article/375/1272.1641355829.png" title="Evolution of XGBoost. Source: Morde 2019." alt="Evolution of XGBoost. Source: Morde 2019."><div class="uk-thumbnail-caption">Evolution of XGBoost. Source: Morde 2019.<sup class="inline-citation"><a href="#Morde-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Morde 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p> Ensemble learning is the basis for XGBoost. Ensemble learning is  a  method for combining the predictive abilities of numerous learners in a systematic way. The result is a single model that aggregates the results of several models.In Ensemble Learning, XGBoost  stands for Extreme Gradient Boosting, is a scalable, distributed gradient-boosted decision tree (<abbr data-title="» Gradient-boosted Decision Tree">GBDT</abbr>) machine learning library. It provides parallel tree boosting and the term <strong>gradient boosting </strong> refers to single weak model by combining it with a number of other weak models to create a collectively strong model.<sup class="inline-citation"><a href="#Brownlee-2016a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016a"></a></sup> 
+</p><p>It is an extension of boosting in which an objective function is used as input and a gradient descent algorithm is used to generate weak models. Previously, only <strong>Python and R</strong> packages were available for XGBoost, but it has recently been expanded to include Java, Scala, Julia, and more languages[2016].<sup class="inline-citation"><a href="#Morde-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Morde 2019"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>How does XGBoost works?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="961" height="651" src="/images/article/375/1993.1641535203.s.png" data-fullsrc="/images/article/375/1993.1641535203.png" title="XGBoost working. Source: Amazon 2021." alt="XGBoost working. Source: Amazon 2021."><div class="uk-thumbnail-caption">XGBoost working. Source: Amazon 2021.<sup class="inline-citation"><a href="#Amazon-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amazon 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>XGBoost operates by dividing data into segments that lead to precise predictions depending on various parameters. The trees in XGBoost take into account the previous prediction value for a given data point and create a new tree that splits the existing data as best as possible to maximise the 'gain' in prediction (if tree-splits are created that don't lead to too much gain, the tree is pruned to avoid overfitting based on a hyper-parameter set threshold). Gradient Boosted Trees generate several models by taking previous trees and factoring in their predictions to create a new tree with the goal of reducing prediction error. The algorithm will combine all of the created trees' predictions to generate its final regression after it has been trained.<sup class="inline-citation"><a href="#Mandot-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mandot 2019"></a></sup> 
+</p><p>The training is then repeated repeatedly, adding new trees with the capacity to forecast residuals as well as prior tree mistakes, which are then combined with the previous trees to generate the final prediction.\(New prediction =Initial prediction + Learning Rate*Residuals \)<sup class="inline-citation"><a href="#Amazon-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Amazon 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>How does XGBoost determine features?</article-question>
+          <article-answer><p>XGBoost automatically delivers feature relevance evaluations based on a trained predictive model.  After constructing a boosting tree, it retrieves feature importance ratings for each attribute. The feature importance gives a score that reflects how useful each feature was in the model's building of the enhanced decision trees. In scikit-learn, feature importance scores can be used to pick features. This is accomplished by utilising the SelectFromModel class, which accepts a model and may turn a dataset into a subset with selected features.This class can accept a <strong>pre-trained model</strong>, such as one that has been trained on the whole training dataset.  It can then decide which features to select by applying a threshold. This threshold is utilised when you use the <strong>transform() method</strong> on the SelectFromModel instance to select the same features on the training and test datasets consistently.<sup class="inline-citation"><a href="#Brownlee-2016b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016b"></a></sup> By using scikit-permutation each feature in the model will be shuffled randomly and the difference in performance will be computed.<sup class="inline-citation"><a href="#Płoński-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Płoński 2020"></a></sup> 
+</p><p> Import plot_importance from xgboost tells us how important that feature is to the model. Using this method, you can choose features not only for your XGBoost, but also for any other similar model that run on the data.<sup class="inline-citation"><a href="#Hirko-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hirko 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How XGBoost handles missing values in a given dataset?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="336" height="348" src="/images/article/375/1256.1640595745.s.jpg" data-fullsrc="/images/article/375/1256.1640595745.jpg" title="Handling the missing values. Source: Rusdah 2020." alt="Handling the missing values. Source: Rusdah 2020."><div class="uk-thumbnail-caption">Handling the missing values. Source: Rusdah 2020.<sup class="inline-citation"><a href="#Rusdah-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rusdah 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>On XGBoost, it can be handled with a <strong>sparsity-aware split finding algorithm</strong> that can accurately handle missing values on XGBoost. The algorithm helps in the process of creating a <abbr data-title="» Classification and Regression Trees">CART</abbr> on XGBoost to work out missing values directly.<abbr data-title="» Classification and Regression Trees">CART</abbr> is a binary decision tree that repeatedly separates a node into two leaf nodes.The above figure illustrates that data is used to learn the optimal default directions. The key to the method to handle algorithm is to visit only those that are not missing in entries \(I_k\).<sup class="inline-citation"><a href="#Chen-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen 2016"></a></sup> 
+</p><p>The algorithm learns how to handle missing values by treating the non-presence as a missing value. When the non-presence corresponds to a user specified value, the algorithm can also be applied by enumerating only consistent solutions.All sparsity patterns are handled uniformly by XGBoost. This sparsity is used to make computation complexity proportional to the number of non-missing elements in the input.<sup class="inline-citation"><a href="#Rusdah-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rusdah 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are the XGB data pre-processing steps?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="550" height="356" src="/images/article/375/1717.1641536143.s.jpg" data-fullsrc="/images/article/375/1717.1641536143.jpg" title="Data pre-processing steps. Source: Panarese 2021." alt="Data pre-processing steps. Source: Panarese 2021."><div class="uk-thumbnail-caption">Data pre-processing steps. Source: Panarese 2021.<sup class="inline-citation"><a href="#Panarese-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Panarese 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The following are the data pre-processing procedures for XGB:
+</p><ul class="list-in-ans">
+<li>Load the information</li>
+<li>Examine the data and delete any unnecessary attributes.</li>
+<li>Convert textual values to numeric values</li>
+<li>If necessary, locate and replace the missing values and don't remove predictors with zero or near-zero variance like we used to do for normal models.</li>
+<li>Divide the dataset into two parts: training and testing.</li>
+<li>Scale the features or normalise the data.<sup class="inline-citation"><a href="#Brownlee-2016c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016c"></a></sup> </li>
+<li>Do Pricipal component analysis process which helps the performance of XGBoost. Prinicipal component analysis is a statistical process that employs an orthogonal transformation to convert a set of correlated variables to a set of uncorrelated variables.<sup class="inline-citation"><a href="#Nobre-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nobre 2019"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What does the XGBoost leaf node weight mean, and how do you figure it out?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="713" height="141" src="/images/article/375/4562.1640607287.s.jpg" data-fullsrc="/images/article/375/4562.1640607287.jpg" title="XGBoost leaf nodes. Source: dmlc XGBoost 2020." alt="XGBoost leaf nodes. Source: dmlc XGBoost 2020."><div class="uk-thumbnail-caption">XGBoost leaf nodes. Source: dmlc XGBoost 2020.<sup class="inline-citation"><a href="#dmlc-XGBoost-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="dmlc XGBoost 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In general, we build a tree that predicts residual values between target and base predictions. The "leaf weight" in tree building is the projected output of the model associated with each leaf (exit) node.XGBoost tries all split points given by the data values for each feature and records their gain. It then picks the feature and threshold combination with the largest gain.<sup class="inline-citation"><a href="#Deb-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Deb 2020"></a></sup> 
+</p><p>Here's an example of how to compute the leaf node weights in XGBoost-Consider the following test data point: age=10, gender=female.To forecast the data point, the tree is traversed top to bottom, undergoing a series of tests.&nbsp;A feature is required at each intermediate node to compare against a threshold. According to the comparison's outcome, need to navigate to the left or right child node of the tree.&nbsp;Because "age 15" is true in the case of (10, female), the left branch should be done first, then the age 15 test.&nbsp;In the second test, "gender = male?" It is false and go to Leaf 2  which is constructed with a leaf weight of 0.1.<sup class="inline-citation"><a href="#dmlc-XGBoost-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="dmlc XGBoost 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What makes XGboost better than gradient boosting?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1534" height="680" src="/images/article/375/8212.1641909717.s.jpg" data-fullsrc="/images/article/375/8212.1641909717.jpg" title="Tree pruning. Source: Wikipedia 2014." alt="Tree pruning. Source: Wikipedia 2014."><div class="uk-thumbnail-caption">Tree pruning. Source: Wikipedia 2014.<sup class="inline-citation"><a href="#Wikipedia-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2014"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Parallel Computing</strong>: When you run XGBoost, by default it would use all the cores of your laptop/machine enabling its capacity to do parallel computation.
+</p><p><strong>Tree pruning using depth firist approach</strong>: XGBoost uses ‘max_depth’ parameter instead of criterion first, and starts pruning trees backward. <strong>Tree Pruning</strong> is a data compression technique used in machine learning and search algorithms to minimise the size of decision trees by deleting non-critical and redundant sections of the tree used to classify instances.<sup class="inline-citation"><a href="#XGboost-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="XGboost 2021"></a></sup> 
+</p><p><strong>Missing Values</strong>: XGBoost is designed to handle missing values internally. The missing values are treated in such a manner that any trend in missing values (if it exists)  is captured by the model.
+</p><p><strong>Regularization</strong>: The biggest advantage of XGBoost is that it uses regularisation in its objective function which helps to controls the <strong>overfitting</strong> and simplicity of the model,  leading to better performance.<sup class="inline-citation"><a href="#Tseng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tseng 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Is XGBoost more efficient than a random forest?</article-question>
+          <article-answer><p>Random Forest and XGBoost are decision tree algorithms that take a distinct approach to training data. When the model fails to forecast the inconsistency for the first time in XGBoost, it gives it more preferences and weightage in subsequent iterations, enhancing its ability to predict the low-participation class; however, we cannot guarantee that <strong>random forest</strong> will treat the class imbalance properly.If the bulk of the trees in the forest are given comparable samples, the random forest is likely to overfit the data.<sup class="inline-citation"><a href="#Gupta-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gupta 2021"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Tianqi Chen&nbsp;creates XGBoost as a research project as part of the Distributed (Deep) Machine Learning Community (DMLC) group.<sup class="inline-citation"><a href="#Chen-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>XGBoost is also available on OpenCL for FPGAs.OpenCL (Open Computing Language) is a programming language that runs on a variety of platforms, including <abbr data-title="» Central Processing Unit">CPU</abbr>s, <abbr data-title="» Graphics Processing Unit">GPU</abbr>s, DSPs, FPGAs, and other processors and hardware accelerators.<sup class="inline-citation"><a href="#Wikipedia-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2014"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><p> XGBoost is  integrated in  Apache Hadoop, Apache Spark, Apache Flink, and Dask, which are distributed processing frameworks.<sup class="inline-citation"><a href="#Wikipedia-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2014"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">python</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>python</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;">#source:https://machinelearningmastery.com/develop-first-xgboost-model-python-scikit-learn/</span>
+<span style="color: #808080; font-style: italic;">#Accessed:2021-12-29</span>
+<span style="color: #ff7700;font-weight:bold;">from</span> numpy <span style="color: #ff7700;font-weight:bold;">import</span> loadtxt
+<span style="color: #ff7700;font-weight:bold;">from</span> xgboost <span style="color: #ff7700;font-weight:bold;">import</span> XGBClassifier
+<span style="color: #ff7700;font-weight:bold;">from</span> sklearn.<span style="color: black;">model_selection</span> <span style="color: #ff7700;font-weight:bold;">import</span> train_test_split
+<span style="color: #ff7700;font-weight:bold;">from</span> sklearn.<span style="color: black;">metrics</span> <span style="color: #ff7700;font-weight:bold;">import</span> accuracy_score
+<span style="color: #808080; font-style: italic;"># load data</span>
+dataset <span style="color: #66cc66;">=</span> loadtxt<span style="color: black;">(</span><span style="color: #483d8b;">'pima-indians-diabetes.csv'</span><span style="color: #66cc66;">,</span> delimiter<span style="color: #66cc66;">=</span><span style="color: #483d8b;">","</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># split data into X and y</span>
+X <span style="color: #66cc66;">=</span> dataset<span style="color: black;">[</span>:<span style="color: #66cc66;">,</span><span style="color: #ff4500;">0</span>:<span style="color: #ff4500;">8</span><span style="color: black;">]</span>
+Y <span style="color: #66cc66;">=</span> dataset<span style="color: black;">[</span>:<span style="color: #66cc66;">,</span><span style="color: #ff4500;">8</span><span style="color: black;">]</span>
+<span style="color: #808080; font-style: italic;"># split data into train and test sets</span>
+seed <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">7</span>
+test_size <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">0.33</span>
+X_train<span style="color: #66cc66;">,</span> X_test<span style="color: #66cc66;">,</span> y_train<span style="color: #66cc66;">,</span> y_test <span style="color: #66cc66;">=</span> train_test_split<span style="color: black;">(</span>X<span style="color: #66cc66;">,</span> Y<span style="color: #66cc66;">,</span> test_size<span style="color: #66cc66;">=</span>test_size<span style="color: #66cc66;">,</span> random_state<span style="color: #66cc66;">=</span>seed<span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># fit model no training data</span>
+model <span style="color: #66cc66;">=</span> XGBClassifier<span style="color: black;">(</span><span style="color: black;">)</span>
+model.<span style="color: black;">fit</span><span style="color: black;">(</span>X_train<span style="color: #66cc66;">,</span> y_train<span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># make predictions for test data</span>
+y_pred <span style="color: #66cc66;">=</span> model.<span style="color: black;">predict</span><span style="color: black;">(</span>X_test<span style="color: black;">)</span>
+predictions <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #008000;">round</span><span style="color: black;">(</span>value<span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">for</span> value <span style="color: #ff7700;font-weight:bold;">in</span> y_pred<span style="color: black;">]</span>
+<span style="color: #808080; font-style: italic;"># evaluate predictions</span>
+accuracy <span style="color: #66cc66;">=</span> accuracy_score<span style="color: black;">(</span>y_test<span style="color: #66cc66;">,</span> predictions<span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">"Accuracy: %.2f%%"</span> % <span style="color: black;">(</span>accuracy * <span style="color: #ff4500;">100.0</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Amazon-2021">
+                  <a rel="nofollow" href="https://docs.aws.amazon.com/sagemaker/latest/dg/xgboost-HowItWorks.html" data-archivedts="20211228124645">
+            Amazon. 2021. "How XGBoost Works." Aws.Amazon.com. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124645/https://docs.aws.amazon.com/sagemaker/latest/dg/xgboost-HowItWorks.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:46:45 UTC"></i></a></li>
+              <li id="Brownlee-2016a">
+                  <a rel="nofollow" href="https://machinelearningmastery.com/gentle-introduction-xgboost-applied-machine-learning/" data-archivedts="20211228124619">
+            Brownlee, Jason. 2016a. "A Gentle Introduction to XGBoost for Applied Machine Learning." Machinelearningmastery, August 17. Accessed 2021-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124619/https://machinelearningmastery.com/gentle-introduction-xgboost-applied-machine-learning/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:46:19 UTC"></i></a></li>
+              <li id="Brownlee-2016b">
+                  <a rel="nofollow" href="https://machinelearningmastery.com/feature-importance-and-feature-selection-with-xgboost-in-python/" data-archivedts="20220111155535">
+            Brownlee, Jason. 2016b. "Feature Importance and Feature Selection With XGBoost in Python." Machine Learning Mastery, August 31. Accessed 2021-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220111155535/https://machinelearningmastery.com/feature-importance-and-feature-selection-with-xgboost-in-python/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-11 15:55:35 UTC"></i></a></li>
+              <li id="Brownlee-2016c">
+                  <a rel="nofollow" href="https://machinelearningmastery.com/data-preparation-gradient-boosting-xgboost-python/" data-archivedts="20211228124711">
+            Brownlee, Jason. 2016c. "Data Preparation for Gradient Boosting with XGBoost in Python." Machine learning Mastery, August 22. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124711/https://machinelearningmastery.com/data-preparation-gradient-boosting-xgboost-python/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:47:11 UTC"></i></a></li>
+              <li id="Chen-2016">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1603.02754v3.pdf" data-archivedts="20211228124653">
+            Chen, Tianqi. 2016. "XGBoost: A Scalable Tree Boosting System." Arxiv.org, June. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124653/https://arxiv.org/pdf/1603.02754v3.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:46:53 UTC"></i></a></li>
+              <li id="Deb-2020">
+                  <a rel="nofollow" href="https://towardsdatascience.com/de-mystifying-xgboost-part-ii-175252dcdbc5" data-archivedts="20220107084234">
+            Deb. 2020. "De-Mystifying XGBoost Part II."Towardsdatascience, March. Accessed 2022-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220107084234/https://towardsdatascience.com/de-mystifying-xgboost-part-ii-175252dcdbc5"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-07 08:42:34 UTC"></i></a></li>
+              <li id="Gupta-2021">
+                  <a rel="nofollow" href="https://medium.com/geekculture/xgboost-versus-random-forest-898e42870f30" data-archivedts="20211228124752">
+            Gupta, Aman. 2021. "XGBoost versus Random Forest." Medium.com, April 26. Accessed 2021-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124752/https://medium.com/geekculture/xgboost-versus-random-forest-898e42870f30"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:47:52 UTC"></i></a></li>
+              <li id="Hirko-2019">
+                  <a rel="nofollow" href="https://www.aitimejournal.com/@jonathan.hirko/intro-to-classification-and-feature-selection-with-xgboost" data-archivedts="20211228124941">
+            Hirko, Jonathan. 2019. "Intro to Classification and Feature Selection with XGBoost." Jonathan Hirko. Accessed 2021-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124941/https://www.aitimejournal.com/@jonathan.hirko/intro-to-classification-and-feature-selection-with-xgboost"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:49:41 UTC"></i></a></li>
+              <li id="Mandot-2019">
+                  <a rel="nofollow" href="https://medium.com/@pushkarmandot/how-exactly-xgboost-works-a320d9b8aeef" data-archivedts="20211228124803">
+            Mandot, Pushkar. 2019. "How exactly XGBoost Works?" Medium.com. Accessed 2021-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124803/https://medium.com/@pushkarmandot/how-exactly-xgboost-works-a320d9b8aeef"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:48:03 UTC"></i></a></li>
+              <li id="Morde-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/https-medium-com-vishalmorde-xgboost-algorithm-long-she-may-rein-edd9f99be63d" data-archivedts="20211226024752">
+            Morde, Vishal. 2019. "XGBoost Algorithm: Long May She Reign!" Towards data science, April 08. Accessed 2021-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211226024752/https://towardsdatascience.com/https-medium-com-vishalmorde-xgboost-algorithm-long-she-may-rein-edd9f99be63d"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-26 02:47:52 UTC"></i></a></li>
+              <li id="Nobre-2019">
+                  <a rel="nofollow" href="https://masterr.org/da/data-preprocessing-and-xgboost/" data-archivedts="20211228124817">
+            Nobre,João. 2019. "Combining Principal Component Analysis, Discrete Wavelet Transform and XGBoost to trade in the financial markets" sciencedirect.com. Accessed 2021-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124817/https://masterr.org/da/data-preprocessing-and-xgboost/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:48:17 UTC"></i></a></li>
+              <li id="Panarese-2021">
+                  <a rel="nofollow" href="https://www.mdpi.com/2076-3417/11/17/7793/htm">
+            Panarese, Antonio. 2021. "Augmented Data and XGBoost Improvement for Sales Forecasting in the Large-Scale Retail Sector." Mdpi. Accessed 2021-12-29.
+          </a>
+                </li>
+              <li id="Płoński-2020">
+                  <a rel="nofollow" href="https://mljar.com/blog/feature-importance-xgboost/" data-archivedts="20211228124921">
+            Płoński, Piotr. 2020. "Xgboost Feature Importance Computed in 3 Ways with Python." Mijar.com, August. Accessed 2021-12-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124921/https://mljar.com/blog/feature-importance-xgboost/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:49:21 UTC"></i></a></li>
+              <li id="Rusdah-2020">
+                  <a rel="nofollow" href="https://link.springer.com/article/10.1007/s42452-020-3128-y">
+            Rusdah, Deandra Aulia. 2020. "XGBoost in handling missing values for life insurance risk prediction." Springer.com, July 06. Accessed 2022-01-07.
+          </a>
+                </li>
+              <li id="Tseng-2018">
+                  <a rel="nofollow" href="https://medium.com/@gabrieltseng/gradient-boosting-and-xgboost-c306c1bcfaf5">
+            Tseng, Gabriel. 2018. "Gradient Boosting and XGBoost." Medium.com. Accessed 2022-01-11.
+          </a>
+                </li>
+              <li id="Wikipedia-2014">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/XGBoost" data-archivedts="20220111155542">
+            Wikipedia. 2014. "XGBoost." Wikipedia. Updated 2021-12-23. Accessed 2022-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220111155542/https://en.wikipedia.org/wiki/XGBoost"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-11 15:55:42 UTC"></i></a></li>
+              <li id="XGboost-2021">
+                  <a rel="nofollow" href="https://xgboost.readthedocs.io/en/stable/parameter.html" data-archivedts="20220111155551">
+            XGboost. 2021. "XGBoost." Medium.com. Accessed 2022-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220111155551/https://xgboost.readthedocs.io/en/stable/parameter.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-11 15:55:51 UTC"></i></a></li>
+              <li id="dmlc-XGBoost-2020">
+                  <a rel="nofollow" href="https://discuss.xgboost.ai/t/what-does-leaf-weight-mean/1587" data-archivedts="20211228124707">
+            dmlc XGBoost. 2020. "What does “leaf weight” mean?" dmlc XGBoost. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228124707/https://discuss.xgboost.ai/t/what-does-leaf-weight-mean/1587"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 12:47:07 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.researchgate.net/publication/337048557_A_Comparative_Analysis_of_XGBoost">Bentéjac, Candice. 2019. "A Comparative Analysis of XGBoost." Researchgate.net. Accessed 2021-12-29.</a></li>
+                                      <li><a rel="nofollow" href="https://www.frontiersin.org/articles/10.3389/feart.2021.761990/full">Niaz Muhammad Shahani. 2021. "Developing an XGBoost Regression Model for Predicting Young’s Modulus of Intact Sedimentary Rocks for the Stability of Surface and Subsurface Structures." Frontiersin.org. Accessed 2021-12-29.</a></li>
+                                      <li><a rel="nofollow" href="https://xgboost.readthedocs.io/en/stable/">Xgboost. 2021. "XGBoost Documentation." Xgboost.readthedocs. Accessed 2021-12-29.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="Bhavani vangipurapu" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/Bhavani%20vangipurapu" rel="nofollow noindex">Bhavani vangipurapu</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 18
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 9
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2811
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 7
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 579
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1307
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                19
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                17
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              5
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              12K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "XGBoost." Version 19, January 12. Accessed 2026-11-29. https://devopediaorg.github.io/xgboost</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    12 Jan 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 373px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/random%20forest">random forest</a>
+        <a href="/site-map/browse-articles/boosting">boosting</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/xgboost" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Boosting (Machine Learning)
+    <a href="/site-map/add-article?title=Boosting%20%28Machine%20Learning%29" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Ensemble Learning
+    <a href="/site-map/add-article?title=Ensemble%20Learning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/decision-trees-for-machine-learning">Decision Trees for Machine Learning </a>
+      </li>
+<li>
+      Random Forests
+    <a href="/site-map/add-article?title=Random%20Forests" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      CatBoost
+    <a href="/site-map/add-article?title=CatBoost" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/supervised-vs-unsupervised-learning">Supervised vs Unsupervised Learning </a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11679e50fbc.4616d55e1467b987b170a98dd4945ac0">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11679e50fbc.4616d55e1467b987b170a98dd4945ac0">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

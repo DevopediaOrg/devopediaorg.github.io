@@ -1,0 +1,1293 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Performance of Pandas can be improved in terms of memory usage and speed of computation. Optimizations can be done in broadly two ways: (a) learning best practices and calling Pandas APIs the right way; (b) going under the hood and optimizing the core capabilities of Pandas. This article covers both these aspects.">
+    <title>Optimizing Pandas</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/optimizing-pandas" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Optimizing Pandas">
+          <meta property="og:description" content="Performance of Pandas can be improved in terms of memory usage and speed of computation. Optimizations can be done in broadly two ways: (a) learning best practices and calling Pandas APIs the right way; (b) going under the hood and optimizing the core capabilities of Pandas. This article covers both these aspects.">
+          <meta property="og:url" content="https://devopediaorg.github.io/optimizing-pandas">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2021-01-12T06:38:30Z">
+          <meta property="article:modified_time" content="2021-05-23T03:23:41Z">
+          <meta property="og:updated_time" content="2021-05-23T03:23:41Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/307/8957.1610431873.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/307/8957.1610431873.png">
+          <meta property="og:image:alt" content="DataFrames columns are grouped into blocks and managed by the BlockManager.  Source: http://www.jeffreytratner.com/slides/pandas-under-the-hood-pydata-seattle-2015.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Performance of Pandas can be improved in terms of memory usage and speed of computation. Optimizations can be done in broadly two ways: (a) learning best practices and calling Pandas APIs the right way; (b) going under the hood and optimizing the core capabilities of Pandas. This article covers both these aspects.">
+          <meta name="twitter:title" content="Optimizing Pandas">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/307/8957.1610431873.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/optimizing-pandas"
+    },
+    "headline": "Optimizing Pandas",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/307/8957.1610431873.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "languages, data, performance, data analysis",
+    "wordcount": "1896",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/optimizing-pandas",
+    "datePublished": "2021-01-12T06:38:30Z",
+    "dateCreated": "2021-01-10T14:12:51Z",
+    "dateModified": "2021-05-23T03:23:41Z",
+    "description": "Performance of Pandas can be improved in terms of memory usage and speed of computation. Optimizations can be done in broadly two ways: (a) learning best practices and calling Pandas APIs the right way; (b) going under the hood and optimizing the core capabilities of Pandas. This article covers both these aspects."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11664cc5555.f151eb09d964ff35cdff9938684ab6b5">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11664cc5555.f151eb09d964ff35cdff9938684ab6b5">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Optimizing Pandas</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="307" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">What's an essential approach towards performant Pandas code?</a></li>
+            <li><a href="#qst-ans-1">For data manipulation, what are some techniques for faster code?</a></li>
+            <li><a href="#qst-ans-2">What are some best practices for handling datetime data type?</a></li>
+            <li><a href="#qst-ans-3">What are some techniques to improve Pandas performance?</a></li>
+            <li><a href="#qst-ans-4">How does Pandas compare against NumPy in terms of performance?</a></li>
+            <li><a href="#qst-ans-5">How do I deal with large datasets in Pandas?</a></li>
+            <li><a href="#qst-ans-6">How does Pandas store a DataFrame under the hood?</a></li>
+            <li><a href="#qst-ans-7">Which third-party libraries help improve Pandas performance?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    23 May 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/performance">performance</a>
+        <a href="/site-map/browse-articles/data%20analysis">data analysis</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/optimizing-pandas" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/pandas">Pandas</a>
+      </li>
+<li>
+          <a href="/pandas-data-structures">Pandas Data Structures</a>
+      </li>
+<li>
+      Vectorized Operations
+    <a href="/site-map/add-article?title=Vectorized%20Operations" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Spark Performance Tuning
+    <a href="/site-map/add-article?title=Spark%20Performance%20Tuning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      PyCUDA
+    <a href="/site-map/add-article?title=PyCUDA" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Vaex
+    <a href="/site-map/add-article?title=Vaex" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-05-23 03:23:41</span>
+    <div class="pull-right" data-id="307" data-vid="2552"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2552,2346</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2552</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added Vaex in See Also: it's an alternative to Pandas but faster
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-01-12 06:38:30</span>
+    <div class="pull-right" data-id="307" data-vid="2346"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2346,2345</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2346</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing content.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-01-12 03:44:21</span>
+    <div class="pull-right" data-id="307" data-vid="2345"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2345,2343</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2345</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding two code samples.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-01-10 14:12:51</span>
+    <div class="pull-right" data-id="307" data-vid="2343"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2343</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version with some questions and See Also
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2552" class="">2021-05-23 03:23:41 by arvindpdmn</option>
+                                <option value="2346" class="">2021-01-12 06:38:30 by arvindpdmn</option>
+                                <option value="2345" class="">2021-01-12 03:44:21 by arvindpdmn</option>
+                                <option value="2343" class="">2021-01-10 14:12:51 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">What's an essential approach towards performant Pandas code?</a></li>
+            <li><a href="#qst-ans-1">For data manipulation, what are some techniques for faster code?</a></li>
+            <li><a href="#qst-ans-2">What are some best practices for handling datetime data type?</a></li>
+            <li><a href="#qst-ans-3">What are some techniques to improve Pandas performance?</a></li>
+            <li><a href="#qst-ans-4">How does Pandas compare against NumPy in terms of performance?</a></li>
+            <li><a href="#qst-ans-5">How do I deal with large datasets in Pandas?</a></li>
+            <li><a href="#qst-ans-6">How does Pandas store a DataFrame under the hood?</a></li>
+            <li><a href="#qst-ans-7">Which third-party libraries help improve Pandas performance?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>Performance of Pandas can be improved in terms of memory usage<sup class="inline-citation"><a href="#PyData-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020b"></a></sup> and speed of computation.<sup class="inline-citation"><a href="#PyData-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020a"></a></sup> Optimizations can be done in broadly two ways: (a) learning best practices and calling Pandas <abbr data-title="» Application Programming Interface">API</abbr>s the right way;<sup class="inline-citation"><a href="#Seif-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Seif 2019b"></a></sup> (b) going under the hood and optimizing the core capabilities of Pandas.<sup class="inline-citation"><a href="#McKinney-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McKinney 2017"></a></sup> This article covers both these aspects.
+</p><p>As a general observation, Pandas was designed for data analysis and usability. On the other hand, NumPy was designed for performance.<sup class="inline-citation"><a href="#Grant-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Grant 2020"></a></sup> However, there are some techniques to make Pandas more performant without sacrificing its ease of use. There are also third-party libraries that build on or work with Pandas to achieve better performance.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's an essential approach towards performant Pandas code?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1365" height="680" src="/images/article/307/5746.1610431830.s.jpg" data-fullsrc="/images/article/307/5746.1610431830.jpg" title="Vectorization is much faster than standard loops. Source: Droste 2019." alt="Vectorization is much faster than standard loops. Source: Droste 2019."><div class="uk-thumbnail-caption">Vectorization is much faster than standard loops. Source: Droste 2019.<sup class="inline-citation"><a href="#Droste-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Droste 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Perhaps the most important rule is to avoid using loops in Pandas code. Looping over a Series or a DataFrame processes data one item or row/column at a time. Instead, operations should be <strong>vectorized</strong>. This means an operation should be performed on the entire Series or DataFrame row/column. Developers should think of all operations as matrix computations that can be parallelized.<sup class="inline-citation"><a href="#Seif-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Seif 2019b"></a></sup> 
+</p><p>The worst or slowest approach is to use <code>df.iloc[i][j]</code> within a <code>for</code> loop. A slightly better approach is to use <code>df.iterrows()</code> that returns a tuple containing a row index and a Series for the row. Even better is to remove loops completely and use <code>df.apply()</code> that takes as first argument a function that's applied to each row or column. This internally uses Cython iterators.<sup class="inline-citation"><a href="#Seif-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Seif 2019b"></a></sup> 
+</p><p>By far, the best approach is to use vectorization. For example, if <code>addr</code> is a Series containing addresses, <code>addr.str.upper().str.replace('.', '')</code> is applied to all items "at once".<sup class="inline-citation"><a href="#Solomon-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Solomon 2018"></a></sup> Register size and the computer's instruction set determines how many items can be parallelized.<sup class="inline-citation"><a href="#Konrad-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Konrad 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>For data manipulation, what are some techniques for faster code?</article-question>
+          <article-answer><p>Indices are commonly used in Pandas for lookup or merging two datasets. It's faster to <strong>merge based the index</strong>. For example, <code>listings_.merge(reviews_, left_index=True, right_index=True)</code> is faster than <code>listings.merge(reviews, on='listing_id')</code>, given that <code>reviews_ = reviews.set_index('listing_id')</code> and <code>listings_ = listings.set_index('listing_id')</code>.<sup class="inline-citation"><a href="#van-der-Gugten-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van der Gugten 2019"></a></sup> 
+</p><p>When chaining multiple operations, the order is important. For example, it's faster to <strong>filter first and then merge</strong>. Thus, <code>listings.merge(reviews[reviews[listing_id].isin(listings[listing_id])], on='listing_id')</code> is faster than <code>listings.merge(reviews, on='listing_id')</code>.<sup class="inline-citation"><a href="#van-der-Gugten-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van der Gugten 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are some best practices for handling datetime data type?</article-question>
+          <article-answer><p>In general, adopt vectorization over explicit loops. If this is not possible, prefer <code>df.apply()</code>, <code>df.itertuples()</code> or <code>df.iterrows()</code> in that order.<sup class="inline-citation"><a href="#Wyndham-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wyndham 2018"></a></sup> 
+</p><p>If datetime values are stored as object data type, use <code>pd.to_datetime()</code> method to convert to datetime type. Explicitly passing <code>format</code> argument to this method speeds up the conversion.<sup class="inline-citation"><a href="#Wyndham-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wyndham 2018"></a></sup> 
+</p><p>In electricity billing, suppose different tariffs are applied based on time of the day. We can use <code>df.isin()</code> to selectively apply the tariff to data subsets. An even better way is to use <code>pd.cut()</code>. We can reduce execution time further by converting data to NumPy arrays. In this example, it's also convenient to use the datetime column as the index.<sup class="inline-citation"><a href="#Wyndham-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wyndham 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are some techniques to improve Pandas performance?</article-question>
+          <article-answer><p>There are a few known techniques to speed up Pandas:
+</p><ul class="list-in-ans">
+<li><strong>Cython</strong>: Cython is a superset of Python. It's Python code with additional type information. This is translated into optimized C/C++ code and then compiled as Python extension modules.<sup class="inline-citation"><a href="#Cython-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cython 2019"></a></sup> Passing NumPy ndarray (rather than creating and passing Pandas Series) into Cython functions gives further improvement.<sup class="inline-citation"><a href="#PyData-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020a"></a></sup> </li>
+<li><strong>Numba</strong>: This is a just-in-time (<abbr data-title="» Just-in-time">JIT</abbr>) compiler. With a few annotations to Python code (<code>@numba.jit</code>, <code>@numba.vectorize</code>, etc), runtime performance can come close to C/C++ or Fortran. There's support for both <abbr data-title="» Central Processing Unit">CPU</abbr> and <abbr data-title="» Graphics Processing Unit">GPU</abbr> hardware. However, as of Numba v0.20, optimizations work on NumPy arrays and not Pandas objects.<sup class="inline-citation"><a href="#PyData-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020a"></a></sup> </li>
+<li><strong><code>eval()</code> and <code>query()</code></strong>: For datasets larger than 10,000 rows, <code>pandas.eval()</code>, <code>DataFrame.eval()</code> and <code>DataFrame.query()</code> evaluate expressions faster.<sup class="inline-citation"><a href="#VanderPlas-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="VanderPlas 2016"></a></sup> Only some expressions can be optimized. For example, <code>is</code>, <code>lambda</code>, <code>yield</code>, comprehensions and generator expressions can't be optimized. Package <em>numexpr</em> needs to be installed.<sup class="inline-citation"><a href="#PyData-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020a"></a></sup> </li></ul><p><a rel="nofollow" class="article-link" href="https://pandas.pydata.org/pandas-docs/stable/user_guide/enhancingperf.html">Pandas User Guide</a> documents all the above techniques with useful code examples.
+</p><p>Particularly for large datasets, Pandas official documentation recommends <em>numexpr</em> that uses multiple cores, smart chunking and caching; and <em>bottleneck</em> that uses Cython routines to speed up some types of <code>nan</code> evaluations.<sup class="inline-citation"><a href="#PyData-2020d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020d"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>How does Pandas compare against NumPy in terms of performance?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="860" height="424" src="/images/article/307/8169.1610431853.s.png" data-fullsrc="/images/article/307/8169.1610431853.png" title="On subsetting operation, NumPy outperforms Pandas by 10x to 1000x. Source: Żero 2020, fig. 1." alt="On subsetting operation, NumPy outperforms Pandas by 10x to 1000x. Source: Żero 2020, fig. 1."><div class="uk-thumbnail-caption">On subsetting operation, NumPy outperforms Pandas by 10x to 1000x. Source: Żero 2020, fig. 1.<sup class="inline-citation"><a href="#Żero-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Żero 2020, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>NumPy is faster than Pandas because most of the calculations happen using precompiled optimized C code. Although Pandas makes use of NumPy, it does a lot of housekeeping: tracking data types and indices, and checking for errors. This makes Pandas slower than NumPy. Therefore, one way to speed up Pandas code is to convert critical computations into NumPy, for example by calling <code>to_numpy()</code> method.<sup class="inline-citation"><a href="#Grant-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Grant 2020"></a></sup> 
+</p><p>One study on selecting a data subset showed NumPy outperforming Pandas by 10x to 1000x, with the gains diminishing on very large datasets. Regardless of DataFrame size, Pandas paid an initial penalty 1ms. Similar results were seen when taking square root of numbers.<sup class="inline-citation"><a href="#Żero-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Żero 2020"></a></sup> 
+</p><p>Within NumPy, operations within an array are faster than operations that span multiple arrays. Thus, <code>a1 + a2</code> is slower than <code>np.sum(a_both, axis=1)</code> if we reorganize the data as <code>a_both[0, :] = a1</code> and <code>a_both[1, :] = a2</code>.<sup class="inline-citation"><a href="#Korn-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Korn 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How do I deal with large datasets in Pandas?</article-question>
+          <article-answer><p>Pandas does in-memory analytics, which makes it difficult to handle large datasets that don't fit in system memory. One approach is to <strong>load less data</strong>, such as loading only columns needed for analysis. For example, <code>pandas.read_csv()</code> has argument <code>usecols</code> to do this.<sup class="inline-citation"><a href="#PyData-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020b"></a></sup> 
+</p><p>Use <strong>efficient datatypes</strong>. Text data of low cardinality are those with lot of values but only a few unique values. Storing each value as a complete string is memory inefficient. Instead, they should be stored as categorical data.<sup class="inline-citation"><a href="#PyData-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020b"></a></sup> Data with all unique values will not benefit from such a conversion.<sup class="inline-citation"><a href="#Ng-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ng 2020"></a></sup> Numerical values can be downcast to smallest types using <code>pandas.to_numeric()</code>.<sup class="inline-citation"><a href="#van-der-Gugten-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van der Gugten 2019"></a></sup> 
+</p><p><strong>Chunking</strong> is a technique to split the dataset and process in chunks. This works best when chunks require little coordination. Some methods such as <code>pandas.read_csv()</code> has argument <code>chunksize</code> to do chunking. Group-by operations are typically harder to do in chunks.<sup class="inline-citation"><a href="#PyData-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020b"></a></sup> 
+</p><p>Where <strong>complex expressions</strong> are involved such as <code>(df.A &lt; 0.5) &amp; (df.B &lt; 0.5)</code>), each sub-expression creates temporary memory. This can be avoided with <code>pd.eval()</code>, <code>df.eval()</code> and <code>df.query()</code>. This improves performance only on large datasets.<sup class="inline-citation"><a href="#VanderPlas-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="VanderPlas 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>How does Pandas store a DataFrame under the hood?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1177" height="680" src="/images/article/307/8957.1610431873.s.png" data-fullsrc="/images/article/307/8957.1610431873.png" title="DataFrames columns are grouped into blocks and managed by the BlockManager. Source: Tratner 2015, slide 36." alt="DataFrames columns are grouped into blocks and managed by the BlockManager. Source: Tratner 2015, slide 36."><div class="uk-thumbnail-caption">DataFrames columns are grouped into blocks and managed by the BlockManager. Source: Tratner 2015, slide 36.<sup class="inline-citation"><a href="#Tratner-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tratner 2015, slide 36"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Pandas groups columns of the same type into what is called a <strong>block</strong>. A DataFrame is actually stored as one or more blocks. Using metadata, these blocks are composed into a DataFrame by a <strong>BlockManager</strong>. Thus, only a block is contiguous in memory.<sup class="inline-citation"><a href="#Korn-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Korn 2020"></a></sup> 
+</p><p>It's possible to inspect the blocks using <code>df['A'].values.base</code> for column A. The output will also show values of other columns in that block. To see the internal storage of all blocks, call <code>df._data</code>.<sup class="inline-citation"><a href="#Korn-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Korn 2020"></a></sup> 
+</p><p>Referring to the figure, slicing with <code>df.loc[:'2015-07-03', ['quantity', 'points']]</code> doesn't involve data copy since both columns are of the same data type. But any cross-dtype slicing will typically involve copying.<sup class="inline-citation"><a href="#Tratner-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tratner 2015, slide 38"></a></sup> Another performance killer is appending a row to a DataFrame. This would result in reallocating memory and copying every block. Thus, it's better to concatenate two big datasets rather than append one to the other row by row.<sup class="inline-citation"><a href="#Tratner-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tratner 2015, slide 39"></a></sup> When a new column is added, block copy is deferred until an operation requires it.<sup class="inline-citation"><a href="#Korn-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Korn 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>Which third-party libraries help improve Pandas performance?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="727" height="377" src="/images/article/307/2267.1610431889.s.png" data-fullsrc="/images/article/307/2267.1610431889.png" title="Dask or PySpark can be suitable for large datasets. Source: Zhang 2019." alt="Dask or PySpark can be suitable for large datasets. Source: Zhang 2019."><div class="uk-thumbnail-caption">Dask or PySpark can be suitable for large datasets. Source: Zhang 2019.<sup class="inline-citation"><a href="#Zhang-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Indexing involves lots of lookups.<sup class="inline-citation"><a href="#Tratner-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tratner 2015, slide 31"></a></sup> <strong>klib</strong> is a C implementation that uses less memory and runs faster than Python's dictionary lookup. Since version 0.16.2, Pandas already uses klib.<sup class="inline-citation"><a href="#PyData-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2015"></a></sup> 
+</p><p>To run on multiple cores, use <strong>multiprocessing</strong>, <strong>Modin</strong>, <strong>Ray</strong>,<sup class="inline-citation"><a href="#Seif-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Seif 2019a"></a></sup> <strong>Swifter</strong>, <strong>Dask</strong> or <strong>Spark</strong>. In one study, Spark did best on reading/writing large datasets and filling missing values. Pandas did best for group-by operation. An advantage of <a rel="nofollow" class="article-link" href="https://github.com/jmcarpenter2/swifter">Swifter</a> is that it decides what to use (vectorization, Pandas apply or Dask) depending on the dataset size.<sup class="inline-citation"><a href="#Peluritis-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Peluritis 2019"></a></sup> 
+</p><p>Swifter can also be used along with Modin.<sup class="inline-citation"><a href="#Swifter-GitHub-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swifter GitHub 2020"></a></sup> In fact, Modin partitions data in an optimal way but can work with other libraries that perform parallel execution.<sup class="inline-citation"><a href="#Seif-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Seif 2019a"></a></sup> 
+</p><p>Dask can use multiple threads or processes on a single machine or a cluster of machines.<sup class="inline-citation"><a href="#PyData-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020b"></a></sup> Combining <strong>Numba with Dask</strong> is even better.<sup class="inline-citation"><a href="#Kim-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kim 2018"></a></sup> 
+</p><p>PySpark is suitable for very large datasets but Pandas offers better <abbr data-title="» Application Programming Interface">API</abbr>s.<sup class="inline-citation"><a href="#Zhang-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang 2019"></a></sup> A suitable approach is to use <strong>Spark with Apache Arrow</strong>. Arrow is an in-memory columnar format that helps to efficiently transfer data between Spark and Pandas.<sup class="inline-citation"><a href="#Apache-Spark-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark 2020"></a></sup> Based on Arrow, <strong>PyPolars</strong> is a highly performant DataFrame library.<sup class="inline-citation"><a href="#Polars-GitHub-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Polars GitHub 2021"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Wes McKinney, creator of Pandas, writes about <strong>BlockManager</strong> in a blog and explains how it works. It's the internal data structure in Pandas. A <strong>block</strong> is really a "homogeneously-typed N-dimensional NumPy ndarray object".<sup class="inline-citation"><a href="#McKinney-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McKinney 2011"></a></sup> Gluing together columns of the same type into a single block is called <strong>consolidation</strong>. In the early days of Pandas (0.1 and 0.2) a DataFrame was stored using Python <code>dict</code> until the BlockManager took over.<sup class="inline-citation"><a href="#PyData-GitHub-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData GitHub 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>With the release of Pandas 0.16.2, <a rel="nofollow" class="article-link" href="https://github.com/attractivechaos/klib">klib</a> package is used to improve performance of indexing. This takes less memory and runs faster than Python's dictionary.<sup class="inline-citation"><a href="#PyData-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2015"></a></sup> This should not be confused with <a rel="nofollow" class="article-link" href="https://github.com/akanz1/klib">klib</a> (first released in April 2020), a library that simplifies visualization of DataFrame.<sup class="inline-citation"><a href="#Kanz-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kanz 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>McKinney notes on his blog that Pandas requires typically <strong>5-10 times <abbr data-title="» Random Access Memory">RAM</abbr> as the size of the dataset</strong>. This is bad for analytics on large datasets. What's needed is a columnar format optimized for analytics with zero-copy access. This is where <strong>Apache Arrow</strong> fits in.<sup class="inline-citation"><a href="#McKinney-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McKinney 2017"></a></sup> Arrow 0.1.0 was released in October 2016.<sup class="inline-citation"><a href="#Apache-Arrow-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Arrow 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>As a library for parallel computing in Python, <strong>Dask 1.0.0</strong> is released. Pandas DataFrame becomes Dask DataFrame whose processing can be scheduled on a multiple threads/processes of a single machine or distributed across machines. Dask takes care of the task scheduling.<sup class="inline-citation"><a href="#Dask-Docs-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dask Docs 2020"></a></sup> The release of Dask 0.2.0 can be traced to January 2015.<sup class="inline-citation"><a href="#Dask-GitHub-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dask GitHub 2021, Releases"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>Pandas 1.0.0</strong> is released. This provides a number of performance improvements. We mention a few: DataFrame arithmetic and comparison operations with scalars; indexing with a non-unique IntervalIndex; initializing a DataFrame using a range; <code>DataFrame.select_dtypes()</code> uses vectorization instead of a loop; comparing a Categorical with a scalar and the scalar is not found in the categories.<sup class="inline-citation"><a href="#PyData-2020e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020e"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="870" height="313" src="/images/article/307/8558.1610431910.s.png" data-fullsrc="/images/article/307/8558.1610431910.png" title="Speed comparison of vectorized function, Pandas/Dask/Swifter apply. Source: Swifter GitHub 2020." alt="Speed comparison of vectorized function, Pandas/Dask/Swifter apply. Source: Swifter GitHub 2020."><div class="uk-thumbnail-caption milestone-img-caption">Speed comparison of vectorized function, Pandas/Dask/Swifter apply. Source: Swifter GitHub 2020.<sup class="inline-citation"><a href="#Swifter-GitHub-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swifter GitHub 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Swifter 1.0.0</strong> is released. Swifter "efficiently applies any function to a pandas dataframe or series in the fastest available manner". If the function can be vectorized, it vectorizes it. If not, it selects the best of Pandas, Dask or Swifter apply method. Swifter can be traced to April 2018 when version 0.1 was released.<sup class="inline-citation"><a href="#Swifter-GitHub-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swifter GitHub 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="996" height="680" src="/images/article/307/7791.1610431932.s.png" data-fullsrc="/images/article/307/7791.1610431932.png" title="PyPolars shows faster execution and lower memory usage for GroupBy operation. Source: Polars GitHub 2021." alt="PyPolars shows faster execution and lower memory usage for GroupBy operation. Source: Polars GitHub 2021."><div class="uk-thumbnail-caption milestone-img-caption">PyPolars shows faster execution and lower memory usage for GroupBy operation. Source: Polars GitHub 2021.<sup class="inline-citation"><a href="#Polars-GitHub-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Polars GitHub 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Package <strong>PyPolars 0.1.0</strong> is released. It's implemented in Rust and uses Apache Arrow as its memory model. It supports lazy and eager evaluations. On datasets larger than 10,000 rows, it outperforms both pandas and pydatatable (another DataFrame library).<sup class="inline-citation"><a href="#Polars-GitHub-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Polars GitHub 2021"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>Pandas roadmap</strong> as on this date notes a few items related to performance. Apache Arrow may be explored as an in-memory array library. At the least, Pandas would interoperate better with Arrow. BlockManager and 2-D blocks are complex. They could be replaced with a simpler collection of 1-D arrays. BlockManager uses both labels and positions for indexing. In future, it might use only the latter. Where Pandas accepts user-defined functions, developers should be able to provide Numba-jitted functions.<sup class="inline-citation"><a href="#PyData-2020c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PyData 2020c"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">Datetime</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">Eval-Query</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>Datetime</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://realpython.com/fast-flexible-pandas/</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2021-01-11</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Slow, plain Python code with explicit loops: 3.152 s</span>
+<span style="color: #ff7700;font-weight:bold;">def</span> apply_tariff<span style="color: black;">(</span>kwh<span style="color: #66cc66;">,</span> hour<span style="color: black;">)</span>:
+    <span style="color: #483d8b;">"""Calculates cost of electricity for given hour."""</span>    
+    <span style="color: #ff7700;font-weight:bold;">if</span> <span style="color: #ff4500;">0</span> <span style="color: #66cc66;">&lt;=</span> hour <span style="color: #66cc66;">&lt;</span> <span style="color: #ff4500;">7</span>:
+        rate <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">12</span>
+    <span style="color: #ff7700;font-weight:bold;">elif</span> <span style="color: #ff4500;">7</span> <span style="color: #66cc66;">&lt;=</span> hour <span style="color: #66cc66;">&lt;</span> <span style="color: #ff4500;">17</span>:
+        rate <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">20</span>
+    <span style="color: #ff7700;font-weight:bold;">elif</span> <span style="color: #ff4500;">17</span> <span style="color: #66cc66;">&lt;=</span> hour <span style="color: #66cc66;">&lt;</span> <span style="color: #ff4500;">24</span>:
+        rate <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">28</span>
+    <span style="color: #ff7700;font-weight:bold;">else</span>:
+        <span style="color: #ff7700;font-weight:bold;">raise</span> <span style="color: #008000;">ValueError</span><span style="color: black;">(</span>f<span style="color: #483d8b;">'Invalid hour: {hour}'</span><span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> rate * kwh
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> apply_tariff_loop<span style="color: black;">(</span>df<span style="color: black;">)</span>:
+    <span style="color: #483d8b;">"""Calculate costs in loop.  Modifies `df` inplace."""</span>
+    energy_cost_list <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: black;">]</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> i <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #008000;">len</span><span style="color: black;">(</span>df<span style="color: black;">)</span><span style="color: black;">)</span>:
+        <span style="color: #808080; font-style: italic;"># Get electricity used and hour of day</span>
+        energy_used <span style="color: #66cc66;">=</span> df.<span style="color: black;">iloc</span><span style="color: black;">[</span>i<span style="color: black;">]</span><span style="color: black;">[</span><span style="color: #483d8b;">'energy_kwh'</span><span style="color: black;">]</span>
+        hour <span style="color: #66cc66;">=</span> df.<span style="color: black;">iloc</span><span style="color: black;">[</span>i<span style="color: black;">]</span><span style="color: black;">[</span><span style="color: #483d8b;">'date_time'</span><span style="color: black;">]</span>.<span style="color: black;">hour</span>
+        energy_cost <span style="color: #66cc66;">=</span> apply_tariff<span style="color: black;">(</span>energy_used<span style="color: #66cc66;">,</span> hour<span style="color: black;">)</span>
+        energy_cost_list.<span style="color: black;">append</span><span style="color: black;">(</span>energy_cost<span style="color: black;">)</span>
+    df<span style="color: black;">[</span><span style="color: #483d8b;">'cost_cents'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> energy_cost_list
+&nbsp;
+apply_tariff_loop<span style="color: black;">(</span>df<span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Code using iterrows(): 0.713 s</span>
+<span style="color: #ff7700;font-weight:bold;">def</span> apply_tariff_iterrows<span style="color: black;">(</span>df<span style="color: black;">)</span>:
+    energy_cost_list <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: black;">]</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> index<span style="color: #66cc66;">,</span> row <span style="color: #ff7700;font-weight:bold;">in</span> df.<span style="color: black;">iterrows</span><span style="color: black;">(</span><span style="color: black;">)</span>:
+        <span style="color: #808080; font-style: italic;"># Get electricity used and hour of day</span>
+        energy_used <span style="color: #66cc66;">=</span> row<span style="color: black;">[</span><span style="color: #483d8b;">'energy_kwh'</span><span style="color: black;">]</span>
+        hour <span style="color: #66cc66;">=</span> row<span style="color: black;">[</span><span style="color: #483d8b;">'date_time'</span><span style="color: black;">]</span>.<span style="color: black;">hour</span>
+        <span style="color: #808080; font-style: italic;"># Append cost list</span>
+        energy_cost <span style="color: #66cc66;">=</span> apply_tariff<span style="color: black;">(</span>energy_used<span style="color: #66cc66;">,</span> hour<span style="color: black;">)</span>
+        energy_cost_list.<span style="color: black;">append</span><span style="color: black;">(</span>energy_cost<span style="color: black;">)</span>
+    df<span style="color: black;">[</span><span style="color: #483d8b;">'cost_cents'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> energy_cost_list
+&nbsp;
+apply_tariff_iterrows<span style="color: black;">(</span>df<span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Code using apply(): 0.272 s</span>
+<span style="color: #ff7700;font-weight:bold;">def</span> apply_tariff_withapply<span style="color: black;">(</span>df<span style="color: black;">)</span>:
+    df<span style="color: black;">[</span><span style="color: #483d8b;">'cost_cents'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> df.<span style="color: black;">apply</span><span style="color: black;">(</span>
+        <span style="color: #ff7700;font-weight:bold;">lambda</span> row: apply_tariff<span style="color: black;">(</span>
+            kwh<span style="color: #66cc66;">=</span>row<span style="color: black;">[</span><span style="color: #483d8b;">'energy_kwh'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+            hour<span style="color: #66cc66;">=</span>row<span style="color: black;">[</span><span style="color: #483d8b;">'date_time'</span><span style="color: black;">]</span>.<span style="color: black;">hour</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>
+        axis<span style="color: #66cc66;">=</span><span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+&nbsp;
+apply_tariff_withapply<span style="color: black;">(</span>df<span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Code using isin(): 0.010 s</span>
+<span style="color: #ff7700;font-weight:bold;">def</span> apply_tariff_isin<span style="color: black;">(</span>df<span style="color: black;">)</span>:
+    <span style="color: #808080; font-style: italic;"># Define hour range Boolean arrays</span>
+    peak_hours <span style="color: #66cc66;">=</span> df.<span style="color: black;">index</span>.<span style="color: black;">hour</span>.<span style="color: black;">isin</span><span style="color: black;">(</span><span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">17</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">24</span><span style="color: black;">)</span><span style="color: black;">)</span>
+    shoulder_hours <span style="color: #66cc66;">=</span> df.<span style="color: black;">index</span>.<span style="color: black;">hour</span>.<span style="color: black;">isin</span><span style="color: black;">(</span><span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">7</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">17</span><span style="color: black;">)</span><span style="color: black;">)</span>
+    off_peak_hours <span style="color: #66cc66;">=</span> df.<span style="color: black;">index</span>.<span style="color: black;">hour</span>.<span style="color: black;">isin</span><span style="color: black;">(</span><span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">7</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+    <span style="color: #808080; font-style: italic;"># Apply tariffs to hour ranges</span>
+    df.<span style="color: black;">loc</span><span style="color: black;">[</span>peak_hours<span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'cost_cents'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> df.<span style="color: black;">loc</span><span style="color: black;">[</span>peak_hours<span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'energy_kwh'</span><span style="color: black;">]</span> * <span style="color: #ff4500;">28</span>
+    df.<span style="color: black;">loc</span><span style="color: black;">[</span>shoulder_hours<span style="color: #66cc66;">,</span><span style="color: #483d8b;">'cost_cents'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> df.<span style="color: black;">loc</span><span style="color: black;">[</span>shoulder_hours<span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'energy_kwh'</span><span style="color: black;">]</span> * <span style="color: #ff4500;">20</span>
+    df.<span style="color: black;">loc</span><span style="color: black;">[</span>off_peak_hours<span style="color: #66cc66;">,</span><span style="color: #483d8b;">'cost_cents'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> df.<span style="color: black;">loc</span><span style="color: black;">[</span>off_peak_hours<span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'energy_kwh'</span><span style="color: black;">]</span> * <span style="color: #ff4500;">12</span>
+&nbsp;
+apply_tariff_isin<span style="color: black;">(</span>df<span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Code using cut(): 0.003 s</span>
+<span style="color: #ff7700;font-weight:bold;">def</span> apply_tariff_cut<span style="color: black;">(</span>df<span style="color: black;">)</span>:
+    cents_per_kwh <span style="color: #66cc66;">=</span> pd.<span style="color: black;">cut</span><span style="color: black;">(</span>x<span style="color: #66cc66;">=</span>df.<span style="color: black;">index</span>.<span style="color: black;">hour</span><span style="color: #66cc66;">,</span>
+                           bins<span style="color: #66cc66;">=</span><span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">7</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">17</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">24</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+                           include_lowest<span style="color: #66cc66;">=</span><span style="color: #008000;">True</span><span style="color: #66cc66;">,</span>
+                           labels<span style="color: #66cc66;">=</span><span style="color: black;">[</span><span style="color: #ff4500;">12</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">20</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">28</span><span style="color: black;">]</span><span style="color: black;">)</span>.<span style="color: black;">astype</span><span style="color: black;">(</span><span style="color: #008000;">int</span><span style="color: black;">)</span>
+    df<span style="color: black;">[</span><span style="color: #483d8b;">'cost_cents'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> cents_per_kwh * df<span style="color: black;">[</span><span style="color: #483d8b;">'energy_kwh'</span><span style="color: black;">]</span>
+&nbsp;
+apply_tariff_cut<span style="color: black;">(</span>df<span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Code usign cut() with NumPy: 0.002 s</span>
+<span style="color: #ff7700;font-weight:bold;">def</span> apply_tariff_digitize<span style="color: black;">(</span>df<span style="color: black;">)</span>:
+    prices <span style="color: #66cc66;">=</span> np.<span style="color: #dc143c;">array</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: #ff4500;">12</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">20</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">28</span><span style="color: black;">]</span><span style="color: black;">)</span>
+    bins <span style="color: #66cc66;">=</span> np.<span style="color: black;">digitize</span><span style="color: black;">(</span>df.<span style="color: black;">index</span>.<span style="color: black;">hour</span>.<span style="color: black;">values</span><span style="color: #66cc66;">,</span> bins<span style="color: #66cc66;">=</span><span style="color: black;">[</span><span style="color: #ff4500;">7</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">17</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">24</span><span style="color: black;">]</span><span style="color: black;">)</span>
+    df<span style="color: black;">[</span><span style="color: #483d8b;">'cost_cents'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> prices<span style="color: black;">[</span>bins<span style="color: black;">]</span> * df<span style="color: black;">[</span><span style="color: #483d8b;">'energy_kwh'</span><span style="color: black;">]</span>.<span style="color: black;">values</span>
+&nbsp;
+apply_tariff_digitize<span style="color: black;">(</span>df<span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://jakevdp.github.io/PythonDataScienceHandbook/03.12-performance-eval-and-query.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2021-01-11</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> pandas <span style="color: #ff7700;font-weight:bold;">as</span> pd
+nrows<span style="color: #66cc66;">,</span> ncols <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">100000</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">100</span>
+rng <span style="color: #66cc66;">=</span> np.<span style="color: #dc143c;">random</span>.<span style="color: black;">RandomState</span><span style="color: black;">(</span><span style="color: #ff4500;">42</span><span style="color: black;">)</span>
+df1<span style="color: #66cc66;">,</span> df2<span style="color: #66cc66;">,</span> df3<span style="color: #66cc66;">,</span> df4 <span style="color: #66cc66;">=</span> <span style="color: black;">(</span>pd.<span style="color: black;">DataFrame</span><span style="color: black;">(</span>rng.<span style="color: black;">rand</span><span style="color: black;">(</span>nrows<span style="color: #66cc66;">,</span> ncols<span style="color: black;">)</span><span style="color: black;">)</span>
+                      <span style="color: #ff7700;font-weight:bold;">for</span> i <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">4</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># traditional compute: 87.1 ms</span>
+df1 + df2 + df3 + df4
+&nbsp;
+<span style="color: #808080; font-style: italic;"># using pd.eval(): 42.2 ms</span>
+pd.<span style="color: #008000;">eval</span><span style="color: black;">(</span><span style="color: #483d8b;">'df1 + df2 + df3 + df4'</span><span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+df <span style="color: #66cc66;">=</span> pd.<span style="color: black;">DataFrame</span><span style="color: black;">(</span>rng.<span style="color: black;">rand</span><span style="color: black;">(</span><span style="color: #ff4500;">1000</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> columns<span style="color: #66cc66;">=</span><span style="color: black;">[</span><span style="color: #483d8b;">'A'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'B'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'C'</span><span style="color: black;">]</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># traditional compute</span>
+df<span style="color: black;">[</span><span style="color: #483d8b;">'D'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> <span style="color: black;">(</span>df<span style="color: black;">[</span><span style="color: #483d8b;">'A'</span><span style="color: black;">]</span> + df<span style="color: black;">[</span><span style="color: #483d8b;">'B'</span><span style="color: black;">]</span><span style="color: black;">)</span> / <span style="color: black;">(</span>df<span style="color: black;">[</span><span style="color: #483d8b;">'C'</span><span style="color: black;">]</span> - <span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># using df.eval()</span>
+df<span style="color: black;">[</span><span style="color: #483d8b;">'D'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> df.<span style="color: #008000;">eval</span><span style="color: black;">(</span><span style="color: #483d8b;">'(A + B) / (C - 1)'</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># using df.eval() with in-place modification</span>
+df.<span style="color: #008000;">eval</span><span style="color: black;">(</span><span style="color: #483d8b;">'D = (A + B) / C'</span><span style="color: #66cc66;">,</span> inplace<span style="color: #66cc66;">=</span><span style="color: #008000;">True</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># using local variables with @ prefix</span>
+column_mean <span style="color: #66cc66;">=</span> df.<span style="color: black;">mean</span><span style="color: black;">(</span><span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+result1 <span style="color: #66cc66;">=</span> df<span style="color: black;">[</span><span style="color: #483d8b;">'A'</span><span style="color: black;">]</span> + column_mean <span style="color: #808080; font-style: italic;"># traditional code</span>
+result2 <span style="color: #66cc66;">=</span> df.<span style="color: #008000;">eval</span><span style="color: black;">(</span><span style="color: #483d8b;">'A + @column_mean'</span><span style="color: black;">)</span> <span style="color: #808080; font-style: italic;"># df.eval() code</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># using df.query() for filtering operations</span>
+result1 <span style="color: #66cc66;">=</span> df<span style="color: black;">[</span><span style="color: black;">(</span>df.<span style="color: black;">A</span> <span style="color: #66cc66;">&lt;</span> <span style="color: #ff4500;">0.5</span><span style="color: black;">)</span> &amp; <span style="color: black;">(</span>df.<span style="color: black;">B</span> <span style="color: #66cc66;">&lt;</span> <span style="color: #ff4500;">0.5</span><span style="color: black;">)</span><span style="color: black;">]</span> <span style="color: #808080; font-style: italic;"># traditional code</span>
+result2 <span style="color: #66cc66;">=</span> df.<span style="color: black;">query</span><span style="color: black;">(</span><span style="color: #483d8b;">'A &lt; 0.5 and B &lt; 0.5'</span><span style="color: black;">)</span> <span style="color: #808080; font-style: italic;"># df.query() code</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Apache-Arrow-2020">
+                  <a rel="nofollow" href="https://arrow.apache.org/release/" data-archivedts="20210112064645">
+            Apache Arrow. 2020. "Apache Arrow Releases." Apache Arrow, October 19. Accessed 2021-01-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064645/https://arrow.apache.org/release/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:46:45 UTC"></i></a></li>
+              <li id="Apache-Spark-2020">
+                  <a rel="nofollow" href="https://spark.apache.org/docs/latest/sql-pyspark-pandas-with-arrow.html" data-archivedts="20210112064425">
+            Apache Spark. 2020. "PySpark Usage Guide for Pandas with Apache Arrow." Spark SQL Guide, Apache Spark 3.0.1, September. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064425/https://spark.apache.org/docs/latest/sql-pyspark-pandas-with-arrow.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:44:25 UTC"></i></a></li>
+              <li id="Cython-2019">
+                  <a rel="nofollow" href="http://docs.cython.org/en/latest/src/quickstart/overview.html" data-archivedts="20210112064102">
+            Cython. 2019. "Cython - an overview." Docs, Cython 3.0a6, February 27. Accessed 2021-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064102/http://docs.cython.org/en/latest/src/quickstart/overview.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:41:02 UTC"></i></a></li>
+              <li id="Dask-Docs-2020">
+                  <a rel="nofollow" href="https://docs.dask.org/en/latest/" data-archivedts="20210112064718">
+            Dask Docs. 2020. "Homepage." Documentation, Dask, December 19. Accessed 2021-01-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064718/https://docs.dask.org/en/latest/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:47:18 UTC"></i></a></li>
+              <li id="Dask-GitHub-2021">
+                  <a rel="nofollow" href="https://github.com/dask/dask/releases?after=0.6.0" data-archivedts="20210112064739">
+            Dask GitHub. 2021. "Releases." Dask, on GitHub, January 11. Accessed 2021-01-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064739/https://github.com/dask/dask/releases?after=0.6.0"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:47:39 UTC"></i></a></li>
+              <li id="Droste-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/how-to-make-your-pandas-loop-71-803-times-faster-805030df4f06" data-archivedts="20210112064517">
+            Droste, Benedikt. 2019. "How To Make Your Pandas Loop 71803 Times Faster." Towards Data Science, on Medium, August 23. Accessed 2021-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064517/https://towardsdatascience.com/how-to-make-your-pandas-loop-71-803-times-faster-805030df4f06"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:45:17 UTC"></i></a></li>
+              <li id="Grant-2020">
+                  <a rel="nofollow" href="https://towardsdatascience.com/how-to-speedup-your-pandas-code-by-10x-79a61c509c8b" data-archivedts="20210112064334">
+            Grant, Peter. 2020. "How to Speedup your Pandas Code by 10x." Towards Data Science, on Medium, February 22. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064334/https://towardsdatascience.com/how-to-speedup-your-pandas-code-by-10x-79a61c509c8b"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:43:34 UTC"></i></a></li>
+              <li id="Kanz-2020">
+                  <a rel="nofollow" href="https://towardsdatascience.com/speed-up-your-data-cleaning-and-preprocessing-with-klib-97191d320f80" data-archivedts="20210112064128">
+            Kanz, Andreas. 2020. "Speed up your Data Cleaning and Preprocessing with klib." Towards Data Science, on Medium, August 6. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064128/https://towardsdatascience.com/speed-up-your-data-cleaning-and-preprocessing-with-klib-97191d320f80"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:41:28 UTC"></i></a></li>
+              <li id="Kim-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/how-i-learned-to-love-parallelized-applies-with-python-pandas-dask-and-numba-f06b0b367138" data-archivedts="20210112064420">
+            Kim, Ernest. 2018. "Data Pre-Processing in Python: How I learned to love parallelized applies with Dask and Numba." Towards Data Science, on Medium, March 5. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064420/https://towardsdatascience.com/how-i-learned-to-love-parallelized-applies-with-python-pandas-dask-and-numba-f06b0b367138"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:44:20 UTC"></i></a></li>
+              <li id="Konrad-2018">
+                  <a rel="nofollow" href="https://datascience.blog.wzb.eu/2018/02/02/vectorization-and-parallelization-in-python-with-numpy-and-pandas/" data-archivedts="20210112064503">
+            Konrad, Markus. 2018. "Vectorization and parallelization in Python with NumPy and Pandas." WZB Data Science Blog, February 02. Accessed 2021-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064503/https://datascience.blog.wzb.eu/2018/02/02/vectorization-and-parallelization-in-python-with-numpy-and-pandas/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:45:03 UTC"></i></a></li>
+              <li id="Korn-2020">
+                  <a rel="nofollow" href="https://uwekorn.com/2020/05/24/the-one-pandas-internal.html" data-archivedts="20210112064441">
+            Korn, Uwe. 2020. "The one pandas internal I teach all my new colleagues: the BlockManager." Uwe's Blog, May 24. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064441/https://uwekorn.com/2020/05/24/the-one-pandas-internal.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:44:41 UTC"></i></a></li>
+              <li id="McKinney-2011">
+                  <a rel="nofollow" href="https://wesmckinney.com/blog/a-roadmap-for-rich-scientific-data-structures-in-python/" data-archivedts="20210112064140">
+            McKinney, Wes. 2011. "A Roadmap for Rich Scientific Data Structures in Python." Blog, July 21. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064140/https://wesmckinney.com/blog/a-roadmap-for-rich-scientific-data-structures-in-python/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:41:40 UTC"></i></a></li>
+              <li id="McKinney-2017">
+                  <a rel="nofollow" href="https://wesmckinney.com/blog/apache-arrow-pandas-internals/" data-archivedts="20210523032445">
+            McKinney, Wes. 2017. "Apache Arrow and the 10 Things I Hate About pandas." Blog, September 21. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210523032445/https://wesmckinney.com/blog/apache-arrow-pandas-internals/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-23 03:24:45 UTC"></i></a></li>
+              <li id="Ng-2020">
+                  <a rel="nofollow" href="https://www.ritchieng.com/pandas-making-dataframe-smaller-faster/" data-archivedts="20210112064622">
+            Ng, Ritchie. 2020. "Making DataFrame Smaller and Faster." May 26. Accessed 2021-01-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064622/https://www.ritchieng.com/pandas-making-dataframe-smaller-faster/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:46:22 UTC"></i></a></li>
+              <li id="Peluritis-2019">
+                  <a rel="nofollow" href="https://medium.com/@tomaspeluritis/single-node-processing-vol-2-5b80c447447e" data-archivedts="20210112064357">
+            Peluritis, Tomas. 2019. "Single Node Processing Vol. 2 — Spark, Dask and Pandas." Medium, December 17. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064357/https://medium.com/@tomaspeluritis/single-node-processing-vol-2-5b80c447447e"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:43:57 UTC"></i></a></li>
+              <li id="Polars-GitHub-2021">
+                  <a rel="nofollow" href="https://github.com/ritchie46/polars" data-archivedts="20210506234702">
+            Polars GitHub. 2021. "ritchie46/polars." Polars, on GitHub, January 10. Accessed 2021-01-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210506234702/https://github.com/ritchie46/polars"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-06 23:47:02 UTC"></i></a></li>
+              <li id="PyData-2015">
+                  <a rel="nofollow" href="https://pandas.pydata.org/pandas-docs/version/0.16.2/whatsnew.html" data-archivedts="20210112064615">
+            PyData. 2015. "What's New." Docs, Pandas 0.16.2, June 12. Accessed 2021-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064615/https://pandas.pydata.org/pandas-docs/version/0.16.2/whatsnew.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:46:15 UTC"></i></a></li>
+              <li id="PyData-2020a">
+                  <a rel="nofollow" href="https://pandas.pydata.org/pandas-docs/stable/user_guide/enhancingperf.html" data-archivedts="20210523032430">
+            PyData. 2020a. "Enhancing performance." User Guide, Pandas, November 14. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210523032430/https://pandas.pydata.org/pandas-docs/stable/user_guide/enhancingperf.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-23 03:24:30 UTC"></i></a></li>
+              <li id="PyData-2020b">
+                  <a rel="nofollow" href="https://pandas.pydata.org/pandas-docs/stable/user_guide/scale.html" data-archivedts="20210112063925">
+            PyData. 2020b. "Scaling to large datasets." User Guide, Pandas, October 5. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112063925/https://pandas.pydata.org/pandas-docs/stable/user_guide/scale.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:39:25 UTC"></i></a></li>
+              <li id="PyData-2020c">
+                  <a rel="nofollow" href="https://pandas.pydata.org/docs/development/roadmap.html" data-archivedts="20210112063940">
+            PyData. 2020c. "Roadmap." Docs, Pandas, September 30. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112063940/https://pandas.pydata.org/docs/development/roadmap.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:39:40 UTC"></i></a></li>
+              <li id="PyData-2020d">
+                  <a rel="nofollow" href="https://pandas.pydata.org/pandas-docs/stable/getting_started/install.html" data-archivedts="20210112063955">
+            PyData. 2020d. "Installation." Docs, Pandas, December 28. Accessed 2021-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112063955/https://pandas.pydata.org/pandas-docs/stable/getting_started/install.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:39:55 UTC"></i></a></li>
+              <li id="PyData-2020e">
+                  <a rel="nofollow" href="https://pandas.pydata.org/pandas-docs/stable/whatsnew/v1.0.0.html" data-archivedts="20210112064010">
+            PyData. 2020e. "What's new in 1.0.0." Release Notes, Pandas, January 29. Updated 2020-11-14. Accessed 2021-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064010/https://pandas.pydata.org/pandas-docs/stable/whatsnew/v1.0.0.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:40:10 UTC"></i></a></li>
+              <li id="PyData-GitHub-2016">
+                  <a rel="nofollow" href="https://github.com/pydata/pandas-design/blob/a0f1d32094f5030cc06ec09c8582b5a7b7798065/source/internal-architecture.rst#what-is-blockmanager-and-why-does-it-exist" data-archivedts="20210112064649">
+            PyData GitHub. 2016. "Internals: Data structure changes." Pandas Design, PyData, on GitHub, August 24. Accessed 2021-01-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064649/https://github.com/pydata/pandas-design/blob/a0f1d32094f5030cc06ec09c8582b5a7b7798065/source/internal-architecture.rst#what-is-blockmanager-and-why-does-it-exist"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:46:49 UTC"></i></a></li>
+              <li id="Seif-2019a">
+                  <a rel="nofollow" href="https://www.kdnuggets.com/2019/11/speed-up-pandas-4x.html" data-archivedts="20210112064302">
+            Seif, George. 2019a. "How to Speed up Pandas by 4x with one line of code." KDNuggets, November. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064302/https://www.kdnuggets.com/2019/11/speed-up-pandas-4x.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:43:02 UTC"></i></a></li>
+              <li id="Seif-2019b">
+                  <a rel="nofollow" href="https://towardsdatascience.com/how-to-use-pandas-the-right-way-to-speed-up-your-code-4a19bd89926d" data-archivedts="20210112064259">
+            Seif, George. 2019b. "How to use Pandas the RIGHT way to speed up your code." Towards Data Science, on Medium, May 22. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064259/https://towardsdatascience.com/how-to-use-pandas-the-right-way-to-speed-up-your-code-4a19bd89926d"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:42:59 UTC"></i></a></li>
+              <li id="Solomon-2018">
+                  <a rel="nofollow" href="https://realpython.com/python-pandas-tricks/" data-archivedts="20210112064041">
+            Solomon, Brad. 2018. "Python Pandas: Tricks &amp; Features You May Not Know." Real Python, August 29. Updated 2020-12-12. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064041/https://realpython.com/python-pandas-tricks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:40:41 UTC"></i></a></li>
+              <li id="Swifter-GitHub-2020">
+                  <a rel="nofollow" href="https://github.com/jmcarpenter2/swifter" data-archivedts="20210523032515">
+            Swifter GitHub. 2020. " jmcarpenter2/swifter." Swifter, on GitHub, December 20. Accessed 2021-01-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210523032515/https://github.com/jmcarpenter2/swifter"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-23 03:25:15 UTC"></i></a></li>
+              <li id="Tratner-2015">
+                  <a rel="nofollow" href="http://www.jeffreytratner.com/slides/pandas-under-the-hood-pydata-seattle-2015.pdf" data-archivedts="20210112064054">
+            Tratner, Jeff. 2015. "Pandas Under The Hood." PyData Seattle, July 25. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064054/http://www.jeffreytratner.com/slides/pandas-under-the-hood-pydata-seattle-2015.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:40:54 UTC"></i></a></li>
+              <li id="VanderPlas-2016">
+                  <a rel="nofollow" href="https://jakevdp.github.io/PythonDataScienceHandbook/03.12-performance-eval-and-query.html" data-archivedts="20210115064652">
+            VanderPlas, Jake. 2016. "High-Performance Pandas: eval() and query()." In: Python Data Science Handbook, O'Reilly Media, Inc. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210115064652/https://jakevdp.github.io/PythonDataScienceHandbook/03.12-performance-eval-and-query.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-15 06:46:52 UTC"></i></a></li>
+              <li id="Wyndham-2018">
+                  <a rel="nofollow" href="https://realpython.com/fast-flexible-pandas/" data-archivedts="20210112064154">
+            Wyndham, Joe. 2018. "Fast, Flexible, Easy and Intuitive: How to Speed Up Your Pandas Projects." Real Python, July 23. Updated 2020-10-30. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064154/https://realpython.com/fast-flexible-pandas/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:41:54 UTC"></i></a></li>
+              <li id="Zhang-2019">
+                  <a rel="nofollow" href="https://medium.com/datadriveninvestor/pandas-dask-or-pyspark-what-should-you-choose-for-your-dataset-c0f67e1b1d36" data-archivedts="20210112064340">
+            Zhang, Alina. 2019. "Pandas, Dask or PySpark? What Should You Choose for Your Dataset?" Data Driven Investor, on Medium, August 22. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064340/https://medium.com/datadriveninvestor/pandas-dask-or-pyspark-what-should-you-choose-for-your-dataset-c0f67e1b1d36"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:43:40 UTC"></i></a></li>
+              <li id="van-der-Gugten-2019">
+                  <a rel="nofollow" href="https://medium.com/bigdatarepublic/advanced-pandas-optimize-speed-and-memory-a654b53be6c2" data-archivedts="20210112064225">
+            van der Gugten, Robbert. 2019. "Advanced Pandas: Optimize speed and memory." Big Data Republic, on Medium, August 30. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064225/https://medium.com/bigdatarepublic/advanced-pandas-optimize-speed-and-memory-a654b53be6c2"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:42:25 UTC"></i></a></li>
+              <li id="Żero-2020">
+                  <a rel="nofollow" href="https://towardsdatascience.com/performance-of-numpy-and-pandas-comparison-7b3e0bea69bb" data-archivedts="20210112064210">
+            Żero, Oleg. 2020. "Performance of numpy and pandas — comparison." Towards Data Science, on Medium, January 14. Accessed 2021-01-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210112064210/https://towardsdatascience.com/performance-of-numpy-and-pandas-comparison-7b3e0bea69bb"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-12 06:42:10 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://engineering.upside.com/a-beginners-guide-to-optimizing-pandas-code-for-speed-c09ef2c6a4d6">Heisler, Sofia. 2017. "A Beginner’s Guide to Optimizing Pandas Code for Speed." Upside, August 2. Accessed 2021-01-10.</a></li>
+                                      <li><a rel="nofollow" href="https://uwekorn.com/2020/05/24/the-one-pandas-internal.html">Korn, Uwe. 2020. "The one pandas internal I teach all my new colleagues: the BlockManager." Uwe's Blog, May 24. Accessed 2021-01-10.</a></li>
+                                      <li><a rel="nofollow" href="https://towardsdatascience.com/how-i-learned-to-love-parallelized-applies-with-python-pandas-dask-and-numba-f06b0b367138">Kim, Ernest. 2018. "Data Pre-Processing in Python: How I learned to love parallelized applies with Dask and Numba." Towards Data Science, on Medium, March 5. Accessed 2021-01-10.</a></li>
+                                      <li><a rel="nofollow" href="https://wesmckinney.com/blog/apache-arrow-pandas-internals/">McKinney, Wes. 2017. "Apache Arrow and the 10 Things I Hate About pandas." Blog, September 21. Accessed 2021-01-10.</a></li>
+                                      <li><a rel="nofollow" href="https://www.kdnuggets.com/2020/12/rising-library-beating-pandas-performance.html">Abdullah, Ezz El Din. 2020. "A Rising Library Beating Pandas in Performance." KDNuggets, December. Accessed 2021-01-10.</a></li>
+                                      <li><a rel="nofollow" href="https://gdcoder.com/speed-up-pandas-apply-function-using-dask-or-swifter-tutorial/">Drakos, Georgios. 2019. "Speed Up Pandas apply function using Dask or Swifter (tutorial)." GDCoder, April 30. Accessed 2021-01-10.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2879
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1896
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                4
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              2
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              26K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2021. "Optimizing Pandas." Version 4, May 23. Accessed 2026-11-29. https://devopediaorg.github.io/optimizing-pandas</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    23 May 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/performance">performance</a>
+        <a href="/site-map/browse-articles/data%20analysis">data analysis</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/optimizing-pandas" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/pandas">Pandas</a>
+      </li>
+<li>
+          <a href="/pandas-data-structures">Pandas Data Structures</a>
+      </li>
+<li>
+      Vectorized Operations
+    <a href="/site-map/add-article?title=Vectorized%20Operations" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Spark Performance Tuning
+    <a href="/site-map/add-article?title=Spark%20Performance%20Tuning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      PyCUDA
+    <a href="/site-map/add-article?title=PyCUDA" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Vaex
+    <a href="/site-map/add-article?title=Vaex" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11664cc5555.f151eb09d964ff35cdff9938684ab6b5">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11664cc5555.f151eb09d964ff35cdff9938684ab6b5">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

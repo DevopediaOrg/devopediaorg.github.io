@@ -1,0 +1,1207 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Text normalization reduces variations in word forms to a common form when the variations mean the same thing. For example, US and U.S.A become USA; Product, product and products become product; naïve becomes naive; $400 becomes 400 dollars; +7 (800) 123 1231 becomes 0078001231231; 25 June 2015 and 25/6/15 become 2015-06-25; and so on.">
+    <title>Text Normalization</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/text-normalization" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Text Normalization">
+          <meta property="og:description" content="Text normalization reduces variations in word forms to a common form when the variations mean the same thing. For example, US and U.S.A become USA; Product, product and products become product; naïve becomes naive; $400 becomes 400 dollars; +7 (800) 123 1231 becomes 0078001231231; 25 June 2015 and 25/6/15 become 2015-06-25; and so on.">
+          <meta property="og:url" content="https://devopediaorg.github.io/text-normalization">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2020-12-21T13:42:38Z">
+          <meta property="article:modified_time" content="2020-12-21T13:42:38Z">
+          <meta property="og:updated_time" content="2020-12-21T13:42:38Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/293/9992.1608556725.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/293/9992.1608556725.png">
+          <meta property="og:image:alt" content="A taxonomy of NSWs useful for hand tagging and modelling.  Source: https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.228.200&amp;rep=rep1&amp;type=pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Text normalization reduces variations in word forms to a common form when the variations mean the same thing. For example, US and U.S.A become USA; Product, product and products become product; naïve becomes naive; $400 becomes 400 dollars; +7 (800) 123 1231 becomes 0078001231231; 25 June 2015 and 25/6/15 become 2015-06-25; and so on.">
+          <meta name="twitter:title" content="Text Normalization">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/293/9992.1608556725.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/text-normalization"
+    },
+    "headline": "Text Normalization",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/293/9992.1608556725.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, natural language processing, neural networks, text-to-speech",
+    "wordcount": "2615",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/text-normalization",
+    "datePublished": "2020-12-21T13:42:38Z",
+    "dateCreated": "2020-11-17T14:11:19Z",
+    "dateModified": "2020-12-21T13:42:38Z",
+    "description": "Text normalization reduces variations in word forms to a common form when the variations mean the same thing. For example, US and U.S.A become USA; Product, product and products become product; na\u00efve becomes naive; $400 becomes 400 dollars; +7 (800) 123 1231 becomes 0078001231231; 25 June 2015 and 25/6/15 become 2015-06-25; and so on."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1165ff6f5d1.6ffab03fa1541a6a7e170a3e34288e5e">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1165ff6f5d1.6ffab03fa1541a6a7e170a3e34288e5e">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Text Normalization</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="293" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the typical tasks within text normalization?</a></li>
+            <li><a href="#qst-ans-1">What are some NLP applications that benefit from text normalization?</a></li>
+            <li><a href="#qst-ans-2">What are some general approaches to text normalization?</a></li>
+            <li><a href="#qst-ans-3">What are some approaches to text tokenization?</a></li>
+            <li><a href="#qst-ans-4">What are non-standard words that need to be normalized?</a></li>
+            <li><a href="#qst-ans-5">What are the challenges in normalizing social media text?</a></li>
+            <li><a href="#qst-ans-6">What does it mean to normalize Unicode strings?</a></li>
+            <li><a href="#qst-ans-7">What are some neural network approaches to text normalization?</a></li>
+            <li><a href="#qst-ans-8">Could you mention some useful developer tools for text normalization?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    21 Dec 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/neural%20networks">neural networks</a>
+        <a href="/site-map/browse-articles/text-to-speech">text-to-speech</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/text-normalization" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/stemming">Stemming</a>
+      </li>
+<li>
+          <a href="/lemmatization">Lemmatization</a>
+      </li>
+<li>
+          <a href="/levenshtein-distance">Levenshtein Distance</a>
+      </li>
+<li>
+      Text-to-Speech
+    <a href="/site-map/add-article?title=Text-to-Speech" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Machine Translation
+    <a href="/site-map/add-article?title=Machine%20Translation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Spelling Correction
+    <a href="/site-map/add-article?title=Spelling%20Correction" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2020-12-21 13:42:38</span>
+    <div class="pull-right" data-id="293" data-vid="2308"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2308,2281</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2308</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding main content, images and milestones.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2020-11-17 14:11:19</span>
+    <div class="pull-right" data-id="293" data-vid="2281"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2281</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Identified questions and See Also items.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2308" class="">2020-12-21 13:42:38 by arvindpdmn</option>
+                                <option value="2281" class="">2020-11-17 14:11:19 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the typical tasks within text normalization?</a></li>
+            <li><a href="#qst-ans-1">What are some NLP applications that benefit from text normalization?</a></li>
+            <li><a href="#qst-ans-2">What are some general approaches to text normalization?</a></li>
+            <li><a href="#qst-ans-3">What are some approaches to text tokenization?</a></li>
+            <li><a href="#qst-ans-4">What are non-standard words that need to be normalized?</a></li>
+            <li><a href="#qst-ans-5">What are the challenges in normalizing social media text?</a></li>
+            <li><a href="#qst-ans-6">What does it mean to normalize Unicode strings?</a></li>
+            <li><a href="#qst-ans-7">What are some neural network approaches to text normalization?</a></li>
+            <li><a href="#qst-ans-8">Could you mention some useful developer tools for text normalization?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1422" height="463" src="/images/article/293/1027.1608556695.s.png" data-fullsrc="/images/article/293/1027.1608556695.png" title="A simple example of text normalization. Source: Geitgey 2020." alt="A simple example of text normalization. Source: Geitgey 2020."><div class="uk-thumbnail-caption">A simple example of text normalization. Source: Geitgey 2020.<sup class="inline-citation"><a href="#Geitgey-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geitgey 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Text normalization reduces variations in word forms to a common form when the variations mean the same thing. For example, US and U.S.A become USA; Product, product and products become product; naïve becomes naive; $400 becomes 400 dollars; +7 (800) 123 1231 becomes 0078001231231; 25 June 2015 and 25/6/15 become 2015-06-25; and so on.<sup class="inline-citation"><a href="#ML-Wiki-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ML Wiki 2015"></a></sup> 
+</p><p>Before text data is used in training <abbr data-title="» Natural Language Processing">NLP</abbr> models, it's pre-processed to a suitable form. Text normalization is often an essential step in text pre-processing.<sup class="inline-citation"><a href="#ML-Wiki-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ML Wiki 2015"></a></sup> Text normalization simplifies the modelling process and can improve the model's performance.
+</p><p>There's no fixed set of tasks that are part of text normalization. Tasks depend on application requirements. Text normalization started with text-to-speech systems and later became important for processing social media text.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are the typical tasks within text normalization?</article-question>
+          <article-answer><p>We can identify the following tasks for normalizing text:<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2"></a></sup> <sup class="inline-citation"><a href="#ML-Wiki-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ML Wiki 2015"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Tokenization</strong>: Text is normally broken up into tokens. A token is usually a single word but there are exceptions, such as New York.</li>
+<li><strong>Lemmatization</strong>: Reduce surface forms to their root form. For example, sang, sung and sings have a common root 'sing'.</li>
+<li><strong>Stemming</strong>: Strip suffixes. For example, trouble, troubled and troubles are stemmed to 'troubl'. This is a simpler and faster alternative to lemmatization.<sup class="inline-citation"><a href="#Ganesan-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ganesan 2019"></a></sup> </li>
+<li><strong>Sentence Segmentation</strong>: Break up text into sentences using characters <code>.</code>, <code>!</code>, or <code>?</code>.</li>
+<li><strong>Phonetic Normalization</strong>: Words spelled differently could sound the same. Likewise, variations in pronunciation would need to be normalized to the same token.</li>
+<li><strong>Spelling Correction</strong>: In some applications such as <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>, it's useful to correct spelling errors. For example, 'infromation' is normalized to 'information'.</li>
+<li><strong>Non-Standard Words</strong>: This includes phone numbers, dates, currencies, addresses, acronyms, etc.</li>
+<li><strong>Others</strong>: Normalization may involve accents (naïve, naive), UK/US spelling (catalogue, catalog), and capital letters (Product, product).</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are some <abbr data-title="» Natural Language Processing">NLP</abbr> applications that benefit from text normalization?</article-question>
+          <article-answer><p><strong>Information Retrieval (<abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>)</strong> is a typical example. If the search query is 'U.S.A.', we may want to return results for 'U.S.A.' and 'USA'. One way to do this is via <em>query expansion</em> in which both forms are searched. A more efficient approach is to normalize to 'USA', store all documents with this normalized form and search only for 'USA'. Wrong normalization can produce irrelevant results, such 'C.A.T.' normalized to 'cat'.<sup class="inline-citation"><a href="#Manning-et-al.-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Manning et al. 2008"></a></sup> 
+</p><p><strong>Conversational <abbr data-title="» Artificial Intelligence">AI</abbr></strong> involves both Automatic Speech Recognition (<abbr data-title="» Automatic Speech Recognition">ASR</abbr>) and Text-to-Speech (<abbr data-title="» Text-to-speech">TTS</abbr>) synthesis. For example, when a user says "five p m", <abbr data-title="» Automatic Speech Recognition">ASR</abbr> should interpret this as "5:00PM". This is called <em>inverse text normalization</em>. On the reverse, a text input "6:30PM" should be spoken as "six thirty p m". This is text normalization. Another example is 'Dr.', which could be interpreted as 'Drive' or 'Doctor'. Hence, context of usage is important to determine the correct normal form.<sup class="inline-citation"><a href="#Sun-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sun 2019"></a></sup> 
+</p><p>Machine translation, opinion mining, spell checking,<sup class="inline-citation"><a href="#Clark-and-Araki-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Clark and Araki 2011"></a></sup> sentiment analysis,<sup class="inline-citation"><a href="#Singh-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Singh et al. 2018, sec. 3"></a></sup> dependency parsing, and named entity recognition<sup class="inline-citation"><a href="#Baldwin-and-Li-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baldwin and Li 2015, sec. 1"></a></sup> are further examples of <abbr data-title="» Natural Language Processing">NLP</abbr> tasks or applications that can benefit from text normalization.</p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are some general approaches to text normalization?</article-question>
+          <article-answer><p>Text normalization has a few different approaches:<sup class="inline-citation"><a href="#Bollmann-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bollmann 2019, sec. 2"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Substitution Lists</strong>: Also called wordlist mapping, lookups or memorization. Uses a precompiled list. Doesn't generalize to variants not in the list.</li>
+<li><strong>Rule-based Methods</strong>: Manually crafted rules encode regularities in variants.</li>
+<li><strong>Distance-based Methods</strong>: Edit distance measures such as Levenshtein distance are used to determine if two word forms are similar.</li>
+<li><strong>Spelling Correction</strong>: Hidden Markov Models analyse word morphology and determine the correct spelling. However, corrections are done word by word without any context.<sup class="inline-citation"><a href="#Satapathy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Satapathy 2018"></a></sup> </li>
+<li><strong>Automatic Speech Recognition (<abbr data-title="» Automatic Speech Recognition">ASR</abbr>)</strong>: Based on the insight that microtext (social media text, SMS messages) is closer to sound forms rather than proper spelling. Decodes word sequences within a weighted phonetic framework.<sup class="inline-citation"><a href="#Satapathy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Satapathy 2018"></a></sup> </li>
+<li><strong>Machine Translation (<abbr data-title="» Machine Translation">MT</abbr>)</strong>: Microtext is treated as a foreign language that needs to be translated. This approach captures context.<sup class="inline-citation"><a href="#Satapathy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Satapathy 2018"></a></sup> Character-level Statistical Machine Translation (<abbr data-title="» Character-level Statistical Machine Translation">CSMT</abbr>) maps character sequences rather than words. It's an example of the noisy channel model: a translation model followed by a language model.<sup class="inline-citation"><a href="#Lusetti-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lusetti et al. 2018, sec. 4.2"></a></sup> </li>
+<li><strong>Neural Models</strong>: Use of neural networks such as encoder-decoder model with <abbr data-title="» Long Short Term Memory">LSTM</abbr>.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are some approaches to text tokenization?</article-question>
+          <article-answer><p>In English, whitespace is used to separate words. Hence, whitespace is often used to identify tokens. Some punctuation characters could also indicate word boundaries. In social media text, <code>:)</code> and <code>#nlproc</code> would be considered as tokens.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2"></a></sup> 
+</p><p>Contractions are often normalized to expanded forms. Examples, what're → what are, I'm → I am, isn't → is not. This sort of normalization results in two tokens from a single word.<sup class="inline-citation"><a href="#Jurafsky-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2015, slide 22"></a></sup> On the contrary, New York is an example of two words considered as a single token.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2"></a></sup> 
+</p><p>Tokenization of some words is far from unambiguous. Hyphens present a challenge. Should state-of-the-art become 'state of the art'? Should Hewlett-Packard become 'Hewlett Packard'? Should lower-case become 'lowercase' or 'lower case'? Some acronyms are also challenging. How should we tokenize m.p.h. and PhD?<sup class="inline-citation"><a href="#Jurafsky-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2015, slide 22"></a></sup> 
+</p><p>In Japanese and Chinese, there are no spaces to separate words. A greedy algorithm that attempts to find the longest dictionary word is often used.<sup class="inline-citation"><a href="#Jurafsky-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2015, slides 24-27"></a></sup> In French, should L'ensemble be tokenized as L, L' or Le? In German, noun compounds are not segmented and their processing is deferred to the application.<sup class="inline-citation"><a href="#Jurafsky-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2015, slide 23"></a></sup> 
+</p><p>Among the well-known tokenization approaches are Byte-Pair Encoding (<abbr data-title="» Byte-Pair Encoding">BPE</abbr>), WordPiece and SentencePiece.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2.4.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are non-standard words that need to be normalized?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="843" height="680" src="/images/article/293/9992.1608556725.s.png" data-fullsrc="/images/article/293/9992.1608556725.png" title="A taxonomy of NSWs useful for hand tagging and modelling. Source: Sproat et al. 2001, table 1." alt="A taxonomy of NSWs useful for hand tagging and modelling. Source: Sproat et al. 2001, table 1."><div class="uk-thumbnail-caption">A taxonomy of <abbr data-title="» Non-Standard Word">NSW</abbr>s useful for hand tagging and modelling. Source: Sproat et al. 2001, table 1.<sup class="inline-citation"><a href="#Sproat-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat et al. 2001, table 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Non-Standard Words (<abbr data-title="» Non-Standard Word">NSW</abbr>s) include numbers, abbreviations, dates, currency amounts and acronyms. Mixed-case words (WinNT, SunOS), Roman numerals, <abbr data-title="» Uniform Resource Locator">URL</abbr>s, and email addresses are more categories of <abbr data-title="» Non-Standard Word">NSW</abbr>s.<sup class="inline-citation"><a href="#Sproat-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat et al. 2001"></a></sup> 
+</p><p><abbr data-title="» Non-Standard Word">NSW</abbr>s often occur in text apart from ordinary words and names. The challenge with <abbr data-title="» Non-Standard Word">NSW</abbr>s is that they're not dictionary words and their interpretation tends to be ambiguous. Therefore, we need to normalize them. This basically means replacing them with ordinary words.<sup class="inline-citation"><a href="#Sproat-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat et al. 2001"></a></sup> 
+</p><p>Take for example 'Pvt', which is interpreted as 'Private'. An ambiguous example is 'IV'. It could be read as four, fourth or intravenous, depending on the context. The number 1750 could refer to a year, a building number or a cardinal number. These differences are important for a <abbr data-title="» Text-to-speech">TTS</abbr> system that needs to determine the correct pronunciation.<sup class="inline-citation"><a href="#Sproat-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat et al. 2001, sec. 1"></a></sup> Should Amazon Alexa read '2/3' as 'two thirds' or 'February Third'?<sup class="inline-citation"><a href="#Sun-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sun 2019"></a></sup> 
+</p><p>Rather than employ ad hoc techniques to handle <abbr data-title="» Non-Standard Word">NSW</abbr>s, formal modelling has been shown to give better results. Techniques could include n-gram models, decision trees, and weighted finite-state transducers.<sup class="inline-citation"><a href="#Sproat-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat et al. 2001, sec. 1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are the challenges in normalizing social media text?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1356" height="304" src="/images/article/293/5157.1608556747.s.png" data-fullsrc="/images/article/293/5157.1608556747.png" title="Possible edits to normalize social media text. Source: Baldwin and Li 2015, fig. 1." alt="Possible edits to normalize social media text. Source: Baldwin and Li 2015, fig. 1."><div class="uk-thumbnail-caption">Possible edits to normalize social media text. Source: Baldwin and Li 2015, fig. 1.<sup class="inline-citation"><a href="#Baldwin-and-Li-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baldwin and Li 2015, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Social media text often don't conform to rules of spelling, grammar or punctuation. Among its challenges are:<sup class="inline-citation"><a href="#Clark-and-Araki-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Clark and Araki 2011, sec. 3.1"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Abbreviations</strong>: nite (night), gr8 (great), sayin (saying), lol (laugh out loud), iirc (if I remember correctly), hard2tell (hard to tell)<sup class="inline-citation"><a href="#Clark-and-Araki-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Clark and Araki 2011, sec. 5.4"></a></sup> </li>
+<li><strong>Misspelling</strong>: wouls (would), rediculous (ridiculous)</li>
+<li><strong>Omitted Punctuation</strong>: im (I'm), dont (don't)</li>
+<li><strong>Slang</strong>: that was well mint (that was well good)</li>
+<li><strong>Wordplay</strong>: that was soooooo great (that was so great)</li>
+<li><strong>Disguised Vulgarities</strong>: sh1t, f**k</li>
+<li><strong>Emoticons</strong>: :) for smiling face, &lt;3 for heart</li>
+<li><strong>Informal Transliteration</strong>: This concerns only multilingual text. Variations in transliteration occur due to long vowels, borrowed words, accents/dialects, double consonants, etc.<sup class="inline-citation"><a href="#Singh-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Singh et al. 2018, sec. 3"></a></sup> </li></ul><p>Experiments have shown that normalizing these gives better performance in machine translation and spell checking. However, challenges remain. Emoticons :P and ;D are treated as spelling errors. Abbreviations 'b' for 'be' and 'c' for 'see' are not caught by spell checkers and later affect machine translation. When "I'm" is written as "im", it's misinterpreted as an abbreviation for instant messaging.<sup class="inline-citation"><a href="#Clark-and-Araki-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Clark and Araki 2011, sec. 5.4"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What does it mean to normalize Unicode strings?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="634" height="298" src="/images/article/293/4360.1608556769.s.jpg" data-fullsrc="/images/article/293/4360.1608556769.jpg" title="Examples of Unicode normalization forms. Source: Whistler 2020, fig. 6." alt="Examples of Unicode normalization forms. Source: Whistler 2020, fig. 6."><div class="uk-thumbnail-caption">Examples of Unicode normalization forms. Source: Whistler 2020, fig. 6.<sup class="inline-citation"><a href="#Whistler-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Whistler 2020, fig. 6"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider the angstrom symbol Å that may require normalization. Its Unicode codepoint is 212B. It can be decomposed into A followed by a small top circle.<sup class="inline-citation"><a href="#Whistler-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Whistler 2020, sec. 1.2"></a></sup> 
+</p><p>Unicode characters can contain diacritical marks, ligatures, or half-width katakana characters. Unicode has defined four normalization forms:<sup class="inline-citation"><a href="#Oracle-Docs-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oracle Docs 2020"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Normalization Form D (<abbr data-title="» Normalization Form D">NFD</abbr>)</strong>: Canonical Decomposition</li>
+<li><strong>Normalization Form C (<abbr data-title="» Near-Field Communication
+» Normalization Form C">NFC</abbr>)</strong>: Canonical Decomposition, followed by Canonical Composition</li>
+<li><strong>Normalization Form KD (<abbr data-title="» Normalization Form KD">NFKD</abbr>)</strong>: Compatibility Decomposition</li>
+<li><strong>Normalization Form KC (<abbr data-title="» Normalization Form KC">NFKC</abbr>)</strong>: Compatibility Decomposition, followed by Canonical Composition</li></ul><p><em>Canonical equivalence</em> means that equivalent characters or sequences of characters represent the same abstract character. They display and behave the same way.<sup class="inline-citation"><a href="#Whistler-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Whistler 2020, sec. 1.1"></a></sup> 
+</p><p><em>Compatibility equivalence</em> is a weaker type of equivalence. In this case, the visual appearance and behaviour may differ though they represent the same abstract character. For example, character ℌ becomes H and ¼ becomes 1/4. This difference may be acceptable in some applications. In some cases, applications may account for these differences with additional styling.<sup class="inline-citation"><a href="#Whistler-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Whistler 2020, sec. 1.1"></a></sup> 
+</p><p>Consider 'schön'. Its normal forms are 'scho\u0308n' (<abbr data-title="» Normalization Form D">NFD</abbr> &amp; <abbr data-title="» Normalization Form KD">NFKD</abbr>) and 'schön' (<abbr data-title="» Near-Field Communication
+» Normalization Form C">NFC</abbr> &amp; <abbr data-title="» Normalization Form KC">NFKC</abbr>).<sup class="inline-citation"><a href="#Oracle-Docs-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oracle Docs 2020"></a></sup> Moreover, <abbr data-title="» Near-Field Communication
+» Normalization Form C">NFC</abbr> and <abbr data-title="» Normalization Form KC">NFKC</abbr> differ only in the decomposition phase.<sup class="inline-citation"><a href="#Whistler-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Whistler 2020, sec. 1.2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some neural network approaches to text normalization?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="601" height="680" src="/images/article/293/2882.1608556790.s.png" data-fullsrc="/images/article/293/2882.1608556790.png" title="Text normalization with encoder-decoder model using GRUs and attention mechanism. Source: Zhang et al. 2019, fig. 6." alt="Text normalization with encoder-decoder model using GRUs and attention mechanism. Source: Zhang et al. 2019, fig. 6."><div class="uk-thumbnail-caption">Text normalization with encoder-decoder model using <abbr data-title="» Gated Recurrent Unit">GRU</abbr>s and attention mechanism. Source: Zhang et al. 2019, fig. 6.<sup class="inline-citation"><a href="#Zhang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2019, fig. 6"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Since 2016, <strong>Recurrent Neural Networks (<abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s)</strong> have been used for text normalization. In particular, a few layers of BiLSTM have been used to map character sequences to word tokens.<sup class="inline-citation"><a href="#Sproat-and-Jaitly-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat and Jaitly 2017"></a></sup> 
+</p><p>For a long time <abbr data-title="» Character-level Statistical Machine Translation">CSMT</abbr> was the state of the art in text normalization. Neural models generally need much larger training datasets. To overcome this limitation, Lusetti et al. (2018) trained a character-level <strong>encoder-decoder model</strong> plus a word-level language model. Beam search is used during decoding.<sup class="inline-citation"><a href="#Lusetti-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lusetti et al. 2018"></a></sup> 
+</p><p>Zhang et al. (2019) used <strong>transformers</strong> with good results but it's prone to unrecoverable errors. They got better results by modifying encoder-decoder model to capture context more effectively. Their multi-task architecture jointly trains the tagger and the normalizer.<sup class="inline-citation"><a href="#Zhang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2019"></a></sup> 
+</p><p><strong>Memory augmented network</strong> has been applied.<sup class="inline-citation"><a href="#Pramanik-and-Hussain-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pramanik and Hussain 2019"></a></sup> A hybrid word-character attention-based encoder-decoder model has been used, with character-based component trained on adversarial examples.<sup class="inline-citation"><a href="#Lourentzou-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lourentzou et al. 2019"></a></sup> <strong>Pointer-generator network</strong> with transformer encoder and auto-regressive decoder has been used, with the pointer module replacing <abbr data-title="» Out of Vocabulary">OOV</abbr> output tokens.<sup class="inline-citation"><a href="#Nguyen-and-Cavallari-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nguyen and Cavallari 2020"></a></sup> 
+</p><p>For many <abbr data-title="» Natural Language Processing">NLP</abbr> tasks in Chinese, word tokenization is not required.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2.4.2"></a></sup> However, <strong>Convolutional Neural Networks (<abbr data-title="» Convolutional Neural Network">CNN</abbr>s)</strong> have been used.<sup class="inline-citation"><a href="#Zhang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2019, sec. 2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>Could you mention some useful developer tools for text normalization?</article-question>
+          <article-answer><p>In Python, many <abbr data-title="» Natural Language Processing">NLP</abbr> software libraries support text normalization, particularly tokenization, stemming and lemmatization. Some of these include NLTK, Hunspell, Gensim, SpaCy, TextBlob and Pattern.<sup class="inline-citation"><a href="#JetBrains-Academy-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="JetBrains Academy 2020"></a></sup> More tools are listed in an <a rel="nofollow" class="article-link" href="https://docs.google.com/spreadsheets/d/1-9rMhfcmxFv2V2Q5ZWn1FfLDZZYsuwb1eoSp9CiEEOg/edit?usp=sharing">online spreadsheet</a>.<sup class="inline-citation"><a href="#Davydova-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Davydova 2018"></a></sup> 
+</p><p>Penn Treebank tokenization standard is applied to treebanks released by the Linguistic Data Consortium (<abbr data-title="» Linguistic Data Consortium
+» Local Decision Circle">LDC</abbr>). This standard keeps hyphenated words together, breaks up contractions (doesn't → does and n't), and separates out all punctuation ($10 → $ and 10).
+</p><p>For Unicode normalization, <a rel="nofollow" class="article-link" href="http://site.icu-project.org/">the International Components for Unicode page</a> links to many useful resources including open source software. There's also an <a rel="nofollow" class="article-link" href="https://util.unicode.org/UnicodeJsps/transform.jsp">online demo at Unicode.org</a> and a <a rel="nofollow" class="article-link" href="https://unicode.org/faq/normalization.html">Unicode normalization FAQ</a>.<sup class="inline-citation"><a href="#Unicode-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Unicode 2019"></a></sup> 
+</p><p>In R, <code>utf8_normalize</code> from <code>utf8</code> package does Unicode normalization.<sup class="inline-citation"><a href="#R-Project-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="R-Project 2018"></a></sup> For other text analysis, R packages <code>tidytext</code>, <code>tm</code>, <code>SnowballC</code> and <code>topicmodels</code> are useful.<sup class="inline-citation"><a href="#Cartwheel-Technologies-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cartwheel Technologies 2017"></a></sup> 
+</p><p>Wolfram supports many levels of text normalization: character-level, word-level, sentence-level, morphological and linguistic.<sup class="inline-citation"><a href="#Wolfram-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wolfram 2020"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1987</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>An early example of text normalization in the context of Text-to-Speech (<abbr data-title="» Text-to-speech">TTS</abbr>) is in a system named <em>MITalk</em>. Normalization is achieved using <strong>hard-coded rules</strong> in either Fortran or C.<sup class="inline-citation"><a href="#Zhang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2019, sec. 2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1996</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In the Bell Labs multilingual <abbr data-title="» Text-to-speech">TTS</abbr> system, <strong>Weighted Finite State Transducer (<abbr data-title="» Weighted Finite State Transducer">WFST</abbr>)</strong> is used for text normalization. Instead of doing this as a pre-processing step, normalization is done along with other linguistic tasks. To consider context, language model transducers are used. The method identifies many possible interpretations and selects the best path using Viterbi algorithm.<sup class="inline-citation"><a href="#Sproat-1996" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat 1996"></a></sup> As late as 2014, this approach continues to be used in practice, such as in Google's Kestrel system.<sup class="inline-citation"><a href="#Zhang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2019, sec. 2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2001</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="589" height="680" src="/images/article/293/8001.1608556814.s.png" data-fullsrc="/images/article/293/8001.1608556814.png" title="Architecture of a text normalization system. Source: Sproat et al. 2001, fig. 2." alt="Architecture of a text normalization system. Source: Sproat et al. 2001, fig. 2."><div class="uk-thumbnail-caption milestone-img-caption">Architecture of a text normalization system. Source: Sproat et al. 2001, fig. 2.<sup class="inline-citation"><a href="#Sproat-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat et al. 2001, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Sproat et al. give a taxonomy of <abbr data-title="» Non-Standard Word">NSW</abbr>s. They also treat text normalization as a <strong>language modelling</strong> problem.<sup class="inline-citation"><a href="#Sproat-and-Jaitly-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat and Jaitly 2017, sec. 3"></a></sup> For <abbr data-title="» Text-to-speech">TTS</abbr> application, they present both <strong>supervised</strong> and <strong>unsupervised</strong> machine learning approaches, with the latter being a better choice for new domains.<sup class="inline-citation"><a href="#Sproat-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat et al. 2001"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2005</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>With the growth of <strong>social media</strong>, there's a need to normalize such text. From about mid-2000s, this drives interest in text normalization for social media text.<sup class="inline-citation"><a href="#Aw-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aw et al. 2006"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2006</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Aw et al. propose the metaphor of <strong>Machine Translation (<abbr data-title="» Machine Translation">MT</abbr>)</strong> for normalizing SMS messages. The idea is to "translate" SMS language to English language by adapting a phrase-based statistical <abbr data-title="» Machine Translation">MT</abbr> model. For alignment during training, they use <abbr data-title="» Expectation-Maximization">EM</abbr> algorithm and Viterbi search. They show improved BLEU score. They also show that downstream English to Chinese translations improve.<sup class="inline-citation"><a href="#Aw-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aw et al. 2006"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2007</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Choudhury et al. apply <strong>Hidden Markov Model (<abbr data-title="» Hidden Markov Model">HMM</abbr>)</strong> to the problem of normalizing SMS messages. Non-standard tokens are the emission states.<sup class="inline-citation"><a href="#Li-and-Liu-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li and Liu 2012, sec. 2"></a></sup> They also adopt the <strong>spell checking</strong> metaphor and process text at character level rather than word level.<sup class="inline-citation"><a href="#Zhang-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2013, sec. 2"></a></sup> <sup class="inline-citation"><a href="#Choudhury-et-al.-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Choudhury et al. 2007"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Pennell and Liu introduce a <strong>character-level <abbr data-title="» Machine Translation">MT</abbr></strong> method.<sup class="inline-citation"><a href="#Li-and-Liu-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li and Liu 2012, sec. 2"></a></sup> Examples of character-level mappings are 'a'→'er', '@'→'at', and '8'→'ate'. This is only the first phase where possible expansions are identified. In the second phase, a language model is used to choose the correct expansion in context.<sup class="inline-citation"><a href="#Pennell-and-Liu-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pennell and Liu 2011"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1060" height="310" src="/images/article/293/8856.1608556840.s.png" data-fullsrc="/images/article/293/8856.1608556840.png" title="Alignment of 'ystrdy' and 'yesterday' using (a) Character-level MT (b) and Character-block level MT. Source: Li and Liu 2012, fig. 1." alt="Alignment of 'ystrdy' and 'yesterday' using (a) Character-level MT (b) and Character-block level MT. Source: Li and Liu 2012, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Alignment of 'ystrdy' and 'yesterday' using (a) Character-level <abbr data-title="» Machine Translation">MT</abbr> (b) and Character-block level <abbr data-title="» Machine Translation">MT</abbr>. Source: Li and Liu 2012, fig. 1.<sup class="inline-citation"><a href="#Li-and-Liu-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li and Liu 2012, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Li and Liu propose an algorithm in which input is <strong>blocks of characters</strong> segmented by <strong>phonetic similarity</strong>. They use two-step <abbr data-title="» Machine Translation">MT</abbr>, translating non-standard words to phones, then phones to words. They use spell checking for simple corrections. In the example, character-level <abbr data-title="» Machine Translation">MT</abbr> misaligns the second 'e' but character-block level <abbr data-title="» Machine Translation">MT</abbr> gets it right.<sup class="inline-citation"><a href="#Li-and-Liu-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li and Liu 2012"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Previous work often treated text normalization as replacing out-of-vocabulary or non-standard words with dictionary words. Researchers realize that text normalization can't be a "one-size-fits-all" approach. Downstream <abbr data-title="» Natural Language Processing">NLP</abbr> task or application matters.<sup class="inline-citation"><a href="#Baldwin-and-Li-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baldwin and Li 2015"></a></sup> Zhang et al. normalize with a view on improving performance of dependency parsing rather than simply evaluate based on word error rate and BLEU score.<sup class="inline-citation"><a href="#Zhang-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2013"></a></sup> Wang and Ng normalize social media text for better machine translation. Along with word replacement, they recover missing words and correct punctuation.<sup class="inline-citation"><a href="#Wang-and-Ng-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang and Ng 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Baldwin and Li normalize social media text. They evaluate the effect of normalization on three downstream applications: dependency parsing, <abbr data-title="» Named Entity Recognition">NER</abbr> and <abbr data-title="» Text-to-speech">TTS</abbr>. They also study the effect of each normalization edit on each of these applications. For example, only word replacements are critical for <abbr data-title="» Named Entity Recognition">NER</abbr>. For parsing, word replacements, token addition and removal edits are important. For <abbr data-title="» Text-to-speech">TTS</abbr>, it's critical to remove non-standard tokens while word addition is important but less so.<sup class="inline-citation"><a href="#Baldwin-and-Li-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baldwin and Li 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Sproat and Jaitly present <strong>neural models</strong> for text normalization. In particular, they use a few layers of BiLSTM. In one architecture, they train a BiLSTM channel model to map characters to word tokens, followed by another <abbr data-title="» Long Short Term Memory">LSTM</abbr> for language modelling. In another architecture, they use 4-layer attention-based BiLSTM sequence-to-sequence model. This performs better than the first one. An <abbr data-title="» Fast Session Transfer
+» Finite State Transducer">FST</abbr>-based filter improves results further.<sup class="inline-citation"><a href="#Sproat-and-Jaitly-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sproat and Jaitly 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Van Esch and Sproat present a revised <strong>taxonomy of <abbr data-title="» Non-Standard Word">NSW</abbr>s</strong>. They note that an earlier taxonomy from 2001 is inadequate due to many new categories that have come about due to social media. They present as many as 12 tables of various semiotic classes with useful examples for each. Some of these are word-like tokens, basic numbers, identifiers, dates, times, percentages, measures, geographic entities, and formulae.<sup class="inline-citation"><a href="#Van-Esch-and-Sproat-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Van Esch and Sproat 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="666" height="522" src="/images/article/293/6324.1608556860.s.png" data-fullsrc="/images/article/293/6324.1608556860.png" title="Historical variations of the word 'their'. Source: Bollmann 2019, fig. 1." alt="Historical variations of the word 'their'. Source: Bollmann 2019, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Historical variations of the word 'their'. Source: Bollmann 2019, fig. 1.<sup class="inline-citation"><a href="#Bollmann-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bollmann 2019, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Historical texts</strong> need to be normalized. Bollmann evaluates and analyses the performance of three systems that do this: Norma (rule-based, distance-based, supervised), cSMTiser (<abbr data-title="» Character-level Statistical Machine Translation">CSMT</abbr> with additional language modelling data), and Neural Machine Translattion (<abbr data-title="» Neural Machine Translation
+» Neural Machine Translattion">NMT</abbr>). He considers texts from many languages, some dating back to 14th century. cSMTiser outperforms <abbr data-title="» Neural Machine Translation
+» Neural Machine Translattion">NMT</abbr> in most cases. Norma could be used if there's limited training data.<sup class="inline-citation"><a href="#Bollmann-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bollmann 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>It's important to normalize <abbr data-title="» Non-Standard Word">NSW</abbr>s correctly in spoken dialogue systems such as Amazon Alexa. Mansfield et al. approach this as a machine translation problem and sequence-to-sequence modelling. For better context, they use <strong>attention mechanism on subword units</strong> rather than words. With subwords, we reduce input size and handle <abbr data-title="» Out of Vocabulary">OOV</abbr> words better. <abbr data-title="» Byte-Pair Encoding">BPE</abbr> is used to create a subword inventory and SentencePiece to find its optimal size. They improve performance further by using linguistic features: <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr>, position, capitalization, and edit labels.<sup class="inline-citation"><a href="#Mansfield-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mansfield et al. 2019"></a></sup> <sup class="inline-citation"><a href="#Sun-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sun 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Aw-et-al.-2006">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P06-2005/" data-archivedts="20201221134405">
+            Aw, AiTi, Min Zhang, Juan Xiao, and Jian Su. 2006. "A Phrase-Based Statistical Model for SMS Text Normalization." Proceedings of the COLING/ACL 2006 Main Conference Poster Sessions, ACL, pp. 33-40, July. Accessed 2020-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134405/https://www.aclweb.org/anthology/P06-2005/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:44:05 UTC"></i></a></li>
+              <li id="Baldwin-and-Li-2015">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N15-1045/" data-archivedts="20201221134557">
+            Baldwin, Tyler, and Yunyao Li. 2015. "An In-depth Analysis of the Effect of Text Normalization in Social Media." Proceedings of the 2015 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pp. 420–429, May-June. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134557/https://www.aclweb.org/anthology/N15-1045/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:45:57 UTC"></i></a></li>
+              <li id="Bollmann-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N19-1389/" data-archivedts="20201221134723">
+            Bollmann, Marcel. 2019. "A Large-Scale Comparison of Historical Text Normalization Systems." Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pp. 3885-3898, June. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134723/https://www.aclweb.org/anthology/N19-1389/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:47:23 UTC"></i></a></li>
+              <li id="Cartwheel-Technologies-2017">
+                  <a rel="nofollow" href="https://rpubs.com/Cartwheel/nlp">
+            Cartwheel Technologies. 2017. "Natural Language Processing - Text Normalization." Cartwheel Technologies, December 17. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Choudhury-et-al.-2007">
+                  <a rel="nofollow" href="https://www.cl.uni-heidelberg.de/courses/ws13/twitternlp/choudhury-2007.pdf">
+            Choudhury, Monojit, Rahul Saraf, Vijit Jain, Sudeshna Sarkar, and Anupam Basu. 2007. "Investigation and Modeling of the Structure of Texting Language." International Journal of Document Analysis and Recognition (IJDAR), vol. 10, pp. 157-174, October. Accessed 2020-12-21.
+          </a>
+                </li>
+              <li id="Clark-and-Araki-2011">
+                  <a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S1877042811024049">
+            Clark, Eleanor, and Kenji Araki. 2011. "Text Normalization in Social Media: Progress, Problems and Applications for a Pre-Processing System of Casual English." Procedia - Social and Behavioral Sciences, Elsevier, vol. 27, pp. 2-11. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Davydova-2018">
+                  <a rel="nofollow" href="https://medium.com/@datamonsters/text-preprocessing-in-python-steps-tools-and-examples-bf025f872908" data-archivedts="20201221135123">
+            Davydova, Olga. 2018. "Text Preprocessing in Python: Steps, Tools, and Examples." Data Monsters, on Medium, October 16. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221135123/https://medium.com/@datamonsters/text-preprocessing-in-python-steps-tools-and-examples-bf025f872908"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:51:23 UTC"></i></a></li>
+              <li id="Ganesan-2019">
+                  <a rel="nofollow" href="https://www.kdnuggets.com/2019/04/text-preprocessing-nlp-machine-learning.html" data-archivedts="20201221134941">
+            Ganesan, Kavita. 2019. "All you need to know about text preprocessing for NLP and Machine Learning." KDNuggets, April. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134941/https://www.kdnuggets.com/2019/04/text-preprocessing-nlp-machine-learning.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:49:41 UTC"></i></a></li>
+              <li id="Geitgey-2020">
+                  <a rel="nofollow" href="https://medium.com/@ageitgey/build-your-own-google-translate-quality-machine-translation-system-d7dc274bd476" data-archivedts="20201221134525">
+            Geitgey, Adam. 2020. "Build Your Own ‘Google Translate’-Quality Machine Translation System." Medium, May 4. Accessed 2020-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134525/https://medium.com/@ageitgey/build-your-own-google-translate-quality-machine-translation-system-d7dc274bd476"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:45:25 UTC"></i></a></li>
+              <li id="JetBrains-Academy-2020">
+                  <a rel="nofollow" href="https://hyperskill.org/learn/step/10451">
+            JetBrains Academy. 2020. "Theory: Text normalization." Hyperskill, JetBrains Academy. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Jurafsky-2015">
+                  <a rel="nofollow" href="https://web.stanford.edu/~jurafsky/slp3/slides/2_TextProc.pdf" data-archivedts="20201221134920">
+            Jurafsky, Daniel. 2015. "Basic Text Processing." Stanford University, August 8. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134920/https://web.stanford.edu/~jurafsky/slp3/slides/2_TextProc.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:49:20 UTC"></i></a></li>
+              <li id="Jurafsky-and-Martin-2019">
+                  <a rel="nofollow" href="https://web.stanford.edu/~jurafsky/slp3/2.pdf" data-archivedts="20201221134955">
+            Jurafsky, Daniel and James H. Martin. 2019. "Regular Expressions, Text Normalization, Edit Distance." Chapter 2 in: Speech and Language Processing, Third Edition draft, October 2. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134955/https://web.stanford.edu/~jurafsky/slp3/2.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:49:55 UTC"></i></a></li>
+              <li id="Li-and-Liu-2012">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/C12-1097/" data-archivedts="20201221134720">
+            Li, Chen, and Yang Liu. 2012. "Improving Text Normalization using Character-Blocks Based Models and System Combination." Proceedings of COLING 2012, pp. 1587-1602, December. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134720/https://www.aclweb.org/anthology/C12-1097/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:47:20 UTC"></i></a></li>
+              <li id="Lourentzou-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1904.06100" data-archivedts="20201221134815">
+            Lourentzou, Ismini, Kabir Manghnani, and ChengXiang Zhai. 2019. "Adapting Sequence to Sequence models for Text Normalization in Social Media." arXiv, v1, April 12. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134815/https://arxiv.org/abs/1904.06100"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:48:15 UTC"></i></a></li>
+              <li id="Lusetti-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W18-3902/" data-archivedts="20201221134648">
+            Lusetti, Massimo, Tatyana Ruzsics, Anne Göhring, Tanja Samardžić, and Elisabeth Stark. 2018. "Encoder-Decoder Methods for Text Normalization." Proceedings of the Fifth Workshop on NLP for Similar Languages, Varieties and Dialects (VarDial 2018), ACL, pp. 18-28, August. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134648/https://www.aclweb.org/anthology/W18-3902/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:46:48 UTC"></i></a></li>
+              <li id="ML-Wiki-2015">
+                  <a rel="nofollow" href="http://mlwiki.org/index.php/Text_Normalization" data-archivedts="20201221135002">
+            ML Wiki. 2015. "Text Normalization." ML Wiki, June 27. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221135002/http://mlwiki.org/index.php/Text_Normalization"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:50:02 UTC"></i></a></li>
+              <li id="Manning-et-al.-2008">
+                  <a rel="nofollow" href="https://nlp.stanford.edu/IR-book/html/htmledition/normalization-equivalence-classing-of-terms-1.html" data-archivedts="20201221135133">
+            Manning, Christopher D., Prabhakar Raghavan, and Hinrich Schütze. 2008. "Normalization (equivalence classing of terms)." Chapter 2 in: Introduction to Information Retrieval, Cambridge Univ. Press. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221135133/https://nlp.stanford.edu/IR-book/html/htmledition/normalization-equivalence-classing-of-terms-1.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:51:33 UTC"></i></a></li>
+              <li id="Mansfield-et-al.-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N19-2024/" data-archivedts="20201221134635">
+            Mansfield, Courtney, Ming Sun, Yuzong Liu, Ankur Gandhe, and Björn Hoffmeister. 2019. "Neural Text Normalization with Subword Units." Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 2 (Industry Papers), pp. 190-196, June. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134635/https://www.aclweb.org/anthology/N19-2024/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:46:35 UTC"></i></a></li>
+              <li id="Nguyen-and-Cavallari-2020">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/2020.nli-1.5/">
+            Nguyen, Hoang, and Sandro Cavallari. 2020. "Neural Multi-task Text Normalization and Sanitization with Pointer-Generator." Proceedings of the First Workshop on Natural Language Interfaces, ACL, pp. 37-47, July. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Oracle-Docs-2020">
+                  <a rel="nofollow" href="https://docs.oracle.com/javase/tutorial/i18n/text/normalizerapi.html" data-archivedts="20190920202457">
+            Oracle Docs. 2020. "Normalizing Text." The Java™ Tutorials, Oracle. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20190920202457/https://docs.oracle.com/javase/tutorial/i18n/text/normalizerapi.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2019-09-20 20:24:57 UTC"></i></a></li>
+              <li id="Pennell-and-Liu-2011">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/I11-1109/">
+            Pennell, Deana, and Yang Liu. 2011. "A Character-Level Machine Translation Approach for Normalization of SMS Abbreviations." Proceedings of 5th International Joint Conference on Natural Language Processing, Asian Federation of Natural Language Processing, pp. 974-982, November. Accessed 2020-12-21.
+          </a>
+                </li>
+              <li id="Pramanik-and-Hussain-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1806.00044" data-archivedts="20201221134742">
+            Pramanik, Subhojeet, and Aman Hussain. 2019. "Text normalization using memory augmented neural networks." arXiv, v3, April 3. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134742/https://arxiv.org/abs/1806.00044"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:47:42 UTC"></i></a></li>
+              <li id="R-Project-2018">
+                  <a rel="nofollow" href="http://search.r-project.org/library/utf8/html/utf8_normalize.html">
+            R-Project. 2018. "utf8_normalize." R Documentation, package utf8, v1.1.4, Unicode Text Processing, May 28. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Satapathy-2018">
+                  <a rel="nofollow" href="https://medium.com/lingvo-masino/do-you-know-about-text-normalization-a19fe3090694">
+            Satapathy, Ranjan. 2018. "Text Normalization in Natural Language Processing (NLP): An Introduction [Part 1]." Lingvo Masino, on Medium, January 9. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Singh-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1804.00804">
+            Singh, Rajat, Nurendra Choudhary, and Manish Shrivastava. 2018. "Automatic Normalization of Word Variations in Code-Mixed Social Media Text." arXiv, v1, April 3. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Sproat-1996">
+                  <a rel="nofollow" href="https://www.kornai.com/ECAI/sproat.pdf" data-archivedts="20170705122504">
+            Sproat, Richard. 1996. "Multilingual text analysis for text-to-speech synthesis." Proc. ECAI Workshop, Extended Finite State Models of Language. Accessed 2020-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20170705122504/https://www.kornai.com/ECAI/sproat.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2017-07-05 12:25:04 UTC"></i></a></li>
+              <li id="Sproat-and-Jaitly-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1611.00068" data-archivedts="20201015022711">
+            Sproat, Richard, and Navdeep Jaitly. 2017. "RNN Approaches to Text Normalization: A Challenge." arXiv, v2, January 24. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201015022711/https://arxiv.org/abs/1611.00068"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-10-15 02:27:11 UTC"></i></a></li>
+              <li id="Sproat-et-al.-2001">
+                  <a rel="nofollow" href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.228.200&amp;rep=rep1&amp;type=pdf" data-archivedts="20201221134526">
+            Sproat, Richard, Alan W. Black, Stanley Chen, Shankar Kumar, Mari Ostendorf, and Christopher Richards. 2001. "Normalization of non-standard words." Computer Speech and Language, Academic Press, vol. 15, pp. 287-333. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134526/https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.228.200&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:45:26 UTC"></i></a></li>
+              <li id="Sun-2019">
+                  <a rel="nofollow" href="https://www.amazon.science/blog/should-alexa-read-2-3-as-two-thirds-or-february-third-the-science-of-text-normalization">
+            Sun, Ming. 2019. "Should Alexa Read “2/3” as “Two-Thirds” or “February Third”?: The Science of Text Normalization." Blog, Amazon Science, May 16. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Unicode-2019">
+                  <a rel="nofollow" href="https://unicode.org/faq/normalization.html">
+            Unicode. 2019. "Normalization." FAQ, Unicode, September 13. Accessed 2020-12-19.
+          </a>
+                </li>
+              <li id="Van-Esch-and-Sproat-2017">
+                  <a rel="nofollow" href="https://www.isca-speech.org/archive/Interspeech_2017/pdfs/0402.PDF" data-archivedts="20190312015706">
+            Van Esch, Daan, and Richard Sproat. 2017. "An Expanded Taxonomy of Semiotic Classes for Text Normalization." INTERSPEECH 2017, ISCA, pp. 4016-4020, August 20-24. Accessed 2020-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20190312015706/https://www.isca-speech.org/archive/Interspeech_2017/pdfs/0402.PDF"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2019-03-12 01:57:06 UTC"></i></a></li>
+              <li id="Wang-and-Ng-2013">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N13-1050/" data-archivedts="20201221134449">
+            Wang, Pidong and Hwee Tou Ng. 2013. "A beam-search decoder for normalization of social media text with application to machine translation." Proceedings of the 2013 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pp. 471-481, June. Accessed 2020-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134449/https://www.aclweb.org/anthology/N13-1050/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:44:49 UTC"></i></a></li>
+              <li id="Whistler-2020">
+                  <a rel="nofollow" href="https://unicode.org/reports/tr15/" data-archivedts="20201217231756">
+            Whistler, Ken. 2020. "Unicode Normalization Forms." Unicode® Standard Annex #15, Unicode 13.0.0, February 24. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201217231756/https://unicode.org/reports/tr15/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-17 23:17:56 UTC"></i></a></li>
+              <li id="Wolfram-2020">
+                  <a rel="nofollow" href="https://reference.wolfram.com/language/guide/TextNormalization.html" data-archivedts="20201221135032">
+            Wolfram. 2020. "Text Normalization." Reference, Wolfram Language &amp; System Documentation Center. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221135032/https://reference.wolfram.com/language/guide/TextNormalization.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:50:32 UTC"></i></a></li>
+              <li id="Zhang-et-al.-2013">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P13-1114/" data-archivedts="20201221134513">
+            Zhang, Congle, Tyler Baldwin, Howard Ho, Benny Kimelfeld, and Yunyao Li. 2013. "Adaptive parser-centric text normalization."" Proceedings of the 51st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 1159-1168, August. Accessed 2020-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20201221134513/https://www.aclweb.org/anthology/P13-1114/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-12-21 13:45:13 UTC"></i></a></li>
+              <li id="Zhang-et-al.-2019">
+                  <a rel="nofollow" href="https://research.fb.com/wp-content/uploads/2019/03/Neural-Models-of-Text-Normalization-for-Speech-Applications.pdf" data-archivedts="20190611084223">
+            Zhang, Hao, Richard Sproat, Axel H. Ng, Felix Stahlberg, Xiaochang Peng, Kyle Gorman, and Brian Roark. 2019. "Neural Models of Text Normalization for Speech Applications." Computational Linguistics, vol. 45, no. 2, June. doi: 10.1162/coli_a_00349. Accessed 2020-12-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20190611084223/https://research.fb.com/wp-content/uploads/2019/03/Neural-Models-of-Text-Normalization-for-Speech-Applications.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2019-06-11 08:42:23 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.aclweb.org/anthology/R19-1086/">Veliz, Claudia Matos, Orphee De Clercq, and Veronique Hoste. 2019. "Comparing MT Approaches for Text Normalization." Proceedings of the International Conference on Recent Advances in Natural Language Processing (RANLP 2019), pp. 740-749, September. Accessed 2020-12-19.</a></li>
+                                      <li><a rel="nofollow" href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.228.200&amp;rep=rep1&amp;type=pdf">Sproat, Richard, Alan W. Black, Stanley Chen, Shankar Kumar, Mari Ostendorf, and Christopher Richards. 2001. "Normalization of non-standard words." Computer Speech and Language, Academic Press, vol. 15, pp. 287-333. Accessed 2020-12-19.</a></li>
+                                      <li><a rel="nofollow" href="https://research.fb.com/wp-content/uploads/2019/03/Neural-Models-of-Text-Normalization-for-Speech-Applications.pdf">Zhang, Hao, Richard Sproat, Axel H. Ng, Felix Stahlberg, Xiaochang Peng, Kyle Gorman, and Brian Roark. 2019. "Neural Models of Text Normalization for Speech Applications." Computational Linguistics, vol. 45, no. 2, June. doi: 10.1162/coli_a_00349. Accessed 2020-12-19.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1611.00068">Sproat, Richard, and Navdeep Jaitly. 2017. "RNN Approaches to Text Normalization: A Challenge." arXiv, v2, January 24. Accessed 2020-12-19.</a></li>
+                                      <li><a rel="nofollow" href="https://www.aclweb.org/anthology/N15-1045/">Baldwin, Tyler, and Yunyao Li. 2015. "An In-depth Analysis of the Effect of Text Normalization in Social Media." Proceedings of the 2015 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pp. 420–429, May-June. Accessed 2020-12-19.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 4314
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2615
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                2
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              4
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              36K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Text Normalization." Version 2, December 21. Accessed 2026-11-29. https://devopediaorg.github.io/text-normalization</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    21 Dec 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/neural%20networks">neural networks</a>
+        <a href="/site-map/browse-articles/text-to-speech">text-to-speech</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/text-normalization" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/stemming">Stemming</a>
+      </li>
+<li>
+          <a href="/lemmatization">Lemmatization</a>
+      </li>
+<li>
+          <a href="/levenshtein-distance">Levenshtein Distance</a>
+      </li>
+<li>
+      Text-to-Speech
+    <a href="/site-map/add-article?title=Text-to-Speech" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Machine Translation
+    <a href="/site-map/add-article?title=Machine%20Translation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Spelling Correction
+    <a href="/site-map/add-article?title=Spelling%20Correction" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1165ff6f5d1.6ffab03fa1541a6a7e170a3e34288e5e">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1165ff6f5d1.6ffab03fa1541a6a7e170a3e34288e5e">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

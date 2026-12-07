@@ -1,0 +1,1255 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, Pawan_Dubey">
+    <meta name="description" content="In statistical classification, we create algorithms or models to predict or classify data into a finite set of classes. Since models are not perfect, some data points will be classified incorrectly. Confusion matrix is basically a tabular summary showing how well the model is performing.">
+    <title>Confusion Matrix</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/confusion-matrix" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Confusion Matrix">
+          <meta property="og:description" content="In statistical classification, we create algorithms or models to predict or classify data into a finite set of classes. Since models are not perfect, some data points will be classified incorrectly. Confusion matrix is basically a tabular summary showing how well the model is performing.">
+          <meta property="og:url" content="https://devopediaorg.github.io/confusion-matrix">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, Pawan_Dubey">
+          <meta property="article:published_time" content="2019-08-20T06:07:27Z">
+          <meta property="article:modified_time" content="2019-08-20T06:07:27Z">
+          <meta property="og:updated_time" content="2019-08-20T06:07:27Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/208/1499.1566280557.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/208/1499.1566280557.png">
+          <meta property="og:image:alt" content="Confusion matrix is useful in multiclass problems.  Source: https://www.researchgate.net/publication/225784495_Theoretical_analysis_of_an_alphabet_confusion_matrix">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="In statistical classification, we create algorithms or models to predict or classify data into a finite set of classes. Since models are not perfect, some data points will be classified incorrectly. Confusion matrix is basically a tabular summary showing how well the model is performing.">
+          <meta name="twitter:title" content="Confusion Matrix">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/208/1499.1566280557.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/confusion-matrix"
+    },
+    "headline": "Confusion Matrix",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/208/1499.1566280557.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, Pawan_Dubey"
+    },
+    "keywords": "data, machine learning, data science",
+    "wordcount": "1385",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/confusion-matrix",
+    "datePublished": "2019-08-20T06:07:27Z",
+    "dateCreated": "2019-08-18T13:31:16Z",
+    "dateModified": "2019-08-20T06:07:27Z",
+    "description": "In statistical classification, we create algorithms or models to predict or classify data into a finite set of classes. Since models are not perfect, some data points will be classified incorrectly. Confusion matrix is basically a tabular summary showing how well the model is performing."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11644a23f74.aaa72849c4986cbeec5d93e026d2c00e">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11644a23f74.aaa72849c4986cbeec5d93e026d2c00e">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Confusion Matrix</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="208" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the elements and terminology used in Confusion Matrix?</a></li>
+            <li><a href="#qst-ans-1">What metrics are used for evaluating the performance of a prediction model?</a></li>
+            <li><a href="#qst-ans-2">Could you give a numerical example showing calculations of performance measures of a prediction model?</a></li>
+            <li><a href="#qst-ans-3">Why do we need so many performance measures when accuracy can be sufficient?</a></li>
+            <li><a href="#qst-ans-4">What are other performance metrics for a classification/prediction problem?</a></li>
+            <li><a href="#qst-ans-5">What's the procedure to make or use a Confusion Matrix?</a></li>
+            <li><a href="#qst-ans-6">Could you mention some tools and techniques in relation to the Confusion Matrix?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    20 Aug 2019</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/data%20science">data science</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/confusion-matrix" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/hypothesis-testing-and-types-of-errors">Hypothesis Testing and Types of Errors </a>
+      </li>
+<li>
+          <a href="/roc-curve">ROC Curve</a>
+      </li>
+<li>
+          <a href="/machine-learning">Machine Learning</a>
+      </li>
+<li>
+      Contingency Table
+    <a href="/site-map/add-article?title=Contingency%20Table" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          Statistical Classification
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+      Statistical Inference
+    <a href="/site-map/add-article?title=Statistical%20Inference" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2019-08-20 06:07:27</span>
+    <div class="pull-right" data-id="208" data-vid="1559"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1559,1558</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,1559</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Improved Summary, Discussion and Milestones. More images, simpler explanation. Restructured content.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-08-19 04:45:16</span>
+    <div class="pull-right" data-id="208" data-vid="1558"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1558,1557</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1558</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Uploaded images to Devopedia. Removed image in milestone: poor resolution and no explanation what it means.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-08-19 04:04:41</span>
+    <div class="pull-right" data-id="208" data-vid="1557"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1557,1556</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1557</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Spelling correction.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-08-19 04:03:06</span>
+    <div class="pull-right" data-id="208" data-vid="1556"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1556,1552</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1556</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Title case in title. Updated See Also correctly. Merged duplicate references. Updated Sample Code.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-08-18 14:35:55</span>
+    <div class="pull-right" data-id="208" data-vid="1552"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1552,1550</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1552</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Pawan_Dubey" rel="nofollow noindex">Pawan_Dubey</a><br>
+      </div>
+      sample code + see also , further reading
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-08-18 13:31:16</span>
+    <div class="pull-right" data-id="208" data-vid="1550"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1550</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Pawan_Dubey" rel="nofollow noindex">Pawan_Dubey</a><br>
+      </div>
+      summary added, first draft, questions added
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1559" class="">2019-08-20 06:07:27 by arvindpdmn</option>
+                                <option value="1558" class="">2019-08-19 04:45:16 by arvindpdmn</option>
+                                <option value="1557" class="">2019-08-19 04:04:41 by arvindpdmn</option>
+                                <option value="1556" class="">2019-08-19 04:03:06 by arvindpdmn</option>
+                                <option value="1552" class="">2019-08-18 14:35:55 by Pawan_Dubey</option>
+                                <option value="1550" class="">2019-08-18 13:31:16 by Pawan_Dubey</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="256.0" class="last-one " data-edittext="1. Comments in R start with #. Sample Code sources are not mentioned.
+2. Very abstract. Beginners will find it difficult to understand. Some examples will make it intuitive.
+3. No mention of multi-class classification.
+4. Milestones must be in present tense.
+5. Same reference mentioned multiple times. To be corrected.
+
+Overall, article is okay. I will do the above edits.">
+  <div class="item-head">
+        <span class="">2019-08-19 03:14:54</span>
+    <div class="pull-right" data-id="256" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. Comments in R start with #. Sample Code sources are not mentioned.<br>2. Very abstract. Beginners will find it difficult to understand. Some examples will make it intuitive.<br>3. No mention of multi-class classification.<br>4. Milestones must be in present tense.<br>5. Same reference mentioned multiple times. To be corrected.<br><br>Overall, article is okay. I will do the above edits.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the elements and terminology used in Confusion Matrix?</a></li>
+            <li><a href="#qst-ans-1">What metrics are used for evaluating the performance of a prediction model?</a></li>
+            <li><a href="#qst-ans-2">Could you give a numerical example showing calculations of performance measures of a prediction model?</a></li>
+            <li><a href="#qst-ans-3">Why do we need so many performance measures when accuracy can be sufficient?</a></li>
+            <li><a href="#qst-ans-4">What are other performance metrics for a classification/prediction problem?</a></li>
+            <li><a href="#qst-ans-5">What's the procedure to make or use a Confusion Matrix?</a></li>
+            <li><a href="#qst-ans-6">Could you mention some tools and techniques in relation to the Confusion Matrix?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="512" height="338" src="/images/article/208/9787.1566189818.s.png" data-fullsrc="/images/article/208/9787.1566189818.png" title="Confusion Matrix. Source: Idris 2018." alt="Confusion Matrix. Source: Idris 2018."><div class="uk-thumbnail-caption">Confusion Matrix. Source: Idris 2018.<sup class="inline-citation"><a href="#Idris-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Idris 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In statistical classification, we create algorithms or models to predict or classify data into a finite set of classes. Since models are not perfect, some data points will be classified incorrectly. Confusion matrix is basically a tabular summary showing how well the model is performing.<sup class="inline-citation"><a href="#Idris-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Idris 2018"></a></sup> 
+</p><p>In one dimension, the matrix takes the actual values. The matrix then maps these to the predicted values in the other dimension. In reality, the matrix is like a histogram. The entries in the matrix are counts. For example, it records how many data points were predicted as "true" when they were actually "false".<sup class="inline-citation"><a href="#Brownlee-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016"></a></sup> 
+</p><p>Confusion matrix is useful in both binary classification as well as multiclass classification problems. There are many performance metrics that can be computed from the matrix. Learning these metrics is handy for a statistician or data scientist.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are the elements and terminology used in Confusion Matrix?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="462" height="340" src="/images/article/208/1912.1566280193.s.png" data-fullsrc="/images/article/208/1912.1566280193.png" title="Illustrating basic terms of a confusion matrix. Source: Narkhede 2018." alt="Illustrating basic terms of a confusion matrix. Source: Narkhede 2018."><div class="uk-thumbnail-caption">Illustrating basic terms of a confusion matrix. Source: Narkhede 2018.<sup class="inline-citation"><a href="#Narkhede-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Narkhede 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Let's also consider a concrete example of a pregnancy test. Based on a urine test, we predict if a person is pregnant or not. We assume that the ground truth (pregnant or not) is available to us. We therefore have four possibilities:<sup class="inline-citation"><a href="#Narkhede-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Narkhede 2018"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>True Positive (<abbr data-title="» Transmission Point
+» True Positive">TP</abbr>)</strong>: We predict a pregnant person is pregnant. This is a good prediction.</li>
+<li><strong>True Negative (<abbr data-title="» True Negative">TN</abbr>)</strong>: We predict a non-pregnant person is not pregnant. This is a good prediction.</li>
+<li><strong>False Positive (<abbr data-title="» False Positive
+» Functional Programming">FP</abbr>)</strong>: We predict a non-pregnant person is pregnant. This type of error is also called <em>Type I Error</em>.</li>
+<li><strong>False Negative (<abbr data-title="» False Negative">FN</abbr>)</strong>: We predict a pregnant person is not pregnant. This type of error is also called <em>Type II Error</em>.</li></ul><p>When these are arranged in matrix form, it will be apparent that correct predictions are represented along the main diagonal. Incorrect predictions are in the non-diagonal cells. This makes it easy to see where predictions have gone wrong. We may also say that the matrix represents the model's inability to classify correctly, and hence the "confusion" in the model.<sup class="inline-citation"><a href="#Brownlee-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What metrics are used for evaluating the performance of a prediction model?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/208/7121.1566280218.svg" data-fullsrc="/images/article/208/7121.1566280218.svg" title="Illustrating the many metrics calculated from the confusion matrix. Source: Devopedia 2019." alt="Illustrating the many metrics calculated from the confusion matrix. Source: Devopedia 2019."><div class="uk-thumbnail-caption">Illustrating the many metrics calculated from the confusion matrix. Source: Devopedia 2019.<i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Performance metrics from a confusion matrix are represented in the following equations:<sup class="inline-citation"><a href="#Idris-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Idris 2018"></a></sup> <sup class="inline-citation"><a href="#Kohavi-and-Provost-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kohavi and Provost 1998"></a></sup> 
+</p><p>$$Recall\ or\ Sensitivity=TP/(TP+FN)=TP/AllPositives\\Specificity=TN/(TN+FP)=TN/AllNegatives\\Precision=TP/(TP+FP)=TP/PredictedPositives\\Prevalence=TP+FN/Total=AllPositives /Total\\Accuracy=(TP+TN)/Total\\Error\ Rate=(FP+FN)/Total$$
+</p><p>It's important to understand the significance of these metrics. Accuracy is an overall measure of correct prediction, regardless of the class (positive or negative). The complement of accuracy is error rate or misclassification rate.
+</p><p>High recall implies that very few positives are misclassified as negatives. High precision implies very few negatives are misclassified as positives. There's a trade-off here. If model is partial towards positives, we'll end up with high recall but low precision. It model favours negatives, we'll end up with low recall and high precision.<sup class="inline-citation"><a href="#Sharma-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sharma 2017"></a></sup> 
+</p><p>High specificity, like high precision, implies that very few negatives are misclassified as positives. If positive represents some disease, specificity is the model's confidence in clearing a person as disease-free. Selectivity is the model's confidence in diagnosing a person as diseased.<sup class="inline-citation"><a href="#Parikh-et-al.-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Parikh et al. 2008"></a></sup> 
+</p><p>Ideally, recall, specificity, precision and accuracy should all be close to 1. <abbr data-title="» False Negative Rate">FNR</abbr>, <abbr data-title="» False Positive Rate">FPR</abbr> and error rate should be close to 0.</p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Could you give a numerical example showing calculations of performance measures of a prediction model?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="487" height="278" src="/images/article/208/2047.1566189841.s.png" data-fullsrc="/images/article/208/2047.1566189841.png" title="Example confusion matrix with sample values. Source: Markham 2014." alt="Example confusion matrix with sample values. Source: Markham 2014."><div class="uk-thumbnail-caption">Example confusion matrix with sample values. Source: Markham 2014.<sup class="inline-citation"><a href="#Markham-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Markham 2014"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>This example has 165 samples. We show the following calculations:<sup class="inline-citation"><a href="#Markham-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Markham 2014"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Recall or True Positive Rate (<abbr data-title="» True Positive Rate">TPR</abbr>): <abbr data-title="» Transmission Point
+» True Positive">TP</abbr>/(<abbr data-title="» Transmission Point
+» True Positive">TP</abbr>+<abbr data-title="» False Negative">FN</abbr>) = 100/(100+5) = 0.95</li>
+<li>False Negative Rate (<abbr data-title="» False Negative Rate">FNR</abbr>): 1 - <abbr data-title="» True Positive Rate">TPR</abbr> = 0.05</li>
+<li>Specificity or True Negative Rate (<abbr data-title="» True Negative Rate">TNR</abbr>): <abbr data-title="» True Negative">TN</abbr>/(<abbr data-title="» True Negative">TN</abbr>+<abbr data-title="» False Positive
+» Functional Programming">FP</abbr>) = 50/(50+10) = 0.17</li>
+<li>False Positive Rate (<abbr data-title="» False Positive Rate">FPR</abbr>): 1 - <abbr data-title="» True Negative Rate">TNR</abbr> = 0.83</li>
+<li>Precision: <abbr data-title="» Transmission Point
+» True Positive">TP</abbr>/(<abbr data-title="» Transmission Point
+» True Positive">TP</abbr>+<abbr data-title="» False Positive
+» Functional Programming">FP</abbr>) = 100/(100+10) = 0.91</li>
+<li>Prevalence: (<abbr data-title="» Transmission Point
+» True Positive">TP</abbr>+<abbr data-title="» False Negative">FN</abbr>)/Total = (100+5)/165 = 0.64</li>
+<li>Accuracy: (<abbr data-title="» Transmission Point
+» True Positive">TP</abbr>+<abbr data-title="» True Negative">TN</abbr>)/Total = (100+50)/165 = 0.91</li>
+<li>Error Rate: (<abbr data-title="» False Positive
+» Functional Programming">FP</abbr>+<abbr data-title="» False Negative">FN</abbr>)/Total = (10+5)/165 = 0.09</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Why do we need so many performance measures when accuracy can be sufficient?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1421" height="554" src="/images/article/208/5702.1566280352.s.png" data-fullsrc="/images/article/208/5702.1566280352.png" title="Normalized confusion matrix is useful when there's class imbalance. Source: Scikit-learn 2019b." alt="Normalized confusion matrix is useful when there's class imbalance. Source: Scikit-learn 2019b."><div class="uk-thumbnail-caption">Normalized confusion matrix is useful when there's class imbalance. Source: Scikit-learn 2019b.<sup class="inline-citation"><a href="#Scikit-learn-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scikit-learn 2019b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>If the dataset has 90% positives, then achieving 90% accuracy is easy by predicting only positives. Thus, accuracy is not a sufficient measure when dataset is imbalanced. Accuracy also doesn't differentiate between Type I (False Positive) and Type II (False Negative) errors.<sup class="inline-citation"><a href="#Brownlee-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016"></a></sup> This is where the confusion matrix gives us more useful measures with <abbr data-title="» False Positive Rate">FPR</abbr> and <abbr data-title="» False Negative Rate">FNR</abbr>; or their complementary measures, Recall and Specificity respectively.
+</p><p>Consider the multiclass problem of iris classification that has three classes: setosa, versicolor and virginica. This has an accuracy of 84% (32/38) but it doesn't tell us where the errors are happening. With the confusion matrix, it's easy to see that only versicolor is wrongly classified. The matrix also shows that versicolor is misclassified as virginica and never as setosa. We can also see that Recall is 62% (10/16) for versicolor.<sup class="inline-citation"><a href="#Scikit-learn-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scikit-learn 2019b"></a></sup> 
+</p><p>In fact, when classes are not evenly represented in the data, confusion matrix by itself doesn't give an adequate visual representation. For this reason, we use a <strong>normalized confusion matrix</strong> that takes care of class imbalance.<sup class="inline-citation"><a href="#Scikit-learn-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scikit-learn 2019b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are other performance metrics for a classification/prediction problem?</article-question>
+          <article-answer><p><strong>F-measure</strong> takes a harmonic mean of Recall and Precision, (2*Recall*Precision)/(Recall+Precision). It's a value closer to the smaller of the two. Applying this to our earlier example, we get F-measure = (2*0.95*0.91)/(0.95+0.91) = 0.92<sup class="inline-citation"><a href="#Sharma-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sharma 2017"></a></sup> 
+</p><p>A commonly used graphical measure is the <strong><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve</strong>. It's generated by plotting the True Positive Rate (y-axis) against the False Positive Rate (x-axis) as we vary the threshold for assigning observations to a given class.<sup class="inline-citation"><a href="#Markham-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Markham 2014"></a></sup> 
+</p><p>How often will we be wrong if we always predict the majority class? <strong>Null Error Rate</strong> gives us a measure for this. It's a useful baseline when evaluating a model. In our example, null error rate would be 60/165 = 0.36. If the model always predicted positive, it would be wrong 36% of the time.<sup class="inline-citation"><a href="#Markham-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Markham 2014"></a></sup> 
+</p><p><strong>Cohen's Kappa</strong> can be applied to know how well a classifier is performing as opposed to classifying simply by chance. A high Kappa score implies accuracy differs a lot from null error rate.<sup class="inline-citation"><a href="#Markham-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Markham 2014"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What's the procedure to make or use a Confusion Matrix?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1058" height="645" src="/images/article/208/6541.1566280388.s.jpg" data-fullsrc="/images/article/208/6541.1566280388.jpg" title="Confusion matrix for multiclass classification. Source: Krüger 2016, table 5.1." alt="Confusion matrix for multiclass classification. Source: Krüger 2016, table 5.1."><div class="uk-thumbnail-caption">Confusion matrix for multiclass classification. Source: Krüger 2016, table 5.1.<sup class="inline-citation"><a href="#Krüger-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Krüger 2016, table 5.1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>We certainly need both the actual values and the predicted values. We can arrange the actual values by rows and the predicted values by columns, although some may swap the two. It's therefore important read the arrangement of the matrix correctly. For each actual value, count the number of predicted values for each class. Fill these counts into the matrix.<sup class="inline-citation"><a href="#Brownlee-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016"></a></sup> 
+</p><p>There's no threshold for good accuracy, sensitivity or other measures. They should be interpreted in the context of problem, domain and business.</p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Could you mention some tools and techniques in relation to the Confusion Matrix?</article-question>
+          <article-answer><p>In R, package <em>caret: Classification and Regression Training</em> can be used to get confusion matrix with all relevant statistical information. The function is <code>confusionMatrix(data=predicted, reference=expected)</code>.<sup class="inline-citation"><a href="#Caret-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Caret 2019"></a></sup> This plots actuals (called reference) by columns and predictions by rows.<sup class="inline-citation"><a href="#Brownlee-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016"></a></sup> 
+</p><p>In Python, package <em>sklearn.metrics</em> has an equivalent function, <code>confusion_matrix(actual, predicted)</code>.<sup class="inline-citation"><a href="#Scikit-learn-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scikit-learn 2019a"></a></sup> <sup class="inline-citation"><a href="#Brownlee-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016"></a></sup> This plots actuals by rows and predictions by columns.<sup class="inline-citation"><a href="#Scikit-learn-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scikit-learn 2019b"></a></sup> Other related and useful functions are <code>accuracy_score(actual, predicted</code>) and <code>classification_report(actual, predicted)</code>.<sup class="inline-citation"><a href="#Sharma-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sharma 2017"></a></sup> <sup class="inline-citation"><a href="#Scikit-learn-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scikit-learn 2019c"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1904</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="910" height="353" src="/images/article/208/2096.1566280421.s.png" data-fullsrc="/images/article/208/2096.1566280421.png" title="Contingency or correlation between hair colours of siblings. Source: Pearson 1904, table VI." alt="Contingency or correlation between hair colours of siblings. Source: Pearson 1904, table VI."><div class="uk-thumbnail-caption milestone-img-caption">Contingency or correlation between hair colours of siblings. Source: Pearson 1904, table VI.<sup class="inline-citation"><a href="#Pearson-1904" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pearson 1904, table VI"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Mathematician Karl Pearson publishes a paper titled <em>On the theory of contingency and its relation to association and normal correlation</em>.<sup class="inline-citation"><a href="#Pearson-1904" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pearson 1904"></a></sup> Contingency and correlation between two variables can be seen as the genesis of confusion matrix.</p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1971</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="635" height="680" src="/images/article/208/1499.1566280557.s.png" data-fullsrc="/images/article/208/1499.1566280557.png" title="Confusion matrix is useful in multiclass problems. Source: Townsend 1971, table 2." alt="Confusion matrix is useful in multiclass problems. Source: Townsend 1971, table 2."><div class="uk-thumbnail-caption milestone-img-caption">Confusion matrix is useful in multiclass problems. Source: Townsend 1971, table 2.<sup class="inline-citation"><a href="#Townsend-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Townsend 1971, table 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>James Townsend publishes a paper titled <em>Theoretical analysis of an alphabetic confusion matrix</em>. Uppercase English alphabets are shown to human participants who try to identify them. Alphabets are presented with or without introduced noise. The resulting confusion matrix is of size 26x26. With noise, Townsend finds that 'W' is misidentified as 'V' 37% of the time; 32% of 'Q' are misidentified as 'O'; 'H' is identified correctly only 19% of the time.<sup class="inline-citation"><a href="#Townsend-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Townsend 1971"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The term <strong>Confusion Matrix</strong> becomes popular in the <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> community when it appears in a glossary featured in <em>Special Issue on Applications of Machine Learning and the Knowledge Discovery Process</em> by Ron Kohavi and Foster Provost.<sup class="inline-citation"><a href="#Kohavi-and-Provost-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kohavi and Provost 1998"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In a paper titled <em>Comparing Multi-class Classifiers: On the Similarity of Confusion Matrices for Predictive Toxicology Applications</em>, researchers show how to compare predictive models based on their confusion matrices. For lower <abbr data-title="» False Negative Rate">FNR</abbr>, they propose regrouping performance measures of multiclass classifiers into a binary classification problem.<sup class="inline-citation"><a href="#Makhtar-and-Ridley-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Makhtar and Ridley 2011"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">Scikit-Learn</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">R</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">NumPy</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>Scikit-Learn</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2019-08-19</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #ff7700;font-weight:bold;">from</span> sklearn.<span style="color: black;">metrics</span> <span style="color: #ff7700;font-weight:bold;">import</span> confusion_matrix
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> y_true <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> y_pred <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> confusion_matrix<span style="color: black;">(</span>y_true<span style="color: #66cc66;">,</span> y_pred<span style="color: black;">)</span>
+<span style="color: #dc143c;">array</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: black;">[</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+       <span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+       <span style="color: black;">[</span><span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">]</span><span style="color: black;">]</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> y_true <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">"cat"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"ant"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"cat"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"cat"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"ant"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"bird"</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> y_pred <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">"ant"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"ant"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"cat"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"cat"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"ant"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"cat"</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> confusion_matrix<span style="color: black;">(</span>y_true<span style="color: #66cc66;">,</span> y_pred<span style="color: #66cc66;">,</span> labels<span style="color: #66cc66;">=</span><span style="color: black;">[</span><span style="color: #483d8b;">"ant"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"bird"</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">"cat"</span><span style="color: black;">]</span><span style="color: black;">)</span>
+<span style="color: #dc143c;">array</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: black;">[</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+       <span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+       <span style="color: black;">[</span><span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">]</span><span style="color: black;">]</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># In the binary case, we can extract true positives, etc as follows:</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> tn<span style="color: #66cc66;">,</span> fp<span style="color: #66cc66;">,</span> fn<span style="color: #66cc66;">,</span> tp <span style="color: #66cc66;">=</span> confusion_matrix<span style="color: black;">(</span><span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> <span style="color: black;">[</span><span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: black;">]</span><span style="color: black;">)</span>.<span style="color: black;">ravel</span><span style="color: black;">(</span><span style="color: black;">)</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: black;">(</span>tn<span style="color: #66cc66;">,</span> fp<span style="color: #66cc66;">,</span> fn<span style="color: #66cc66;">,</span> tp<span style="color: black;">)</span>
+<span style="color: black;">(</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># -------------------------------------------------------</span>
+<span style="color: #808080; font-style: italic;"># Source: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-08-19</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #ff7700;font-weight:bold;">from</span> sklearn.<span style="color: black;">metrics</span> <span style="color: #ff7700;font-weight:bold;">import</span> classification_report
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> y_true <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> y_pred <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> target_names <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">'class 0'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'class 1'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'class 2'</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>classification_report<span style="color: black;">(</span>y_true<span style="color: #66cc66;">,</span> y_pred<span style="color: #66cc66;">,</span> target_names<span style="color: #66cc66;">=</span>target_names<span style="color: black;">)</span><span style="color: black;">)</span>
+              precision    recall  f1-score   support
+&nbsp;
+     <span style="color: #ff7700;font-weight:bold;">class</span> <span style="color: #ff4500;">0</span>       <span style="color: #ff4500;">0.50</span>      <span style="color: #ff4500;">1.00</span>      <span style="color: #ff4500;">0.67</span>         <span style="color: #ff4500;">1</span>
+     <span style="color: #ff7700;font-weight:bold;">class</span> <span style="color: #ff4500;">1</span>       <span style="color: #ff4500;">0.00</span>      <span style="color: #ff4500;">0.00</span>      <span style="color: #ff4500;">0.00</span>         <span style="color: #ff4500;">1</span>
+     <span style="color: #ff7700;font-weight:bold;">class</span> <span style="color: #ff4500;">2</span>       <span style="color: #ff4500;">1.00</span>      <span style="color: #ff4500;">0.67</span>      <span style="color: #ff4500;">0.80</span>         <span style="color: #ff4500;">3</span>
+&nbsp;
+    accuracy                           <span style="color: #ff4500;">0.60</span>         <span style="color: #ff4500;">5</span>
+   macro avg       <span style="color: #ff4500;">0.50</span>      <span style="color: #ff4500;">0.56</span>      <span style="color: #ff4500;">0.49</span>         <span style="color: #ff4500;">5</span>
+weighted avg       <span style="color: #ff4500;">0.70</span>      <span style="color: #ff4500;">0.60</span>      <span style="color: #ff4500;">0.61</span>         <span style="color: #ff4500;">5</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> y_pred <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">0</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> y_true <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">]</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>classification_report<span style="color: black;">(</span>y_true<span style="color: #66cc66;">,</span> y_pred<span style="color: #66cc66;">,</span> labels<span style="color: #66cc66;">=</span><span style="color: black;">[</span><span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">]</span><span style="color: black;">)</span><span style="color: black;">)</span>
+              precision    recall  f1-score   support
+&nbsp;
+           <span style="color: #ff4500;">1</span>       <span style="color: #ff4500;">1.00</span>      <span style="color: #ff4500;">0.67</span>      <span style="color: #ff4500;">0.80</span>         <span style="color: #ff4500;">3</span>
+           <span style="color: #ff4500;">2</span>       <span style="color: #ff4500;">0.00</span>      <span style="color: #ff4500;">0.00</span>      <span style="color: #ff4500;">0.00</span>         <span style="color: #ff4500;">0</span>
+           <span style="color: #ff4500;">3</span>       <span style="color: #ff4500;">0.00</span>      <span style="color: #ff4500;">0.00</span>      <span style="color: #ff4500;">0.00</span>         <span style="color: #ff4500;">0</span>
+&nbsp;
+   micro avg       <span style="color: #ff4500;">1.00</span>      <span style="color: #ff4500;">0.67</span>      <span style="color: #ff4500;">0.80</span>         <span style="color: #ff4500;">3</span>
+   macro avg       <span style="color: #ff4500;">0.33</span>      <span style="color: #ff4500;">0.22</span>      <span style="color: #ff4500;">0.27</span>         <span style="color: #ff4500;">3</span>
+weighted avg       <span style="color: #ff4500;">1.00</span>      <span style="color: #ff4500;">0.67</span>      <span style="color: #ff4500;">0.80</span>         <span style="color: #ff4500;">3</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="rsplus" style="font-family:monospace;"><span style="color: #228B22;"># Source: https://www.rdocumentation.org/packages/caret/versions/6.0-84/topics/confusionMatrix</span>
+<span style="color: #228B22;"># Accessed: 2019-08-19</span>
+lvs <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">c</span><span style="color: #080;">(</span><span style="color: #ff0000;">"normal"</span>, <span style="color: #ff0000;">"abnormal"</span><span style="color: #080;">)</span>
+truth <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">factor</span><span style="color: #080;">(</span><span style="color: #0000FF; font-weight: bold;">rep</span><span style="color: #080;">(</span>lvs, times <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">c</span><span style="color: #080;">(</span><span style="color: #ff0000;">86</span>, <span style="color: #ff0000;">258</span><span style="color: #080;">)</span><span style="color: #080;">)</span>,
+                <span style="color: #0000FF; font-weight: bold;">levels</span> <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">rev</span><span style="color: #080;">(</span>lvs<span style="color: #080;">)</span><span style="color: #080;">)</span>
+pred <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">factor</span><span style="color: #080;">(</span>
+               <span style="color: #0000FF; font-weight: bold;">c</span><span style="color: #080;">(</span>
+                 <span style="color: #0000FF; font-weight: bold;">rep</span><span style="color: #080;">(</span>lvs, times <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">c</span><span style="color: #080;">(</span><span style="color: #ff0000;">54</span>, <span style="color: #ff0000;">32</span><span style="color: #080;">)</span><span style="color: #080;">)</span>,
+                 <span style="color: #0000FF; font-weight: bold;">rep</span><span style="color: #080;">(</span>lvs, times <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">c</span><span style="color: #080;">(</span><span style="color: #ff0000;">27</span>, <span style="color: #ff0000;">231</span><span style="color: #080;">)</span><span style="color: #080;">)</span><span style="color: #080;">)</span>,
+               <span style="color: #0000FF; font-weight: bold;">levels</span> <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">rev</span><span style="color: #080;">(</span>lvs<span style="color: #080;">)</span><span style="color: #080;">)</span>
+&nbsp;
+xtab <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">table</span><span style="color: #080;">(</span>pred, truth<span style="color: #080;">)</span>
+&nbsp;
+confusionMatrix<span style="color: #080;">(</span>xtab<span style="color: #080;">)</span>
+confusionMatrix<span style="color: #080;">(</span>pred, truth<span style="color: #080;">)</span>
+confusionMatrix<span style="color: #080;">(</span>xtab, prevalence <span style="color: #080;">=</span> <span style="color: #ff0000;">0.25</span><span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #228B22;"># -------------------------------------------------------</span>
+confusionMatrix<span style="color: #080;">(</span><span style="color: #CC9900; font-weight: bold;">iris</span>$Species, <span style="color: #0000FF; font-weight: bold;">sample</span><span style="color: #080;">(</span><span style="color: #CC9900; font-weight: bold;">iris</span>$Species<span style="color: #080;">)</span><span style="color: #080;">)</span>
+&nbsp;
+newPrior <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">c</span><span style="color: #080;">(</span>.05, .8, .15<span style="color: #080;">)</span>
+<span style="color: #0000FF; font-weight: bold;">names</span><span style="color: #080;">(</span>newPrior<span style="color: #080;">)</span> <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">levels</span><span style="color: #080;">(</span><span style="color: #CC9900; font-weight: bold;">iris</span>$Species<span style="color: #080;">)</span>
+&nbsp;
+confusionMatrix<span style="color: #080;">(</span><span style="color: #CC9900; font-weight: bold;">iris</span>$Species, <span style="color: #0000FF; font-weight: bold;">sample</span><span style="color: #080;">(</span><span style="color: #CC9900; font-weight: bold;">iris</span>$Species<span style="color: #080;">)</span><span style="color: #080;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://www.python-course.eu/confusion_matrix.php</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-08-20</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Code showing the calculation of some performance metrics</span>
+<span style="color: #808080; font-style: italic;"># using the Confusion Matrix</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> numpy <span style="color: #ff7700;font-weight:bold;">as</span> np
+&nbsp;
+cm <span style="color: #66cc66;">=</span> np.<span style="color: #dc143c;">array</span><span style="color: black;">(</span>
+<span style="color: black;">[</span><span style="color: black;">[</span><span style="color: #ff4500;">5825</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">49</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">23</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">7</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">46</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">30</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">12</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">21</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">26</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>   <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">6654</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">48</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">25</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">10</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">19</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">62</span><span style="color: #66cc66;">,</span>  <span style="color: #ff4500;">111</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">10</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>   <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">20</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">5561</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">69</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">13</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">10</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">45</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">18</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">2</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>   <span style="color: #ff4500;">6</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">26</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">99</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">5786</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">5</span><span style="color: #66cc66;">,</span>  <span style="color: #ff4500;">111</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">41</span><span style="color: #66cc66;">,</span>  <span style="color: #ff4500;">110</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">79</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>   <span style="color: #ff4500;">4</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">10</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">43</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">6</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">5533</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">11</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">53</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">34</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">79</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>   <span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">56</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">4954</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">23</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">12</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">5</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>  <span style="color: #ff4500;">31</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">4</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">42</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">22</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">45</span><span style="color: #66cc66;">,</span>  <span style="color: #ff4500;">103</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">5806</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">34</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">3</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>   <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">4</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">30</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">29</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">5</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">6</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">5817</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">28</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>  <span style="color: #ff4500;">35</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">6</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">63</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">58</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">8</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">59</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">26</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">13</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">5394</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">24</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span>
+ <span style="color: black;">[</span>  <span style="color: #ff4500;">16</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">16</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">21</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">57</span><span style="color: #66cc66;">,</span>  <span style="color: #ff4500;">216</span><span style="color: #66cc66;">,</span>   <span style="color: #ff4500;">68</span><span style="color: #66cc66;">,</span>    <span style="color: #ff4500;">0</span><span style="color: #66cc66;">,</span>  <span style="color: #ff4500;">219</span><span style="color: #66cc66;">,</span>  <span style="color: #ff4500;">115</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">5693</span><span style="color: black;">]</span><span style="color: black;">]</span><span style="color: black;">)</span>
+&nbsp;
+ <span style="color: #ff7700;font-weight:bold;">def</span> precision<span style="color: black;">(</span>label<span style="color: #66cc66;">,</span> confusion_matrix<span style="color: black;">)</span>:
+    col <span style="color: #66cc66;">=</span> confusion_matrix<span style="color: black;">[</span>:<span style="color: #66cc66;">,</span> label<span style="color: black;">]</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> confusion_matrix<span style="color: black;">[</span>label<span style="color: #66cc66;">,</span> label<span style="color: black;">]</span> / col.<span style="color: #008000;">sum</span><span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> recall<span style="color: black;">(</span>label<span style="color: #66cc66;">,</span> confusion_matrix<span style="color: black;">)</span>:
+    row <span style="color: #66cc66;">=</span> confusion_matrix<span style="color: black;">[</span>label<span style="color: #66cc66;">,</span> :<span style="color: black;">]</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> confusion_matrix<span style="color: black;">[</span>label<span style="color: #66cc66;">,</span> label<span style="color: black;">]</span> / row.<span style="color: #008000;">sum</span><span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> precision_macro_average<span style="color: black;">(</span>confusion_matrix<span style="color: black;">)</span>:
+    rows<span style="color: #66cc66;">,</span> columns <span style="color: #66cc66;">=</span> confusion_matrix.<span style="color: black;">shape</span>
+    sum_of_precisions <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">0</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> label <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span>rows<span style="color: black;">)</span>:
+        sum_of_precisions +<span style="color: #66cc66;">=</span> precision<span style="color: black;">(</span>label<span style="color: #66cc66;">,</span> confusion_matrix<span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> sum_of_precisions / rows
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> recall_macro_average<span style="color: black;">(</span>confusion_matrix<span style="color: black;">)</span>:
+    rows<span style="color: #66cc66;">,</span> columns <span style="color: #66cc66;">=</span> confusion_matrix.<span style="color: black;">shape</span>
+    sum_of_recalls <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">0</span>
+    <span style="color: #ff7700;font-weight:bold;">for</span> label <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span>columns<span style="color: black;">)</span>:
+        sum_of_recalls +<span style="color: #66cc66;">=</span> recall<span style="color: black;">(</span>label<span style="color: #66cc66;">,</span> confusion_matrix<span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> sum_of_recalls / columns
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">"label precision recall"</span><span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">for</span> label <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #ff4500;">10</span><span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"{label:5d} {precision(label, cm):9.3f} {recall(label, cm):6.3f}"</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">"precision total:"</span><span style="color: #66cc66;">,</span> precision_macro_average<span style="color: black;">(</span>cm<span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">"recall total:"</span><span style="color: #66cc66;">,</span> recall_macro_average<span style="color: black;">(</span>cm<span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> accuracy<span style="color: black;">(</span>confusion_matrix<span style="color: black;">)</span>:
+    diagonal_sum <span style="color: #66cc66;">=</span> confusion_matrix.<span style="color: black;">trace</span><span style="color: black;">(</span><span style="color: black;">)</span>
+    sum_of_all_elements <span style="color: #66cc66;">=</span> confusion_matrix.<span style="color: #008000;">sum</span><span style="color: black;">(</span><span style="color: black;">)</span>
+    <span style="color: #ff7700;font-weight:bold;">return</span> diagonal_sum / sum_of_all_elements 
+&nbsp;
+accuracy<span style="color: black;">(</span>cm<span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Brownlee-2016">
+                  <a rel="nofollow" href="https://machinelearningmastery.com/confusion-matrix-machine-learning/" data-archivedts="20200620113817">
+            Brownlee, Jason. 2016. "What is a Confusion Matrix in Machine Learning." Machine Learning Mastery, November 18. Accessed 2019-08-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113817/https://machinelearningmastery.com/confusion-matrix-machine-learning/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:38:17 UTC"></i></a></li>
+              <li id="Caret-2019">
+                  <a rel="nofollow" href="https://rdrr.io/cran/caret/man/confusionMatrix.html" data-archivedts="20200620113751">
+            Caret. 2019. "confusionMatrix: Create a confusion matrix." Caret Docs,  via rdrr, May 02. Accessed 2019-08-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113751/https://rdrr.io/cran/caret/man/confusionMatrix.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:37:51 UTC"></i></a></li>
+              <li id="Idris-2018">
+                  <a rel="nofollow" href="https://medium.com/@awabmohammedomer/confusion-matrix-b504b8f8e1d1" data-archivedts="20200620113659">
+            Idris, Awab. 2018. "Confusion Matrix." Medium, July 11. Accessed 2019-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113659/https://medium.com/@awabmohammedomer/confusion-matrix-b504b8f8e1d1"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:36:59 UTC"></i></a></li>
+              <li id="Kohavi-and-Provost-1998">
+                  <a rel="nofollow" href="http://ai.stanford.edu/~ronnyk/glossary.html" data-archivedts="20200620113722">
+            Kohavi, Ron and Foster Provost, eds. 1998. "Glossary of Terms." Special Issue on Applications of Machine Learning and the Knowledge Discovery Process, Machine Learning, vol. 30, pp. 271-274, Kluwer Academic Publishers. Accessed 2019-06-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113722/http://ai.stanford.edu/~ronnyk/glossary.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:37:22 UTC"></i></a></li>
+              <li id="Krüger-2016">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/314116591">
+            Krüger, Frank. 2016. "Activity, Context, and Plan Recognition with Computational Causal Behaviour Models." ResearchGate, December. Accessed 2019-08-20.
+          </a>
+                </li>
+              <li id="Makhtar-and-Ridley-2011">
+                  <a rel="nofollow" href="https://link.springer.com/chapter/10.1007/978-3-642-23878-9_31" data-archivedts="20200620113736">
+            Makhtar, Mokhairi and Daniel C. Neagu and Mick J. Ridley. 2011. "Comparing Multi-class Classifiers: On the Similarity of Confusion Matrices for Predictive Toxicology Applications." In: Yin H., Wang W., Rayward-Smith V. (eds), Intelligent Data Engineering and Automated Learning, Lecture Notes in Computer Science, vol. 6936, Springer, Berlin, Heidelberg. Accessed 2019-08-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113736/https://link.springer.com/chapter/10.1007/978-3-642-23878-9_31"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:37:36 UTC"></i></a></li>
+              <li id="Markham-2014">
+                  <a rel="nofollow" href="https://www.dataschool.io/simple-guide-to-confusion-matrix-terminology/" data-archivedts="20200620113652">
+            Markham, Kevin. 2014. "Simple guide to confusion matrix terminology." Data School, March 25. Accessed 2019-06-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113652/https://www.dataschool.io/simple-guide-to-confusion-matrix-terminology/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:36:52 UTC"></i></a></li>
+              <li id="Narkhede-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/understanding-confusion-matrix-a9ad42dcfd62">
+            Narkhede, Sarang. 2018. "Understanding Confusion Matrix." Towards Data Science, via Medium, May 09. Accessed 2019-08-18.
+          </a>
+                </li>
+              <li id="Parikh-et-al.-2008">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2636062/" data-archivedts="20200620113825">
+            Parikh, R., A. Mathai, S. Parikh, G. Chandra Sekhar, and R. Thomas. 2008. "Understanding and using sensitivity, specificity and predictive values." Indian journal of ophthalmology, 56(1), 45–50, Jan-Feb. doi:10.4103/0301-4738.37595. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113825/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2636062/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:38:25 UTC"></i></a></li>
+              <li id="Pearson-1904">
+                  <a rel="nofollow" href="https://archive.org/details/cu31924003064833/page/n1" data-archivedts="20200620113728">
+            Pearson, Karl. 1904. "On the theory of contingency and its relation to association and normal correlation." Drapers' Company Research Memoirs, Biometric Series I, Dept. of Applied Mathematics, University of London. Accessed 2019-06-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113728/https://archive.org/details/cu31924003064833/page/n1"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:37:28 UTC"></i></a></li>
+              <li id="Scikit-learn-2019a">
+                  <a rel="nofollow" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html" data-archivedts="20200620113758">
+            Scikit-learn. 2019a. "sklearn.metrics.confusion_matrix." scikit-learn, v0.21.3, July 30. Accessed 2019-08-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113758/https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:37:58 UTC"></i></a></li>
+              <li id="Scikit-learn-2019b">
+                  <a rel="nofollow" href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_confusion_matrix.html" data-archivedts="20200620113804">
+            Scikit-learn. 2019b. "Confusion matrix." scikit-learn, v0.21.3, July 30. Accessed 2019-08-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113804/https://scikit-learn.org/stable/auto_examples/model_selection/plot_confusion_matrix.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:38:04 UTC"></i></a></li>
+              <li id="Scikit-learn-2019c">
+                  <a rel="nofollow" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html" data-archivedts="20200620113810">
+            Scikit-learn. 2019c. "sklearn.metrics.classification_report." scikit-learn, v0.21.3, July 30. Accessed 2019-08-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113810/https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:38:10 UTC"></i></a></li>
+              <li id="Sharma-2017">
+                  <a rel="nofollow" href="https://www.geeksforgeeks.org/confusion-matrix-machine-learning/" data-archivedts="20200620113744">
+            Sharma, Abhishek. 2017. "Confusion Matrix in Machine Learning." GeeksforGeeks, October 15. Updated 2018-02-07. Accessed 2019-08-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113744/https://www.geeksforgeeks.org/confusion-matrix-machine-learning/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:37:44 UTC"></i></a></li>
+              <li id="Townsend-1971">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/225784495_Theoretical_analysis_of_an_alphabet_confusion_matrix" data-archivedts="20200620113707">
+            Townsend, James. 1971. "Theoretical analysis of an alphabet confusion matrix." Attention Perception &amp; Psychophysics 9(1):40-50, via ResearchGate, January. Accessed 2019-06-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620113707/https://www.researchgate.net/publication/225784495_Theoretical_analysis_of_an_alphabet_confusion_matrix"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 11:37:07 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://rdrr.io/cran/caret/man/confusionMatrix.html">Caret. 2019. "confusionMatrix: Create a confusion matrix." Caret Docs,  via rdrr, May 02. Accessed 2019-08-18.</a></li>
+                                      <li><a rel="nofollow" href="http://www.marcovanetti.com/pages/cfmatrix/">Vanneti, Marco. 2007. "Confusion matrix online calculator." Accessed 2019-08-18.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.statsbot.co/bayesian-learning-for-statistical-classification-f2362d620428">Mills, Peter. 2017. "Bayesian Learning for Statistical Classification." Stats and Bots, via Medium, September 26. Accessed 2019-08-18.</a></li>
+                                      <li><a rel="nofollow" href="https://towardsdatascience.com/understanding-confusion-matrix-a9ad42dcfd62">Narkhede, Sarang. 2018. "Understanding Confusion Matrix." Towards Data Science, via Medium, May 09. Accessed 2019-08-18.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2499
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="Pawan_Dubey" src="/images/avatar/google_113501372231284802848.jpg" alt="Avatar of user Pawan_Dubey">
+    <a href="/user/Pawan_Dubey" rel="nofollow noindex">Pawan_Dubey</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2097
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1385
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                6
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                1
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              4
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              39K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2019. "Confusion Matrix." Version 6, August 20. Accessed 2026-11-29. https://devopediaorg.github.io/confusion-matrix</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    20 Aug 2019</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 320.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/data%20science">data science</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/confusion-matrix" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/hypothesis-testing-and-types-of-errors">Hypothesis Testing and Types of Errors </a>
+      </li>
+<li>
+          <a href="/roc-curve">ROC Curve</a>
+      </li>
+<li>
+          <a href="/machine-learning">Machine Learning</a>
+      </li>
+<li>
+      Contingency Table
+    <a href="/site-map/add-article?title=Contingency%20Table" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          Statistical Classification
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+      Statistical Inference
+    <a href="/site-map/add-article?title=Statistical%20Inference" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+<div id="improve-msgs-modal" class="uk-modal">
+  <div class="improve-msgs-modal uk-modal-dialog">
+    <a class="uk-modal-close uk-close"></a>    
+    <h2>Article Warnings</h2>
+    <a href=""></a>    
+    <ul>
+            <li>In References, replace these sub-standard sources: geeksforgeeks.org</li>
+            <li><a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests" target="_blank" rel="nofollow noopener">Readability score</a> of this article is below 50 (48.4). Use shorter sentences. Use simpler words.</li>
+          </ul>
+  </div>
+</div>
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11644a23f74.aaa72849c4986cbeec5d93e026d2c00e">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11644a23f74.aaa72849c4986cbeec5d93e026d2c00e">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

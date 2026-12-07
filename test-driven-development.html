@@ -1,0 +1,1405 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Traditional software development versus TDD. Source: Koskela 2007, fig. 1.3. In traditional software development (such as the Waterfall Model), the order of work is design, code and test. Test-Driven Development (TDD) reverses this order to test, code and design/refactor. In other words, writing tests becomes the starting point. For this reason, TDD is sometimes called Test-First Programming.">
+    <title>Test-Driven Development</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/test-driven-development" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Test-Driven Development">
+          <meta property="og:description" content="Traditional software development versus TDD. Source: Koskela 2007, fig. 1.3. In traditional software development (such as the Waterfall Model), the order of work is design, code and test. Test-Driven Development (TDD) reverses this order to test, code and design/refactor. In other words, writing tests becomes the starting point. For this reason, TDD is sometimes called Test-First Programming.">
+          <meta property="og:url" content="https://devopediaorg.github.io/test-driven-development">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2022-12-31T16:17:01Z">
+          <meta property="article:modified_time" content="2023-01-06T10:30:31Z">
+          <meta property="og:updated_time" content="2023-01-06T10:30:31Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/445/8895.1672999680.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/445/8895.1672999680.jpg">
+          <meta property="og:image:alt" content="Causal network of TDD benefits and contributing factors.  Source: https://arxiv.org/ftp/arxiv/papers/2101/2101.12393.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Traditional software development versus TDD. Source: Koskela 2007, fig. 1.3. In traditional software development (such as the Waterfall Model), the order of work is design, code and test. Test-Driven Development (TDD) reverses this order to test, code and design/refactor. In other words, writing tests becomes the starting point. For this reason, TDD is sometimes called Test-First Programming.">
+          <meta name="twitter:title" content="Test-Driven Development">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/445/8895.1672999680.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/test-driven-development"
+    },
+    "headline": "Test-Driven Development",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/445/8895.1672999680.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "testing, software engineering, agile",
+    "wordcount": "2116",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/test-driven-development",
+    "datePublished": "2022-12-31T16:17:01Z",
+    "dateCreated": "2022-12-24T15:54:03Z",
+    "dateModified": "2023-01-06T10:30:31Z",
+    "description": "Traditional software development versus TDD. Source: Koskela 2007, fig. 1.3. In traditional software development (such as the Waterfall Model), the order of work is design, code and test. Test-Driven Development (TDD) reverses this order to test, code and design/refactor. In other words, writing tests becomes the starting point. For this reason, TDD is sometimes called Test-First Programming."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1168dbf02d5.2aea50f37e4ad7d3dd5824347de888e0">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1168dbf02d5.2aea50f37e4ad7d3dd5824347de888e0">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Test-Driven Development</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="445" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the main steps in TDD?</a></li>
+            <li><a href="#qst-ans-1">What's the essence of TDD?</a></li>
+            <li><a href="#qst-ans-2">What are the benefits of TDD?</a></li>
+            <li><a href="#qst-ans-3">What techniques are there for writing tests in TDD?</a></li>
+            <li><a href="#qst-ans-4">What are some best practices for TDD?</a></li>
+            <li><a href="#qst-ans-5">What are some criticisms of TDD?</a></li>
+            <li><a href="#qst-ans-6">What are some variations of TDD?</a></li>
+            <li><a href="#qst-ans-7">What tools are available to practice TDD?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    06 Jan 2023</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/testing">testing</a>
+        <a href="/site-map/browse-articles/software%20engineering">software engineering</a>
+        <a href="/site-map/browse-articles/agile">agile</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/test-driven-development" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Unit Testing
+    <a href="/site-map/add-article?title=Unit%20Testing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/continuous-integration">Continuous Integration</a>
+      </li>
+<li>
+      Agile Software Development
+    <a href="/site-map/add-article?title=Agile%20Software%20Development" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Behaviour-Driven Development
+    <a href="/site-map/add-article?title=Behaviour-Driven%20Development" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Extreme Programming
+    <a href="/site-map/add-article?title=Extreme%20Programming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Waterfall to Agile Transformation
+    <a href="/site-map/add-article?title=Waterfall%20to%20Agile%20Transformation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2023-01-06 10:30:31</span>
+    <div class="pull-right" data-id="445" data-vid="3889"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3889,3888</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,3889</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing all content.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2023-01-01 05:18:44</span>
+    <div class="pull-right" data-id="445" data-vid="3888"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3888,3887</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3888</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor update to See Also.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2022-12-31 16:17:01</span>
+    <div class="pull-right" data-id="445" data-vid="3887"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3887,3880</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,3887</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding some content. Publishing. More work needed.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2022-12-24 15:54:03</span>
+    <div class="pull-right" data-id="445" data-vid="3880"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,3880</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Questions listed. See Also done.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3889" class="">2023-01-06 10:30:31 by arvindpdmn</option>
+                                <option value="3888" class="">2023-01-01 05:18:44 by arvindpdmn</option>
+                                <option value="3887" class="">2022-12-31 16:17:01 by arvindpdmn</option>
+                                <option value="3880" class="">2022-12-24 15:54:03 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 453.5px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the main steps in TDD?</a></li>
+            <li><a href="#qst-ans-1">What's the essence of TDD?</a></li>
+            <li><a href="#qst-ans-2">What are the benefits of TDD?</a></li>
+            <li><a href="#qst-ans-3">What techniques are there for writing tests in TDD?</a></li>
+            <li><a href="#qst-ans-4">What are some best practices for TDD?</a></li>
+            <li><a href="#qst-ans-5">What are some criticisms of TDD?</a></li>
+            <li><a href="#qst-ans-6">What are some variations of TDD?</a></li>
+            <li><a href="#qst-ans-7">What tools are available to practice TDD?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="492" height="197" src="/images/article/445/5921.1672503217.s.jpg" data-fullsrc="/images/article/445/5921.1672503217.jpg" title="Traditional software development versus TDD. Source: Koskela 2007, fig. 1.3." alt="Traditional software development versus TDD. Source: Koskela 2007, fig. 1.3."><div class="uk-thumbnail-caption">Traditional software development versus <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. Source: Koskela 2007, fig. 1.3.<sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007, fig. 1.3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In traditional software development (such as the Waterfall Model), the order of work is design, code and test. Test-Driven Development (<abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>) reverses this order to test, code and design/refactor. In other words, writing tests becomes the starting point.<sup class="inline-citation"><a href="#Steinfeld-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Steinfeld 2020"></a></sup> For this reason, <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> is sometimes called <em>Test-First Programming</em>.<sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007"></a></sup> <sup class="inline-citation"><a href="#George-and-Williams-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="George and Williams 2003, sec. 1"></a></sup> 
+</p><p>It's common in traditional workflows to have lengthy design and implementation phases. Once code is "frozen", testing begins. <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> instead recommends small incremental cycles. This leads to frequent feedback and immediate course correction.<sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007, sec. 1.1.1"></a></sup> Continuous Integration (<abbr data-title="» Continuous Integration">CI</abbr>) and Shift Left are practices or techniques that are aligned with <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>.<sup class="inline-citation"><a href="#Steinfeld-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Steinfeld 2020"></a></sup> 
+</p><p><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> has its roots in Agile methodology and eXtreme Programming (<abbr data-title="» EXtreme Programming">XP</abbr>). While <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> brings many benefits, it may not suit all projects. Project managers must access the context and apply it accordingly.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Which are the main steps in <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="981" height="680" src="/images/article/445/2974.1672503238.s.png" data-fullsrc="/images/article/445/2974.1672503238.png" title="The test-code-refactor cycle of TDD. Source: Kralj 2021." alt="The test-code-refactor cycle of TDD. Source: Kralj 2021."><div class="uk-thumbnail-caption">The test-code-refactor cycle of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. Source: Kralj 2021.<sup class="inline-citation"><a href="#Kralj-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kralj 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> cycle or process has three distinct steps:<sup class="inline-citation"><a href="#Kralj-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kralj 2021"></a></sup> <sup class="inline-citation"><a href="#Małaszkiewicz-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Małaszkiewicz 2020"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Test</strong>: Developer writes a unit test first. Since the corresponding feature is not yet implemented in the application code, the test should fail.</li>
+<li><strong>Code</strong>: Developer writes the code with the goal of quickly passing the test. Other existing tests should also pass to confirm that nothing is broken.</li>
+<li><strong>Refactor</strong>: Design is implicit in the preceding step. Since developer might have written the code quickly, this step is an opportunity to improve the design. Since tests are in place, developer can confidently refactor and improve the design.</li></ul><p>The three-step process is also called <strong>Red-Green-Refactor</strong>, where red implies a failing test and green implies a passing test.<sup class="inline-citation"><a href="#Małaszkiewicz-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Małaszkiewicz 2020"></a></sup> <sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007, sec. 1.3.1"></a></sup> 
+</p><p>Sometimes the <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> cycle is described in five steps: understand the requirements first, execute the three steps of test-code-refactor, and finally repeat the process.<sup class="inline-citation"><a href="#Steinfeld-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Steinfeld 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What's the essence of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="913" height="498" src="/images/article/445/5504.1672999652.s.jpg" data-fullsrc="/images/article/445/5504.1672999652.jpg" title="TDD is essentially test-first in small increments. Source: Erdogmus et al. 2010, fig. 1." alt="TDD is essentially test-first in small increments. Source: Erdogmus et al. 2010, fig. 1."><div class="uk-thumbnail-caption"><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> is essentially test-first in small increments. Source: Erdogmus et al. 2010, fig. 1.<sup class="inline-citation"><a href="#Erdogmus-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Erdogmus et al. 2010, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>While testing is an essential aspect of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>, <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> is not about testing. Tests are used as a means towards clean code that's less buggy.<sup class="inline-citation"><a href="#Straub-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub 2022"></a></sup> <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> is a way of developing software. It's not about how to write or execute tests. It's tests driving implementation.<sup class="inline-citation"><a href="#Małaszkiewicz-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Małaszkiewicz 2020"></a></sup> <sup class="inline-citation"><a href="#Nam-Thai-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nam Thai 2018"></a></sup> For this reason, it's been said,<sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007, sec. 1"></a></sup> 
+</p><blockquote>Only ever write code to fix a failing test.</blockquote><p>While testing first is certainly important, studies have shown that the real benefits come from <strong>incremental development</strong>.<sup class="inline-citation"><a href="#Fucci-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fucci et al. 2017"></a></sup> Developers must work on small features and in short cycles of test, code and refactor. To work on large and complex features that take many days or weeks is the wrong way of doing <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>.<sup class="inline-citation"><a href="#Bunardzic-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bunardzic 2019"></a></sup> 
+</p><p><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> gives developers quick <strong>feedback</strong> on whether the code works as desired. Developers can refactor code more confidently since failing tests can catch problems early on.<sup class="inline-citation"><a href="#Straub-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub 2022"></a></sup> A related aspect is that tests are written by developers, not by a separate <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> team.<sup class="inline-citation"><a href="#Fox-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fox 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the benefits of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="967" height="680" src="/images/article/445/8895.1672999680.s.jpg" data-fullsrc="/images/article/445/8895.1672999680.jpg" title="Causal network of TDD benefits and contributing factors. Source: Buchan et al. 2011, fig. 2." alt="Causal network of TDD benefits and contributing factors. Source: Buchan et al. 2011, fig. 2."><div class="uk-thumbnail-caption">Causal network of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> benefits and contributing factors. Source: Buchan et al. 2011, fig. 2.<sup class="inline-citation"><a href="#Buchan-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Buchan et al. 2011, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Tests in <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> are derived from requirements. Tests therefore specify precisely what needs to be built and nothing more. This helps us avoid shipping a wrong product or an overengineered product.<sup class="inline-citation"><a href="#Aniche-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aniche 2019, slide 13"></a></sup> <sup class="inline-citation"><a href="#Tacker-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tacker 2017, sec. 2.1"></a></sup> Tests are "living documentation", helping us understand both the requirements and the code.<sup class="inline-citation"><a href="#Małaszkiewicz-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Małaszkiewicz 2020"></a></sup> 
+</p><p><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> can help developers avoid "paralysis by analysis". By breaking down the requirements into smaller parts, incremental and consistent progress can be achieved.<sup class="inline-citation"><a href="#Miller-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Miller 2022"></a></sup> These parts becomes less coupled and system design becomes less of a monolith.<sup class="inline-citation"><a href="#Bunardzic-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bunardzic 2019"></a></sup> <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>'s incremental nature helps the creative process since the developer focuses on one small part at a time.<sup class="inline-citation"><a href="#Małaszkiewicz-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Małaszkiewicz 2020"></a></sup> 
+</p><p>Tests become a safety net. Developers can fearlessly experiment or refactor. They can continuously improve the design or implementation.<sup class="inline-citation"><a href="#Małaszkiewicz-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Małaszkiewicz 2020"></a></sup> <sup class="inline-citation"><a href="#Straub-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub 2022"></a></sup> 
+</p><p><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> creates unit tests that become useful within a <abbr data-title="» Continuous Integration">CI</abbr>/<abbr data-title="» Check Digit
+» Collaboration Detector
+» Continuous Delivery
+» Continuous Delivery/Deployment
+» Continuous Deployment">CD</abbr> pipeline. Tests can be made to execute at every build or code commit. When tests fail, developers notice it immediately. This avoids costly integration effort later on.<sup class="inline-citation"><a href="#Steinfeld-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Steinfeld 2020"></a></sup> 
+</p><p><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> encourage developers to write more tests. With more tests, debugging time reduces. There are fewer defects. Code becomes more cohesive and less coupled.<sup class="inline-citation"><a href="#Aniche-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aniche 2019, slide 22"></a></sup> <sup class="inline-citation"><a href="#Tacker-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tacker 2017, sec. 2.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What techniques are there for writing tests in <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>?</article-question>
+          <article-answer><p>Start with small tests. For example, a feature or bug fix may involve many building blocks. Test each of those building blocks before attempting an end-to-end feature test. Each small test may run in isolation or within an end-to-end workflow containing stubs for the other blocks.<sup class="inline-citation"><a href="#Miller-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Miller 2022"></a></sup> 
+</p><p>Unit tests should be automated and they should run fast. They shouldn't depend on one another. Tests that are hard to initialize, have many dependencies, cover many scenarios or show little reuse are code smells.<sup class="inline-citation"><a href="#Kralj-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kralj 2021"></a></sup> Too many tests per class or too many mocks are also code smells.<sup class="inline-citation"><a href="#Aniche-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aniche 2019, slide 21"></a></sup> Test code should follow SOLID design principles.<sup class="inline-citation"><a href="#Bunardzic-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bunardzic 2019"></a></sup> 
+</p><p>Units tests shouldn't create side effects such as calling an external <abbr data-title="» Application Programming Interface">API</abbr>. Instead, mock external dependencies. This makes tests deterministic and repeatable.<sup class="inline-citation"><a href="#Steinfeld-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Steinfeld 2020"></a></sup> 
+</p><p>Have a good naming convention for test names. When such a test fails, its name will immediately suggest what aspect of the software isn't working.<sup class="inline-citation"><a href="#Kralj-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kralj 2021"></a></sup> 
+</p><p>Tests may assert states of objects, values in databases or return values. Alternatively, tests may assert messages that are exchanged between two blocks of code. Whether state-based testing or interaction-based testing, adopt what makes sense for the project.<sup class="inline-citation"><a href="#Miller-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Miller 2022"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are some best practices for <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>?</article-question>
+          <article-answer><p>Management and developers must first commit to <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>.<sup class="inline-citation"><a href="#Miller-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Miller 2022"></a></sup> This commitment can help overcome old habits and migrate from test-last workflows. Avoid partial adoption where only some developers in the team use <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>.<sup class="inline-citation"><a href="#Tacker-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tacker 2017, sec. 2.5.1"></a></sup> 
+</p><p><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> doesn't imply that we don't need a <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> team. While <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> covers unit testing, the <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> team can look at integration and system testing. In fact, <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> may not be the best way to test for concurrency and security.<sup class="inline-citation"><a href="#Tacker-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tacker 2017, sec. 2.4"></a></sup> 
+</p><p>Code refactoring can be about changing structure or improving design. Refactor in a controller manner and in small steps. Refactor to change internal structure without affecting external behaviour. Moving from one design pattern to another is an example of refactoring.<sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007, sec. 1.3.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are some criticisms of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>?</article-question>
+          <article-answer><p><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> requires initial effort. Since developers don't write application code until later, progress can be slow.<sup class="inline-citation"><a href="#Canfora-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Canfora et al. 2006, Abstract"></a></sup> <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> involves extra effort due to refactoring.<sup class="inline-citation"><a href="#Tacker-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tacker 2017, sec. 2.4"></a></sup> 
+</p><p>Even 15 years after the birth of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>, studies have failed to observe the benefits of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>.<sup class="inline-citation"><a href="#Aniche-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aniche 2019, slide 23"></a></sup> There's no strong evidence that <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> improves code quality and productivity. Lack of testing skills among developers is a limitation.<sup class="inline-citation"><a href="#Karac-and-Turhan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karac and Turhan 2018"></a></sup> 
+</p><p>One study found that testing first doesn't contribute to the benefits of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. The main contributing factor is <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>'s incremental process.<sup class="inline-citation"><a href="#Fucci-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fucci et al. 2017"></a></sup> 
+</p><p>Often requirements at the start of a project are vague, even from the client's perspective. They evolve as the project progresses. By following <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>, tests will need to be rewritten often as requirements evolve. This is extra effort.<sup class="inline-citation"><a href="#Tacker-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tacker 2017, sec. 2.4.6"></a></sup> <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> advocates that developers write tests. The developer could make the same mistake in both application code and test code. This defeats the purpose of testing.<sup class="inline-citation"><a href="#Fox-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fox 2019"></a></sup> 
+</p><p>By focusing on unit tests, <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> compromises system-level design. It leads to complex interactions, indirections, conceptual overheads, command patterns, and more.<sup class="inline-citation"><a href="#Hansson-2014a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hansson 2014a"></a></sup> Hard-to-unit-test code is not necessarily bad design. In fact, integration tests are better than unit tests for controllers under the <abbr data-title="» Model-View-Controller">MVC</abbr> pattern. System tests are better for views.<sup class="inline-citation"><a href="#Hansson-2014b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hansson 2014b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are some variations of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1098" height="680" src="/images/article/445/3792.1672503262.s.jpg" data-fullsrc="/images/article/445/3792.1672503262.jpg" title="TDD can overlap with BDD and DDD. Source: Satya 2020." alt="TDD can overlap with BDD and DDD. Source: Satya 2020."><div class="uk-thumbnail-caption"><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> can overlap with <abbr data-title="» Behaviour-Driven Development">BDD</abbr> and <abbr data-title="» Domain-Driven Design">DDD</abbr>. Source: Satya 2020.<sup class="inline-citation"><a href="#Satya-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Satya 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> unit tests verify isolated pieces of code. But do these parts satisfy high-level requirements?<sup class="inline-citation"><a href="#Hammond-and-Umphress-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hammond and Umphress 2012, sec. 3.3"></a></sup> This issue is addressed by <strong>Acceptance <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> (<abbr data-title="» Acceptance TDD">ATDD</abbr>)</strong>. Tests are derived from specification and requirements.<sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007, sec. 1.4"></a></sup> <abbr data-title="» Acceptance TDD">ATDD</abbr> works at the system level whereas <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> works at the implementation step of each feature. <abbr data-title="» Acceptance TDD">ATDD</abbr> improves external quality whereas <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> improves internal quality.<sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007, sec. 1.2"></a></sup> 
+</p><p><strong>Behaviour-Driven Development (<abbr data-title="» Behaviour-Driven Development">BDD</abbr>)</strong> is derived from <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. It shifts the focus from testing to behaviour, requirements and design. <abbr data-title="» Behaviour-Driven Development">BDD</abbr> could be seen as <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> done right.<sup class="inline-citation"><a href="#Hammond-and-Umphress-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hammond and Umphress 2012, sec. 3.2"></a></sup> <abbr data-title="» Behaviour-Driven Development">BDD</abbr> has been called by other names including Story <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> (<abbr data-title="» Story TDD">STDD</abbr>), executable acceptance testing, and specification by example.<sup class="inline-citation"><a href="#Park-and-Maurer-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Park and Maurer 2010, sec. 1"></a></sup> 
+</p><p>In the world of microservices, <strong>Contract-Driven Development (<abbr data-title="» Contract-Driven Development">CDD</abbr>)</strong> can help test interfaces from the perspective of both consumers and providers of service <abbr data-title="» Application Programming Interface">API</abbr>s. This mitigates the problem of finding problems later during integration testing.<sup class="inline-citation"><a href="#Jain-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jain 2022"></a></sup> An earlier form of <abbr data-title="» Contract-Driven Development">CDD</abbr> was called Agile Specification-Driven Development that combined <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> and Design by Contract.<sup class="inline-citation"><a href="#Hammond-and-Umphress-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hammond and Umphress 2012, sec. 3.1"></a></sup> 
+</p><p>Domain-Driven Design (<abbr data-title="» Domain-Driven Design">DDD</abbr>) can work with <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> for experimentation and iterative design. One suggested approach is to think outside in (<abbr data-title="» Behaviour-Driven Development">BDD</abbr>), view the big picture (<abbr data-title="» Domain-Driven Design">DDD</abbr>) and then think inside out (<abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>).<sup class="inline-citation"><a href="#Satya-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Satya 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What tools are available to practice <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="797" height="680" src="/images/article/445/3825.1672999707.s.png" data-fullsrc="/images/article/445/3825.1672999707.png" title="Tools and frameworks that support TDD. Source: Erdogmus et al. 2010, table 2." alt="Tools and frameworks that support TDD. Source: Erdogmus et al. 2010, table 2."><div class="uk-thumbnail-caption">Tools and frameworks that support <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. Source: Erdogmus et al. 2010, table 2.<sup class="inline-citation"><a href="#Erdogmus-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Erdogmus et al. 2010, table 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Many programming languages and <abbr data-title="» Integrated Development Environment">IDE</abbr>s support <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. There are frameworks that support unit testing, mocking, end-to-end testing, or acceptance testing. Other frameworks support variations of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> such as <abbr data-title="» Behaviour-Driven Development">BDD</abbr>. The figure shows a selection of these.<sup class="inline-citation"><a href="#Erdogmus-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Erdogmus et al. 2010, table 2"></a></sup> 
+</p><p>Consider a Node.js project as an example. We note some useful tools: <em>Node Version Manager (<abbr data-title="» Node Version Manager">NVM</abbr>)</em> for versioning, <em>Jest</em> for unit testing, <em>ESLint</em> for linting, <em>Prettier</em> for formatting, and <em>lint-staged</em> for linting on staged files via the pre-commit Git Hook.<sup class="inline-citation"><a href="#Steinfeld-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Steinfeld 2020"></a></sup> 
+</p><p>Some <abbr data-title="» Integrated Development Environment">IDE</abbr>s can generate stub methods or modify method arguments based on the usage in test cases.<sup class="inline-citation"><a href="#Miller-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Miller 2022"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1957</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>McCracken writes in his book <em>Digital Computer Programming</em> that tests may be written before coding. Moreover, it's advisable that such tests are written by the customers rather than by the programmers themselves. This helps to bring out misunderstandings and logical errors.<sup class="inline-citation"><a href="#Peterson-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Peterson 2012, Answer by Bolton"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1960</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In the early 1960s, programmers at NASA working on the Mercury Space Program write test cases on punched cards before writing the program code.<sup class="inline-citation"><a href="#Dang-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dang 2020"></a></sup> They work on half-day iterations doing test-first micro-increment cycles. Their approach is top-down with stubs. Engineers on this project were doing <strong>incremental development</strong> as early as 1957.<sup class="inline-citation"><a href="#Larman-and-Basili-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larman and Basili 2003, pp. 2-3"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1994</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Kent Beck codes the first version of <em>SUnit</em> test framework for Smalltalk.<sup class="inline-citation"><a href="#Koskela-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskela 2007, sec. 1.5.1"></a></sup> About a year later he demos <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> to Ward Cunningham at the OOPSLA conference.<sup class="inline-citation"><a href="#C2-Wiki-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="C2 Wiki 2014"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Kent Beck coins the term <strong><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr></strong> in his book <em>Extreme Programming Explained: Embrace Change</em>.<sup class="inline-citation"><a href="#Hammond-and-Umphress-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hammond and Umphress 2012, sec. 1"></a></sup> A point to note is that <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> has always been a part of Extreme Programming although only now it's being named <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>.<sup class="inline-citation"><a href="#Janzen-and-Saiedian-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Janzen and Saiedian 2005"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2002</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="250" height="314" src="/images/article/445/1231.1672999893.s.jpg" data-fullsrc="/images/article/445/1231.1672999893.jpg" title="Cover of Kent Beck's book on TDD. Source: Beck 2002." alt="Cover of Kent Beck's book on TDD. Source: Beck 2002."><div class="uk-thumbnail-caption milestone-img-caption">Cover of Kent Beck's book on <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. Source: Beck 2002.<sup class="inline-citation"><a href="#Beck-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Beck 2002"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Kent Beck publishes a book titled <em>Test Driven Development: By Example</em>. He describes <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> as "a proven set of techniques that encourage simple designs and test suites that inspire confidence." The goal is "clean code that works." He also notes that the idea of writing tests first is not new.<sup class="inline-citation"><a href="#Beck-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Beck 2002"></a></sup> Years later he notes that he "rediscovered" <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> rather than invented it.<sup class="inline-citation"><a href="#Peterson-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Peterson 2012, Answer by Beck"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>An early study of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> shows that it produces code that passes 18% more black box test cases compared to the Waterfall model. <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> tends to produce more tests. However, developers took 16% more time.<sup class="inline-citation"><a href="#George-and-Williams-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="George and Williams 2003"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Dan North starts working on <em>JBehave</em> as a replacement for <em>JUnit</em>. He introduces a vocabulary around behaviours rather than tests. Tests should actually describe behaviours. This becomes the starting point for <strong>Behaviour-Driven Development (<abbr data-title="» Behaviour-Driven Development">BDD</abbr>)</strong>. Inspired by <abbr data-title="» Domain-Driven Design">DDD</abbr>, <abbr data-title="» Behaviour-Driven Development">BDD</abbr> introduces (in 2004) a common language to describe user stories and acceptance criteria.<sup class="inline-citation"><a href="#North-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="North 2006"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2004</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>Story <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> (<abbr data-title="» Story TDD">STDD</abbr>)</strong> is born as an <abbr data-title="» EXtreme Programming">XP</abbr> practice. It brings together developers, testers and customers to discuss the requirements before any code is written. Chunks of functionality are grouped into stories. Stories are detailed. Tests are written for them. Thus, everyone arrives at a common understanding of what's to be built.<sup class="inline-citation"><a href="#Reppert-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reppert 2004"></a></sup> In 2010, Park and Maurer review the literature on <abbr data-title="» Story TDD">STDD</abbr>.<sup class="inline-citation"><a href="#Park-and-Maurer-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Park and Maurer 2010"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2008</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1022" height="417" src="/images/article/445/9559.1672999924.s.png" data-fullsrc="/images/article/445/9559.1672999924.png" title="TDD detects mistakes earlier and their fixes are often obvious. Source: Wingman Software 2023." alt="TDD detects mistakes earlier and their fixes are often obvious. Source: Wingman Software 2023."><div class="uk-thumbnail-caption milestone-img-caption"><abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> detects mistakes earlier and their fixes are often obvious. Source: Wingman Software 2023.<sup class="inline-citation"><a href="#Wingman-Software-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wingman Software 2023"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In a blog post, Grenning presents a useful visualization of how <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> saves time and cost. He compares it to the traditional approach of coding first and testing later, something he calls "Debug Later Programming". He makes the point that bugs in code are unavoidable and therefore testing is essential. When a test fails in <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>, we usually know the problem since only small changes have been made. Feedback is immediate. This avoids long debugging sessions.<sup class="inline-citation"><a href="#Grenning-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Grenning 2008"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In a survey of Agile practitioners, 53% claim to use <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. At an Agile webinar, 50% claim to use <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. A Forrester survey shows only 3.4% adoption of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> among IT professionals. However, <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> was not well-defined in this survey. It was listed alongside Scrum and <abbr data-title="» EXtreme Programming">XP</abbr> when in fact <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> is a practice that can used within these methodologies. Likewise, results from other studies during this period must be analysed in the context of how <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> was defined or interpreted.<sup class="inline-citation"><a href="#Hammond-and-Umphress-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hammond and Umphress 2012, sec. 2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1147" height="416" src="/images/article/445/5279.1672999975.s.png" data-fullsrc="/images/article/445/5279.1672999975.png" title="Reported effects of TDD. Source: Mäkinen and Münch 2014, fig. 1." alt="Reported effects of TDD. Source: Mäkinen and Münch 2014, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Reported effects of <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. Source: Mäkinen and Münch 2014, fig. 1.<sup class="inline-citation"><a href="#Mäkinen-and-Münch-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mäkinen and Münch 2014, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Mäkinen and Münch analyze current literature and learn that <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> reduces defects, makes code more maintainable and improves external quality. However, it doesn't seem to improve productivity or internal code quality.<sup class="inline-citation"><a href="#Mäkinen-and-Münch-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mäkinen and Münch 2014"></a></sup> Meanwhile, Martin Fowler, Kent Beck, and David Heinemeier Hansson engage in a series of discussions asking "Is <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> Dead?" They address <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>'s limitations and how not to do <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>.<sup class="inline-citation"><a href="#Fowler-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2014"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">List-Example</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">TicTacToe</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>List-Example</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="java" style="font-family:monospace;"><span style="color: #666666; font-style: italic;">// Source: https://www.baeldung.com/java-test-driven-list</span>
+<span style="color: #666666; font-style: italic;">// Accessed 2022-12-31</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Class to be implemented (we start with a skeleton)</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> CustomList<span style="color: #339933;">&lt;</span>E<span style="color: #339933;">&gt;</span> <span style="color: #000000; font-weight: bold;">implements</span> List<span style="color: #339933;">&lt;</span>E<span style="color: #339933;">&gt;</span> <span style="color: #009900;">{</span>
+    <span style="color: #000000; font-weight: bold;">private</span> <span style="color: #003399;">Object</span><span style="color: #009900;">[</span><span style="color: #009900;">]</span> internal <span style="color: #339933;">=</span> <span style="color: #009900;">{</span><span style="color: #009900;">}</span><span style="color: #339933;">;</span>
+&nbsp;
+    @Override
+    <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">boolean</span> isEmpty<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #000066; font-weight: bold;">false</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Test is written first (test will fail)</span>
+@Test
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">void</span> givenEmptyList_whenIsEmpty_thenTrueIsReturned<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+    List<span style="color: #339933;">&lt;</span>Object<span style="color: #339933;">&gt;</span> list <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> CustomList<span style="color: #339933;">&lt;&gt;</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+    assertTrue<span style="color: #009900;">(</span>list.<span style="color: #006633;">isEmpty</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Quick implementation to make the above test pass</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> CustomList<span style="color: #339933;">&lt;</span>E<span style="color: #339933;">&gt;</span> <span style="color: #000000; font-weight: bold;">implements</span> List<span style="color: #339933;">&lt;</span>E<span style="color: #339933;">&gt;</span> <span style="color: #009900;">{</span>
+    <span style="color: #000000; font-weight: bold;">private</span> <span style="color: #003399;">Object</span><span style="color: #009900;">[</span><span style="color: #009900;">]</span> internal <span style="color: #339933;">=</span> <span style="color: #009900;">{</span><span style="color: #009900;">}</span><span style="color: #339933;">;</span>
+&nbsp;
+    @Override
+    <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">boolean</span> isEmpty<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #000066; font-weight: bold;">true</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// A new failing test</span>
+@Test
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">void</span> givenNonEmptyList_whenIsEmpty_thenFalseIsReturned<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+    List<span style="color: #339933;">&lt;</span>Object<span style="color: #339933;">&gt;</span> list <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> CustomList<span style="color: #339933;">&lt;&gt;</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    list.<span style="color: #006633;">add</span><span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">null</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+&nbsp;
+    assertFalse<span style="color: #009900;">(</span>list.<span style="color: #006633;">isEmpty</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Implementation to make the above tests pass</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> CustomList<span style="color: #339933;">&lt;</span>E<span style="color: #339933;">&gt;</span> <span style="color: #000000; font-weight: bold;">implements</span> List<span style="color: #339933;">&lt;</span>E<span style="color: #339933;">&gt;</span> <span style="color: #009900;">{</span>
+    <span style="color: #000000; font-weight: bold;">private</span> <span style="color: #003399;">Object</span><span style="color: #009900;">[</span><span style="color: #009900;">]</span> internal <span style="color: #339933;">=</span> <span style="color: #009900;">{</span><span style="color: #009900;">}</span><span style="color: #339933;">;</span>
+&nbsp;
+    @Override
+    <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">boolean</span> add<span style="color: #009900;">(</span>E element<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        internal <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> <span style="color: #003399;">Object</span><span style="color: #009900;">[</span><span style="color: #009900;">]</span> <span style="color: #009900;">{</span> element <span style="color: #009900;">}</span><span style="color: #339933;">;</span>
+        <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #000066; font-weight: bold;">false</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+&nbsp;
+    @Override
+    <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">boolean</span> isEmpty<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">(</span>internal.<span style="color: #006633;">length</span> <span style="color: #339933;">!=</span> <span style="color: #cc66cc;">0</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+            <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #000066; font-weight: bold;">false</span><span style="color: #339933;">;</span>
+        <span style="color: #009900;">}</span> <span style="color: #000000; font-weight: bold;">else</span> <span style="color: #009900;">{</span>
+            <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #000066; font-weight: bold;">true</span><span style="color: #339933;">;</span>
+        <span style="color: #009900;">}</span>
+    <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Refactor the above while checking that tests continue to pass</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> CustomList<span style="color: #339933;">&lt;</span>E<span style="color: #339933;">&gt;</span> <span style="color: #000000; font-weight: bold;">implements</span> List<span style="color: #339933;">&lt;</span>E<span style="color: #339933;">&gt;</span> <span style="color: #009900;">{</span>
+    <span style="color: #000000; font-weight: bold;">private</span> <span style="color: #003399;">Object</span><span style="color: #009900;">[</span><span style="color: #009900;">]</span> internal <span style="color: #339933;">=</span> <span style="color: #009900;">{</span><span style="color: #009900;">}</span><span style="color: #339933;">;</span>
+&nbsp;
+    @Override
+    <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">boolean</span> add<span style="color: #009900;">(</span>E element<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        internal <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> <span style="color: #003399;">Object</span><span style="color: #009900;">[</span><span style="color: #009900;">]</span> <span style="color: #009900;">{</span> element <span style="color: #009900;">}</span><span style="color: #339933;">;</span>
+        <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #000066; font-weight: bold;">false</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+&nbsp;
+    @Override
+    <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">boolean</span> isEmpty<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+        <span style="color: #000000; font-weight: bold;">return</span> internal.<span style="color: #006633;">length</span> <span style="color: #339933;">==</span> <span style="color: #cc66cc;">0</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// The TDD process is then applied:</span>
+<span style="color: #666666; font-style: italic;">// - for improving add() to handle more than one element in the list</span>
+<span style="color: #666666; font-style: italic;">// - for implementing other methods such as size(), get()</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="java" style="font-family:monospace;"><span style="color: #666666; font-style: italic;">// Source: https://medium.datadriveninvestor.com/test-driven-development-a-very-short-introduction-1edfb86e0d02</span>
+<span style="color: #666666; font-style: italic;">// Accessed 2023-01-05</span>
+&nbsp;
+<span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">org.junit.Before</span><span style="color: #339933;">;</span>
+<span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">org.junit.Rule</span><span style="color: #339933;">;</span>
+<span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">org.junit.Test</span><span style="color: #339933;">;</span>
+<span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">org.junit.rules.ExpectedException</span><span style="color: #339933;">;</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Initial implementation</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> TicTacToe <span style="color: #009900;">{</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Test case is written first</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> TicTacToeSpec <span style="color: #009900;">{</span>
+  @Rule
+  <span style="color: #000000; font-weight: bold;">public</span> ExpectedException exception <span style="color: #339933;">=</span> ExpectedException.<span style="color: #006633;">none</span><span style="color: #009900;">(</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+  <span style="color: #000000; font-weight: bold;">private</span> TicTacToe game<span style="color: #339933;">;</span>
+&nbsp;
+  @Before
+  <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">final</span> <span style="color: #000066; font-weight: bold;">void</span> before<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+    game <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> TicTacToe<span style="color: #009900;">(</span><span style="color: #009900;">)</span>
+  <span style="color: #009900;">}</span>
+&nbsp;
+  @Test
+  <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">void</span> whenXOutsideBoardThenRuntimeException<span style="color: #009900;">(</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+    exception.<span style="color: #006633;">expect</span><span style="color: #009900;">(</span><span style="color: #003399;">RuntimeException</span>.<span style="color: #000000; font-weight: bold;">class</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    game.<span style="color: #006633;">play</span><span style="color: #009900;">(</span><span style="color: #cc66cc;">5</span>, <span style="color: #cc66cc;">2</span><span style="color: #009900;">)</span>
+  <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;">// Minimal implementation to pass the above test case</span>
+<span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> TicTacToe <span style="color: #009900;">{</span>
+  <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">void</span> play<span style="color: #009900;">(</span><span style="color: #000066; font-weight: bold;">int</span> x, <span style="color: #000066; font-weight: bold;">int</span> y<span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+    <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">(</span>x <span style="color: #339933;">&lt;</span> <span style="color: #cc66cc;">1</span> <span style="color: #339933;">||</span> x <span style="color: #339933;">&gt;</span> <span style="color: #cc66cc;">3</span><span style="color: #009900;">)</span> <span style="color: #009900;">{</span>
+      <span style="color: #000000; font-weight: bold;">throw</span> <span style="color: #000000; font-weight: bold;">new</span> <span style="color: #003399;">RuntimeException</span><span style="color: #009900;">(</span><span style="color: #0000ff;">"X is outside board"</span><span style="color: #009900;">)</span><span style="color: #339933;">;</span>
+    <span style="color: #009900;">}</span>
+  <span style="color: #009900;">}</span>
+<span style="color: #009900;">}</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Aniche-2019">
+                  <a rel="nofollow" href="https://se.ewi.tudelft.nl/cse1110-2019/slides/10-01-tdd.pdf" data-archivedts="20230106103305">
+            Aniche, M. 2019. "Test-Driven Development in Practice." Slides, CSE1110 - Software Quality and Testing, Delft University of Technology. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103305/https://se.ewi.tudelft.nl/cse1110-2019/slides/10-01-tdd.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:33:05 UTC"></i></a></li>
+              <li id="Beck-2002">
+                  <a rel="nofollow" href="https://www.oreilly.com/library/view/test-driven-development/0321146530/" data-archivedts="20230106103616">
+            Beck, K. 2002. "Test Driven Development: By Example." Addison-Wesley Professional. Accessed 2023-01-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103616/https://www.oreilly.com/library/view/test-driven-development/0321146530/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:36:16 UTC"></i></a></li>
+              <li id="Buchan-et-al.-2011">
+                  <a rel="nofollow" href="https://arxiv.org/ftp/arxiv/papers/2101/2101.12393.pdf" data-archivedts="20230106103357">
+            Buchan, J., L. Li, and S. G. MacDonell. 2011. "Causal Factors, Benefits and Challenges of Test-Driven Development: Practitioner Perceptions." 2011 18th Asia-Pacific Software Engineering Conference, pp. 405-413. doi: 10.1109/APSEC.2011.44. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103357/https://arxiv.org/ftp/arxiv/papers/2101/2101.12393.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:33:57 UTC"></i></a></li>
+              <li id="Bunardzic-2019">
+                  <a rel="nofollow" href="https://opensource.com/article/19/10/test-driven-development-best-practices">
+            Bunardzic, A. 2019. "Best practices in test-driven development." Opensource.com, Red Hat, Inc., October 23. Accessed 2022-12-31.
+          </a>
+                </li>
+              <li id="C2-Wiki-2014">
+                  <a rel="nofollow" href="http://wiki.c2.com/?StorytestDrivenDevelopment" data-archivedts="20210211213427">
+            C2 Wiki. 2014. "Ten Years Of Test Driven Development." C2 Wiki, June 21. Accessed 2023-01-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210211213427/http://wiki.c2.com/?StorytestDrivenDevelopment"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-02-11 21:34:27 UTC"></i></a></li>
+              <li id="Canfora-et-al.-2006">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/221440426_Evaluating_advantages_of_test_driven_development_A_controlled_experiment_with_professionals">
+            Canfora, G., A. Cimitile, F. Garcia, M. Piattini, and C. A. Visaggio. 2006. "Evaluating advantages of test driven development: a controlled experiment with professionals." ISESE '06: Proceedings of the 2006 ACM/IEEE international symposium on Empirical software engineering, pp. 364-371, September. doi: 10.1145/1159733.1159788. Accessed 2022-12-31.
+          </a>
+                </li>
+              <li id="Dang-2020">
+                  <a rel="nofollow" href="https://medium.datadriveninvestor.com/test-driven-development-a-very-short-introduction-1edfb86e0d02" data-archivedts="20230106103639">
+            Dang, A. T. 2020. "Test-Driven Development: A Very Short Introduction." DataDrivenInvestor, on Medium, April 29. Accessed 2023-01-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103639/https://medium.datadriveninvestor.com/test-driven-development-a-very-short-introduction-1edfb86e0d02"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:36:39 UTC"></i></a></li>
+              <li id="Erdogmus-et-al.-2010">
+                  <a rel="nofollow" href="http://hakanerdogmus.net/weblog/wp-content/uploads/ESE-TDD-Chapter-Proofs-Final.pdf" data-archivedts="20170807235225">
+            Erdogmus, H., G. Melnik, and R. Jeffries. 2010. "Test-Driven Development." In: Laplante, P. A. (ed), Encyclopedia of Software Engineering, CRC Press, November. doi: 10.1081/E-ESE-120044180. Accessed 2023-01-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20170807235225/http://hakanerdogmus.net/weblog/wp-content/uploads/ESE-TDD-Chapter-Proofs-Final.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2017-08-07 23:52:25 UTC"></i></a></li>
+              <li id="Fowler-2014">
+                  <a rel="nofollow" href="https://martinfowler.com/articles/is-tdd-dead/" data-archivedts="20230106103428">
+            Fowler, M. 2014. "Is TDD Dead?" Articles, May-June. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103428/https://martinfowler.com/articles/is-tdd-dead/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:34:28 UTC"></i></a></li>
+              <li id="Fox-2019">
+                  <a rel="nofollow" href="https://hackernoon.com/test-driven-development-is-fundamentally-wrong-hor3z4d" data-archivedts="20230106103338">
+            Fox, C. 2019. "Test-Driven Development is Fundamentally Wrong." HackerNoon, November 3. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103338/https://hackernoon.com/test-driven-development-is-fundamentally-wrong-hor3z4d"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:33:38 UTC"></i></a></li>
+              <li id="Fucci-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1611.05994.pdf" data-archivedts="20221221183428">
+            Fucci, D., H. Erdogmus, B. Turhan, M. Oivo, and N. Juristo. 2017. "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?" IEEE Transactions on Software Engineering, vol. 43, no. 7, pp. 597-614, July, doi: 10.1109/TSE.2016.2616877. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221221183428/https://arxiv.org/pdf/1611.05994.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-21 18:34:28 UTC"></i></a></li>
+              <li id="George-and-Williams-2003">
+                  <a rel="nofollow" href="https://collaboration.csc.ncsu.edu/laurie/Papers/TDDpaperv8.pdf" data-archivedts="20220112031959">
+            George, B. and L. Williams. 2003. "An initial investigation of test driven development in industry." SAC '03: Proceedings of the 2003 ACM Symposium on Applied Computing, pp. 1135-1139, March. doi: 10.1145/952532.952753. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220112031959/https://collaboration.csc.ncsu.edu/laurie/Papers/TDDpaperv8.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-12 03:19:59 UTC"></i></a></li>
+              <li id="Grenning-2008">
+                  <a rel="nofollow" href="http://blog.wingman-sw.com/physics-of-test-driven-development" data-archivedts="20230106103557">
+            Grenning, J. 2008. "Physics of Test Driven Development." Blog, Wingman Software, June 7. Accessed 2023-01-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103557/http://blog.wingman-sw.com/physics-of-test-driven-development"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:35:57 UTC"></i></a></li>
+              <li id="Hammond-and-Umphress-2012">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/254008456_Test_driven_development_The_state_of_the_practice">
+            Hammond, S. and D. Umphress. 2012. "Test driven development: the state of the practice." ACM-SE '12: Proceedings of the 50th Annual Southeast Regional Conference, pp. 158-162, March. doi: 10.1145/2184512.2184550. Accessed 2022-12-31.
+          </a>
+                </li>
+              <li id="Hansson-2014a">
+                  <a rel="nofollow" href="https://dhh.dk/2014/tdd-is-dead-long-live-testing.html" data-archivedts="20230106103439">
+            Hansson, D. H. 2014a. "TDD is dead. Long live testing." Blog, April 23. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103439/https://dhh.dk/2014/tdd-is-dead-long-live-testing.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:34:39 UTC"></i></a></li>
+              <li id="Hansson-2014b">
+                  <a rel="nofollow" href="https://dhh.dk/2014/test-induced-design-damage.html" data-archivedts="20221224144620">
+            Hansson, D. H. 2014b. "Test-induced design damage." Blog, April 29. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221224144620/https://dhh.dk/2014/test-induced-design-damage.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-24 14:46:20 UTC"></i></a></li>
+              <li id="Jain-2022">
+                  <a rel="nofollow" href="https://www.infoq.com/articles/contract-driven-development/">
+            Jain, N. 2022. "Microservices Integration Done Right Using Contract-Driven Development." InfoQ, December 29. Accessed 2023-01-04.
+          </a>
+                </li>
+              <li id="Janzen-and-Saiedian-2005">
+                  <a rel="nofollow" href="https://digitalcommons.calpoly.edu/cgi/viewcontent.cgi?article=1034&amp;context=csse_fac" data-archivedts="20220418110653">
+            Janzen, D. and H. Saiedian. 2005. "Test-driven development concepts, taxonomy, and future direction." Computer, IEEE Computer Society, vol. 38, no. 9, pp. 43-50, September. doi: 10.1109/MC.2005.314. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220418110653/https://digitalcommons.calpoly.edu/cgi/viewcontent.cgi?article=1034&amp;context=csse_fac"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-18 11:06:53 UTC"></i></a></li>
+              <li id="Karac-and-Turhan-2018">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/326239274_What_Do_We_Really_Know_about_Test-Driven_Development">
+            Karac, I. and B. Turhan. 2018. "What Do We (Really) Know about Test-Driven Development?" IEEE Software, vol. 35, no. 4, pp. 81-85, July/August. doi: 10.1109/MS.2018.2801554. Accessed 2022-12-31.
+          </a>
+                </li>
+              <li id="Koskela-2007">
+                  <a rel="nofollow" href="https://livebook.manning.com/book/test-driven/about-this-book/" data-archivedts="20221231161729">
+            Koskela, L. 2007. "Test Driven: Practical TDD and Acceptance TDD for Java Developers." August. Manning Publications. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221231161729/https://livebook.manning.com/book/test-driven/about-this-book/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-31 16:17:29 UTC"></i></a></li>
+              <li id="Kralj-2021">
+                  <a rel="nofollow" href="https://methodpoet.com/test-driven-development-best-practices/" data-archivedts="20221231161824">
+            Kralj, K. 2021. "11 Test Driven Development Best Practices – Tests That Think!" Blog, MethodPoet, August 31. Updated 2022-02-23. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221231161824/https://methodpoet.com/test-driven-development-best-practices/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-31 16:18:24 UTC"></i></a></li>
+              <li id="Larman-and-Basili-2003">
+                  <a rel="nofollow" href="https://www.craiglarman.com/wiki/downloads/misc/history-of-iterative-larman-and-basili-ieee-computer.pdf" data-archivedts="20230101031946">
+            Larman, C. and V. R. Basili. 2003. "Iterative and Incremental Development: A Brief History." Computer, IEEE Computer Society, vol. 36, pp. 47-56, June. doi: 10.1109/MC.2003.1204375. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230101031946/https://www.craiglarman.com/wiki/downloads/misc/history-of-iterative-larman-and-basili-ieee-computer.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-01 03:19:46 UTC"></i></a></li>
+              <li id="Małaszkiewicz-2020">
+                  <a rel="nofollow" href="https://womanonrails.com/tdd-basic" data-archivedts="20221231161818">
+            Małaszkiewicz, A. 2020. "TDD - Basics: Test-Driven Development for beginners." Woman on Rails, February 5. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221231161818/https://womanonrails.com/tdd-basic"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-31 16:18:18 UTC"></i></a></li>
+              <li id="Miller-2022">
+                  <a rel="nofollow" href="https://jeremydmiller.com/2022/10/04/real-life-tdd-example/" data-archivedts="20230106103209">
+            Miller, J. D. 2022. "Real Life TDD Example." The Shade Tree Developer, October 4. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103209/https://jeremydmiller.com/2022/10/04/real-life-tdd-example/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:32:09 UTC"></i></a></li>
+              <li id="Mäkinen-and-Münch-2014">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/256848134_Effects_of_Test-Driven_Development_A_Comparative_Analysis_of_Empirical_Studies">
+            Mäkinen, S., and J. Münch. 2014. "Effects of Test-Driven Development: A Comparative Analysis of Empirical Studies." In: Winkler, D., Biffl, S., Bergsmann, J. (eds), Software Quality. Model-Based Approaches for Advanced Software and Systems Engineering. SWQD 2014. Lecture Notes in Business Information Processing, vol 166. Springer, Cham. doi: 10.1007/978-3-319-03602-1_10. Accessed 2022-12-31.
+          </a>
+                </li>
+              <li id="Nam-Thai-2018">
+                  <a rel="nofollow" href="https://www.baeldung.com/java-test-driven-list">
+            Nam Thai, N. 2018. "How to TDD a List Implementation in Java." Baeldung, March 3. Updated 2019-05-07. Accessed 2022-12-31.
+          </a>
+                </li>
+              <li id="North-2006">
+                  <a rel="nofollow" href="https://dannorth.net/introducing-bdd/" data-archivedts="20230106103747">
+            North, D. 2006. "Introducing TDD." September 20. Accessed 2023-01-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103747/https://dannorth.net/introducing-bdd/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:37:47 UTC"></i></a></li>
+              <li id="Park-and-Maurer-2010">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/221592804_A_Literature_Review_on_Story_Test_Driven_Development">
+            Park, S., and F. Maurer. 2010. "A Literature Review on Story Test Driven Development." In: Sillitti, A., Martin, A., Wang, X., Whitworth, E. (eds), Agile Processes in Software Engineering and Extreme Programming, XP 2010, Lecture Notes in Business Information Processing, vol 48. Springer, Berlin, Heidelberg. doi: 10.1007/978-3-642-13054-0_20. Accessed 2022-12-31.
+          </a>
+                </li>
+              <li id="Peterson-2012">
+                  <a rel="nofollow" href="https://www.quora.com/Why-does-Kent-Beck-refer-to-the-rediscovery-of-test-driven-development-Whats-the-history-of-test-driven-development-before-Kent-Becks-rediscovery/log">
+            Peterson, K. 2012. "Why does Kent Beck refer to the "rediscovery" of test-driven development?" Quora, May 11. Updated 2022-02-14. Accessed 2023-01-06.
+          </a>
+                </li>
+              <li id="Reppert-2004">
+                  <a rel="nofollow" href="https://www.industriallogic.com/papers/storytest.pdf" data-archivedts="20220520111603">
+            Reppert, T. 2004. "Don't Just Break Software. Make Software." Better Software, pp. 18-23, July/August. Accessed 2023-01-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220520111603/https://www.industriallogic.com/papers/storytest.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-20 11:16:03 UTC"></i></a></li>
+              <li id="Satya-2020">
+                  <a rel="nofollow" href="https://www.mobilelive.ca/blog/value-of-tdd-bdd-ddd" data-archivedts="20221231161850">
+            Satya, D. 2020. "The Value at the Intersection of TDD, DDD, and BDD." Blog, mobileLIVE Inc., November 17. Updated 2022-11-18. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221231161850/https://www.mobilelive.ca/blog/value-of-tdd-bdd-ddd"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-31 16:18:50 UTC"></i></a></li>
+              <li id="Steinfeld-2020">
+                  <a rel="nofollow" href="https://developer.ibm.com/articles/5-steps-of-test-driven-development/" data-archivedts="20221231161712">
+            Steinfeld, G. 2020. "5 steps of test-driven development." IBM Developer, IBM, February 6. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221231161712/https://developer.ibm.com/articles/5-steps-of-test-driven-development/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-31 16:17:12 UTC"></i></a></li>
+              <li id="Straub-2022">
+                  <a rel="nofollow" href="https://www.codecraftr.nl/why-use-tdd/" data-archivedts="20221231161835">
+            Straub, R. 2022. "The Real Reasons for Doing Test-Driven Development." Blog, CodeCraftr, September 13. Updated 2022-09-14. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221231161835/https://www.codecraftr.nl/why-use-tdd/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-31 16:18:35 UTC"></i></a></li>
+              <li id="Tacker-2017">
+                  <a rel="nofollow" href="https://opus.govst.edu/cgi/viewcontent.cgi?article=1115&amp;context=theses" data-archivedts="20220123082134">
+            Tacker, T. 2017. "Best Practices for Test Driven Development." Thesis, Governors State University. Accessed 2022-12-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220123082134/https://opus.govst.edu/cgi/viewcontent.cgi?article=1115&amp;context=theses"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-23 08:21:34 UTC"></i></a></li>
+              <li id="Wingman-Software-2023">
+                  <a rel="nofollow" href="https://wingman-sw.com/training/tdd-c" data-archivedts="20230106103536">
+            Wingman Software. 2023. "Test-Driven Development For C Training." Wingman Software. Accessed 2023-01-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230106103536/https://wingman-sw.com/training/tdd-c"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-01-06 10:35:36 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="http://hakanerdogmus.net/weblog/wp-content/uploads/ESE-TDD-Chapter-Proofs-Final.pdf">Erdogmus, H., G. Melnik, and R. Jeffries. 2010. "Test-Driven Development." In: Laplante, P. A. (ed), Encyclopedia of Software Engineering, CRC Press, November. doi: 10.1081/E-ESE-120044180. Accessed 2023-01-04.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/pdf/1611.05994.pdf">Fucci, D., H. Erdogmus, B. Turhan, M. Oivo, and N. Juristo. 2017. "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?" IEEE Transactions on Software Engineering, vol. 43, no. 7, pp. 597-614, July, doi: 10.1109/TSE.2016.2616877. Accessed 2022-12-31.</a></li>
+                                      <li><a rel="nofollow" href="https://xp123.com/articles/tdd-balancing-progress-with-stability/">Wake, B. 2021. "TDD: Balancing Progress with Stability." Blog, XP123, February 17. Accessed 2023-01-04.</a></li>
+                                      <li><a rel="nofollow" href="https://www.codecraftr.nl/why-use-tdd/">Straub, R. 2022. "The Real Reasons for Doing Test-Driven Development." Blog, CodeCraftr, September 13. Updated 2022-09-14. Accessed 2022-12-31.</a></li>
+                                      <li><a rel="nofollow" href="https://jeremydmiller.com/2022/10/04/real-life-tdd-example/">Miller, J. D. 2022. "Real Life TDD Example." The Shade Tree Developer, October 4. Accessed 2022-12-31.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2687
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2116
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                4
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              2
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              12K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2023. "Test-Driven Development." Version 4, January 6. Accessed 2026-11-29. https://devopediaorg.github.io/test-driven-development</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    06 Jan 2023</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 343px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/testing">testing</a>
+        <a href="/site-map/browse-articles/software%20engineering">software engineering</a>
+        <a href="/site-map/browse-articles/agile">agile</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/test-driven-development" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Unit Testing
+    <a href="/site-map/add-article?title=Unit%20Testing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/continuous-integration">Continuous Integration</a>
+      </li>
+<li>
+      Agile Software Development
+    <a href="/site-map/add-article?title=Agile%20Software%20Development" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Behaviour-Driven Development
+    <a href="/site-map/add-article?title=Behaviour-Driven%20Development" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Extreme Programming
+    <a href="/site-map/add-article?title=Extreme%20Programming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Waterfall to Agile Transformation
+    <a href="/site-map/add-article?title=Waterfall%20to%20Agile%20Transformation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1168dbf02d5.2aea50f37e4ad7d3dd5824347de888e0">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1168dbf02d5.2aea50f37e4ad7d3dd5824347de888e0">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

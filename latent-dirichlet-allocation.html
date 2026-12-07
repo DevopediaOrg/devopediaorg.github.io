@@ -1,0 +1,1159 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Given a document, topic modelling is a task that aims to uncover the most suitable topics or themes that the document is about. It does this by looking at words that most often occur together. For example, a document with high co-occurrence of words 'cats' and 'dogs' is probably about the topic 'Animals', whereas the words 'horses' and 'equestrian' is partly about 'Animals' but more about 'Sports'. Latent Dirichlet Allocation (LDA) is a popular technique to do topic modelling.">
+    <title>Latent Dirichlet Allocation</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/latent-dirichlet-allocation" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Latent Dirichlet Allocation">
+          <meta property="og:description" content="Given a document, topic modelling is a task that aims to uncover the most suitable topics or themes that the document is about. It does this by looking at words that most often occur together. For example, a document with high co-occurrence of words 'cats' and 'dogs' is probably about the topic 'Animals', whereas the words 'horses' and 'equestrian' is partly about 'Animals' but more about 'Sports'. Latent Dirichlet Allocation (LDA) is a popular technique to do topic modelling.">
+          <meta property="og:url" content="https://devopediaorg.github.io/latent-dirichlet-allocation">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2020-01-20T09:08:27Z">
+          <meta property="article:modified_time" content="2020-07-24T05:06:53Z">
+          <meta property="og:updated_time" content="2020-07-24T05:06:53Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/253/4931.1579509952.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/253/4931.1579509952.png">
+          <meta property="og:image:alt" content="Effect of α on topic distribution of three topics.  Source: https://towardsdatascience.com/light-on-math-machine-learning-intuitive-guide-to-latent-dirichlet-allocation-437c81220158">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Given a document, topic modelling is a task that aims to uncover the most suitable topics or themes that the document is about. It does this by looking at words that most often occur together. For example, a document with high co-occurrence of words 'cats' and 'dogs' is probably about the topic 'Animals', whereas the words 'horses' and 'equestrian' is partly about 'Animals' but more about 'Sports'. Latent Dirichlet Allocation (LDA) is a popular technique to do topic modelling.">
+          <meta name="twitter:title" content="Latent Dirichlet Allocation">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/253/4931.1579509952.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/latent-dirichlet-allocation"
+    },
+    "headline": "Latent Dirichlet Allocation",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/253/4931.1579509952.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, natural language processing, modelling, text analytics",
+    "wordcount": "1808",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/latent-dirichlet-allocation",
+    "datePublished": "2020-01-20T09:08:27Z",
+    "dateCreated": "2020-01-14T13:38:46Z",
+    "dateModified": "2020-07-24T05:06:53Z",
+    "description": "Given a document, topic modelling is a task that aims to uncover the most suitable topics or themes that the document is about. It does this by looking at words that most often occur together. For example, a document with high co-occurrence of words 'cats' and 'dogs' is probably about the topic 'Animals', whereas the words 'horses' and 'equestrian' is partly about 'Animals' but more about 'Sports'. Latent Dirichlet Allocation (LDA) is a popular technique to do topic modelling."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116538dda67.8a612f3c32287bf85dfb0c9b832afb85">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116538dda67.8a612f3c32287bf85dfb0c9b832afb85">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Latent Dirichlet Allocation</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="253" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the shortcomings of earlier topic models that LDA aims to solve?</a></li>
+            <li><a href="#qst-ans-1">Could you describe some example applications where LDA has been applied?</a></li>
+            <li><a href="#qst-ans-2">Why is LDA called a generative model?</a></li>
+            <li><a href="#qst-ans-3">What's the significance Dirichlet priors in LDA?</a></li>
+            <li><a href="#qst-ans-4">What are the methods of inference and parameter estimation under LDA?</a></li>
+            <li><a href="#qst-ans-5">What's the typical pipeline for doing LDA?</a></li>
+            <li><a href="#qst-ans-6">Could you describe some variants of the basic LDA?</a></li>
+            <li><a href="#qst-ans-7">What are some resources for working with LDA?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    24 Jul 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+        <a href="/site-map/browse-articles/text%20analytics">text analytics</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/latent-dirichlet-allocation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/topic-modelling">Topic Modelling</a>
+      </li>
+<li>
+      Structural Topic Model
+    <a href="/site-map/add-article?title=Structural%20Topic%20Model" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Latent Semantic Analysis
+    <a href="/site-map/add-article?title=Latent%20Semantic%20Analysis" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/text-clustering">Text Clustering</a>
+      </li>
+<li>
+          Expectation Maximization Algorithm
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+          <a href="/factor-analysis">Factor Analysis</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2020-07-24 05:06:53</span>
+    <div class="pull-right" data-id="253" data-vid="2175"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2175,1935</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2175</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding citation.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2020-01-20 09:08:27</span>
+    <div class="pull-right" data-id="253" data-vid="1935"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1935,1932</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1935</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing the article with content and images.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2020-01-14 13:38:46</span>
+    <div class="pull-right" data-id="253" data-vid="1932"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1932</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version, no content yet. Questions identified.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2175" class="">2020-07-24 05:06:53 by arvindpdmn</option>
+                                <option value="1935" class="">2020-01-20 09:08:27 by arvindpdmn</option>
+                                <option value="1932" class="">2020-01-14 13:38:46 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="402.0" class="last-one " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://towardsdatascience.com/light-on-math-machine-learning-intuitive-guide-to-latent-dirichlet-allocation-437c81220158 &amp;amp;rarr; https://towardsdatascience.com/light-on-math-machine-learning-intuitive-guide-to-latent-dirichlet-allocation-437c81220158?gi=db6c67b54654
+References: https://dl.acm.org/doi/10.5555/2976248.2976267 &amp;amp;rarr; https://dl.acm.org/action/cookieAbsent
+References: https://towardsdatascience.com/topic-modeling-and-latent-dirichlet-allocation-in-python-9bf156893c24 &amp;amp;rarr; https://towardsdatascience.com/topic-modeling-and-latent-dirichlet-allocation-in-python-9bf156893c24?gi=b6d5eeab9d16
+Further Reading: https://towardsdatascience.com/dirichlet-distribution-a82ab942a879 &amp;amp;rarr; https://towardsdatascience.com/dirichlet-distribution-a82ab942a879?gi=821cccb1c625
+">
+  <div class="item-head">
+        <span class="">2020-07-24 05:07:39</span>
+    <div class="pull-right" data-id="402" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://towardsdatascience.com/light-on-math-machine-learning-intuitive-guide-to-latent-dirichlet-allocation-437c81220158" target="_blank">https://towardsdatascience.com/light-on-math-machine-learning-intuitive-guide-to-latent-dirichlet-allocation-437c81220158</a> → <a rel="nofollow noopener" href="https://towardsdatascience.com/light-on-math-machine-learning-intuitive-guide-to-latent-dirichlet-allocation-437c81220158?gi=db6c67b54654" target="_blank">https://towardsdatascience.com/light-on-math-machine-learning-intuitive-guide-to-latent-dirichlet-allocation-437c81220158?gi=db6c67b54654</a>
+<br>References: <a rel="nofollow noopener" href="https://dl.acm.org/doi/10.5555/2976248.2976267" target="_blank">https://dl.acm.org/doi/10.5555/2976248.2976267</a> → <a rel="nofollow noopener" href="https://dl.acm.org/action/cookieAbsent" target="_blank">https://dl.acm.org/action/cookieAbsent</a>
+<br>References: <a rel="nofollow noopener" href="https://towardsdatascience.com/topic-modeling-and-latent-dirichlet-allocation-in-python-9bf156893c24" target="_blank">https://towardsdatascience.com/topic-modeling-and-latent-dirichlet-allocation-in-python-9bf156893c24</a> → <a rel="nofollow noopener" href="https://towardsdatascience.com/topic-modeling-and-latent-dirichlet-allocation-in-python-9bf156893c24?gi=b6d5eeab9d16" target="_blank">https://towardsdatascience.com/topic-modeling-and-latent-dirichlet-allocation-in-python-9bf156893c24?gi=b6d5eeab9d16</a>
+<br>Further Reading: <a rel="nofollow noopener" href="https://towardsdatascience.com/dirichlet-distribution-a82ab942a879" target="_blank">https://towardsdatascience.com/dirichlet-distribution-a82ab942a879</a> → <a rel="nofollow noopener" href="https://towardsdatascience.com/dirichlet-distribution-a82ab942a879?gi=821cccb1c625" target="_blank">https://towardsdatascience.com/dirichlet-distribution-a82ab942a879?gi=821cccb1c625</a>
+<br><br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the shortcomings of earlier topic models that LDA aims to solve?</a></li>
+            <li><a href="#qst-ans-1">Could you describe some example applications where LDA has been applied?</a></li>
+            <li><a href="#qst-ans-2">Why is LDA called a generative model?</a></li>
+            <li><a href="#qst-ans-3">What's the significance Dirichlet priors in LDA?</a></li>
+            <li><a href="#qst-ans-4">What are the methods of inference and parameter estimation under LDA?</a></li>
+            <li><a href="#qst-ans-5">What's the typical pipeline for doing LDA?</a></li>
+            <li><a href="#qst-ans-6">Could you describe some variants of the basic LDA?</a></li>
+            <li><a href="#qst-ans-7">What are some resources for working with LDA?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="700" height="374" src="/images/article/253/1525.1579509596.s.jpg" data-fullsrc="/images/article/253/1525.1579509596.jpg" title="Graphical representation of LDA with annotations. Source: Hong 2018." alt="Graphical representation of LDA with annotations. Source: Hong 2018."><div class="uk-thumbnail-caption">Graphical representation of <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> with annotations. Source: Hong 2018.<sup class="inline-citation"><a href="#Hong-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hong 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Given a document, topic modelling is a task that aims to uncover the most suitable topics or themes that the document is about. It does this by looking at words that most often occur together. For example, a document with high co-occurrence of words 'cats' and 'dogs' is probably about the topic 'Animals', whereas the words 'horses' and 'equestrian' is partly about 'Animals' but more about 'Sports'. <strong>Latent Dirichlet Allocation (<abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>)</strong> is a popular technique to do topic modelling.<sup class="inline-citation"><a href="#Ganegedara-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ganegedara 2018"></a></sup> 
+</p><p><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> is based on probability distributions. For each document, it considers a distribution of topics. For each topic, it considers a distribution of words. This information helps <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> discover the topics in a document.<sup class="inline-citation"><a href="#Ganegedara-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ganegedara 2018"></a></sup> 
+</p><p><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> and its many variants support diverse applications. <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> is well-supported in a few programming languages and software packages.<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are the shortcomings of earlier topic models that <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> aims to solve?</article-question>
+          <article-answer><p>Before <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>, there were <abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr> and <abbr data-title="» Probabilistic LSA">pLSA</abbr> models. <abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr> was simply a dimensionality reduction technique and lacked a strong probabilistic approach. <abbr data-title="» Probabilistic LSA">pLSA</abbr> remedied this by being a probabilistic generative model.<sup class="inline-citation"><a href="#Lee-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lee et al. 2010, sec. 3"></a></sup> It picked a topic with probability <em>P(z)</em>. Then it selected the document and the word with probabilities <em>P(d|z)</em> and <em>P(w|z)</em> respectively.<sup class="inline-citation"><a href="#Xu-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xu 2018"></a></sup> 
+</p><p>While <abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr> could model synonymy well, it failed in polysemy. In other words, a word with multiple meanings needed to appear in multiple topics but didn't. <abbr data-title="» Probabilistic LSA">pLSA</abbr> partially handled polysemy. However, <abbr data-title="» Probabilistic LSA">pLSA</abbr> ignored <em>P(d)</em>.<sup class="inline-citation"><a href="#Lee-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lee et al. 2010, sec. 3"></a></sup> Each document was a mixture of topics but there was no model to generate this mixture. This made <abbr data-title="» Probabilistic LSA">pLSA</abbr> grow linearly as the corpus size increased, leading to overfitting. Also, <abbr data-title="» Probabilistic LSA">pLSA</abbr> was unable to assign topic probabilities to new documents.<sup class="inline-citation"><a href="#Blei-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei et al. 2003, sec. 1"></a></sup> 
+</p><p><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> is inspired by <abbr data-title="» Probabilistic LSA">pLSA</abbr>. Like <abbr data-title="» Probabilistic LSA">pLSA</abbr>, it's also a probabilistic generative model. Unlike <abbr data-title="» Probabilistic LSA">pLSA</abbr>, <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> also considers the generation of documents. This is where the <strong>Dirichlet distribution</strong> becomes useful. It determines the topic distribution for each document.<sup class="inline-citation"><a href="#Lee-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lee et al. 2010, sec. 3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Could you describe some example applications where <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> has been applied?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="675" height="680" src="/images/article/253/6918.1579509619.s.png" data-fullsrc="/images/article/253/6918.1579509619.png" title="LDA uncovers four main topics connected to user IDs on a school blog. Source: Kuang 2017." alt="LDA uncovers four main topics connected to user IDs on a school blog. Source: Kuang 2017."><div class="uk-thumbnail-caption"><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> uncovers four main topics connected to user <abbr data-title="» Intrusion Detection">ID</abbr>s on a school blog. Source: Kuang 2017.<sup class="inline-citation"><a href="#Kuang-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kuang 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> is an algorithm or method for topic modelling, which has been applied in information retrieval, text mining, social media analysis, and more. In general, topic modelling uncovers hidden structures or topics in documents.<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018, sec. 1"></a></sup> 
+</p><p><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> has been applied in diverse tasks: automatic essay grading, anti-phishing, automatic labelling, emotion detection, expert identification, role discovery, sentiment summarization, word sense disambiguation, and more.<sup class="inline-citation"><a href="#Lee-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lee et al. 2010, table 1"></a></sup> 
+</p><p>For analysing political texts, <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>-based model was used to find opinions from different viewpoints. In software engineering, <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> was used to find similar code in software repositories and suggest code refactoring. Another study made use of geographic data and GPS-based documents to discover topics.<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018, sec. 1"></a></sup> 
+</p><p><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> has been used on online or social media data. By applying it on public tweets or chat data, we can detect and track how topics change over time. We can identify users who follow similar distribution of topics.<sup class="inline-citation"><a href="#Khazaei-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khazaei 2017"></a></sup> On Yelp restaurant reviews, <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> was used to do aspect-based opinion mining.<sup class="inline-citation"><a href="#Tanna-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tanna 2018"></a></sup> <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> was used on a school blog to uncover main topics and who's taking about them.<sup class="inline-citation"><a href="#Kuang-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kuang 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Why is <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> called a generative model?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="964" height="680" src="/images/article/253/5678.1579509688.s.jpg" data-fullsrc="/images/article/253/5678.1579509688.jpg" title="LDA generates the document one word at a time. Source: Ganegedara 2018." alt="LDA generates the document one word at a time. Source: Ganegedara 2018."><div class="uk-thumbnail-caption"><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> generates the document one word at a time. Source: Ganegedara 2018.<sup class="inline-citation"><a href="#Ganegedara-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ganegedara 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In a <strong>generative model</strong>, observations are generated by latent variables. Given the words of a document, <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> figures out the latent topics. But as a generative model, we can think of <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> as generating the topics and then the words for that document.<sup class="inline-citation"><a href="#Ruozzi-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruozzi 2019, slides 4-8"></a></sup> 
+</p><p>In the figure, we note that \(\alpha\) fixes a particular distribution of topics \(\theta\). There's one such distribution for each document. For a document, when we pick a topic from this distribution, we're faced with word distribution \(\beta_i\) for that topic. These word distributions are determined by \(\eta\). From our topic's word distribution, we pick a word. We do this as many times as the document's word count. Thus, the model is generative.</p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What's the significance Dirichlet priors in <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="858" height="619" src="/images/article/253/4931.1579509952.s.png" data-fullsrc="/images/article/253/4931.1579509952.png" title="Effect of α on topic distribution of three topics. Source: Ganegedara 2018." alt="Effect of α on topic distribution of three topics. Source: Ganegedara 2018."><div class="uk-thumbnail-caption">Effect of α on topic distribution of three topics. Source: Ganegedara 2018.<sup class="inline-citation"><a href="#Ganegedara-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ganegedara 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Topic distribution \(\theta\) and word distribution \(\beta\) are created from \(\alpha\) and \(\eta\) respectively. The latter are called <strong>Dirichlet priors</strong>. A low \(\alpha\) implies a document might have fewer dominant topics. A large \(\alpha\) implies many dominant topics. Similarly, a low (or high) \(\eta\) means a topic has a few (or many) dominant words.<sup class="inline-citation"><a href="#Khazaei-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khazaei 2017"></a></sup> 
+</p><p>Given the Dirichlet distribution \(Dir(\alpha)\) we sample a topic distribution for a specific document. Likewise, from \(Dir(\eta)\) we sample a word distribution for a specific topic.<sup class="inline-citation"><a href="#Xu-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xu 2018"></a></sup> In other words, the Dirichlet distribution generates another distribution. For this reason, it's called <em>distribution over distributions</em>.<sup class="inline-citation"><a href="#Tim-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tim 2016"></a></sup> 
+</p><p>Suppose we have k topics and a vocabulary V. \(\alpha\) will be a vector of length k. \(\eta\) will be a vector of length V. If all elements of the vector have the same value, we call this <strong>symmetric Dirichlet distribution</strong>. It simply means we have no prior knowledge and assume all topics or words are equally likely. In this case, the prior may be expressed as a scalar, called <strong>concentration parameter</strong>.<sup class="inline-citation"><a href="#Wikipedia-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020"></a></sup> 
+</p><p>In an alternative terminology, \(\eta\) symbol is not used. \(Dir(\beta)\) generates \(\phi\).<sup class="inline-citation"><a href="#Wallach-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wallach et al. 2009"></a></sup> <sup class="inline-citation"><a href="#Xu-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xu 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are the methods of inference and parameter estimation under <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>?</article-question>
+          <article-answer><p>In <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>, words are observed, topic and word distributions are hidden, and \(\alpha\) and \(\eta\) are the hyperparameters. Thus, we need to infer the distributions and the hyperparameters.<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018, sec. 2.1"></a></sup> In general, this problem is intractable. The two distributions are coupled in the latent topics.<sup class="inline-citation"><a href="#Blei-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei et al. 2003, sec. 5.1"></a></sup> 
+</p><p>We note three common techniques for inference and estimation:<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018, sec. 2.2"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Gibbs Sampling</strong>: A method for sampling from a joint distribution when only conditional distributions of topics and words can be efficiently computed.</li>
+<li><strong>Expectation-Maximization (<abbr data-title="» Expectation-Maximization">EM</abbr>)</strong>: Useful for parameter estimation via maximum likelihood.</li>
+<li><strong>Variational Inference</strong>: Coupling between distributions is removed to yield a simplified graphical model with free variational parameters Now we have an optimization problem to find the best variational parameters. <em>Kullback-Leibler (<abbr data-title="» Kullback-Leibler">KL</abbr>) divergence</em> between the variational distribution and the true posterior can be used.<sup class="inline-citation"><a href="#Blei-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei et al. 2003, sec. 5.2"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What's the typical pipeline for doing <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="988" height="680" src="/images/article/253/8801.1579509978.s.jpg" data-fullsrc="/images/article/253/8801.1579509978.jpg" title="Text preprocessing with NLTK and aspect extraction using LDA via Spark MLlib. Source: Tanna 2018." alt="Text preprocessing with NLTK and aspect extraction using LDA via Spark MLlib. Source: Tanna 2018."><div class="uk-thumbnail-caption">Text preprocessing with NLTK and aspect extraction using <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> via Spark MLlib. Source: Tanna 2018.<sup class="inline-citation"><a href="#Tanna-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tanna 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The actual working of <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> is <strong>iterative</strong>. It starts by randomly assigning a topic to each word in each document. Then the topic and word distributions are calculated. These distributions are used in the next iteration to reassign topics. This is repeated until the algorithm converges. Once the distribution is worked out during training, the dominant topics of a test document can be identified by its location in the topic space.<sup class="inline-citation"><a href="#Khazaei-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khazaei 2017"></a></sup> 
+</p><p>Suppose a document has only a few topics. Suppose a topic has only a few highly likely words. These two goals are at odds with each other. By trading off these two goals, <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> uncovers tightly co-occurring words.<sup class="inline-citation"><a href="#Blei-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei 2013, slide 17"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Could you describe some variants of the basic <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="617" height="680" src="/images/article/253/2441.1579510311.s.jpg" data-fullsrc="/images/article/253/2441.1579510311.jpg" title="A summary of some LDA variants for the period 2003-2016. Source: Jelodar et al. 2018, fig. 1." alt="A summary of some LDA variants for the period 2003-2016. Source: Jelodar et al. 2018, fig. 1."><div class="uk-thumbnail-caption">A summary of some <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> variants for the period 2003-2016. Source: Jelodar et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>While <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> looks at co-occurrences of words, some <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> variants include metadata such as research paper authors or citations. Another approach is to look at word sequences with Markov dependencies.<sup class="inline-citation"><a href="#Wang-and-McCallum-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang and McCallum 2006, sec. 1"></a></sup> For social network analysis, the <strong>Author-Recipient-Topic</strong> model conditions the distribution of topics on the sender and one recipient.<sup class="inline-citation"><a href="#McCallum-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCallum et al. 2005"></a></sup> 
+</p><p>For applications such as automatic image annotation or text-based image retrieval, <strong>Correspondence <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr></strong> models the joint distribution of images and text, plus the conditional distribution of the annotation given the image.<sup class="inline-citation"><a href="#Blei-and-Jordan-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei and Jordan 2003"></a></sup> 
+</p><p><strong>Correlated Topic Model</strong> captures correlations among topics.<sup class="inline-citation"><a href="#Blei-and-Lafferty-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei and Lafferty 2005, Abstract"></a></sup> 
+</p><p>Word co-occurrence patterns are rarely static. For example, "dynamic systems" more recently co-occur with "graphical models" more than "neural networks". <strong>Topics over Time</strong> models time jointly with word co-occurrences. It uses a continuous distribution over time.<sup class="inline-citation"><a href="#Wang-and-McCallum-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang and McCallum 2006, sec. 1"></a></sup> 
+</p><p><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> doesn't differentiate between topic words and opinion words. Opinions can also come from different perspectives. <strong>Cross-Perspective Topic</strong> model extends <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> by separating opinion generation from topic generation. Nouns form topics. Adjectives, verbs and adverbs form opinions.<sup class="inline-citation"><a href="#Fang-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fang et al. 2012, sec. 3"></a></sup> 
+</p><p>Jelodar et al (2018) note many more variants.<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some resources for working with <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>?</article-question>
+          <article-answer><p>In Python, <em>nltk</em> is useful for general text processing while <em>gensim</em> enables <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>.<sup class="inline-citation"><a href="#Li-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li 2018"></a></sup> In R, <em>quanteda</em> is for quantitative text analysis while <em>topicmodels</em> is more specifically for topic modelling.<sup class="inline-citation"><a href="#R-on-Methods-Bites-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="R on Methods Bites 2019"></a></sup> In Java, there's <em>Mallet</em>, <em>TMT</em> and <em>Mr.<abbr data-title="» Latent Dirichlet Allocation">LDA</abbr></em>.<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018, table 10"></a></sup> 
+</p><p>Gensim has a useful feature to automatically calculate the optimal asymmetric prior for \(\alpha\) by accounting for how often words co-occur.<sup class="inline-citation"><a href="#Řehůřek-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Řehůřek 2013"></a></sup> 
+</p><p><abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> is built into Spark MLlib. This can be used via Scala, Java, Python or R. For example, in Python, <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> is available in module <code>pyspark.ml.clustering</code>.<sup class="inline-citation"><a href="#Apache-Spark-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Spark Docs 2019"></a></sup> 
+</p><p>There are plenty of datasets for research into topic modelling. Those labelled with categories or topics may be more useful. Some examples are Reuters-21578, Wiki10+, DBPL Dataset, NIPS Conference Papers 1987-2015, and 20Newgroups.<sup class="inline-citation"><a href="#Jelodar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelodar et al. 2018, table 11"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1990</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Deerwester et al. apply Singular Value Decomposition (<abbr data-title="» Singular Value Decomposition">SVD</abbr>) to the problem of automatic indexing and information retrieval. <abbr data-title="» Singular Value Decomposition">SVD</abbr> brings together terms and documents that are closely related in the "semantic space". Their idea of semantics is nothing more than a topic or concept. They call their method <strong>Latent Semantic Indexing (<abbr data-title="» Latent Semantic Indexing">LSI</abbr>)</strong> or <strong>Latent Semantic Analysis (<abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr>)</strong>.<sup class="inline-citation"><a href="#Deerwester-et-al.-1990" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Deerwester et al. 1990"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>1999</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="796" height="390" src="/images/article/253/7951.1579510343.s.png" data-fullsrc="/images/article/253/7951.1579510343.png" title="The pLSA model. Source: Blei 2013, slide 10." alt="The pLSA model. Source: Blei 2013, slide 10."><div class="uk-thumbnail-caption milestone-img-caption">The <abbr data-title="» Probabilistic LSA">pLSA</abbr> model. Source: Blei 2013, slide 10.<sup class="inline-citation"><a href="#Blei-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei 2013, slide 10"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Hofmann presents a statistical analysis of <abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr>. He coins the term <strong>Probabilistic Latent Semantic Analysis (<abbr data-title="» Probabilistic LSA">pLSA</abbr>)</strong>. It's based on <em>aspect model</em>, which is a latent variable model. It associates unobserved class variables (topics) with each observation (words). Unlike <abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr>, this is a proper generative model.<sup class="inline-citation"><a href="#Hofmann-1999" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hofmann 1999"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1063" height="680" src="/images/article/253/3222.1579510368.s.png" data-fullsrc="/images/article/253/3222.1579510368.png" title="The LDA model. Source: Ruozzi 2019, slide 12." alt="The LDA model. Source: Ruozzi 2019, slide 12."><div class="uk-thumbnail-caption milestone-img-caption">The <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> model. Source: Ruozzi 2019, slide 12.<sup class="inline-citation"><a href="#Ruozzi-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruozzi 2019, slide 12"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>First presented at NIPS 2001 conference,<sup class="inline-citation"><a href="#Blei-et-al.-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei et al. 2002"></a></sup> Blei et al. describe in detail a probabilistic generative model that they name <strong>Latent Dirichlet Allocation (<abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>)</strong>. They note that <abbr data-title="» Probabilistic LSA">pLSA</abbr> lacks a probabilistic model at the document level. <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> overcomes this. Their work uses the bag-of-words model but they note that <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> can be applied for larger units such as n-grams or paragraphs.<sup class="inline-citation"><a href="#Blei-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei et al. 2003, sec. 1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1229" height="680" src="/images/article/253/9654.1579510389.s.jpg" data-fullsrc="/images/article/253/9654.1579510389.jpg" title="Comparison of three LDA-based models for automated image captioning. Source: Blei and Jordan 2003, fig. 6." alt="Comparison of three LDA-based models for automated image captioning. Source: Blei and Jordan 2003, fig. 6."><div class="uk-thumbnail-caption milestone-img-caption">Comparison of three <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>-based models for automated image captioning. Source: Blei and Jordan 2003, fig. 6.<sup class="inline-citation"><a href="#Blei-and-Jordan-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei and Jordan 2003, fig. 6"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Blei and Jordan consider the problems of automated image captioning and text-based image retrieval. They study three hierarchical probabilistic mixture models. They arrive at <strong>Correspondence <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> (CorrLDA)</strong> that gives best performance.<sup class="inline-citation"><a href="#Blei-and-Jordan-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blei and Jordan 2003"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Typically, symmetric Dirichlet priors are used in <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>. Wallach et al. study the effect of structured priors for topic modelling. They find that <strong>asymmetric Dirichlet priors</strong> over document-topic distributions is much better than symmetric priors. To use asymmetric priors over topic-word distributions has little benefit. The resulting model is less sensitive to number of topics. With hyperparameter optimization, computation can be made practical.<sup class="inline-citation"><a href="#Wallach-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wallach et al. 2009"></a></sup> Related research with similar results are reported in 2018 by Syed and Spruit.<sup class="inline-citation"><a href="#Syed-and-Spruit-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Syed and Spruit 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Word2vec came out in 2013.<sup class="inline-citation"><a href="#Mikolov-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mikolov et al. 2013"></a></sup> It's a word embedding that's constructed by predicting neighbouring words given a word. <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> on the other hand looks at words at the document level. Moody proposes <strong>lda2vec</strong> as an approach to capture both local and global information. This combines the power of word2vec and the interpretability of <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>. Word vectors are dense but document vectors are sparse.<sup class="inline-citation"><a href="#Moody-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Moody 2016"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">scala</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>scala</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="scala" style="font-family:monospace;"><span style="color: #008000; font-style: italic;">// Source: https://spark.apache.org/docs/latest/ml-clustering.html</span>
+<span style="color: #008000; font-style: italic;">// Accessed 2020-01-19</span>
+&nbsp;
+<span style="color: #0000ff; font-weight: bold;">import</span> org.<span style="color: #000000;">apache</span>.<span style="color: #000000;">spark</span>.<span style="color: #000000;">ml</span>.<span style="color: #000000;">clustering</span>.<span style="color: #000000;">LDA</span>
+&nbsp;
+<span style="color: #008000; font-style: italic;">// Loads data.</span>
+<span style="color: #0000ff; font-weight: bold;">val</span> dataset <span style="color: #000080;">=</span> spark.<span style="color: #000000;">read</span>.<span style="color: #000000;">format</span><span style="color: #F78811;">(</span><span style="color: #6666FF;">"libsvm"</span><span style="color: #F78811;">)</span>
+  .<span style="color: #000000;">load</span><span style="color: #F78811;">(</span><span style="color: #6666FF;">"data/mllib/sample_lda_libsvm_data.txt"</span><span style="color: #F78811;">)</span>
+&nbsp;
+<span style="color: #008000; font-style: italic;">// Trains a LDA model.</span>
+<span style="color: #0000ff; font-weight: bold;">val</span> lda <span style="color: #000080;">=</span> <span style="color: #0000ff; font-weight: bold;">new</span> LDA<span style="color: #F78811;">(</span><span style="color: #F78811;">)</span>.<span style="color: #000000;">setK</span><span style="color: #F78811;">(</span><span style="color: #F78811;">10</span><span style="color: #F78811;">)</span>.<span style="color: #000000;">setMaxIter</span><span style="color: #F78811;">(</span><span style="color: #F78811;">10</span><span style="color: #F78811;">)</span>
+<span style="color: #0000ff; font-weight: bold;">val</span> model <span style="color: #000080;">=</span> lda.<span style="color: #000000;">fit</span><span style="color: #F78811;">(</span>dataset<span style="color: #F78811;">)</span>
+&nbsp;
+<span style="color: #0000ff; font-weight: bold;">val</span> ll <span style="color: #000080;">=</span> model.<span style="color: #000000;">logLikelihood</span><span style="color: #F78811;">(</span>dataset<span style="color: #F78811;">)</span>
+<span style="color: #0000ff; font-weight: bold;">val</span> lp <span style="color: #000080;">=</span> model.<span style="color: #000000;">logPerplexity</span><span style="color: #F78811;">(</span>dataset<span style="color: #F78811;">)</span>
+println<span style="color: #F78811;">(</span>s<span style="color: #6666FF;">"The lower bound on the log likelihood of the entire corpus: $ll"</span><span style="color: #F78811;">)</span>
+println<span style="color: #F78811;">(</span>s<span style="color: #6666FF;">"The upper bound on perplexity: $lp"</span><span style="color: #F78811;">)</span>
+&nbsp;
+<span style="color: #008000; font-style: italic;">// Describe topics.</span>
+<span style="color: #0000ff; font-weight: bold;">val</span> topics <span style="color: #000080;">=</span> model.<span style="color: #000000;">describeTopics</span><span style="color: #F78811;">(</span><span style="color: #F78811;">3</span><span style="color: #F78811;">)</span>
+println<span style="color: #F78811;">(</span><span style="color: #6666FF;">"The topics described by their top-weighted terms:"</span><span style="color: #F78811;">)</span>
+topics.<span style="color: #000000;">show</span><span style="color: #F78811;">(</span><span style="color: #0000ff; font-weight: bold;">false</span><span style="color: #F78811;">)</span>
+&nbsp;
+<span style="color: #008000; font-style: italic;">// Shows the result.</span>
+<span style="color: #0000ff; font-weight: bold;">val</span> transformed <span style="color: #000080;">=</span> model.<span style="color: #000000;">transform</span><span style="color: #F78811;">(</span>dataset<span style="color: #F78811;">)</span>
+transformed.<span style="color: #000000;">show</span><span style="color: #F78811;">(</span><span style="color: #0000ff; font-weight: bold;">false</span><span style="color: #F78811;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Apache-Spark-Docs-2019">
+                  <a rel="nofollow" href="https://spark.apache.org/docs/latest/ml-clustering.html" data-archivedts="20200620162222">
+            Apache Spark Docs. 2019. "Clustering." Apache Spark 2.4.4, April 13. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162222/https://spark.apache.org/docs/latest/ml-clustering.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:22:22 UTC"></i></a></li>
+              <li id="Blei-2013">
+                  <a rel="nofollow" href="http://www.cs.columbia.edu/~blei/talks/Blei_Topic_Modeling_Workshop_2013.pdf" data-archivedts="20200620162422">
+            Blei, David M. 2013. "Probabilistic Topic Models: Origins and Challenges." Department of Computer Science, Princeton University, December 9. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162422/http://www.cs.columbia.edu/~blei/talks/Blei_Topic_Modeling_Workshop_2013.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:24:22 UTC"></i></a></li>
+              <li id="Blei-and-Jordan-2003">
+                  <a rel="nofollow" href="http://www.cs.columbia.edu/~blei/papers/BleiJordan2003.pdf" data-archivedts="20200620162359">
+            Blei, David M. and Michael I. Jordan. 2003. "Modeling Annotated Data." SIGIR'03, July 28–August 1. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162359/http://www.cs.columbia.edu/~blei/papers/BleiJordan2003.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:23:59 UTC"></i></a></li>
+              <li id="Blei-and-Lafferty-2005">
+                  <a rel="nofollow" href="https://dl.acm.org/doi/10.5555/2976248.2976267">
+            Blei, David M., and John D. Lafferty. 2005. "Correlated topic models." NIPS'05: Proceedings of the 18th International Conference on Neural Information Processing Systems, pp. 147-154, December. Accessed 2020-01-18.
+          </a>
+                </li>
+              <li id="Blei-et-al.-2002">
+                  <a rel="nofollow" href="https://papers.nips.cc/paper/2070-latent-dirichlet-allocation" data-archivedts="20200620162352">
+            Blei, David M., Andrew Y. Ng, and Michael I. Jordan. 2002. "Latent Dirichlet Allocation." Dietterich, T. G., S. Becker, and Z. Ghahramani (eds), Advances in Neural Information Processing Systems 14, MIT Press, pp. 601-608. Accessed 2020-01-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162352/https://papers.nips.cc/paper/2070-latent-dirichlet-allocation"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:23:52 UTC"></i></a></li>
+              <li id="Blei-et-al.-2003">
+                  <a rel="nofollow" href="http://jmlr.org/papers/volume3/blei03a/blei03a.pdf" data-archivedts="20200620162411">
+            Blei, David M., Andrew Y. Ng, and Michael I. Jordan. 2003. "Latent Dirichlet Allocation." Journal of Machine Learning Research, vol. 3, pp. 993-1022, January. Accessed 2020-01-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162411/http://jmlr.org/papers/volume3/blei03a/blei03a.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:24:11 UTC"></i></a></li>
+              <li id="Deerwester-et-al.-1990">
+                  <a rel="nofollow" href="http://lsa.colorado.edu/papers/JASIS.lsi.90.pdf" data-archivedts="20200620162215">
+            Deerwester, Scott, Susan T. Dumais, George W. Furnas, Thomas K. Landauer, and Richard Harshman. 1990. "Indexing by latent semantic analysis."  Journal of the American Society for Information Science, vol. 41, no. 6, pp. 391-407, September. Accessed 2020-01-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162215/http://lsa.colorado.edu/papers/JASIS.lsi.90.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:22:15 UTC"></i></a></li>
+              <li id="Fang-et-al.-2012">
+                  <a rel="nofollow" href="https://www.cs.purdue.edu/homes/lsi/WSDM_2012.pdf" data-archivedts="20200620162320">
+            Fang, Yi, Luo Si, Naveen Somasundaram, and Zhengtao Yu. 2012. "Mining Contrastive Opinions on Political Texts using Cross-Perspective Topic Model." Proceedings of the Fifth International Conference on Web Search and Web Data Mining, WSDM'12, ACM, February 8–12. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162320/https://www.cs.purdue.edu/homes/lsi/WSDM_2012.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:23:20 UTC"></i></a></li>
+              <li id="Ganegedara-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/light-on-math-machine-learning-intuitive-guide-to-latent-dirichlet-allocation-437c81220158">
+            Ganegedara, Thushan. 2018. "Intuitive Guide to Latent Dirichlet Allocation." Towards Data Science, on Medium, August 23. Accessed 2020-01-18.
+          </a>
+                </li>
+              <li id="Hofmann-1999">
+                  <a rel="nofollow" href="https://www.iro.umontreal.ca/~nie/IFT6255/Hofmann-UAI99.pdf" data-archivedts="20200620162159">
+            Hofmann, Thomas. 1999. "Probabilistic latent semantic indexing." Proceedings of the 22nd annual international ACM SIGIR conference on Research and development in information retrieval, pp. 50–57, August. https://doi.org/10.1145/312624.312649. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162159/https://www.iro.umontreal.ca/~nie/IFT6255/Hofmann-UAI99.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:21:59 UTC"></i></a></li>
+              <li id="Hong-2018">
+                  <a rel="nofollow" href="https://github.com/SoojungHong/TextMining/wiki/LDA-and-Topic-Modeling" data-archivedts="20200620162330">
+            Hong, Soojung. 2018. "LDA and Topic Modeling." TextMining Wiki, on GitHub, July 4. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162330/https://github.com/SoojungHong/TextMining/wiki/LDA-and-Topic-Modeling"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:23:30 UTC"></i></a></li>
+              <li id="Jelodar-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1711.04305" data-archivedts="20200620162504">
+            Jelodar, Hamed, Yongli Wang, Chi Yuan, Xia Feng, Xiahui Jiang, Yanchao Li, and Liang Zhao. 2018. "Latent Dirichlet Allocation (LDA) and Topic modeling: models, applications, a survey." arXiv, v2, December 6. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162504/https://arxiv.org/abs/1711.04305"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:25:04 UTC"></i></a></li>
+              <li id="Khazaei-2017">
+                  <a rel="nofollow" href="https://zerogravitylabs.ca/lda-topic-modeling-spark-mllib/">
+            Khazaei, Tarneh. 2017. "LDA Topic Modeling in Spark MLlib." Blog, Zero Gravity Labs, July 14. Updated 2017-09-06. Accessed 2020-01-14.
+          </a>
+                </li>
+              <li id="Kuang-2017">
+                  <a rel="nofollow" href="https://edlab.tc.columbia.edu/blog/13139-Topic-Modeling-with-LDA-in-NLP-data-mining-in-Pressible" data-archivedts="20200620162337">
+            Kuang, Xiaoting. 2017. "Topic Modeling with LDA in NLP: data mining in Pressible." Blog, EdLab, Teachers College Columbia University, April 7. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162337/https://edlab.tc.columbia.edu/blog/13139-Topic-Modeling-with-LDA-in-NLP-data-mining-in-Pressible"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:23:37 UTC"></i></a></li>
+              <li id="Lee-et-al.-2010">
+                  <a rel="nofollow" href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.464.18&amp;rep=rep1&amp;type=pdf" data-archivedts="20200620162239">
+            Lee, Sangno, Jaeki Song, and Yongjin Kim. 2010. "An Empirical Comparison of Four Text Mining Methods." Journal of Computer Information Systems, Fall. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162239/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.464.18&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:22:39 UTC"></i></a></li>
+              <li id="Li-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/topic-modeling-and-latent-dirichlet-allocation-in-python-9bf156893c24">
+            Li, Susan. 2018. "Topic Modeling and Latent Dirichlet Allocation (LDA) in Python." Towards Data Science, on Medium, May 31. Accessed 2020-01-14.
+          </a>
+                </li>
+              <li id="McCallum-et-al.-2005">
+                  <a rel="nofollow" href="https://www.ijcai.org/Proceedings/05/Papers/1623.pdf" data-archivedts="20200620162300">
+            McCallum, Andrew, Andrés Corrada-Emmanuel, and Xuerui Wang. 2005. "Topic and Role Discovery in Social Networks." International Joint Conferences on Artificial Intelligence, pp. 786-791. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162300/https://www.ijcai.org/Proceedings/05/Papers/1623.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:23:00 UTC"></i></a></li>
+              <li id="Mikolov-et-al.-2013">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1301.3781" data-archivedts="20200620162208">
+            Mikolov, Tomas, Kai Chen, Greg Corrado, and Jeffrey Dean. 2013. "Efficient Estimation of Word Representations in Vector Space." arXiv, v3, September 07. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162208/https://arxiv.org/abs/1301.3781"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:22:08 UTC"></i></a></li>
+              <li id="Moody-2016">
+                  <a rel="nofollow" href="https://multithreaded.stitchfix.com/blog/2016/05/27/lda2vec/" data-archivedts="20200620162457">
+            Moody, Chris. 2016. "Introducing our Hybrid lda2vec Algorithm." MultiThreaded Blog, Stitch Fix, Inc., May 27. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162457/https://multithreaded.stitchfix.com/blog/2016/05/27/lda2vec/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:24:57 UTC"></i></a></li>
+              <li id="R-on-Methods-Bites-2019">
+                  <a rel="nofollow" href="https://www.r-bloggers.com/advancing-text-mining-with-r-and-quanteda/" data-archivedts="20200620162248">
+            R on Methods Bites. 2019. "Advancing Text Mining with R and quanteda." R-bloggers, October 16. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162248/https://www.r-bloggers.com/advancing-text-mining-with-r-and-quanteda/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:22:48 UTC"></i></a></li>
+              <li id="Ruozzi-2019">
+                  <a rel="nofollow" href="https://personal.utdallas.edu/~nrr150130/cs6347/2019sp/lects/Lecture_18_LDA.pdf" data-archivedts="20200620162436">
+            Ruozzi, Nicholas. 2019. "Topic Models and LDA." Lecture 18 in: CS 6347, Statistical Methods in AI and ML, UT Dallas. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162436/https://personal.utdallas.edu/~nrr150130/cs6347/2019sp/lects/Lecture_18_LDA.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:24:36 UTC"></i></a></li>
+              <li id="Syed-and-Spruit-2018">
+                  <a rel="nofollow" href="http://www.saf21.eu/wp-content/uploads/2018/02/Selecting-Priors-for-Latent-Dirichlet-Allocation.pdf" data-archivedts="20200620162131">
+            Syed, Shaheen and Marco Spruit. 2018. "Selecting Priors for Latent Dirichlet Allocation." IEEE 12th International Conference on Semantic Computing (ICSC), pp. 194-202, January 31 - February 2. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162131/http://www.saf21.eu/wp-content/uploads/2018/02/Selecting-Priors-for-Latent-Dirichlet-Allocation.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:21:31 UTC"></i></a></li>
+              <li id="Tanna-2018">
+                  <a rel="nofollow" href="https://github.com/vineettanna/Aspect-Based-Opinion-Mining-Using-Spark" data-archivedts="20200620162231">
+            Tanna, Vineet. 2018. "vineettanna / Aspect-Based-Opinion-Mining-Using-Spark." GitHub, February 8. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162231/https://github.com/vineettanna/Aspect-Based-Opinion-Mining-Using-Spark"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:22:31 UTC"></i></a></li>
+              <li id="Tim-2016">
+                  <a rel="nofollow" href="https://stats.stackexchange.com/questions/244917/what-exactly-is-the-alpha-in-the-dirichlet-distribution" data-archivedts="20200620162344">
+            Tim. 2016. "What exactly is the alpha in the Dirichlet distribution?" CrossValidated, StackExchange, November 8. Updated 2017-04-13. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162344/https://stats.stackexchange.com/questions/244917/what-exactly-is-the-alpha-in-the-dirichlet-distribution"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:23:44 UTC"></i></a></li>
+              <li id="Wallach-et-al.-2009">
+                  <a rel="nofollow" href="https://papers.nips.cc/paper/3854-rethinking-lda-why-priors-matter" data-archivedts="20200620162143">
+            Wallach, Hanna M., David Mimno, and Andrew McCallum. 2009. "Rethinking LDA: Why Priors Matter." Advances in Neural Information Processing Systems 22, pp. 1973-1981, December. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162143/https://papers.nips.cc/paper/3854-rethinking-lda-why-priors-matter"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:21:43 UTC"></i></a></li>
+              <li id="Wang-and-McCallum-2006">
+                  <a rel="nofollow" href="https://people.cs.umass.edu/~mccallum/papers/tot-kdd06.pdf" data-archivedts="20200620162310">
+            Wang, Xuerui, and Andrew McCallum. 2006. "Topics over Time: A Non-Markov Continuous-Time Model of Topical Trends." KDD'06: Proceedings of the 12th ACM SIGKDD international conference on Knowledge discovery and data mining, pp. 424–433, August. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162310/https://people.cs.umass.edu/~mccallum/papers/tot-kdd06.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:23:10 UTC"></i></a></li>
+              <li id="Wikipedia-2020">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Dirichlet_distribution" data-archivedts="20200620162149">
+            Wikipedia. 2020. "Dirichlet distribution." Wikipedia, January 10. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162149/https://en.wikipedia.org/wiki/Dirichlet_distribution"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:21:49 UTC"></i></a></li>
+              <li id="Xu-2018">
+                  <a rel="nofollow" href="https://medium.com/nanonets/topic-modeling-with-lsa-psla-lda-and-lda2vec-555ff65b0b05" data-archivedts="20200620162449">
+            Xu, Joyce. 2018. "Topic Modeling with LSA, PLSA, LDA &amp; lda2Vec." NanoNets, on Medium, May 25. Accessed 2020-01-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162449/https://medium.com/nanonets/topic-modeling-with-lsa-psla-lda-and-lda2vec-555ff65b0b05"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:24:49 UTC"></i></a></li>
+              <li id="Řehůřek-2013">
+                  <a rel="nofollow" href="https://rare-technologies.com/python-lda-in-gensim-christmas-edition/" data-archivedts="20200620162123">
+            Řehůřek, Radim. 2013. "Asymmetric LDA Priors, Christmas Edition." Rare Technologies, December 21. Accessed 2020-01-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162123/https://rare-technologies.com/python-lda-in-gensim-christmas-edition/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:21:23 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="http://jmlr.org/papers/volume3/blei03a/blei03a.pdf">Blei, David M., Andrew Y. Ng, and Michael I. Jordan. 2003. "Latent Dirichlet Allocation." Journal of Machine Learning Research, vol. 3, pp. 993-1022, January. Accessed 2020-01-13.</a></li>
+                                      <li><a rel="nofollow" href="https://medium.com/nanonets/topic-modeling-with-lsa-psla-lda-and-lda2vec-555ff65b0b05">Xu, Joyce. 2018. "Topic Modeling with LSA, PLSA, LDA &amp; lda2Vec." NanoNets, on Medium, May 25. Accessed 2020-01-14.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1711.04305">Jelodar, Hamed, Yongli Wang, Chi Yuan, Xia Feng, Xiahui Jiang, Yanchao Li, and Liang Zhao. 2018. "Latent Dirichlet Allocation (LDA) and Topic modeling: models, applications, a survey." arXiv, v2, December 6. Accessed 2020-01-14.</a></li>
+                                      <li><a rel="nofollow" href="https://papers.nips.cc/paper/3854-rethinking-lda-why-priors-matter">Wallach, Hanna M., David Mimno, and Andrew McCallum. 2009. "Rethinking LDA: Why Priors Matter." Advances in Neural Information Processing Systems 22, pp. 1973-1981, December. Accessed 2020-01-18.</a></li>
+                                      <li><a rel="nofollow" href="https://towardsdatascience.com/dirichlet-distribution-a82ab942a879">Liu, Sue. 2019. "Dirichlet distribution." Towards Data Science, on Medium, January 7. Accessed 2020-01-14.</a></li>
+                                      <li><a rel="nofollow" href="https://www.youtube.com/watch?v=CEVELIz4WXM">Boyd-Graber, Jordan. 2018. "Continuous Distributions: Beta and Dirichlet Distributions." YouTube, February 24. Accessed 2020-01-14.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2118
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1808
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                1
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              2
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              12K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Latent Dirichlet Allocation." Version 3, July 24. Accessed 2026-11-29. https://devopediaorg.github.io/latent-dirichlet-allocation</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    24 Jul 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 350.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+        <a href="/site-map/browse-articles/text%20analytics">text analytics</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/latent-dirichlet-allocation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/topic-modelling">Topic Modelling</a>
+      </li>
+<li>
+      Structural Topic Model
+    <a href="/site-map/add-article?title=Structural%20Topic%20Model" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Latent Semantic Analysis
+    <a href="/site-map/add-article?title=Latent%20Semantic%20Analysis" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/text-clustering">Text Clustering</a>
+      </li>
+<li>
+          Expectation Maximization Algorithm
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+          <a href="/factor-analysis">Factor Analysis</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116538dda67.8a612f3c32287bf85dfb0c9b832afb85">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116538dda67.8a612f3c32287bf85dfb0c9b832afb85">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

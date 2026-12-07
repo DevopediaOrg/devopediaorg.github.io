@@ -1,0 +1,1095 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, arpittrainer, devbot5S">
+    <meta name="description" content="There are many systems where there's a time or state dependency. These systems evolve in time through a sequence of states and current state is influenced by past states. For example, there's a high chance of rain today if it had rained yesterday. Other examples include stock prices, DNA sequencing, human speech or words in a sentence.">
+    <title>Maximum-Entropy Markov Model</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/maximum-entropy-markov-model" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Maximum-Entropy Markov Model">
+          <meta property="og:description" content="There are many systems where there's a time or state dependency. These systems evolve in time through a sequence of states and current state is influenced by past states. For example, there's a high chance of rain today if it had rained yesterday. Other examples include stock prices, DNA sequencing, human speech or words in a sentence.">
+          <meta property="og:url" content="https://devopediaorg.github.io/maximum-entropy-markov-model">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, arpittrainer, devbot5S">
+          <meta property="article:published_time" content="2019-10-09T06:20:38Z">
+          <meta property="article:modified_time" content="2022-02-15T11:54:31Z">
+          <meta property="og:updated_time" content="2022-02-15T11:54:31Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/225/8864.1570601314.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/225/8864.1570601314.png">
+          <meta property="og:image:alt" content="Example of POS tagging with MEMM.  Source: https://www.slideshare.net/WeiweiGuo2/deep-natural-language-processing-for-search-systems-sigir-2019-tutorial">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="There are many systems where there's a time or state dependency. These systems evolve in time through a sequence of states and current state is influenced by past states. For example, there's a high chance of rain today if it had rained yesterday. Other examples include stock prices, DNA sequencing, human speech or words in a sentence.">
+          <meta name="twitter:title" content="Maximum-Entropy Markov Model">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/225/8864.1570601314.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/maximum-entropy-markov-model"
+    },
+    "headline": "Maximum-Entropy Markov Model",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/225/8864.1570601314.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, arpittrainer, devbot5S"
+    },
+    "keywords": "algorithms, natural language processing, modelling",
+    "wordcount": "1285",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/maximum-entropy-markov-model",
+    "datePublished": "2019-10-09T06:20:38Z",
+    "dateCreated": "2019-10-08T04:31:25Z",
+    "dateModified": "2022-02-15T11:54:31Z",
+    "description": "There are many systems where there's a time or state dependency. These systems evolve in time through a sequence of states and current state is influenced by past states. For example, there's a high chance of rain today if it had rained yesterday. Other examples include stock prices, DNA sequencing, human speech or words in a sentence."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164a3579c7.b76860fcc1ee3ffc73aee91eb7ccf9d3">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164a3579c7.b76860fcc1ee3ffc73aee91eb7ccf9d3">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Maximum-Entropy Markov Model</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="225" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the building blocks of Maximum-Entropy Markov Model?</a></li>
+            <li><a href="#qst-ans-1">Could you explain MEMM with an example?</a></li>
+            <li><a href="#qst-ans-2">What are some applications where MEMM is used?</a></li>
+            <li><a href="#qst-ans-3">How is MEMM different from Hidden Markov Model (HMM)?</a></li>
+            <li><a href="#qst-ans-4">What are some shortcomings of MEMM?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/maximum-entropy-markov-model" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/logistic-regression">Logistic Regression</a>
+      </li>
+<li>
+      Viterbi Algorithm
+    <a href="/site-map/add-article?title=Viterbi%20Algorithm" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/hidden-markov-model">Hidden Markov Model</a>
+      </li>
+<li>
+      Conditional Random Field
+    <a href="/site-map/add-article?title=Conditional%20Random%20Field" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/time-series-analysis">Time Series Analysis</a>
+      </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2022-02-15 11:54:31</span>
+    <div class="pull-right" data-id="225" data-vid="3372"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3372,2246</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,3372</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2020-09-21 17:07:35</span>
+    <div class="pull-right" data-id="225" data-vid="2246"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2246,2088</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2246</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Update to See Also and Further Reading.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2020-05-30 08:28:57</span>
+    <div class="pull-right" data-id="225" data-vid="2088"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2088,2003</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2088</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arpittrainer" rel="nofollow noindex">arpittrainer</a><br>
+      </div>
+      There are many systems where there's a time or state dependency. These systems evolve in time through a sequence of states and current state is influenced by past states. For example, there's a maxi chance of rain today if it had rained yesterday. Other e
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2020-03-25 11:37:39</span>
+    <div class="pull-right" data-id="225" data-vid="2003"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2003,1673</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2003</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Remove a misleading acronym.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-10-09 10:07:54</span>
+    <div class="pull-right" data-id="225" data-vid="1673"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1673,1671</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1673</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Grammar correction.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-10-09 06:20:38</span>
+    <div class="pull-right" data-id="225" data-vid="1671"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1671,1668</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1671</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing content and publishing.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-10-08 04:31:25</span>
+    <div class="pull-right" data-id="225" data-vid="1668"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1668</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version with some questions, See Also items.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3372" class="">2022-02-15 11:54:31 by devbot5S</option>
+                                <option value="2246" class="">2020-09-21 17:07:35 by arvindpdmn</option>
+                                <option value="2088" class="">2020-05-30 08:28:57 by arpittrainer</option>
+                                <option value="2003" class="">2020-03-25 11:37:39 by arvindpdmn</option>
+                                <option value="1673" class="">2019-10-09 10:07:54 by arvindpdmn</option>
+                                <option value="1671" class="">2019-10-09 06:20:38 by arvindpdmn</option>
+                                <option value="1668" class="">2019-10-08 04:31:25 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="462.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://pdfs.semanticscholar.org/8edf/4ad46385ecbed2bd1c8106c89d9fc62a4c90.pdf &amp;amp;rarr; https://www.semanticscholar.org/paper/Application-of-Maximum-Entropy-Markov-Models-on-the-Kim/8edf4ad46385ecbed2bd1c8106c89d9fc62a4c90?p2df
+References: https://www.statisticshowto.datasciencecentral.com/multinomial-logistic-regression/ &amp;amp;rarr; https://www.statisticshowto.com/multinomial-logistic-regression/
+Further Reading: https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a &amp;amp;rarr; https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a?gi=4dac04a2551f
+">
+  <div class="item-head">
+        <span class="">2020-09-21 17:08:09</span>
+    <div class="pull-right" data-id="462" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://pdfs.semanticscholar.org/8edf/4ad46385ecbed2bd1c8106c89d9fc62a4c90.pdf" target="_blank">https://pdfs.semanticscholar.org/8edf/4ad46385ecbed2bd1c8106c89d9fc62a4c90.pdf</a> → <a rel="nofollow noopener" href="https://www.semanticscholar.org/paper/Application-of-Maximum-Entropy-Markov-Models-on-the-Kim/8edf4ad46385ecbed2bd1c8106c89d9fc62a4c90?p2df" target="_blank">https://www.semanticscholar.org/paper/Application-of-Maximum-Entropy-Markov-Models-on-the-Kim/8edf4ad46385ecbed2bd1c8106c89d9fc62a4c90?p2df</a>
+<br>References: <a rel="nofollow noopener" href="https://www.statisticshowto.datasciencecentral.com/multinomial-logistic-regression/" target="_blank">https://www.statisticshowto.datasciencecentral.com/multinomial-logistic-regression/</a> → <a rel="nofollow noopener" href="https://www.statisticshowto.com/multinomial-logistic-regression/" target="_blank">https://www.statisticshowto.com/multinomial-logistic-regression/</a>
+<br>Further Reading: <a rel="nofollow noopener" href="https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a" target="_blank">https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a</a> → <a rel="nofollow noopener" href="https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a?gi=4dac04a2551f" target="_blank">https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a?gi=4dac04a2551f</a>
+<br><br>
+</li>
+<li id="348.2088" class="last-one " data-edittext="@arpittrainer has removed a valid link in Further Reading and replaced with a generic Machine Learning link. I think the former link to MEMM is more relevant to this article. The change description to the edit is also a copy of the Summary. Ideally, it should describe the nature of the edit.">
+  <div class="item-head">
+        <span class="">2020-05-30 08:36:09</span>
+    <div class="pull-right" data-id="348" data-vid="2088">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  @arpittrainer has removed a valid link in Further Reading and replaced with a generic Machine Learning link. I think the former link to MEMM is more relevant to this article. The change description to the edit is also a copy of the Summary. Ideally, it should describe the nature of the edit.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 360.25px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the building blocks of Maximum-Entropy Markov Model?</a></li>
+            <li><a href="#qst-ans-1">Could you explain MEMM with an example?</a></li>
+            <li><a href="#qst-ans-2">What are some applications where MEMM is used?</a></li>
+            <li><a href="#qst-ans-3">How is MEMM different from Hidden Markov Model (HMM)?</a></li>
+            <li><a href="#qst-ans-4">What are some shortcomings of MEMM?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>There are many systems where there's a time or state dependency. These systems evolve in time through a sequence of states and current state is influenced by past states. For example, there's a high chance of rain today if it had rained yesterday. Other examples include stock prices, DNA sequencing, human speech or words in a sentence.
+</p><p>One problem is that we may have observations but not the states. For example, we know the sequence of words but not the corresponding part-of-speech tags. We therefore model the tags as states and use the observed words to predict the most probable sequence of tags. This is exactly what Maximum-Entropy Markov Model (<abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>) can do.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 6.8"></a></sup> 
+</p><p><abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> is a model that makes use of state-time dependencies. It uses predictions of the past and the current observation to make current prediction.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Which are the building blocks of Maximum-Entropy Markov Model?</article-question>
+          <article-answer><p>Let's consider the task of email spam detection. Using <strong>logistic regression</strong>, we can obtain the probability that an email is spam. It's essentially binary classification. We can extend this to a multiclass problem. For example, in image analysis, we're required to classify the object into one of many classes. We estimate the probability for each class.<sup class="inline-citation"><a href="#Google-Developers-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2019"></a></sup> Rather than take a hard decision on one of the outcomes, it's better to output probabilities, which will benefit downstream tasks.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 6.7"></a></sup> 
+</p><p>Multinomial logistic regression is also called softmax regression or <strong>Maximum Entropy (<abbr data-title="» Maximum Entropy">MaxEnt</abbr>)</strong> classifier.<sup class="inline-citation"><a href="#Glen-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Glen 2017"></a></sup> Entropy's related to "disorder". Higher the disorder, less predictable the outcomes, and hence more information. For example, an unbiased coin has more information (and entropy) than a coin that mostly lands up heads. <abbr data-title="» Maximum Entropy">MaxEnt</abbr> is therefore about picking a probability distribution that maximizes entropy.<sup class="inline-citation"><a href="#Martino-and-Martino-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Martino and Martino 2018, sec. 2.1"></a></sup> 
+</p><p>Then, there's <strong>Markov Chain</strong>. It models a system as a set of states with probabilities assigned to state transitions.<sup class="inline-citation"><a href="#Brilliant-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brilliant 2019"></a></sup> While <abbr data-title="» Maximum Entropy">MaxEnt</abbr> computes probabilities for each input independently, Markov chain recognizes that there's dependency from one state to the next.
+</p><p>Thus, <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> is about maximizing entropy plus using state dependencies (Markov Model).<sup class="inline-citation"><a href="#Alibaba-Cloud-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Alibaba Cloud 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Could you explain <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1051" height="584" src="/images/article/225/8864.1570601314.s.png" data-fullsrc="/images/article/225/8864.1570601314.png" title="Example of POS tagging with MEMM. Source: Gui et al. 2019, slide 46." alt="Example of POS tagging with MEMM. Source: Gui et al. 2019, slide 46."><div class="uk-thumbnail-caption">Example of <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging with <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>. Source: Gui et al. 2019, slide 46.<sup class="inline-citation"><a href="#Gui-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gui et al. 2019, slide 46"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider the problem of <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging. Given a sequence of words, we wish to find the most probable sequence of tags. <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> predicts the tag sequence by modelling tags as states of the Markov chain. To predict a tag, <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> uses the current word and the tag assigned to the previous word.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 6.8"></a></sup> 
+</p><p>In reality, <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> doesn't take a hard decision on what tag to select. Using <abbr data-title="» Maximum Entropy">MaxEnt</abbr>, it calculates the probability of each tag. Probabilities of past tags are used to take a soft decision so that the word sequence as a whole get the best possible tag sequence. The algorithm that can do this efficiently is the <strong>Viterbi algorithm</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 6.8"></a></sup> 
+</p><p>The formula in the figure assumes a sequence of L words. Z is a normalizing term so that probabilities are in range [0, 1] and they all add up to 1.<sup class="inline-citation"><a href="#Gui-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gui et al. 2019, slide 46"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are some applications where <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> is used?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1386" height="592" src="/images/article/225/9220.1570601329.s.jpg" data-fullsrc="/images/article/225/9220.1570601329.jpg" title="Use of MEMM for facial expression recognition. Source: Siddiqi et al. 2016, fig. 1." alt="Use of MEMM for facial expression recognition. Source: Siddiqi et al. 2016, fig. 1."><div class="uk-thumbnail-caption">Use of <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> for facial expression recognition. Source: Siddiqi et al. 2016, fig. 1.<sup class="inline-citation"><a href="#Siddiqi-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Siddiqi et al. 2016, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> has been used in many <abbr data-title="» Natural Language Processing">NLP</abbr> tasks including <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 6.8"></a></sup> and semantic role modelling.<sup class="inline-citation"><a href="#Blunsom-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Blunsom 2004"></a></sup> It's been used in computational biology for protein secondary structure prediction.<sup class="inline-citation"><a href="#Kim-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kim 2001"></a></sup> 
+</p><p>One study used <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> for recognizing human facial expressions. Human expressions are modelled as states. Observations are from video sensors.<sup class="inline-citation"><a href="#Siddiqi-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Siddiqi et al. 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>How is <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> different from Hidden Markov Model (<abbr data-title="» Hidden Markov Model">HMM</abbr>)?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1519" height="680" src="/images/article/225/6824.1570601351.s.png" data-fullsrc="/images/article/225/6824.1570601351.png" title="HMM vs. MEMM for POS tagging. Source: Adapted from Jurafsky and Martin 2009, fig. 6.20." alt="HMM vs. MEMM for POS tagging. Source: Adapted from Jurafsky and Martin 2009, fig. 6.20."><div class="uk-thumbnail-caption"><abbr data-title="» Hidden Markov Model">HMM</abbr> vs. <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> for <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging. Source: Adapted from Jurafsky and Martin 2009, fig. 6.20.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, fig. 6.20"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Hidden Markov Model">HMM</abbr> is a <strong>generative model</strong> because words as modelled as observations generated from hidden states. Even the formulation of probabilities uses likelihood P(W|T) and prior P(T). On the other hand, <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> is a <strong>discriminative model</strong>. This is because it directly uses posterior probability P(T|W); that is, probability of a tag sequence given a word sequence. Thus, it discriminates among the possible tag sequences.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 6.8"></a></sup> 
+</p><p>It can also be said that <abbr data-title="» Hidden Markov Model">HMM</abbr> uses <strong>joint probability</strong> for maximizing the probability of the word sequence. <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> uses <strong>conditional probability</strong>, conditioned on previous tag and current word.<sup class="inline-citation"><a href="#McCallum-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCallum et al. 2000, sec. 1"></a></sup> 
+</p><p>In <abbr data-title="» Hidden Markov Model">HMM</abbr>, for the tag sequence decoding problem, probabilities are obtained by training on a text corpus. In <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>, we build a distribution by adding features, which can be hand crafted or picked out by training. The idea is to select the maximum entropy distribution given the constraints specified by the features. <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> is more flexible because we can add features such as capitalization, hyphens or word endings, which are hard to consider in <abbr data-title="» Hidden Markov Model">HMM</abbr>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 6.8"></a></sup> <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> allows for diverse non-independent features.<sup class="inline-citation"><a href="#McCallum-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCallum et al. 2000, sec. 1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are some shortcomings of <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="621" height="186" src="/images/article/225/3948.1570601371.s.png" data-fullsrc="/images/article/225/3948.1570601371.png" title="Illustrating the label bias problem. Source: Lafferty et al. 2001, fig. 1." alt="Illustrating the label bias problem. Source: Lafferty et al. 2001, fig. 1."><div class="uk-thumbnail-caption">Illustrating the label bias problem. Source: Lafferty et al. 2001, fig. 1.<sup class="inline-citation"><a href="#Lafferty-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lafferty et al. 2001, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> suffers from what's called the <strong>label bias problem</strong>. Once we're in a state or label, the next observation will select one of many transitions leaving that state. However, the model as a whole would have many more transitions. If a state has only one outgoing transition, the observation has no influence. Simply put, transition scores are normalized on a per-state basis.<sup class="inline-citation"><a href="#Lafferty-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lafferty et al. 2001, sec. 1"></a></sup> 
+</p><p>Consider a character-level input sequence "rib". We have an <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> to select between "rib" and "rob". When we receive 'r', both paths 0-1 and 0-4 get equal probability mass. When 'i' arrives, we have nowhere to go from state-4 except to state-5 and pass on the entire probability mass along this path. When 'b' arrives, at state-3, both paths are equally likely.<sup class="inline-citation"><a href="#Lafferty-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lafferty et al. 2001, sec. 1"></a></sup> 
+</p><p>The label bias problem was first noted by L. Bottou in 1991. <strong>Conditional Random Fields (<abbr data-title="» Conditional Random Field">CRF</abbr>s)</strong> is an alternative model that solves this.<sup class="inline-citation"><a href="#Lafferty-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lafferty et al. 2001"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1996</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Berger et al. at the IBM Watson Research Center note that the concept of maximum entropy is not new but were not common in real-world applications due to high computational requirements. This is changing due to more powerful computers. They apply <abbr data-title="» Maximum Entropy">MaxEnt</abbr> to some <abbr data-title="» Natural Language Processing">NLP</abbr> tasks such as sentence segmentation and word reordering. They show that <abbr data-title="» Maximum Entropy">MaxEnt</abbr> and maximum likelihood give the same result,<sup class="inline-citation"><a href="#Berger-et-al.-1996" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Berger et al. 1996"></a></sup></p><blockquote>The model with the greatest entropy consistent with the constraints is the same as the exponential model which best predicts the sample of data.</blockquote></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1996</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Adwait Ratnaparkhi at the University of Pennsylvania applies <abbr data-title="» Maximum Entropy">MaxEnt</abbr> model along with Markov model to the task of part-of-speech tagging. He simply calls it <em>Maximum Entropy Model</em>. The model is able to use rich contextual features. It achieves state-of-the-art accuracy of 96.6%.<sup class="inline-citation"><a href="#Ratnaparkhi-1996" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ratnaparkhi 1996"></a></sup> This work leads to his PhD in 1998. The model considers past two <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tags, and features of past two and next two words. It combines them into a single exponential model.<sup class="inline-citation"><a href="#McCallum-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCallum et al. 2000, sec. 4"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Saul and Rahim make use of <strong>Markov Processes on Curves (<abbr data-title="» Markov Processes on Curve">MPC</abbr>s)</strong> for automatic speech recognition. Acoustic feature trajectory is a continuous variable that evolves jointly with phonetic transcriptions modelled as discrete states.<sup class="inline-citation"><a href="#Saul-and-Rahim-1999" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Saul and Rahim 1999"></a></sup> This work later inspires <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> by McCallum et al. who apply it to discrete time.<sup class="inline-citation"><a href="#McCallum-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCallum et al. 2000, sec. 4"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2000</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="592" height="327" src="/images/article/225/7597.1570601397.s.png" data-fullsrc="/images/article/225/7597.1570601397.png" title="Line-based features used to classify text. Source: McCallum et al. 2000, table 3." alt="Line-based features used to classify text. Source: McCallum et al. 2000, table 3."><div class="uk-thumbnail-caption milestone-img-caption">Line-based features used to classify text. Source: McCallum et al. 2000, table 3.<sup class="inline-citation"><a href="#McCallum-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCallum et al. 2000, table 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>McCallum et al. coin the term <strong>Maximum-Entropy Markov Model (<abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>)</strong>. They apply it to information extraction and segmentation. They note that the three well-known problems solved by <abbr data-title="» Hidden Markov Model">HMM</abbr> can also be solved by <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>. Exponential models of <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> can be training using <strong>Generalized Iterative Scaling (<abbr data-title="» Generalized Iterative Scaling">GIS</abbr>)</strong>, which is similar to Expectation-Maximization (<abbr data-title="» Expectation-Maximization">EM</abbr>) algorithm used in <abbr data-title="» Hidden Markov Model">HMM</abbr>.<sup class="inline-citation"><a href="#McCallum-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCallum et al. 2000"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2001</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Lafferty et al. propose an alternative discriminative model called <strong>Conditional Random Fields (<abbr data-title="» Conditional Random Field">CRF</abbr>s)</strong> to overcome the label bias problem of <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>. <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> can be biased towards states with fewer successor states. While <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr> uses per-state exponential models for the conditional probabilities, <abbr data-title="» Conditional Random Field">CRF</abbr> uses a single exponential model for the joint  probability of the entire label sequence given the observation sequence.<sup class="inline-citation"><a href="#Lafferty-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lafferty et al. 2001, sec. 1"></a></sup> In other words, <abbr data-title="» Conditional Random Field">CRF</abbr> uses global normalization instead of per-state normalization.<sup class="inline-citation"><a href="#Siddiqi-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Siddiqi et al. 2016"></a></sup> However, <abbr data-title="» Conditional Random Field">CRF</abbr> is slower to train that <abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>.<sup class="inline-citation"><a href="#Lafferty-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lafferty et al. 2001, sec. 7"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Alibaba-Cloud-2018">
+                  <a rel="nofollow" href="https://medium.com/@Alibaba_Cloud/hmm-memm-and-crf-a-comparative-analysis-of-statistical-modeling-methods-49fc32a73586" data-archivedts="20200620171259">
+            Alibaba Cloud. 2018. "HMM, MEMM, and CRF: A Comparative Analysis of Statistical Modeling Methods." Medium, May 18. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171259/https://medium.com/@Alibaba_Cloud/hmm-memm-and-crf-a-comparative-analysis-of-statistical-modeling-methods-49fc32a73586"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:12:59 UTC"></i></a></li>
+              <li id="Berger-et-al.-1996">
+                  <a rel="nofollow" href="http://www.cs.cornell.edu/courses/cs5740/2016sp/resources/maxent.pdf" data-archivedts="20200620171329">
+            Berger,  Adam L.,  Stephen A. Della  Pietra, and Vincent J. Della  Pietra. 1996. "A  Maximum  Entropy Approach to Natural Language Processing." Computational Linguistics, vol. 22, no. 1. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171329/http://www.cs.cornell.edu/courses/cs5740/2016sp/resources/maxent.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:13:29 UTC"></i></a></li>
+              <li id="Blunsom-2004">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/U04-1015/" data-archivedts="20200620171341">
+            Blunsom, Phil. 2004. "Maximum Entropy Markov Models for Semantic Role Labelling." Proceedings of the Australasian Language Technology Workshop, pp. 109-116, December. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171341/https://www.aclweb.org/anthology/U04-1015/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:13:41 UTC"></i></a></li>
+              <li id="Brilliant-2019">
+                  <a rel="nofollow" href="https://brilliant.org/wiki/markov-chains/" data-archivedts="20200620171424">
+            Brilliant. 2019. "Markov Chains." Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171424/https://brilliant.org/wiki/markov-chains/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:14:24 UTC"></i></a></li>
+              <li id="Glen-2017">
+                  <a rel="nofollow" href="https://www.statisticshowto.datasciencecentral.com/multinomial-logistic-regression/">
+            Glen, Stephanie. 2017. "Multinomial Logistic Regression: Definition and Examples." Statistics How To, January 26. Accessed 2019-10-08.
+          </a>
+                </li>
+              <li id="Google-Developers-2019">
+                  <a rel="nofollow" href="https://developers.google.com/machine-learning/crash-course/multi-class-neural-networks/softmax" data-archivedts="20200620171416">
+            Google Developers. 2019. "Multi-Class Neural Networks: Softmax." Machine Learning Crash Course, Google. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171416/https://developers.google.com/machine-learning/crash-course/multi-class-neural-networks/softmax"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:14:16 UTC"></i></a></li>
+              <li id="Gui-et-al.-2019">
+                  <a rel="nofollow" href="https://www.slideshare.net/WeiweiGuo2/deep-natural-language-processing-for-search-systems-sigir-2019-tutorial" data-archivedts="20200620171247">
+            Gui, Weiwei, Huiji Gao, Jun Shi, and Bo Long. 2019. "Deep Natural Language Processing for Search Systems." Tutorial, 42nd International ACM SIGIR Conference, July 21-25. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171247/https://www.slideshare.net/WeiweiGuo2/deep-natural-language-processing-for-search-systems-sigir-2019-tutorial"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:12:47 UTC"></i></a></li>
+              <li id="Jurafsky-and-Martin-2009">
+                  <a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B06%5D%20Hidden%20Markov%20and%20Maximum%20Entropy%20Models.pdf" data-archivedts="20200620171239">
+            Jurafsky, Daniel and James H. Martin. 2009. "Hidden Markov and Maximum Entropy Models." Chapter 6 in Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171239/https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B06%5D%20Hidden%20Markov%20and%20Maximum%20Entropy%20Models.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:12:39 UTC"></i></a></li>
+              <li id="Kim-2001">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/8edf/4ad46385ecbed2bd1c8106c89d9fc62a4c90.pdf" data-archivedts="20200620171315">
+            Kim, Yohan. 2001. "Application of Maximum Entropy Markov Models on the Protein Secondary Structure Predictions." Technical report, University of California. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171315/https://pdfs.semanticscholar.org/8edf/4ad46385ecbed2bd1c8106c89d9fc62a4c90.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:13:15 UTC"></i></a></li>
+              <li id="Lafferty-et-al.-2001">
+                  <a rel="nofollow" href="https://repository.upenn.edu/cgi/viewcontent.cgi?article=1162&amp;context=cis_papers" data-archivedts="20200620171407">
+            Lafferty, John, Andrew McCallum, and Fernando C.N. Pereira. 2001. "Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data." University of Pennsylvania, June. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171407/https://repository.upenn.edu/cgi/viewcontent.cgi?article=1162&amp;context=cis_papers"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:14:07 UTC"></i></a></li>
+              <li id="Martino-and-Martino-2018">
+                  <a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S2405844018301695" data-archivedts="20200620171400">
+            Martino, De Andrea and Daniele De Martino. 2018. "An introduction to the maximum entropy approach and its application to inference problems in biology." Heliyon, vol. 4, no. 4, e00596, April. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171400/https://www.sciencedirect.com/science/article/pii/S2405844018301695"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:14:00 UTC"></i></a></li>
+              <li id="McCallum-et-al.-2000">
+                  <a rel="nofollow" href="http://www.ai.mit.edu/courses/6.891-nlp/READINGS/maxent.pdf" data-archivedts="20200620171307">
+            McCallum, Andrew, Dayne Freitag, and Fernando Pereira. 2000. "Maximum Entropy Markov Models for Information Extraction and Segmentation." Proceedings of the Seventeenth International Conference on Machine Learning (ICML), pp. 591-598, June 29 - July 02. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171307/http://www.ai.mit.edu/courses/6.891-nlp/READINGS/maxent.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:13:07 UTC"></i></a></li>
+              <li id="Ratnaparkhi-1996">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W96-0213/" data-archivedts="20200620171432">
+            Ratnaparkhi, Adwait. 1996. "A Maximum Entropy Model for Part-Of-Speech Tagging." Conference on Empirical Methods in Natural Language Processing, pp. 133-142. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171432/https://www.aclweb.org/anthology/W96-0213/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:14:32 UTC"></i></a></li>
+              <li id="Saul-and-Rahim-1999">
+                  <a rel="nofollow" href="http://papers.nips.cc/paper/1508-markov-processes-on-curves-for-automatic-speech-recognition.pdf" data-archivedts="20200620171438">
+            Saul, Lawrence K. and Mazin G. Rahim. 1999. "Markov Processes on Curves for Automatic Speech Recognition." Advances in Neural Information Processing Systems 11 (NIPS 1998), M. J. Kearns and S. A. Solla and D. A. Cohn, eds., pp. 751-760, MIT Press. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171438/http://papers.nips.cc/paper/1508-markov-processes-on-curves-for-automatic-speech-recognition.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:14:38 UTC"></i></a></li>
+              <li id="Siddiqi-et-al.-2016">
+                  <a rel="nofollow" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0162702" data-archivedts="20200620171347">
+            Siddiqi, MH, MGR Alam, CS Hong, AM Khan, and H Choo. 2016. "A Novel Maximum Entropy Markov Model for Human Facial Expression Recognition." PLoS ONE, vol. 11, no. 9, e0162702. Accessed 2019-10-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620171347/https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0162702"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:13:47 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B06%5D%20Hidden%20Markov%20and%20Maximum%20Entropy%20Models.pdf">Jurafsky, Daniel and James H. Martin. 2009. "Hidden Markov and Maximum Entropy Models." Chapter 6 in Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-10-08.</a></li>
+                                      <li><a rel="nofollow" href="http://www.ai.mit.edu/courses/6.891-nlp/READINGS/maxent.pdf">McCallum, Andrew, Dayne Freitag, and Fernando Pereira. 2000. "Maximum Entropy Markov Models for Information Extraction and Segmentation." Proceedings of the Seventeenth International Conference on Machine Learning (ICML), pp. 591-598, June 29 - July 02. Accessed 2019-10-08.</a></li>
+                                      <li><a rel="nofollow" href="https://www.aclweb.org/anthology/W96-0213/">Ratnaparkhi, Adwait. 1996. "A Maximum Entropy Model for Part-Of-Speech Tagging." Conference on Empirical Methods in Natural Language Processing, pp. 133-142. Accessed 2019-10-08.</a></li>
+                                      <li><a rel="nofollow" href="https://sebastianraschka.com/faq/docs/softmax_regression.html">Rashka, Sebastian. 2019. "What is Softmax regression and how is it related to Logistic regression?" Machine Learning FAQ, September 22. Accessed 2019-10-08.</a></li>
+                                      <li><a rel="nofollow" href="https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a">Godoy, Daniel. 2018. "Understanding binary cross-entropy / log loss: a visual explanation." Towards Data Science, via Medium, November 21. Accessed 2019-10-08.</a></li>
+                                      <li><a rel="nofollow" href="http://www.davidsbatista.net/blog/2017/11/12/Maximum_Entropy_Markov_Model/">Batista, David S. 2017. "Maximum Entropy Markov Models and Logistic Regression." Blog, November 12. Accessed 2019-10-08.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2442
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arpittrainer" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/arpittrainer" rel="nofollow noindex">arpittrainer</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 75
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 32
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1285
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                3
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                7
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                2
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              4
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              19K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Maximum-Entropy Markov Model." Version 7, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/maximum-entropy-markov-model</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/maximum-entropy-markov-model" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/logistic-regression">Logistic Regression</a>
+      </li>
+<li>
+      Viterbi Algorithm
+    <a href="/site-map/add-article?title=Viterbi%20Algorithm" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/hidden-markov-model">Hidden Markov Model</a>
+      </li>
+<li>
+      Conditional Random Field
+    <a href="/site-map/add-article?title=Conditional%20Random%20Field" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/time-series-analysis">Time Series Analysis</a>
+      </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164a3579c7.b76860fcc1ee3ffc73aee91eb7ccf9d3">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164a3579c7.b76860fcc1ee3ffc73aee91eb7ccf9d3">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

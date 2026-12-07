@@ -1,0 +1,1547 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="suchi_shen, arvindpdmn">
+    <meta name="description" content="Cross-validation is a statistical method that estimates how well a trained model will work on unseen data. The model's efficiency is validated by training it on a subset of input data and testing on a different subset. Cross-validation helps in building a generalized model. Due to the iterative nature of modeling, cross-validation is useful for both performance estimation and model selection.">
+    <title>Cross-Validation</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/cross-validation" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Cross-Validation">
+          <meta property="og:description" content="Cross-validation is a statistical method that estimates how well a trained model will work on unseen data. The model's efficiency is validated by training it on a subset of input data and testing on a different subset. Cross-validation helps in building a generalized model. Due to the iterative nature of modeling, cross-validation is useful for both performance estimation and model selection.">
+          <meta property="og:url" content="https://devopediaorg.github.io/cross-validation">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="suchi_shen, arvindpdmn">
+          <meta property="article:published_time" content="2022-05-03T04:50:22Z">
+          <meta property="article:modified_time" content="2022-05-03T07:10:15Z">
+          <meta property="og:updated_time" content="2022-05-03T07:10:15Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/416/3690.1650902111.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/416/3690.1650902111.png">
+          <meta property="og:image:alt" content="Use of different data sets for training, validation, and testing.  Source: https://www.v7labs.com/blog/train-validation-test-set">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Cross-validation is a statistical method that estimates how well a trained model will work on unseen data. The model's efficiency is validated by training it on a subset of input data and testing on a different subset. Cross-validation helps in building a generalized model. Due to the iterative nature of modeling, cross-validation is useful for both performance estimation and model selection.">
+          <meta name="twitter:title" content="Cross-Validation">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/416/3690.1650902111.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/cross-validation"
+    },
+    "headline": "Cross-Validation",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/416/3690.1650902111.png",
+    "author": {
+        "@type": "Person",
+        "name": "suchi_shen, arvindpdmn"
+    },
+    "keywords": "algorithms, machine learning, artificial intelligence, statistics, data analysis, data mining",
+    "wordcount": "2706",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/cross-validation",
+    "datePublished": "2022-05-03T04:50:22Z",
+    "dateCreated": "2022-04-16T09:58:28Z",
+    "dateModified": "2022-05-03T07:10:15Z",
+    "description": "Cross-validation is a statistical method that estimates how well a trained model will work on unseen data. The model's efficiency is validated by training it on a subset of input data and testing on a different subset. Cross-validation helps in building a generalized model. Due to the iterative nature of modeling, cross-validation is useful for both performance estimation and model selection."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1168517660a.78668b3c9383391e02d86bc782e761f2">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1168517660a.78668b3c9383391e02d86bc782e761f2">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Cross-Validation</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="416" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the need for cross-validation?</a></li>
+            <li><a href="#qst-ans-1">What is the difference between Training Data, Validation Data, and Test Data?</a></li>
+            <li><a href="#qst-ans-2">What are the main assumptions behind cross-validation?</a></li>
+            <li><a href="#qst-ans-3">Which are the commonly used cross-validation techniques?</a></li>
+            <li><a href="#qst-ans-4">How do we choose \(k\) value for k-fold cross-validation?</a></li>
+            <li><a href="#qst-ans-5">What's nested cross-validation?</a></li>
+            <li><a href="#qst-ans-6">What are the use cases of cross-validation?</a></li>
+            <li><a href="#qst-ans-7">What are the challenges with cross-validation?</a></li>
+            <li><a href="#qst-ans-8">What are some tips when implementing cross-validation?</a></li>
+            <li><a href="#qst-ans-9">What software packages help implement cross-validation?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    03 May 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/artificial%20intelligence">artificial intelligence</a>
+        <a href="/site-map/browse-articles/statistics">statistics</a>
+        <a href="/site-map/browse-articles/data%20analysis">data analysis</a>
+        <a href="/site-map/browse-articles/data%20mining">data mining</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/cross-validation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Stratified Cross-Validation
+    <a href="/site-map/add-article?title=Stratified%20Cross-Validation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/machine-learning-model">Machine Learning Model</a>
+      </li>
+<li>
+          <a href="/bias-variance-trade-off">Bias-Variance Trade-off</a>
+      </li>
+<li>
+      Overfitting and Underfitting
+    <a href="/site-map/add-article?title=Overfitting%20and%20Underfitting" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Sampling and Estimation
+    <a href="/site-map/add-article?title=Sampling%20and%20Estimation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Synthetic Data
+    <a href="/site-map/add-article?title=Synthetic%20Data" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2022-05-03 07:10:15</span>
+    <div class="pull-right" data-id="416" data-vid="3663"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3663,3662</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,3663</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor improvements to formatting and milestones.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2022-05-03 04:50:22</span>
+    <div class="pull-right" data-id="416" data-vid="3662"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3662,3661</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,3662</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated See Also. Publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2022-05-02 12:22:17</span>
+    <div class="pull-right" data-id="416" data-vid="3661"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3661,3650</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,3661</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+      </div>
+      Additional Milestones Added
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2022-04-29 06:45:21</span>
+    <div class="pull-right" data-id="416" data-vid="3650"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3650,3643</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,3650</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+      </div>
+      Milestones Re-written
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2022-04-25 16:10:35</span>
+    <div class="pull-right" data-id="416" data-vid="3643"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3643,3638</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,3643</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+      </div>
+      Post-review change: 2
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-04-22 11:04:04</span>
+    <div class="pull-right" data-id="416" data-vid="3638"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3638,3631</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3638</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+      </div>
+      Post-review change
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2022-04-16 11:38:06</span>
+    <div class="pull-right" data-id="416" data-vid="3631"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3631,3630</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,3631</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+      </div>
+      First Draft with Media Upload
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2022-04-16 09:58:28</span>
+    <div class="pull-right" data-id="416" data-vid="3630"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,3630</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+      </div>
+      First Draft
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3663" class="">2022-05-03 07:10:15 by arvindpdmn</option>
+                                <option value="3662" class="">2022-05-03 04:50:22 by arvindpdmn</option>
+                                <option value="3661" class="">2022-05-02 12:22:17 by suchi_shen</option>
+                                <option value="3650" class="">2022-04-29 06:45:21 by suchi_shen</option>
+                                <option value="3643" class="">2022-04-25 16:10:35 by suchi_shen</option>
+                                <option value="3638" class="">2022-04-22 11:04:04 by suchi_shen</option>
+                                <option value="3631" class="">2022-04-16 11:38:06 by suchi_shen</option>
+                                <option value="3630" class="">2022-04-16 09:58:28 by suchi_shen</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="1368.0" class=" " data-edittext="Note to volunteer authors for future improvements:
+1. Minor improvements to formatting may be considered.
+2. Milestones:
+- Attempt to simplify the text for a beginner. Currently, text is verbose and hard to understand.
+- Add 1963/1968 milestone noted in http://leitang.net/papers/ency-cross-validation.pdf , section 2.
+- 2015 date should be 2020: J. of Latex Class Files seems to be a template to create tech docs. GitHub URL also shows that the date is 2020.
+- Keywords could be highlighted to draw reader&amp;#039;s attention.">
+  <div class="item-head">
+        <span class="">2022-05-03 06:25:34</span>
+    <div class="pull-right" data-id="1368" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Note to volunteer authors for future improvements:<br>1. Minor improvements to formatting may be considered.<br>2. Milestones:<br>- Attempt to simplify the text for a beginner. Currently, text is verbose and hard to understand.<br>- Add 1963/1968 milestone noted in <a rel="nofollow noopener" href="http://leitang.net/papers/ency-cross-validation.pdf" target="_blank">http://leitang.net/papers/ency-cross-validation.pdf</a> , section 2.<br>- 2015 date should be 2020: J. of Latex Class Files seems to be a template to create tech docs. GitHub URL also shows that the date is 2020.<br>- Keywords could be highlighted to draw reader's attention.<br>
+</li>
+<li id="1367.0" class=" " data-edittext="Unable to find material for Mosteller and Turkey Data analysis, including statistics.
+In Handbook of Social Psychology. Excluding this, other suggested milestones added.">
+  <div class="item-head">
+        <span class="">2022-05-02 12:23:20</span>
+    <div class="pull-right" data-id="1367" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+  </div>
+  Unable to find material for Mosteller and Turkey Data analysis, including statistics.<br>In Handbook of Social Psychology. Excluding this, other suggested milestones added.<br>
+</li>
+<li id="1364.0" class=" " data-edittext="Thanks for the update to Milestones. Better than before. Here are some suggestions:
+1. See http://leitang.net/papers/ency-cross-validation.pdf , section 2. The paper notes ref no. 8 from 1968, when k-fold CV probably first appeared. Read this and add the relevant milestone.
+2. Ref no. 4 from above (Geisser 1975) can also be mentioned. That paper was the first to suggest leave-n-out CV, where n &amp;gt; 1. This is noted in Browne 2000.
+3. Two milestones I can suggest based on recent work: https://arxiv.org/pdf/2012.13309 and https://arxiv.org/pdf/2109.06949">
+  <div class="item-head">
+        <span class="">2022-04-30 04:45:31</span>
+    <div class="pull-right" data-id="1364" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Thanks for the update to Milestones. Better than before. Here are some suggestions:<br>1. See <a rel="nofollow noopener" href="http://leitang.net/papers/ency-cross-validation.pdf" target="_blank">http://leitang.net/papers/ency-cross-validation.pdf</a> , section 2. The paper notes ref no. 8 from 1968, when k-fold CV probably first appeared. Read this and add the relevant milestone.<br>2. Ref no. 4 from above (Geisser 1975) can also be mentioned. That paper was the first to suggest leave-n-out CV, where n &gt; 1. This is noted in Browne 2000.<br>3. Two milestones I can suggest based on recent work: <a rel="nofollow noopener" href="https://arxiv.org/pdf/2012.13309" target="_blank">https://arxiv.org/pdf/2012.13309</a> and <a rel="nofollow noopener" href="https://arxiv.org/pdf/2109.06949" target="_blank">https://arxiv.org/pdf/2109.06949</a><br>
+</li>
+<li id="1360.0" class=" " data-edittext="Will wait for milestones for final review. You can look at milestones from other ML articles to get a clear idea how they should be written.">
+  <div class="item-head">
+        <span class="">2022-04-25 16:18:34</span>
+    <div class="pull-right" data-id="1360" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Will wait for milestones for final review. You can look at milestones from other ML articles to get a clear idea how they should be written.<br>
+</li>
+<li id="1359.0" class=" " data-edittext="Changes made as per review comments. Milestones re-work pending. Submitting the same in a day.">
+  <div class="item-head">
+        <span class="">2022-04-25 16:11:47</span>
+    <div class="pull-right" data-id="1359" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+  </div>
+  Changes made as per review comments. Milestones re-work pending. Submitting the same in a day.<br>
+</li>
+<li id="1358.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://www.researchgate.net/publication/224085226 &amp;amp;rarr; https://www.researchgate.net/publication/224085226_Sensitivity_Analysis_of_k-Fold_Cross_Validation_in_Prediction_Error_Estimation
+">
+  <div class="item-head">
+        <span class="">2022-04-25 16:10:39</span>
+    <div class="pull-right" data-id="1358" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://www.researchgate.net/publication/224085226" target="_blank">https://www.researchgate.net/publication/224085226</a> → <a rel="nofollow noopener" href="https://www.researchgate.net/publication/224085226_Sensitivity_Analysis_of_k-Fold_Cross_Validation_in_Prediction_Error_Estimation" target="_blank">https://www.researchgate.net/publication/224085226_Sensitivity_Analysis_of_k-Fold_Cross_Validation_in_Prediction_Error_Estimation</a>
+<br><br>
+</li>
+<li id="1357.0" class=" " data-edittext="Adding to reviewer&amp;#039;s comments:
+- Given that the article is already long, Stratified Cross-Validation can be a separate article. Hence, ignore for this article. However, there&amp;#039;s a statement &amp;quot;must be stratified&amp;quot;: a one-liner to explain this would be useful.
+- About R: an alternative is to show sample code: add in Sample Code section
+My own comments follow (Milestones pending from author):
+1. How to choose k? Answer is taking the wrong approach. Large k means less bias: this is a useful insight but otherwise answer needs lot of improvement. See these sources:
+- https://www.esann.org/sites/default/files/proceedings/legacy/es2012-62.pdf
+- https://www.fs.fed.us/pnw/pubs/journals/pnw_2020_marcot002.pdf
+- https://www.researchgate.net/publication/224085226_Sensitivity_Analysis_of_k-Fold_Cross_Validation_in_Prediction_Error_Estimation
+- https://machinelearningmastery.com/how-to-configure-k-fold-cross-validation/
+2. Nested CV:
+- By explaining the image, answer is good. Easy to understand.
+- Your previous image was better because it clearly showed both the loops. Anyway, the current image is also fine.
+- My earlier comment remains: answer cites only one source: not desirable.
+3. References:
+- Berrar 2018: footer of page one has details for writing the reference text
+- Correct order of fields: Browne 2000, Larson 1931, Mosier 1951, and a few more. Showing corrected example: * [Mosier, Charles I. 1951. &amp;quot;The need and means of cross validation. I. Problems and designs of cross-validation.&amp;quot; Educational and Psychological Measurement, American Psychological Association, vol. 11, pp. 5–11. Accessed 2022-03-21.](url-here)
+- Digital Vidya source: published and modified dates are in the HTML, you can view the page source to see them.
+- Mosier 1951: you can say &amp;quot;Based on ...&amp;quot; since the image is not in the original paper.">
+  <div class="item-head">
+        <span class="">2022-04-23 11:50:19</span>
+    <div class="pull-right" data-id="1357" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Adding to reviewer's comments:<br>- Given that the article is already long, Stratified Cross-Validation can be a separate article. Hence, ignore for this article. However, there's a statement "must be stratified": a one-liner to explain this would be useful.<br>- About R: an alternative is to show sample code: add in Sample Code section<br>My own comments follow (Milestones pending from author):<br>1. How to choose k? Answer is taking the wrong approach. Large k means less bias: this is a useful insight but otherwise answer needs lot of improvement. See these sources:<br>- <a rel="nofollow noopener" href="https://www.esann.org/sites/default/files/proceedings/legacy/es2012-62.pdf" target="_blank">https://www.esann.org/sites/default/files/proceedings/legacy/es2012-62.pdf</a><br>- <a rel="nofollow noopener" href="https://www.fs.fed.us/pnw/pubs/journals/pnw_2020_marcot002.pdf" target="_blank">https://www.fs.fed.us/pnw/pubs/journals/pnw_2020_marcot002.pdf</a><br>- <a rel="nofollow noopener" href="https://www.researchgate.net/publication/224085226_Sensitivity_Analysis_of_k-Fold_Cross_Validation_in_Prediction_Error_Estimation" target="_blank">https://www.researchgate.net/publication/224085226_Sensitivity_Analysis_of_k-Fold_Cross_Validation_in_Prediction_Error_Estimation</a><br>- <a rel="nofollow noopener" href="https://machinelearningmastery.com/how-to-configure-k-fold-cross-validation/" target="_blank">https://machinelearningmastery.com/how-to-configure-k-fold-cross-validation/</a><br>2. Nested CV:<br>- By explaining the image, answer is good. Easy to understand.<br>- Your previous image was better because it clearly showed both the loops. Anyway, the current image is also fine.<br>- My earlier comment remains: answer cites only one source: not desirable.<br>3. References:<br>- Berrar 2018: footer of page one has details for writing the reference text<br>- Correct order of fields: Browne 2000, Larson 1931, Mosier 1951, and a few more. Showing corrected example: * [Mosier, Charles I. 1951. "The need and means of cross validation. I. Problems and designs of cross-validation." Educational and Psychological Measurement, American Psychological Association, vol. 11, pp. 5–11. Accessed 2022-03-21.](url-here)<br>- Digital Vidya source: published and modified dates are in the HTML, you can view the page source to see them.<br>- Mosier 1951: you can say "Based on ..." since the image is not in the original paper.<br>
+</li>
+<li id="1356.0" class=" " data-edittext="1. The sentence in the Summary: “Cross-Validation assesses how the results of a statistical analysis will generalize to an independent dataset.”. Cross validation doesn’t asses by itself. So you can reword it as “Cross-Validation helps in building a generalized model, which can then be used to assess &amp;amp; generalize its performance against an unseen / independent dataset.” 
+In case there is space constraint, you may remove the last sentence in Summary, as it doesn’t add much value “Not all machine learning models are stable; cross-validation helps evaluate the stability of machine learning models.”.
+
+2. Stratified Cross Validation: Understand there is a space constraint. In that case, add it as an additional question, “What is Stratified cross-validation and how is it implemented” and explain with an example. You can give the scikitlearn reference – “https://scikit-learn.org/stable/modules/cross_validation.html, section 3.1.2.2. Cross-validation iterators with stratification based on class labels. 
+
+3. Quite often test data and validation data is referred interchangeably and hence people get confused. So, it’s important to cover the following point. Again, if there is a space constraint, you may add it as another question “Cleary explain the difference between Training Data,  Validation Data and Test data?
+
+Sometimes, people refer to validation data and test data vice versa. Even sklearn train_test_split command refers validation data as test data which is used to find the optimal hyperparameters during training. The point to note is that, in literature, you often find people referring validation data and test data interchangeably, but we need to understand it based on the context. Essentially, one set of data is used during model training to optimize the hyper parameter like k in KNN (which is cross validation or validation data) while the other one is used as unseen dataset to assess the model accuracy (which is test data).
+
+4. What software packages help implement cross-validation? 
+A. using R: It just says “Cross-validation can be easily implemented using R  programming language&amp;quot;. Either explain how to do it in R or remove it completely. 
+B. The last sentence &amp;amp; bullets (“The statistical metrics used to evaluate the accuracy of regression models are:”) are not relevant to cross validation concept; they are generic to any ML model, hence can be removed.">
+  <div class="item-head">
+        <span class="">2022-04-23 10:30:35</span>
+    <div class="pull-right" data-id="1356" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/anon1643" rel="nofollow noindex">anon1643</a><br>
+  </div>
+  1. The sentence in the Summary: “Cross-Validation assesses how the results of a statistical analysis will generalize to an independent dataset.”. Cross validation doesn’t asses by itself. So you can reword it as “Cross-Validation helps in building a generalized model, which can then be used to assess &amp; generalize its performance against an unseen / independent dataset.” <br>In case there is space constraint, you may remove the last sentence in Summary, as it doesn’t add much value “Not all machine learning models are stable; cross-validation helps evaluate the stability of machine learning models.”.<br><br>2. Stratified Cross Validation: Understand there is a space constraint. In that case, add it as an additional question, “What is Stratified cross-validation and how is it implemented” and explain with an example. You can give the scikitlearn reference – “<a rel="nofollow noopener" href="https://scikit-learn.org/stable/modules/cross_validation.html," target="_blank">https://scikit-learn.org/stable/modules/cross_validation.html,</a> section 3.1.2.2. Cross-validation iterators with stratification based on class labels. <br><br>3. Quite often test data and validation data is referred interchangeably and hence people get confused. So, it’s important to cover the following point. Again, if there is a space constraint, you may add it as another question “Cleary explain the difference between Training Data,  Validation Data and Test data?<br><br>Sometimes, people refer to validation data and test data vice versa. Even sklearn train_test_split command refers validation data as test data which is used to find the optimal hyperparameters during training. The point to note is that, in literature, you often find people referring validation data and test data interchangeably, but we need to understand it based on the context. Essentially, one set of data is used during model training to optimize the hyper parameter like k in KNN (which is cross validation or validation data) while the other one is used as unseen dataset to assess the model accuracy (which is test data).<br><br>4. What software packages help implement cross-validation? <br>A. using R: It just says “Cross-validation can be easily implemented using R  programming language". Either explain how to do it in R or remove it completely. <br>B. The last sentence &amp; bullets (“The statistical metrics used to evaluate the accuracy of regression models are:”) are not relevant to cross validation concept; they are generic to any ML model, hence can be removed.<br>
+</li>
+<li id="1352.0" class=" " data-edittext="1.	Summary – changed the first line.
+2.	Answers changed from bulleted points to paragraphs.
+3.	What’s the need for cross-validation? – Answer modified based on review.
+4.	Different CV Techniques: Image redone for consistency. Stratified k-fold could not be added due to word limit.
+5.	Assumptions: reorganized; unable to find more assumptions. 
+6.	How to choose k in k-fold cross-validation? – answer modified
+7.	Added citations for last two tips.
+8.	Changed Nested Cross-validation source and answer.
+9.	Added citation for widespread use in medical research point.
+10.	Modified R programming portion of answer.
+References:
+11.	Changed closed source link to an open source one.
+12.	Mosier 1951 – The table was created by me based on the details.
+13.	Digital Vidhya source : Srinivasan name added. Not able to locate published and modified dates.
+14.	 All references have been added using the formatting tool. I tried re-doing it and the same order comes up again.
+15.	Nature reference re-done
+
+Pending:
+1.	Milestones rewriting">
+  <div class="item-head">
+        <span class="">2022-04-22 11:05:38</span>
+    <div class="pull-right" data-id="1352" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+  </div>
+  1.	Summary – changed the first line.<br>2.	Answers changed from bulleted points to paragraphs.<br>3.	What’s the need for cross-validation? – Answer modified based on review.<br>4.	Different CV Techniques: Image redone for consistency. Stratified k-fold could not be added due to word limit.<br>5.	Assumptions: reorganized; unable to find more assumptions. <br>6.	How to choose k in k-fold cross-validation? – answer modified<br>7.	Added citations for last two tips.<br>8.	Changed Nested Cross-validation source and answer.<br>9.	Added citation for widespread use in medical research point.<br>10.	Modified R programming portion of answer.<br>References:<br>11.	Changed closed source link to an open source one.<br>12.	Mosier 1951 – The table was created by me based on the details.<br>13.	Digital Vidhya source : Srinivasan name added. Not able to locate published and modified dates.<br>14.	 All references have been added using the formatting tool. I tried re-doing it and the same order comes up again.<br>15.	Nature reference re-done<br><br>Pending:<br>1.	Milestones rewriting<br>
+</li>
+<li id="1349.0" class=" " data-edittext="Re-worded the answer for this question.. pls use this version. 
+
+Question: What is the need for cross Validation?
+
+In order to build a generalized model which works well for unseen data also, the concept of cross-validation is needed. This is how it is done:
+Instead of splitting the data into only 2 parts of Training &amp;amp; Test data, split it  randomly into 3 parts: Training Data - 65% and Cross-validation or Validation Data – 20%, Test Data with the remaining 15%. Now, let&amp;#039;s keep aside  Test data, which should not participate in model building. It is used only as &amp;#039;unseen&amp;#039; data to verify &amp;amp; declare the model accuracy. The model is built using the Training &amp;amp; Validation Data. Imagine the model, say KNN, is built using Training data and is optimized (optimum k is arrived at) using Validation data. In this case, we are utilizing only 65% of entire available data for model building, which is not a good sign. Anyway 15% is set aside as test or ‘unseen’ data. Is there anyway to utilize the remaining 85% data (i.e., Training data &amp;amp; Validation data) to build the model? The answer is yes and is made possible using Cross Validation.  This is how it is achieved: 
+Now, k-fold concept is applied – you divide the Training &amp;amp; Validation data into equal parts, say the data is split into 5 parts with each part of 17% size.  No, you train the model 5 times, each time taking different 17% as validation data and the rest 68% as training data. Finally, apply aggregation mechanism like average value to arrive at the final optimal model. This way the entire 85% data participates into model building, rather than only 65%. The final model is then applied to check the accuracy on the test or unseen data and that accuracy is declared as model accuracy. As the test data doesn&amp;#039;t participate in model building and we can confidently declare it as &amp;quot;generalized&amp;quot; model that works well for unseen data also. Though in this example, train-validation-test split is shown as 68%-17%-15%, it could vary based on the size of dataset available.
+NOTE: Sometimes, people refer to validation data and test data vice versa. Even sklearn train_test_split command calls validation data as test data which is used to find the optimal hyperparameters during training. The point to note is that people refer validation data and test data interchangeably, but we need to understand it based on the context. Essentially, one set of data is used during model training to optimize the hyper parameter (like k in KNN) while the other one is used as unseen dataset to assess the model accuracy.">
+  <div class="item-head">
+        <span class="">2022-04-19 12:53:08</span>
+    <div class="pull-right" data-id="1349" data-vid="0">Discussion<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/anon1643" rel="nofollow noindex">anon1643</a><br>
+  </div>
+  Re-worded the answer for this question.. pls use this version. <br><br>Question: What is the need for cross Validation?<br><br>In order to build a generalized model which works well for unseen data also, the concept of cross-validation is needed. This is how it is done:<br>Instead of splitting the data into only 2 parts of Training &amp; Test data, split it  randomly into 3 parts: Training Data - 65% and Cross-validation or Validation Data – 20%, Test Data with the remaining 15%. Now, let's keep aside  Test data, which should not participate in model building. It is used only as 'unseen' data to verify &amp; declare the model accuracy. The model is built using the Training &amp; Validation Data. Imagine the model, say KNN, is built using Training data and is optimized (optimum k is arrived at) using Validation data. In this case, we are utilizing only 65% of entire available data for model building, which is not a good sign. Anyway 15% is set aside as test or ‘unseen’ data. Is there anyway to utilize the remaining 85% data (i.e., Training data &amp; Validation data) to build the model? The answer is yes and is made possible using Cross Validation.  This is how it is achieved: <br>Now, k-fold concept is applied – you divide the Training &amp; Validation data into equal parts, say the data is split into 5 parts with each part of 17% size.  No, you train the model 5 times, each time taking different 17% as validation data and the rest 68% as training data. Finally, apply aggregation mechanism like average value to arrive at the final optimal model. This way the entire 85% data participates into model building, rather than only 65%. The final model is then applied to check the accuracy on the test or unseen data and that accuracy is declared as model accuracy. As the test data doesn't participate in model building and we can confidently declare it as "generalized" model that works well for unseen data also. Though in this example, train-validation-test split is shown as 68%-17%-15%, it could vary based on the size of dataset available.<br>NOTE: Sometimes, people refer to validation data and test data vice versa. Even sklearn train_test_split command calls validation data as test data which is used to find the optimal hyperparameters during training. The point to note is that people refer validation data and test data interchangeably, but we need to understand it based on the context. Essentially, one set of data is used during model training to optimize the hyper parameter (like k in KNN) while the other one is used as unseen dataset to assess the model accuracy.<br>
+</li>
+<li id="1348.0" class=" " data-edittext="1. Reviewer has said &amp;quot;In order to build a generalized model...&amp;quot; but Summary says &amp;quot;estimate the performance (or accuracy) of machine learning models&amp;quot;. Both are related. Do a closer reading of literature and improve the summary accordingly.
+2. Answers are formatted as bullet lists: gives an impression that content in unorganized, a disconnected list of points. &amp;quot;commonly used cross-validation techniques&amp;quot;: okay to use list for this answer. For everything else, convert to paragraphs. Organize content so that ideas flow from one paragraph to the next. 
+3. &amp;quot;Different CV techniques&amp;quot;: k-fold part of the image not found in cited source: redo this part of the image from the same source, using the same cyan boxes for consistency.
+4. Assumptions: aren&amp;#039;t points 1 and 3 related? Sample from the population of interest and hence same distribution. Reorganize and simplify.
+5. How to choose k? k=n doesn&amp;#039;t answer the question. I believe there&amp;#039;s lot of research on how to choose k. Answer needs to be improved a lot.
+6. Citations
+- Tips: last two points have no citations.
+- &amp;quot;widespread in medical research&amp;quot;: no citation for this as well.
+- nested question: relies on only one source Kumar. Doesn&amp;#039;t give confidence. Add one more source from a more recognized publisher. Improve the answer accordingly.
+7. Too much detail about what R provides. Anyway, I am okay to keep it but reformat to present it better to the reader.
+8. Some spelling mistakes noticed: eg. Cross-validtion. There could be others.
+9. Milestones:
+- Hard to understand and it became obvious from the writing style that text is copy-paste from sources. This will cause us problems wrt copyright. You need to understand the paper and summarize.
+- Eg. &amp;quot;A generalized form of cross-validation is applied to the choice and assessment of prediction using the data-analytic concept of a prescription.&amp;quot;: copied from paper abstract.
+- 2000: &amp;quot;A review of the cross-validation methods is done...&amp;quot; who did it? Also convert from passive to active voice.
+- Overall, milestones selected are good but text has to be completely rewritten and simplified.
+10. References:
+- https://www.jstor.org/stable/2984809 (closed source): use open URL in case you used one: I found one at https://rss.onlinelibrary.wiley.com/doi/epdf/10.1111/j.2517-6161.1974.tb00994.x
+- Nature source: reference details are incomplete
+- Berrar 2018: footer of page one has details for writing the reference text
+- Browne 2000: order of fields is wrong. Same problem for Larson 1931, Mosier 1951, and a few more. Do these corrections in Further Reading as well.
+- Digital Vidya source: Srinivasan is the author&amp;#039;s name. Blog post has both published and modified dates. Include these.
+- Mosier 1951: please email me this source. I wish to verify the table. Moreover, in image citation, include table/figure number.">
+  <div class="item-head">
+        <span class="">2022-04-19 11:42:56</span>
+    <div class="pull-right" data-id="1348" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. Reviewer has said "In order to build a generalized model..." but Summary says "estimate the performance (or accuracy) of machine learning models". Both are related. Do a closer reading of literature and improve the summary accordingly.<br>2. Answers are formatted as bullet lists: gives an impression that content in unorganized, a disconnected list of points. "commonly used cross-validation techniques": okay to use list for this answer. For everything else, convert to paragraphs. Organize content so that ideas flow from one paragraph to the next. <br>3. "Different CV techniques": k-fold part of the image not found in cited source: redo this part of the image from the same source, using the same cyan boxes for consistency.<br>4. Assumptions: aren't points 1 and 3 related? Sample from the population of interest and hence same distribution. Reorganize and simplify.<br>5. How to choose k? k=n doesn't answer the question. I believe there's lot of research on how to choose k. Answer needs to be improved a lot.<br>6. Citations<br>- Tips: last two points have no citations.<br>- "widespread in medical research": no citation for this as well.<br>- nested question: relies on only one source Kumar. Doesn't give confidence. Add one more source from a more recognized publisher. Improve the answer accordingly.<br>7. Too much detail about what R provides. Anyway, I am okay to keep it but reformat to present it better to the reader.<br>8. Some spelling mistakes noticed: eg. Cross-validtion. There could be others.<br>9. Milestones:<br>- Hard to understand and it became obvious from the writing style that text is copy-paste from sources. This will cause us problems wrt copyright. You need to understand the paper and summarize.<br>- Eg. "A generalized form of cross-validation is applied to the choice and assessment of prediction using the data-analytic concept of a prescription.": copied from paper abstract.<br>- 2000: "A review of the cross-validation methods is done..." who did it? Also convert from passive to active voice.<br>- Overall, milestones selected are good but text has to be completely rewritten and simplified.<br>10. References:<br>- <a rel="nofollow noopener" href="https://www.jstor.org/stable/2984809" target="_blank">https://www.jstor.org/stable/2984809</a> (closed source): use open URL in case you used one: I found one at <a rel="nofollow noopener" href="https://rss.onlinelibrary.wiley.com/doi/epdf/10.1111/j.2517-6161.1974.tb00994.x" target="_blank">https://rss.onlinelibrary.wiley.com/doi/epdf/10.1111/j.2517-6161.1974.tb00994.x</a><br>- Nature source: reference details are incomplete<br>- Berrar 2018: footer of page one has details for writing the reference text<br>- Browne 2000: order of fields is wrong. Same problem for Larson 1931, Mosier 1951, and a few more. Do these corrections in Further Reading as well.<br>- Digital Vidya source: Srinivasan is the author's name. Blog post has both published and modified dates. Include these.<br>- Mosier 1951: please email me this source. I wish to verify the table. Moreover, in image citation, include table/figure number.<br>
+</li>
+<li id="1344.0" class=" " data-edittext="The below stackexchange link explains this well.. so you may give reference to this link. 
+
+https://stats.stackexchange.com/questions/19048/what-is-the-difference-between-test-set-and-validation-set">
+  <div class="item-head">
+        <span class="">2022-04-18 17:16:46</span>
+    <div class="pull-right" data-id="1344" data-vid="0">References<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/anon1643" rel="nofollow noindex">anon1643</a><br>
+  </div>
+  The below stackexchange link explains this well.. so you may give reference to this link. <br><br><a rel="nofollow noopener" href="https://stats.stackexchange.com/questions/19048/what-is-the-difference-between-test-set-and-validation-set" target="_blank">https://stats.stackexchange.com/questions/19048/what-is-the-difference-between-test-set-and-validation-set</a><br>
+</li>
+<li id="1342.0" class=" " data-edittext="You can include it in the relevant section or maybe as a last para in the summary: 
+
+The computation time increases by k times if we use k-fold cross-validation.">
+  <div class="item-head">
+        <span class="">2022-04-18 15:48:50</span>
+    <div class="pull-right" data-id="1342" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/anon1643" rel="nofollow noindex">anon1643</a><br>
+  </div>
+  You can include it in the relevant section or maybe as a last para in the summary: <br><br>The computation time increases by k times if we use k-fold cross-validation.<br>
+</li>
+<li id="1341.0" class=" " data-edittext="Which are the commonly used cross-validation techniques?
+
+Include &amp;#039;Stratified&amp;#039; cross-validation also.">
+  <div class="item-head">
+        <span class="">2022-04-18 15:47:40</span>
+    <div class="pull-right" data-id="1341" data-vid="0">Discussion<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/anon1643" rel="nofollow noindex">anon1643</a><br>
+  </div>
+  Which are the commonly used cross-validation techniques?<br><br>Include 'Stratified' cross-validation also.<br>
+</li>
+<li id="1340.0" class=" " data-edittext="What is the need for cross Validation? 
+In order to build a generalized model which works well for unseen data also, the concept of cross-validation is needed. This is how it is done:
+Split the data into 2 parts:
+Training Data, say 80% and Test Data, with the remaining 20% data. Now, let&amp;#039;s keep aside 20% Test data, which should not participate in model building. It is used only as &amp;#039;unseen&amp;#039; data to verify the model accuracy. The model is built using the Training Data. However, we need to have both train &amp;amp; test to get optimal k-value in knn (in general, to tune the hyper parameter of a classifier). This is how it is achieved:
+1. Split the Training data further into 2 parts: Training Data - 60% and Cross-Validation Data, which is often known as &amp;#039;Validation Data&amp;#039; - 20%. Now, this validation data should not to be confused with the 20% data which is set aside (as discussed earlier) for accuracy verification purpose. Now, k-fold concept is applied - i.e., each time different 20% data is taken to find the optimal hyper parameter so that the optimal model is built. The final model is then applied to check the accuracy on the test data or unseen data and that accuracy is declared as model accuracy, as this data doesn&amp;#039;t participate in model building and we can confidently declare it as &amp;quot;generalized&amp;quot; model that works well for unseen data also. Though in this example, train-validation-test split is shown as 60%-20%-20%, it could vary based on the size of dataset available. 
+NOTE: Sometimes, people refer to validation data and test data vice versa. Even sklearn train_test_split command calls it as test data which is used to optimize the model during training; essentially, in this context, it’s nothing but cross validation data. So, point to note is that people refer validation data and test data interchangeably but we need to understand it based on the context. Essentially, one set of data is used during model training to optimize the model while the other one is used as unseen dataset to assess the model accuracy.">
+  <div class="item-head">
+        <span class="">2022-04-18 17:11:41</span>
+    <div class="pull-right" data-id="1340" data-vid="0">Discussion<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/anon1643" rel="nofollow noindex">anon1643</a><br>
+  </div>
+  What is the need for cross Validation? <br>In order to build a generalized model which works well for unseen data also, the concept of cross-validation is needed. This is how it is done:<br>Split the data into 2 parts:<br>Training Data, say 80% and Test Data, with the remaining 20% data. Now, let's keep aside 20% Test data, which should not participate in model building. It is used only as 'unseen' data to verify the model accuracy. The model is built using the Training Data. However, we need to have both train &amp; test to get optimal k-value in knn (in general, to tune the hyper parameter of a classifier). This is how it is achieved:<br>1. Split the Training data further into 2 parts: Training Data - 60% and Cross-Validation Data, which is often known as 'Validation Data' - 20%. Now, this validation data should not to be confused with the 20% data which is set aside (as discussed earlier) for accuracy verification purpose. Now, k-fold concept is applied - i.e., each time different 20% data is taken to find the optimal hyper parameter so that the optimal model is built. The final model is then applied to check the accuracy on the test data or unseen data and that accuracy is declared as model accuracy, as this data doesn't participate in model building and we can confidently declare it as "generalized" model that works well for unseen data also. Though in this example, train-validation-test split is shown as 60%-20%-20%, it could vary based on the size of dataset available. <br>NOTE: Sometimes, people refer to validation data and test data vice versa. Even sklearn train_test_split command calls it as test data which is used to optimize the model during training; essentially, in this context, it’s nothing but cross validation data. So, point to note is that people refer validation data and test data interchangeably but we need to understand it based on the context. Essentially, one set of data is used during model training to optimize the model while the other one is used as unseen dataset to assess the model accuracy.<br>
+</li>
+<li id="1339.0" class=" " data-edittext="Overall, the article looks fine., however the key thing is missing i.e., why Cross validation is required. Though this is the 1st question, it doesn&amp;#039;t answer. 
+
+Say we are building a kNN model as follows: split the entire data into Training data (80%) and Test data (20%). Say you build the model using Training data. To find optimal kNN, you would use Test data. Let&amp;#039;s say you found that optimal k is 5. Now, can we confidently say that this model works for unseen data also? The answer is simply &amp;#039;No&amp;#039;. Because, if you notice the above, we built the kNN using both Training Data &amp;amp; Test Data which is 100% of data and we had never tested it with the unseen data. When we haven&amp;#039;t tested the model with unseen data how can we say it works well for unseen data? By the way, the crux of machine learning is to build a  &amp;quot;generalized&amp;quot; model which works for both the known (historical) data as well as unseen data, which is not achieved using the above method. So, what is the solution..? This is where cross-validation comes into play.">
+  <div class="item-head">
+        <span class="">2022-04-18 15:28:07</span>
+    <div class="pull-right" data-id="1339" data-vid="0">Summary<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/anon1643" rel="nofollow noindex">anon1643</a><br>
+  </div>
+  Overall, the article looks fine., however the key thing is missing i.e., why Cross validation is required. Though this is the 1st question, it doesn't answer. <br><br>Say we are building a kNN model as follows: split the entire data into Training data (80%) and Test data (20%). Say you build the model using Training data. To find optimal kNN, you would use Test data. Let's say you found that optimal k is 5. Now, can we confidently say that this model works for unseen data also? The answer is simply 'No'. Because, if you notice the above, we built the kNN using both Training Data &amp; Test Data which is 100% of data and we had never tested it with the unseen data. When we haven't tested the model with unseen data how can we say it works well for unseen data? By the way, the crux of machine learning is to build a  "generalized" model which works for both the known (historical) data as well as unseen data, which is not achieved using the above method. So, what is the solution..? This is where cross-validation comes into play.<br>
+</li>
+<li id="1336.0" class="last-one " data-edittext="This article is ready for a review!">
+  <div class="item-head">
+        <span class="">2022-04-16 11:38:29</span>
+    <div class="pull-right" data-id="1336" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a><br>
+  </div>
+  This article is ready for a review!<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the need for cross-validation?</a></li>
+            <li><a href="#qst-ans-1">What is the difference between Training Data, Validation Data, and Test Data?</a></li>
+            <li><a href="#qst-ans-2">What are the main assumptions behind cross-validation?</a></li>
+            <li><a href="#qst-ans-3">Which are the commonly used cross-validation techniques?</a></li>
+            <li><a href="#qst-ans-4">How do we choose \(k\) value for k-fold cross-validation?</a></li>
+            <li><a href="#qst-ans-5">What's nested cross-validation?</a></li>
+            <li><a href="#qst-ans-6">What are the use cases of cross-validation?</a></li>
+            <li><a href="#qst-ans-7">What are the challenges with cross-validation?</a></li>
+            <li><a href="#qst-ans-8">What are some tips when implementing cross-validation?</a></li>
+            <li><a href="#qst-ans-9">What software packages help implement cross-validation?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>Cross-validation is a statistical method that estimates how well a trained model will work on unseen data. The model's efficiency is validated by training it on a subset of input data and testing on a different subset. Cross-validation helps in building a generalized model.<sup class="inline-citation"><a href="#Great-Learning-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Great Learning 2020"></a></sup> Due to the iterative nature of modeling, cross-validation is useful for both performance estimation and model selection.<sup class="inline-citation"><a href="#Refaeilzadeh-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Refaeilzadeh et al. 2009"></a></sup> 
+</p><p>The three steps involved in cross-validation are:
+</p><p>i.	Divide the dataset into two parts: one for training and other for testing.
+</p><p>ii.	Train the model with the training dataset.
+</p><p>iii. Evaluate the model's performance using the testing set. If the model doesn't perform well with the testing set, check for issues.
+</p><p>If the model performs well on unseen data, it's consistent and can predict with good accuracy for a wide range of input data; this model is stable. Cross-validation helps evaluate the stability of machine learning models.<sup class="inline-citation"><a href="#Great-Learning-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Great Learning 2020"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the need for cross-validation?</article-question>
+          <article-answer><p>In order to build a generalized model that works well for unseen data, cross-validation is needed. This is how it's done:
+</p><p>Split the data into 3 random parts: Training data (65%), Validation data (20%), and Test data (remaining 15%). The model building doesn't involve test data; it is used as 'unseen' data to verify and declare the model accuracy.
+</p><p>Let's say, a model (kNN) is built using Training data and is optimized (optimum k is arrived at) using Validation data. Only 65% of the entire available data is used for model building, which isn't a good sign. With cross-validation, 85% (Training + Validation data) can be used to build the model.<sup class="inline-citation"><a href="#StackExchange-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="StackExchange 2015"></a></sup> Here's how:
+</p><p>k-fold concept is applied now by dividing the Training and Validation data into equal parts, say 5 parts of about 17% each. The model is trained 5 times, each time with 17% Validation data and rest 68% Training data. An aggregation mechanism like average value is applied to arrive at the final optimal model. The final model, built with 85% data, is checked for accuracy with Test data. This ensures a 'generalized' model is built that works well for unseen data too.<sup class="inline-citation"><a href="#StackExchange-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="StackExchange 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What is the difference between Training Data, Validation Data, and Test Data?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="592" height="421" src="/images/article/416/3690.1650902111.s.png" data-fullsrc="/images/article/416/3690.1650902111.png" title="Use of different data sets for training, validation, and testing. Source: Baheti 2022." alt="Use of different data sets for training, validation, and testing. Source: Baheti 2022."><div class="uk-thumbnail-caption">Use of different data sets for training, validation, and testing. Source: Baheti 2022.<sup class="inline-citation"><a href="#Baheti-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baheti 2022"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>For training and testing the model, the dataset must be split into three distinct parts:
+</p><ul class="list-in-ans">
+<li><strong>Training Data</strong>: The model is trained to learn the hidden features/patterns of the dataset with the training data. The model evaluates the data repeatedly to learn more about the data's behavior, following which, it adjusts itself to serve the intended purpose. It's basically used to fit the models.<sup class="inline-citation"><a href="#Baheti-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baheti 2022"></a></sup> </li>
+<li><strong>Validation Data</strong>: This is used to validate the model performance during training. It helps tune the model's hyper-parameters and configurations accordingly. The validation data estimates the prediction error for model selection.<sup class="inline-citation"><a href="#StackExchange-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="StackExchange 2015"></a></sup> An over-fitting model is prevented with validation data.</li>
+<li><strong>Test Data</strong>: After completion of training, the test data validates that the trained model can make accurate predictions. It's used for assessment of the generalization error of the final chosen model.<sup class="inline-citation"><a href="#StackExchange-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="StackExchange 2015"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the main assumptions behind cross-validation?</article-question>
+          <article-answer><p>The learning dataset that is used to build and evaluate a predictive model is assumed to be a sample from the population of interest. With random sub-sampling methods, the training set and test set are generated from the learning set.<sup class="inline-citation"><a href="#Berrar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Berrar 2018"></a></sup> A supervised prediction method is only expected to learn how to predict on unseen samples that are drawn from the same distribution as training samples; an evaluation of its performance ought to respect this assumption, as in the case of cross-validation with random partitions.<sup class="inline-citation"><a href="#Bordbar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bordbar et al. 2018"></a></sup> 
+</p><p>Random Cross-Validation assumes that a randomly selected set of samples comprising the test set, well represents unseen data. This assumption doesn't hold true when samples are obtained from different experimental conditions.<sup class="inline-citation"><a href="#Bordbar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bordbar et al. 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Which are the commonly used cross-validation techniques?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="611" height="561" src="/images/article/416/3968.1650539618.s.png" data-fullsrc="/images/article/416/3968.1650539618.png" title="Commonly used cross-validation techniques. Source: Lyashenko and Jha 2022." alt="Commonly used cross-validation techniques. Source: Lyashenko and Jha 2022."><div class="uk-thumbnail-caption">Commonly used cross-validation techniques. Source: Lyashenko and Jha 2022.<sup class="inline-citation"><a href="#Lyashenko-and-Jha-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lyashenko and Jha 2022"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>
+</p><ul class="list-in-ans">
+<li><strong>Hold-out method</strong>: The data is separated into training and testing sets. The proportion of training data has to be larger than test data. This is used on large datasets, since the model is trained only once and is computationally inexpensive.<sup class="inline-citation"><a href="#Lakshana-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lakshana 2021"></a></sup> </li>
+<li><strong>Leave one out cross-validation (<abbr data-title="» Leave One Out Cross-validation">LOOCV</abbr>)</strong>: The test data is a single observation from the dataset. Everything else is training data to train the model.  In each iteration, a different sample is chosen as test data; the remaining are training data. This is repeated \(n\) times (\(n\) - number of samples). The average of all iterations gives the test set error estimate.</li>
+<li><strong>k-fold</strong>: The data is divided into \(k\) sets of near-equal sizes. The first set is the test set; the model is trained on the remaining \(k-1\) sets. Test error rate is calculated after fitting the model to the test data. In the second iteration, the second set is the test set and remaining \(k-1\) sets are the training data. This process continues for all \(k\) sets and error is calculated for each iteration. The mean of these errors gives the test error estimate.<sup class="inline-citation"><a href="#Berrar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Berrar 2018"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>How do we choose \(k\) value for <strong>k-fold cross-validation</strong>?</article-question>
+          <article-answer><p>The key-configuration parameter for <strong>k-fold cross-validation</strong> is \(k\) - the number of folds that the given dataset must be split into. Commonly, \(k\)-value is chosen as follows:
+</p><ul class="list-in-ans">
+<li><strong>Representative</strong>: The \(k\)-value is chosen such that each train/test group of data samples is large enough to be statistically representative of the broader dataset.</li>
+<li>By performing a sensitivity analysis for different \(k\) values, the optimal value can be determined. This implies evaluating the performance of the same model on the same dataset for different values of \(k\) and see how they compare.<sup class="inline-citation"><a href="#Brownlee-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2020"></a></sup> </li>
+<li>To compare classifiers with similar bias, \(k=2\) works best as it has lowest variance. To measure error, \(k=5\) or \(k=10\) are less biased than \(k=2\).<sup class="inline-citation"><a href="#Rodriguez-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rodriguez et al. 2010"></a></sup> </li>
+<li>Most common values chosen for \(k\) are <code>3</code>, <code>5</code>, and <code>10</code>, with the most popular one being <code>10</code>, experimentally found to provide good trade-off of low computational cost and low bias in an estimate of model performance.<sup class="inline-citation"><a href="#Brownlee-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2020"></a></sup> </li>
+<li>Typically, low \(k\) values result in a noisy estimate of model performance, while large \(k\) values result in a less noisy estimate.</li></ul><p>The computation time increases almost exponentially with higher values of \(k\), particularly with large datasets.<sup class="inline-citation"><a href="#Marcot-and-Hanea-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marcot and Hanea 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What's nested cross-validation?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="848" height="672" src="/images/article/416/4878.1650607435.s.png" data-fullsrc="/images/article/416/4878.1650607435.png" title="Nested Cross-Validation. Source: Castilla 2021." alt="Nested Cross-Validation. Source: Castilla 2021."><div class="uk-thumbnail-caption">Nested Cross-Validation. Source: Castilla 2021.<sup class="inline-citation"><a href="#Castilla-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Castilla 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Nested cross-validation</strong> works with a double loop: an outer loop that computes an unbiased estimate of the expected accuracy of the algorithm and an inner loop for hyper-parameter selection. These two loops are independent of each other.<sup class="inline-citation"><a href="#Wainer-and-Cawley-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wainer and Cawley 2021"></a></sup> 
+</p><p>From the example shown, the outer loop is repeated 5 times, generating 5 different test sets. In each iteration, the outer train set is split (into 4 folds here). With 5 outer folds and 4 inner folds (shown in the figure), a total of 20 models are trained.
+</p><p>The outer layer is used to estimate the quality of models trained on the inner layer. The inner layer is used for selecting the best model (including best set of hyper parameters). This way, you're not just assessing the quality of the model, but also the quality of procedure for model selection. For each iteration of the outer loop, one and only one inner model is selected that will be evaluated on the test set for the outer fold. After you vary the outer test set, you'll have 5 estimates that can be averaged to better assess quality of the models.<sup class="inline-citation"><a href="#Castilla-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Castilla 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are the use cases of cross-validation?</article-question>
+          <article-answer><p>Cross-validation can be used for comparison of performances of a set of predictive modeling procedures. For example, for optical character recognition, if Support Vector Machine or k-nearest neighbors are considered to predict the true character from an image of a handwritten character, the use of cross-validation can objectively compare these two methods in terms of their respective fractions of misclassified characters. Simply comparing the methods based on their in-sample error rates, one method might appear to perform better than the other.<sup class="inline-citation"><a href="#Wikipedia-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2018"></a></sup> 
+</p><p>The use of cross-validation is widespread in medical research. Consider the use of the expression levels of a certain number of proteins, say 15 for example for predicting if a cancer patient will respond to a specific drug. The ideal way would be to determine which subset of the 15 features produce the ideal predictive model. Using cross-validation, you can determine the exact subset that provides the best results.<sup class="inline-citation"><a href="#Srinivasan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Srinivasan 2018"></a></sup> 
+</p><p>Data analysts have used cross-validation in medical statistics, with these procedures being useful for meta-analysis.<sup class="inline-citation"><a href="#Srinivasan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Srinivasan 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are the challenges with cross-validation?</article-question>
+          <article-answer><p>Cross-validation simply provides one additional mapping from training sets to models. Any mapping of this kind constitutes an inductive bias; hence like any other classification strategy, the performance of cross-validation depends on the environment in which it is applied.<sup class="inline-citation"><a href="#Bose-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bose 2019"></a></sup> 
+</p><p>For ideal conditions, it provides optimum output. But with inconsistent data, it may produce drastic result. This is one of the biggest disadvantages of cross-validation as there is no certainty of the type of data in machine learning.<sup class="inline-citation"><a href="#Wikipedia-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2018"></a></sup> 
+</p><p>In predictive modeling, data evolves over a period, and it may face the differences between training set and validation sets. For example, if a model has been created to predict stock market values, by training it on stock values of the previous 5 years, the realistic future values for the next 5 years could be drastically different.<sup class="inline-citation"><a href="#Wikipedia-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2018"></a></sup> 
+</p><p>While k-fold cross-validation is typically the method of choice to estimate the generalization error for small sample sizes, there exists no universal (valid under all distributions) unbiased estimator of the variance of this technique.<sup class="inline-citation"><a href="#Grandvalet-and-Bengio-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Grandvalet and Bengio 2006"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What are some tips when implementing cross-validation?</article-question>
+          <article-answer><p>Tip #1: While splitting the data into train-test set, a good rule of thumb is to use 25% of the data-set for testing. Generally, the ratio can be 80:20, 75:25, 90:10, etc. It's the machine learning engineer who has to take this decision based on the amount of available data.<sup class="inline-citation"><a href="#Bose-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bose 2019"></a></sup> 
+</p><p>Tip #2: The Data Science community has a general rule based on empirical evidence and different researches that suggest 5- and 10-fold cross-validation should be preferred over <abbr data-title="» Leave One Out Cross-validation">LOOCV</abbr>.<sup class="inline-citation"><a href="#Lyashenko-and-Jha-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lyashenko and Jha 2022"></a></sup> 
+</p><p>Tip #3: In Deep Learning, the normal tendency is to avoid cross-validation due to the cost associated with training \(k\) different model. Instead of doing <strong>k-fold</strong> or other cross-validation techniques, you could use a random subset of your training data as a hold-out for validation purposes.<sup class="inline-citation"><a href="#Lyashenko-and-Jha-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lyashenko and Jha 2022"></a></sup> 
+</p><p>Tip #4: In case the data is of medical or financial nature, it should be split by person. Avoid having data for one person both in training and the test set, since it could be considered as data leak.<sup class="inline-citation"><a href="#Lyashenko-and-Jha-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lyashenko and Jha 2022"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-9">
+          <article-question>What software packages help implement cross-validation?</article-question>
+          <article-answer><p>Cross-validation techniques can be implemented using Python and open-source Sci-kit learn. For <strong>k-fold cross-validation</strong>, <code>sklearn.model_selection.KFold</code> can be used.<sup class="inline-citation"><a href="#Lyashenko-and-Jha-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lyashenko and Jha 2022"></a></sup> 
+</p><p>Alternatively, MATLAB supports cross-validation. Some of these cross-validation techniques can be used with the Classification Learner App and the Regression Learner App of MathWorks.<sup class="inline-citation"><a href="#MathWorks-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MathWorks 2018"></a></sup> 
+</p><p>The Keras deep learning library allows you to pass one of two parameters for fit function that performs learning. This includes the validation_split and validation_data. The same approach is used in official tutorials of other <abbr data-title="» Deep Learning">DL</abbr> frameworks such as PyTorch and MxNet, where they suggest splitting the data into three parts: training, validation, and testing.
+</p><p>Cross-validation can be easily implemented using \(R\) programming language. The statistical metrics used to evaluate the accuracy of regression models are:
+</p><ul class="list-in-ans">
+<li>Root Mean Squared Error (<abbr data-title="» Root Mean Squared Error">RMSE</abbr>) gives the average prediction error made by the model. Decreased <abbr data-title="» Root Mean Squared Error">RMSE</abbr> value leads to increase in accuracy of the model.</li>
+<li>Mean Absolute Error (<abbr data-title="» Mean Absolute Error">MAE</abbr>) gives the absolute difference between actual values and values predicted by the model for the target variable. Less <abbr data-title="» Mean Absolute Error">MAE</abbr> value makes better models.</li>
+<li>R2 Error reflects the relationship strength between target variable and model. High R2 value gives a better model.<sup class="inline-citation"><a href="#Kassambra-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kassambra 2018"></a></sup> </li></ul></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1931</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Larson <strong>divides the dataset into two groups</strong>, estimates the regression coefficients from one group and then predicts the criterion scores from the second group. His work is towards a study of the actual amount of shrinkage in the field of psychological testing.Theoretical statisticians previously showed that the coefficient of multiple correlation \(R\), derived for a given dataset, has a deceptively large value. If the equation is applied to another dataset, the yield (except sampling errors) is less than the first. An increase in the number of variables in the regression equation leads to greater shrinkage.<sup class="inline-citation"><a href="#Larson-1931" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larson 1931"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1951</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="715" height="225" src="/images/article/416/2067.1650108139.s.png" data-fullsrc="/images/article/416/2067.1650108139.png" title="The five designs related to CV based on the work. Source: Mosier 1951." alt="The five designs related to CV based on the work. Source: Mosier 1951."><div class="uk-thumbnail-caption milestone-img-caption">The five designs related to <abbr data-title="» Computer Vision">CV</abbr> based on the work. Source: Mosier 1951.<sup class="inline-citation"><a href="#Mosier-1951" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mosier 1951"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Mosier presents five distinct designs closely related to cross-validation: 1) cross-validation, 2) validity-generalization, 3) validity extension, 4) simultaneous validation, and 5) replication. The purpose is to evaluate the <strong>predictive validity of linear regression</strong> equations used to forecast a performance criterion from scores on a battery of tests. The multiple correlation coefficient in the original sample used to assign values of regression weights gives an optimistic impression of the predictive effectiveness of the regression equation when applied to future observations.<sup class="inline-citation"><a href="#Mosier-1951" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mosier 1951"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1968</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Mosteller and Turkey develop the idea of cross-validation. Their work comes close to what would later be called <strong>k-fold cross-validation</strong>.<sup class="inline-citation"><a href="#Refaeilzadeh-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Refaeilzadeh et al. 2009"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1974</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="479" height="288" src="/images/article/416/4062.1651214646.s.png" data-fullsrc="/images/article/416/4062.1651214646.png" title="The cross-validatory paradigm. Source: Stone 1974, fig. 1." alt="The cross-validatory paradigm. Source: Stone 1974, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">The cross-validatory paradigm. Source: Stone 1974, fig. 1.<sup class="inline-citation"><a href="#Stone-1974" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stone 1974, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>For the choice and assessment of statistical predictions, Stone uses a cross-validation criterion. A cross-validatory paradigm with a simple structure is presented. He omits single observations, a method that's later named <strong>Leave-One-Out Cross-Validation (<abbr data-title="» Leave One Out Cross-validation">LOOCV</abbr>)</strong>. While it's assumed that major problems might be encountered in the execution of the cross-validatory paradigm, it's expected that the status of such problems won't be as ambiguous as those associated with the conventional paradigm.<sup class="inline-citation"><a href="#Stone-1974" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stone 1974"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1975</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Geisser presents the method of <strong>predictive sample reuse</strong> around the same time as M. Stone's cross-validatory method. Geisser's method uses multiple observational omissions (unlike Stone's <abbr data-title="» Leave One Out Cross-validation">LOOCV</abbr>), yielding a desirable degree of flexibility. He gives more relevance to prediction than parameter estimation for inference since prediction can be adequately assessed in real situations, unlike parameter estimation. He develops a highly flexible and versatile low structure predictivistic approach that serves as a complement to the tightly structured Bayes approach. This method while assuming less, yields less.<sup class="inline-citation"><a href="#Geisser-1975" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geisser 1975"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1994</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Moody and Utans develop a model for rating bonds (for corporate bond rating prediction) as a case study of architecture selection procedures. With limited data availability and lack of complete a priori information, they attempt to select a good neural network architecture to model any specific dataset. Their bond rating study shows that nonlinear networks outperform a linear regression model for a financial application.<sup class="inline-citation"><a href="#Moody-and-Utans-1994" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Moody and Utans 1994"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2000</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Browne reviews many cross-validation methods, considering the original applications in multiple linear regressions first. He assesses structural models for moment matrices. Upon investigating single-sample and two-sample validation indices, it's seen that the optimal number of parameters suggested by both these indices depend on sample size. It's shown how predictive accuracy depends on sample size and the number of predictor variables.<sup class="inline-citation"><a href="#Browne-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Browne 2000"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>To select the appropriate model from available data, cross-validation is used. Zhang and Yang focus on selecting a modeling procedure in the regression context through cross-validation. They investigate the relationship between cross-validation performance and the ratio of splitting the data, in terms of modeling procedure selection. In comparing the predictive performance of two modeling procedures, they ensure that a large evaluation set accounts for randomness in the prediction assessment. The relative performance for a reduced sample size is made to resemble that for a full sample size.<sup class="inline-citation"><a href="#Zhang-and-Yang-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang and Yang 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="452" height="164" src="/images/article/416/2355.1651494020.s.png" data-fullsrc="/images/article/416/2355.1651494020.png" title="Leave zero out approach. Source: Li et al. 2020, fig. 1b." alt="Leave zero out approach. Source: Li et al. 2020, fig. 1b."><div class="uk-thumbnail-caption milestone-img-caption">Leave zero out approach. Source: Li et al. 2020, fig. 1b.<sup class="inline-citation"><a href="#Li-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2020, fig. 1b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Li et al. derive a cheap and theoretically guaranteed <strong>auxiliary/augmented validation technique</strong>. It trains models on the given dataset once, making the selection of model quite efficient. It's also suitable for a wide range of learning settings owing to the independence of augmentation and out-of-sample estimation on the learning process. The augmented validation set plays a key role to select the ideal model. Their validation approach is not only computation-efficient, but also effective for validation and is easy for application.<sup class="inline-citation"><a href="#Li-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Zhang et al. proposes a <strong>Targeted Cross-Validation (<abbr data-title="» Targeted Cross-validation">TCV</abbr>)</strong> approach for model or procedure selection based on a general weighted loss. <abbr data-title="» Targeted Cross-validation">TCV</abbr> is shown to be consistent for selection of the best performing candidate and is potentially advantageous over global cross-validation or use of local data for modelling a local region. <abbr data-title="» Targeted Cross-validation">TCV</abbr> is used to find a candidate method with the best performance for a local region. The flexible framework allows the best candidate to switch with varying sample sizes, and can be applied to high-dimensional data and complex <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> scenarios with dynamic relative performances of modelling procedures.<sup class="inline-citation"><a href="#Zhang-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2021"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">rsplus</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>rsplus</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="rsplus" style="font-family:monospace;"><span style="color: #228B22;"># Source: http://www.sthda.com/english/articles/38-regression-model-validation/157-cross-validation-essentials-in-r/</span>
+<span style="color: #228B22;"># Accessed 2022-04-22</span>
+&nbsp;
+<span style="color: #228B22;"># Split the data into training and test set</span>
+<span style="color: #0000FF; font-weight: bold;">set.<span style="">seed</span></span><span style="color: #080;">(</span><span style="color: #ff0000;">123</span><span style="color: #080;">)</span>
+training.<span style="">samples</span> <span style="color: #080;">&lt;-</span> <span style="color: #CC9900; font-weight: bold;">swiss</span>$Fertility <span style="color: #080;">%&gt;%</span>
+  createDataPartition<span style="color: #080;">(</span>p <span style="color: #080;">=</span> <span style="color: #ff0000;">0.8</span>, <span style="color: #0000FF; font-weight: bold;">list</span> <span style="color: #080;">=</span> FALSE<span style="color: #080;">)</span>
+train.<span style="">data</span>  <span style="color: #080;">&lt;-</span> <span style="color: #CC9900; font-weight: bold;">swiss</span><span style="color: #080;">[</span>training.<span style="">samples</span>, <span style="color: #080;">]</span>
+test.<span style="">data</span> <span style="color: #080;">&lt;-</span> <span style="color: #CC9900; font-weight: bold;">swiss</span><span style="color: #080;">[</span><span style="color: #080;">-</span>training.<span style="">samples</span>, <span style="color: #080;">]</span>
+<span style="color: #228B22;"># Build the model</span>
+model <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">lm</span><span style="color: #080;">(</span>Fertility ~., <span style="color: #0000FF; font-weight: bold;">data</span> <span style="color: #080;">=</span> train.<span style="">data</span><span style="color: #080;">)</span>
+<span style="color: #228B22;"># Make predictions and compute the R2, RMSE and MAE</span>
+predictions <span style="color: #080;">&lt;-</span> model <span style="color: #080;">%&gt;%</span> <span style="color: #0000FF; font-weight: bold;">predict</span><span style="color: #080;">(</span>test.<span style="">data</span><span style="color: #080;">)</span>
+<span style="color: #0000FF; font-weight: bold;">data.<span style="">frame</span></span><span style="color: #080;">(</span> R2 <span style="color: #080;">=</span> R2<span style="color: #080;">(</span>predictions, test.<span style="">data</span>$Fertility<span style="color: #080;">)</span>,
+            RMSE <span style="color: #080;">=</span> RMSE<span style="color: #080;">(</span>predictions, test.<span style="">data</span>$Fertility<span style="color: #080;">)</span>,
+            MAE <span style="color: #080;">=</span> MAE<span style="color: #080;">(</span>predictions, test.<span style="">data</span>$Fertility<span style="color: #080;">)</span><span style="color: #080;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Baheti-2022">
+                  <a rel="nofollow" href="https://www.v7labs.com/blog/train-validation-test-set" data-archivedts="20220425161054">
+            Baheti, Pragati. 2022. "The Train, Validation, and Test Sets: How to Split Your Machine Learning Data." V7 LABS, March 19. Accessed 2022-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220425161054/https://www.v7labs.com/blog/train-validation-test-set"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-25 16:10:54 UTC"></i></a></li>
+              <li id="Berrar-2018">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/324701535_Cross-Validation" data-archivedts="20220416100203">
+            Berrar, Daniel. 2018. "Cross-Validation." Encyclopedia of Bioinformatics and Computational Biology, Volume 1, Elsevier, pp. 542-545. Accessed 2022-03-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100203/https://www.researchgate.net/publication/324701535_Cross-Validation"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:02:03 UTC"></i></a></li>
+              <li id="Bordbar-et-al.-2018">
+                  <a rel="nofollow" href="https://www.nature.com/articles/s41598-018-24937-4#citeas" data-archivedts="20220416100104">
+            Bordbar, Shayan Tabe, Amin Emad, Sihai Dave Zhao, and Saurabh Sinha. 2018. "A closer look at cross-validation for assessing the accuracy of gene regulatory networks and models." Scientific Reports, 8, Article No. 6620, April 26. Accessed 2022-04-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100104/https://www.nature.com/articles/s41598-018-24937-4#citeas"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:01:04 UTC"></i></a></li>
+              <li id="Bose-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/cross-validation-430d9a5fee22" data-archivedts="20220416095933">
+            Bose, Amitraj. 2019. "Cross Validation – Why &amp; How." TowardsDataScience, January 30. Accessed 2022-04-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416095933/https://towardsdatascience.com/cross-validation-430d9a5fee22"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 09:59:33 UTC"></i></a></li>
+              <li id="Browne-2000">
+                  <a rel="nofollow" href="https://www.scirp.org/reference/referencespapers.aspx?referenceid=2641555">
+            Browne, Michael W. 2000. "Cross Validation Methods." Journal of Mathematical Psychology, vol. 44, pp. 108-132. Accessed 2022-03-25.
+          </a>
+                </li>
+              <li id="Brownlee-2020">
+                  <a rel="nofollow" href="https://machinelearningmastery.com/how-to-configure-k-fold-cross-validation/" data-archivedts="20220416100259">
+            Brownlee, Jason. 2020. "How to configure k-fold cross validation." Machine Learning Mastery, July 31. Updated 2020-08-26. Accessed 2022-03-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100259/https://machinelearningmastery.com/how-to-configure-k-fold-cross-validation/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:02:59 UTC"></i></a></li>
+              <li id="Castilla-2021">
+                  <a rel="nofollow" href="https://www.analyticsvidhya.com/blog/2021/03/a-step-by-step-guide-to-nested-cross-validation/" data-archivedts="20220422110513">
+            Castilla, Jaime Arboleda. 2021. "A step by step guide to Nested Cross-Validation." Analytics Vidhya, March 28. Accessed 2022-04-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220422110513/https://www.analyticsvidhya.com/blog/2021/03/a-step-by-step-guide-to-nested-cross-validation/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-22 11:05:13 UTC"></i></a></li>
+              <li id="Geisser-1975">
+                  <a rel="nofollow" href="https://core.ac.uk/download/pdf/211364244.pdf" data-archivedts="20220502122321">
+            Geisser, Seymour. 1975. "The Predictive Sample Reuse Method." Journal of the American Statistical Association, Vol. 70, No. 350, pp. 320-328 . Accessed 2022-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220502122321/https://core.ac.uk/download/pdf/211364244.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-02 12:23:21 UTC"></i></a></li>
+              <li id="Grandvalet-and-Bengio-2006">
+                  <a rel="nofollow" href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.86.1951&amp;rep=rep1&amp;type=pdf" data-archivedts="20220422110503">
+            Grandvalet, Yves, and Yoshua Bengio. 2006. "Hypothesis Testing for Cross-Validation." Department d'Informatique et Recherche Operationnelle, Technical Report 1285, August 29. Accessed 2022-04-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220422110503/https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.86.1951&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-22 11:05:03 UTC"></i></a></li>
+              <li id="Great-Learning-2020">
+                  <a rel="nofollow" href="https://www.mygreatlearning.com/blog/cross-validation/" data-archivedts="20220416100006">
+            Great Learning. 2020. "What is Cross Validation and its types in Machine Learning?" Great Leaning, September 24. Accessed 2022-04-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100006/https://www.mygreatlearning.com/blog/cross-validation/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:00:06 UTC"></i></a></li>
+              <li id="Kassambra-2018">
+                  <a rel="nofollow" href="http://www.sthda.com/english/articles/38-regression-model-validation/157-cross-validation-essentials-in-r/">
+            Kassambra. 2018. "Cross-Validation Essentials in R." sthda, March 11. Accessed 2022-04-22.
+          </a>
+                </li>
+              <li id="Lakshana-2021">
+                  <a rel="nofollow" href="https://www.analyticsvidhya.com/blog/2021/05/4-ways-to-evaluate-your-machine-learning-model-cross-validation-techniques-with-python-code/" data-archivedts="20220416100332">
+            Lakshana, G V. 2021. "4 Ways to Evaluate your Machine Learning Model: Cross-Validation Techniques (with Python code)" Analytics Vidhya, May 21. Accessed 2022-03-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100332/https://www.analyticsvidhya.com/blog/2021/05/4-ways-to-evaluate-your-machine-learning-model-cross-validation-techniques-with-python-code/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:03:32 UTC"></i></a></li>
+              <li id="Larson-1931">
+                  <a rel="nofollow" href="https://doi.apa.org/doiLanding?doi=10.1037%2Fh0072400" data-archivedts="20220416095904">
+            Larson, S.C. 1931. "The Shrinkage of the coefficient of multiple correlation." Journal of Education Psychology, 22(1), 45-55. Accessed 2022-03-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416095904/https://doi.apa.org/doiLanding?doi=10.1037%2Fh0072400"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 09:59:04 UTC"></i></a></li>
+              <li id="Li-et-al.-2020">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/2012.13309v2.pdf" data-archivedts="20210105035122">
+            Li, Weikai, Chuanxing Geng, and Songcan Chen. 2020. "Leave Zero Out: Towards a No-Cross-Validation Approach for Model Selection." arXiv, v1, December 28. Accessed 2022-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210105035122/https://arxiv.org/pdf/2012.13309v2.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-05 03:51:22 UTC"></i></a></li>
+              <li id="Lyashenko-and-Jha-2022">
+                  <a rel="nofollow" href="https://neptune.ai/blog/cross-validation-in-machine-learning-how-to-do-it-right" data-archivedts="20220416095946">
+            Lyashenko, Vladimir, and Abhishek Jha. 2022. "Cross-Validation in Machine Learning: How to Do It Right." Neptune.AI, March 18. Accessed 2022-04-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416095946/https://neptune.ai/blog/cross-validation-in-machine-learning-how-to-do-it-right"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 09:59:46 UTC"></i></a></li>
+              <li id="Marcot-and-Hanea-2020">
+                  <a rel="nofollow" href="https://www.fs.fed.us/pnw/pubs/journals/pnw_2020_marcot002.pdf" data-archivedts="20210813203747">
+            Marcot, Bruce G, and Anca M Hanea. 2020. "What is an optimal value of k in k-fold cross validation in discrete Bayesian network analysis?" Computational Statistics, Springer, June 04. Accessed 2022-04-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210813203747/https://www.fs.fed.us/pnw/pubs/journals/pnw_2020_marcot002.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-13 20:37:47 UTC"></i></a></li>
+              <li id="MathWorks-2018">
+                  <a rel="nofollow" href="https://www.mathworks.com/discovery/cross-validation.html" data-archivedts="20220416100017">
+            MathWorks. 2018. "Cross-Validation." MathWorks. Accessed 2022-04-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100017/https://www.mathworks.com/discovery/cross-validation.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:00:17 UTC"></i></a></li>
+              <li id="Moody-and-Utans-1994">
+                  <a rel="nofollow" href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.37.9405&amp;rep=rep1&amp;type=pdf" data-archivedts="20220416100145">
+            Moody, John, and Joachim Utans. 1994. "Architecture Selection Strategies for Neural Networks: Application to Corporate Bond Rating Prediction." John Wiley &amp; Sons, Neural Networks in the Capital Markets. Accessed 2022-04-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100145/https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.37.9405&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:01:45 UTC"></i></a></li>
+              <li id="Mosier-1951">
+                  <a rel="nofollow" href="https://psycnet.apa.org/record/1952-02518-001" data-archivedts="20220416095916">
+            Mosier, Charles I. 1951. "The need and means of cross-validation. I. Problems and designs of cross-validation." Educational and Psychological Measurement. vol. 11, pp. 5-11,Accessed 2022-03-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416095916/https://psycnet.apa.org/record/1952-02518-001"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 09:59:16 UTC"></i></a></li>
+              <li id="Refaeilzadeh-et-al.-2009">
+                  <a rel="nofollow" href="http://leitang.net/papers/ency-cross-validation.pdf" data-archivedts="20220503071057">
+            Refaeilzadeh, Payam, Lei Tang, and Huan Liu. 2009. "Cross-Validation." In: Liu L., Özsu M.T. (eds), Encyclopedia of Database Systems, Springer, Boston, MA. doi: 10.1007/978-0-387-39940-9_565. Accessed 2022-05-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220503071057/http://leitang.net/papers/ency-cross-validation.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-03 07:10:57 UTC"></i></a></li>
+              <li id="Rodriguez-et-al.-2010">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/224085226">
+            Rodriguez, Juan Diego, Aritz Perez, and Jose Antonio Lozano. 2010. "Sensitivity Analysis of k-fold cross validation in prediction error estimation." IEEE Transactions on Pattern Analysis and Machine Intelligence, Vol. 32, No. 3, March. Accessed 2022-04-25.
+          </a>
+                </li>
+              <li id="Srinivasan-2018">
+                  <a rel="nofollow" href="https://www.digitalvidya.com/blog/cross-validation-in-machine-learning/" data-archivedts="20220416100130">
+            Srinivasan. 2018. "Cross-Validation in Machine Learning." Digital Vidya. November 23. Accessed 2022-04-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100130/https://www.digitalvidya.com/blog/cross-validation-in-machine-learning/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:01:30 UTC"></i></a></li>
+              <li id="StackExchange-2015">
+                  <a rel="nofollow" href="https://stats.stackexchange.com/questions/19048/what-is-the-difference-between-test-set-and-validation-set" data-archivedts="20220422110450">
+            StackExchange. 2015. "What is the difference between test set and validation set?" StackExchange. Accessed 2022-04-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220422110450/https://stats.stackexchange.com/questions/19048/what-is-the-difference-between-test-set-and-validation-set"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-22 11:04:50 UTC"></i></a></li>
+              <li id="Stone-1974">
+                  <a rel="nofollow" href="https://rss.onlinelibrary.wiley.com/doi/epdf/10.1111/j.2517-6161.1974.tb00994.x">
+            Stone, M. 1974. "Cross-Validatory Choice and Assessment of Statistical Predictions." Journal of the Royal Statistical Society, Series B, Vol. 36, No. 2, pp. 111-147. Accessed 2022-03-25.
+          </a>
+                </li>
+              <li id="Wainer-and-Cawley-2021">
+                  <a rel="nofollow" href="https://www.sciencedirect.com/science/article/abs/pii/S0957417421006540">
+            Wainer, Jacques, and Gavin Cawley. 2021. "Nested cross-validation when selecting classifiers is overzealous for most practical applications." Expert System with Applications, Volume 182, 115222, November 15. Accessed 2022-04-25.
+          </a>
+                </li>
+              <li id="Wikipedia-2018">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Cross-validation_(statistics)#:~:text=The%20goal%20of%20cross%2Dvalidation%20is%20to%20estimate%20the%20expected,for%20the%20data%20and%20model." data-archivedts="20220416100131">
+            Wikipedia. 2018. "Cross-Validation (Statistics)" Wikipedia. Accessed 2022-03-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220416100131/https://en.wikipedia.org/wiki/Cross-validation_(statistics)#:~:text=The%20goal%20of%20cross%2Dvalidation%20is%20to%20estimate%20the%20expected,for%20the%20data%20and%20model."><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-16 10:01:31 UTC"></i></a></li>
+              <li id="Zhang-and-Yang-2015">
+                  <a rel="nofollow" href="https://www.sciencedirect.com/science/article/abs/pii/S0304407615000305">
+            Zhang, Yongli, and Yuhong Yang. 2015. "Cross-validation for selecting a model selection procedure." Journal of Econometrics, Elsevier, Volume 187(1), pages 95-112, Accessed 2022-04-04.
+          </a>
+                </li>
+              <li id="Zhang-et-al.-2021">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/2109.06949.pdf" data-archivedts="20220502122301">
+            Zhang, Jiawei, Jie Ding, and Yuhong Yang. 2021. "Targeted Cross-Validation." arxiv, September 14. Accessed 2022-05-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220502122301/https://arxiv.org/pdf/2109.06949.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-02 12:23:01 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://pubmed.ncbi.nlm.nih.gov/12662814/">Prechelt, Lutz. 1997. "Automatic Early Stopping Using Cross Validation: Qualifying the Criteria." Neural Networks, 11(4):761-767. Accessed 2022-03-28.</a></li>
+                                      <li><a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/B9781558603356500313">Moore, Andrew W, and Mary S Lee. 1994. "Efficient Algorithms for Minimizing Cross Validation Error." Machine Learnings Proceedings, Pages 190-198. Accessed 2022-04-05.</a></li>
+                                      <li><a rel="nofollow" href="https://academic.oup.com/gigascience/article/6/5/gix020/3073663">Little, Max A, Gael Varoquaux, Sohrab Saeb, Luca Lonini, Arun Jayaraman, David C Mohr, and Konrad P Kording. 2017. "Using and Understanding cross-validation strategies." Giga Science, Volume 6, Issue 5, May. Accessed 2022-04-03.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="suchi_shen" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/suchi_shen" rel="nofollow noindex">suchi_shen</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 6
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3630
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 815
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2706
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                8
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                17
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              14K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Cross-Validation." Version 8, May 3. Accessed 2026-11-29. https://devopediaorg.github.io/cross-validation</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    03 May 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 388px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/artificial%20intelligence">artificial intelligence</a>
+        <a href="/site-map/browse-articles/statistics">statistics</a>
+        <a href="/site-map/browse-articles/data%20analysis">data analysis</a>
+        <a href="/site-map/browse-articles/data%20mining">data mining</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/cross-validation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Stratified Cross-Validation
+    <a href="/site-map/add-article?title=Stratified%20Cross-Validation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/machine-learning-model">Machine Learning Model</a>
+      </li>
+<li>
+          <a href="/bias-variance-trade-off">Bias-Variance Trade-off</a>
+      </li>
+<li>
+      Overfitting and Underfitting
+    <a href="/site-map/add-article?title=Overfitting%20and%20Underfitting" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Sampling and Estimation
+    <a href="/site-map/add-article?title=Sampling%20and%20Estimation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Synthetic Data
+    <a href="/site-map/add-article?title=Synthetic%20Data" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+<div id="improve-msgs-modal" class="uk-modal">
+  <div class="improve-msgs-modal uk-modal-dialog">
+    <a class="uk-modal-close uk-close"></a>    
+    <h2>Article Warnings</h2>
+    <a href=""></a>    
+    <ul>
+            <li><a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests" target="_blank" rel="nofollow noopener">Readability score</a> of this article is below 50 (48.6). Use shorter sentences. Use simpler words.</li>
+          </ul>
+  </div>
+</div>
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1168517660a.78668b3c9383391e02d86bc782e761f2">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1168517660a.78668b3c9383391e02d86bc782e761f2">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

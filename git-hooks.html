@@ -1,0 +1,1205 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Hooks in Git are executable scripts that are triggered when certain events happen in Git. It's a way to customize Git's internal behaviour, automate tasks, enforce policies, and bring consistency across the team.">
+    <title>Git Hooks</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/git-hooks" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Git Hooks">
+          <meta property="og:description" content="Hooks in Git are executable scripts that are triggered when certain events happen in Git. It's a way to customize Git's internal behaviour, automate tasks, enforce policies, and bring consistency across the team.">
+          <meta property="og:url" content="https://devopediaorg.github.io/git-hooks">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2022-05-07T13:08:55Z">
+          <meta property="article:modified_time" content="2022-12-06T14:17:15Z">
+          <meta property="og:updated_time" content="2022-12-06T14:17:15Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/417/6222.1651928325.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/417/6222.1651928325.jpg">
+          <meta property="og:image:alt" content="Some Git commands and their associated hooks.  Source: https://delicious-insights.com/en/posts/git-hooks/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Hooks in Git are executable scripts that are triggered when certain events happen in Git. It's a way to customize Git's internal behaviour, automate tasks, enforce policies, and bring consistency across the team.">
+          <meta name="twitter:title" content="Git Hooks">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/417/6222.1651928325.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/git-hooks"
+    },
+    "headline": "Git Hooks",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/417/6222.1651928325.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "tools, security, automation, version control system",
+    "wordcount": "1805",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/git-hooks",
+    "datePublished": "2022-05-07T13:08:55Z",
+    "dateCreated": "2022-04-25T10:28:02Z",
+    "dateModified": "2022-12-06T14:17:15Z",
+    "description": "Hooks in Git are executable scripts that are triggered when certain events happen in Git. It's a way to customize Git's internal behaviour, automate tasks, enforce policies, and bring consistency across the team."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1168571f408.9154e65aee8db8646fed27f4a0526987">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1168571f408.9154e65aee8db8646fed27f4a0526987">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Git Hooks</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="417" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">What use cases can benefit from Git Hooks?</a></li>
+            <li><a href="#qst-ans-1">What are client-side and server-side hooks?</a></li>
+            <li><a href="#qst-ans-2">What are pre- and post- Git Hooks?</a></li>
+            <li><a href="#qst-ans-3">What options help skip the execution of hooks?</a></li>
+            <li><a href="#qst-ans-4">What essentials should a developer know to use Git Hooks?</a></li>
+            <li><a href="#qst-ans-5">What does it take to create and maintain reusable Git Hooks?</a></li>
+            <li><a href="#qst-ans-6">How do I configure my project environment to use Git Hooks?</a></li>
+            <li><a href="#qst-ans-7">What are some criticisms of Git Hooks?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    06 Dec 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/automation">automation</a>
+        <a href="/site-map/browse-articles/version%20control%20system">version control system</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/git-hooks" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/git">Git</a>
+      </li>
+<li>
+          <a href="/github-actions">GitHub Actions</a>
+      </li>
+<li>
+      Shell Scripting
+    <a href="/site-map/add-article?title=Shell%20Scripting" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Automated Code Review
+    <a href="/site-map/add-article?title=Automated%20Code%20Review" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Automatic Code Comment Generation
+    <a href="/site-map/add-article?title=Automatic%20Code%20Comment%20Generation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/continuous-integration">Continuous Integration</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2022-12-06 14:17:15</span>
+    <div class="pull-right" data-id="417" data-vid="3869"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3869,3667</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,3869</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor grammar corr
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2022-05-09 12:17:03</span>
+    <div class="pull-right" data-id="417" data-vid="3667"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3667,3666</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,3667</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      One more question on skipping hooks with options.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2022-05-07 13:08:55</span>
+    <div class="pull-right" data-id="417" data-vid="3666"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3666,3665</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,3666</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing all content.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-05-06 12:32:38</span>
+    <div class="pull-right" data-id="417" data-vid="3665"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3665,3644</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3665</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing milestones section.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2022-04-25 16:30:54</span>
+    <div class="pull-right" data-id="417" data-vid="3644"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3644,3641</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,3644</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      See Also added.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2022-04-25 10:28:02</span>
+    <div class="pull-right" data-id="417" data-vid="3641"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,3641</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Questions added.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3869" class="">2022-12-06 14:17:15 by arvindpdmn</option>
+                                <option value="3667" class="">2022-05-09 12:17:03 by arvindpdmn</option>
+                                <option value="3666" class="">2022-05-07 13:08:55 by arvindpdmn</option>
+                                <option value="3665" class="">2022-05-06 12:32:38 by arvindpdmn</option>
+                                <option value="3644" class="">2022-04-25 16:30:54 by arvindpdmn</option>
+                                <option value="3641" class="">2022-04-25 10:28:02 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">What use cases can benefit from Git Hooks?</a></li>
+            <li><a href="#qst-ans-1">What are client-side and server-side hooks?</a></li>
+            <li><a href="#qst-ans-2">What are pre- and post- Git Hooks?</a></li>
+            <li><a href="#qst-ans-3">What options help skip the execution of hooks?</a></li>
+            <li><a href="#qst-ans-4">What essentials should a developer know to use Git Hooks?</a></li>
+            <li><a href="#qst-ans-5">What does it take to create and maintain reusable Git Hooks?</a></li>
+            <li><a href="#qst-ans-6">How do I configure my project environment to use Git Hooks?</a></li>
+            <li><a href="#qst-ans-7">What are some criticisms of Git Hooks?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>Hooks in Git are <strong>executable scripts</strong> that are triggered when certain events happen in Git. It's a way to customize Git's internal behaviour, automate tasks, enforce policies, and bring consistency across the team.<sup class="inline-citation"><a href="#Atlassian-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Atlassian 2022"></a></sup> 
+</p><p>For example, hooks can check that passwords or access tokens are not committed, validate that commit messages conform to an agreed format, prevent unauthorized developers from pushing to a branch,<sup class="inline-citation"><a href="#Straub-and-Chacon-2014b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub and Chacon 2014b"></a></sup> update local directories after a checkout,<sup class="inline-citation"><a href="#Atlassian-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Atlassian 2022"></a></sup> and so on.
+</p><p>Git supports both client-side and server-side hooks. Hooks can be written in any programming language though it's common to use Bash, Perl, Python or Ruby.<sup class="inline-citation"><a href="#Straub-and-Chacon-2014b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub and Chacon 2014b"></a></sup> <sup class="inline-citation"><a href="#Atlassian-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Atlassian 2022"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What use cases can benefit from Git Hooks?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="904" height="680" src="/images/article/417/6222.1651928325.s.jpg" data-fullsrc="/images/article/417/6222.1651928325.jpg" title="Some Git commands and their associated hooks. Source: Bréhin 2017." alt="Some Git commands and their associated hooks. Source: Bréhin 2017."><div class="uk-thumbnail-caption">Some Git commands and their associated hooks. Source: Bréhin 2017.<sup class="inline-citation"><a href="#Bréhin-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bréhin 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The figure illustrates local add/commit followed by a push to the remote repository. Also shown are the relevant hooks. Each hook is given a specific name. Hooks are invoked <strong>by naming convention</strong> before or after specific events.
+</p><p>The <code>pre-commit</code> hook is called when the commit procedure begins. This hook can format the code against the project's styling guide, run linting or execute unit tests.<sup class="inline-citation"><a href="#Hettiarachchi-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettiarachchi 2020"></a></sup> By checking for missing semicolons, trailing whitespace, and debug statements code reviews can focus on more important issues.<sup class="inline-citation"><a href="#pre-commit-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="pre-commit 2022a"></a></sup> <sup class="inline-citation"><a href="#Straub-and-Chacon-2014a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub and Chacon 2014a"></a></sup> Hooks <code>prepare-commit-msg</code> and <code>commit-msg</code> can be used to format/validate the commit message.<sup class="inline-citation"><a href="#Bréhin-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bréhin 2017"></a></sup> 
+</p><p>After a successful commit, the hook <code>post-commit</code> could be used to send notifications. More commonly, when collaboration is via a remote repository, notifications are sent from the <code>post-receive</code> hook that's triggered after all references are updated.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> This hook can also deploy the latest changes to production.<sup class="inline-citation"><a href="#Florence-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Florence 2010"></a></sup> <sup class="inline-citation"><a href="#Bréhin-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bréhin 2017"></a></sup> The <code>update</code> hook that runs once per branch can be used to enforce access control, that is, only authorized users can push to a branch.<sup class="inline-citation"><a href="#Straub-and-Chacon-2014b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub and Chacon 2014b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are client-side and server-side hooks?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/417/4901.1651928346.svg" data-fullsrc="/images/article/417/4901.1651928346.svg" title="A summary of hooks in Git v2.36.0. Source: Adapted from Git SCM 2022a." alt="A summary of hooks in Git v2.36.0. Source: Adapted from Git SCM 2022a."><div class="uk-thumbnail-caption">A summary of hooks in Git v2.36.0. Source: Adapted from Git SCM 2022a.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Client-side hooks run on developer machines whereas server-side hooks run on the server that hosts the repository. Committing, merging, rebasing, applying patches, and checkout are common Git operations that developers do on their development machines. Any of these commands can trigger their relevant client-side hooks. Server-side hooks are triggered by the <code>git-receive-pack</code> command, which is a result of developers pushing changes to the remote repository on a cloud-hosted Git server.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> 
+</p><p>Developers have full control of client-side hooks. Developers can choose to disable all client-side hooks if they wish. If a project's best practices need to be strictly enforced, server-side hooks are the way to do it.<sup class="inline-citation"><a href="#Straub-and-Chacon-2014a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub and Chacon 2014a"></a></sup> 
+</p><p>Some Git repository providers impose restrictions on the use of server-side hooks on their cloud-based servers. For example, GitHub's free tier doesn't allow developers to define server-side hooks though GitHub Enterprise Server supports them.<sup class="inline-citation"><a href="#de-Rivas-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="de Rivas 2022"></a></sup> However, there are alternatives to achieve server-side automation such as webhooks, GitHub Apps/Actions, GitLab <abbr data-title="» Continuous Integration">CI</abbr>/<abbr data-title="» Check Digit
+» Collaboration Detector
+» Continuous Delivery
+» Continuous Delivery/Deployment
+» Continuous Deployment">CD</abbr>, GitLab push rules, etc.<sup class="inline-citation"><a href="#GitLab-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="GitLab 2022"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are <code>pre-</code> and <code>post-</code> Git Hooks?</article-question>
+          <article-answer><p>Client-side and server-side hooks can be either <code>pre-</code> and <code>post-</code> hooks. The <code>pre-</code> hooks can be used to validate stuff before allowing the requested operation.<sup class="inline-citation"><a href="#Atlassian-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Atlassian 2022"></a></sup> For example, <code>pre-commit</code> hook executes at the start of a commit workflow. If the commit is deemed invalid for any reason, the hook can return a non-zero value. This terminates the commit operation. By returning zero, the hook states that the commit operation can continue, including the execution of other relevant hooks.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> 
+</p><p>The <code>post-</code> hooks execute after the requested operation is done. Such a hook's return value doesn't matter since the operation is already complete.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> <sup class="inline-citation"><a href="#Loeliger-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loeliger 2009, pp. 255"></a></sup> For example, <code>post-commit</code> executes after a successful commit. These hooks are typically used to send emails or other notifications.<sup class="inline-citation"><a href="#Atlassian-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Atlassian 2022"></a></sup> They may also be used to trigger <abbr data-title="» Continuous Integration">CI</abbr>/<abbr data-title="» Check Digit
+» Collaboration Detector
+» Continuous Delivery
+» Continuous Delivery/Deployment
+» Continuous Deployment">CD</abbr> pipelines. For example, <code>post-receive</code> could be used to deploy the updated code to production.<sup class="inline-citation"><a href="#Florence-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Florence 2010"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What options help skip the execution of hooks?</article-question>
+          <article-answer><p>It's possible to skip some hooks if their associated commands are called with certain options. Hooks <code>pre-commit</code>, <code>pre-merge-commit</code>, <code>prepare-commit-msg</code>, and <code>commit-msg</code> can be skipped if <code>commit</code> and <code>merge</code> commands are invoked with <code>--no-verify</code> option.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> 
+</p><p>The hook <code>post-checkout</code> can be skipped if <code>clone</code> and <code>worktree add</code> commands are called with <code>--no-checkout</code> option. However, this hook is always called for <code>checkout</code> and <code>switch</code> commands.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What essentials should a developer know to use Git Hooks?</article-question>
+          <article-answer><p>By default, hooks are stored in <code>.git/hooks</code> within the project's repository. Git populates this folder with sample scripts that developers can use as a starting point. However, the file suffix <code>.sample</code> must be removed and scripts must be made executable.<sup class="inline-citation"><a href="#Git-SCM-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022b"></a></sup> Developers can rewrite the scripts in their preferred language. Accordingly, the shebang (<code>#!</code> first line in script) must be updated with the correct path to the language.<sup class="inline-citation"><a href="#Atlassian-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Atlassian 2022"></a></sup> 
+</p><p>If these sample scripts are deleted by mistake, we can retrieve them from Git templates folder. This may be <code>/usr/local/git-core/templates/hooks</code> (Linux) or <code>C:\Program Files\Git\mingw64\share\git-core\templates\hooks</code> (Windows).<sup class="inline-citation"><a href="#Git-SCM-2022e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022e"></a></sup> In fact, this copying from templates folder to the project's <code>.git/</code> folder is what happens when we run <code>git init</code>.<sup class="inline-citation"><a href="#Straub-and-Chacon-2014a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Straub and Chacon 2014a"></a></sup> <sup class="inline-citation"><a href="#Atlassian-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Atlassian 2022"></a></sup> 
+</p><p>While hooks are triggered in response to specific events, we can also manually trigger the execution of a hook. The command for this is <code>git hook run &lt;hook-name&gt; &lt;hook-args&gt;</code>. For example, we could trigger one hook from another hook.<sup class="inline-citation"><a href="#Git-SCM-2022d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022d"></a></sup> This command is a low-level internal helper command.<sup class="inline-citation"><a href="#Git-SCM-2022c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022c)"></a></sup> 
+</p><p>Beginners can start by reading the <a rel="nofollow" class="article-link" href="https://git-scm.com/docs/githooks">official documentation on Git Hooks</a> and Chapter 14 of <a rel="nofollow" class="article-link" href="https://www.foo.be/cours/dess-20122013/b/OReilly%20Version%20Control%20with%20GIT.pdf">Loeliger's book on Git</a>.<sup class="inline-citation"><a href="#Loeliger-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loeliger 2009"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What does it take to create and maintain reusable Git Hooks?</article-question>
+          <article-answer><p>It's a good practice to commit hooks as part of the repository so that all developers reuse and execute the same hooks. However, it's not permitted to store them within a <code>.git/hooks</code> folder within the repository. One approach is store them in another folder, say <code>hooks</code>, and then create a soft link from <code>.git/hooks</code> to <code>hooks</code> folder after cloning the repository.<sup class="inline-citation"><a href="#Leimonis-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Leimonis 2019"></a></sup> Another approach is to configure the path to the hooks with the command <code>git config core.hooksPath &lt;path&gt;</code>.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> 
+</p><p>To reuse across projects, hooks can be in a separate repository and cloned locally. Configure the hooks path globally to that folder: <code>git config --global core.hooksPath &lt;path&gt;</code>. This configuration variable has been available since Git version 2.9.0.<sup class="inline-citation"><a href="#Leimonis-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Leimonis 2019"></a></sup> 
+</p><p>There's also a framework named <a rel="nofollow" class="article-link" href="https://pre-commit.com/">pre-commit</a> to manage pre-commit hooks.<sup class="inline-citation"><a href="#pre-commit-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="pre-commit 2022a"></a></sup> This framework includes <a rel="nofollow" class="article-link" href="https://github.com/pre-commit/pre-commit-hooks">dozens of tested pre-commit hooks written in Python</a> that developers can reuse in their own projects. These include syntax checking (<code>check-json</code>, <code>check-yaml</code>), fixing problems (<code>fix-byte-order-marker</code>, <code>trailing-whitespace</code>), protecting secrets (<code>detect-private-key</code>, <code>detect-aws-credentials</code>), enforcing policies (<code>no-commit-to-branch</code>, <code>forbid-new-submodules</code>), and more.<sup class="inline-citation"><a href="#pre-commit-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="pre-commit 2022b"></a></sup> 
+</p><p>The <a rel="nofollow" class="article-link" href="https://githooks.com/">githooks.com</a> lists many useful hooks and related tools that developers can use.</p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>How do I configure my project environment to use Git Hooks?</article-question>
+          <article-answer><p>No special configuration is needed other than updating <code>.git/hooks</code> folder or configuring <code>core.hooksPath</code> variable. However, many developer tools attempt to simplify this further.
+</p><p>In Maven, a plugin can setup the hooks path. In Gradle, we can have a dependent build script to do this setup.<sup class="inline-citation"><a href="#AK-DevCraft-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="AK DevCraft 2021"></a></sup> In Node.js, Husky project allows us to wire up all the hooks in the <code>package.json</code> file. In PHP, hooks can be set up in <code>composer.json</code> file via the <code>post-install-cmd</code> configuration.<sup class="inline-citation"><a href="#shabunc-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="shabunc 2010"></a></sup> 
+</p><p>In different languages, frameworks are available to manage hooks: pre-commit (Python), Overcommit (Ruby), Lefthook (Ruby or Node.js).<sup class="inline-citation"><a href="#shabunc-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="shabunc 2010"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some criticisms of Git Hooks?</article-question>
+          <article-answer><p>Hooks change Git's default behaviour. If a hook does something unusual, it may confuse developers new to the project. Moreover, hooks can be buggy and make things counterproductive. For this reason, some recommend using Git aliases and invoking scripts directly rather than relying on hooks.<sup class="inline-citation"><a href="#Loeliger-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loeliger 2009, pp. 256"></a></sup> 
+</p><p>Git doesn't provide any easy mechanism to share hooks among developers or from one repository to another. No doubt this is more secure but at the expense of convenience and reusability.<sup class="inline-citation"><a href="#Loeliger-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loeliger 2009, pp. 256"></a></sup> Hooks problem with installation, maintainability, and reusability is to some extent solved by frameworks such as <em>pre-commit</em>.<sup class="inline-citation"><a href="#Mphego-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mphego 2019"></a></sup> 
+</p><p>Hooks are powerful. Developers may be tempted to run unit tests before each commit. This can slow things quite a bit and discourage developers from committing often. This can lead to data loss.<sup class="inline-citation"><a href="#Loeliger-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loeliger 2009, pp. 256"></a></sup> 
+</p><p>Server-side hooks are not universally enabled by cloud-hosted Git repository service providers.<sup class="inline-citation"><a href="#de-Rivas-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="de Rivas 2022"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2005</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Linus Torvalds creates Git as a replacement to BitKeeper that's a distributed version control system.<sup class="inline-citation"><a href="#Brown-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brown 2018"></a></sup> Even in Git v1.0.0 (December),<sup class="inline-citation"><a href="#Git-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2022"></a></sup> <strong>hooks</strong> are included as a feature.<sup class="inline-citation"><a href="#Git-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2005"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2007</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Hook <code>post-receive</code> is introduced to replace <code>post-update</code>. The latter is expected to be deprecated from v1.6.0.<sup class="inline-citation"><a href="#Git-2010a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2010a"></a></sup> The hook <code>post-receive</code> is more useful since it has access to both old and new references; <code>post-update</code> knows only the new references.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2007</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Git 1.5.4 is released.<sup class="inline-citation"><a href="#Git-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2022"></a></sup> In this release, <code>git merge</code> command calls the <code>post-merge</code> hook following a successful merge.<sup class="inline-citation"><a href="#Git-2010a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2010a"></a></sup> <sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2008</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Git 1.6.0 is released.<sup class="inline-citation"><a href="#Git-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2022"></a></sup> This release ships sample hook scripts with the <strong>suffix</strong> <code>.sample</code> since on some filesystems it's not sufficient to ship them as non-executables.<sup class="inline-citation"><a href="#Git-2010b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2010b"></a></sup> In Windows, all scripts are executable by default. Developers can rename the scripts if they wish to enable the hooks.<sup class="inline-citation"><a href="#Loeliger-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loeliger 2009, pp. 258"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2008</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Git 1.6.1 is released.<sup class="inline-citation"><a href="#Git-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2022"></a></sup> In this release, <code>git rebase</code> command when used without the <code>--no-verify</code> option calls the <code>pre-rebase</code> hook.<sup class="inline-citation"><a href="#Git-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2012"></a></sup> This hook can be used to prevent the rebasing of a branch.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">May<br>2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Git 1.6.3 is released.<sup class="inline-citation"><a href="#Git-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2022"></a></sup> <sup class="inline-citation"><a href="#Git-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2019a"></a></sup> In this release, <code>git clone</code> command when used without the <code>--no-checkout</code> option calls the <code>post-checkout</code> hook. This hook is normally called after an update to the worktree, such as with the <code>git checkout</code> command.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>A <strong>critical vulnerability</strong> is discovered pertaining to Git hooks. Usually it's not possible to create a top-level folder named <code>.git</code> in a repository. However, in case-sensitive filesystems it's possible to create a folder named <code>.GIT</code>, <code>.Git</code>, etc. In Windows, which is case-insensitive, such a folder overwrites the default <code>.git</code> folder. By including malicious hooks, a hacker could execute arbitrary code on the client's machine. This threat is greatest for developers using third party or untrusted repositories. This vulnerability is patched within a week.<sup class="inline-citation"><a href="#Pettersen-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pettersen 2014"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Apr<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Git 2.4.0 is released.<sup class="inline-citation"><a href="#Git-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2022"></a></sup> This release adds a new server-side hook named <code>push-to-checkout</code>. By default, pushes to checked out branch would fail. With this hook, we can customize the behaviour by merging with or overwriting server-side changes.<sup class="inline-citation"><a href="#Haggerty-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Haggerty 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Apr<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>GitHub Enterprise Server 2.6</strong> is released.<sup class="inline-citation"><a href="#GitHub-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="GitHub 2022"></a></sup> This includes the <code>pre-receive</code> server-side hook that can be used to enforce push policies and optimize workflows.<sup class="inline-citation"><a href="#GitHub-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="GitHub 2017"></a></sup> However, GitHub has included server-side hooks since 2013, it's first hook tasked with warning users when a repository is renamed.<sup class="inline-citation"><a href="#Nieto-and-Gummerer-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nieto and Gummerer 2022"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Git 2.9.0 is released.<sup class="inline-citation"><a href="#Git-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2022"></a></sup> The hooks directory can now be configured via the <code>core.hooksPath</code> configuration variable.<sup class="inline-citation"><a href="#Git-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2019c"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Git 2.24.0 is released.<sup class="inline-citation"><a href="#Git-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2022"></a></sup> This release adds a new hook named <code>pre-merge-commit</code>.<sup class="inline-citation"><a href="#Git-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git 2019b"></a></sup> This hook is called after a successful merge but before obtaining the commit message. It can be bypassed with <code>--no-verify</code> option to the merge command.<sup class="inline-citation"><a href="#Git-SCM-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Git SCM 2022a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2022</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="800" height="282" src="/images/article/417/4315.1651840274.s.png" data-fullsrc="/images/article/417/4315.1651840274.png" title="GitHub improving performance of the pre-receive hook. Source: Nieto and Gummerer 2022." alt="GitHub improving performance of the pre-receive hook. Source: Nieto and Gummerer 2022."><div class="uk-thumbnail-caption milestone-img-caption">GitHub improving performance of the <code>pre-receive</code> hook. Source: Nieto and Gummerer 2022.<sup class="inline-citation"><a href="#Nieto-and-Gummerer-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nieto and Gummerer 2022"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>On GitHub, it's noticed that pushes to repositories can take as long as 880ms on average. The implementation is in Ruby. A lot of time is spent loading Ruby dependencies. By rewriting the hook as a Go service, average processing time is brought down to 10ms. This improvement also becomes part of GitHub Enterprise Server 3.4.<sup class="inline-citation"><a href="#GitHub-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="GitHub 2022"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="AK-DevCraft-2021">
+                  <a rel="nofollow" href="https://dev.to/akdevcraft/git-pre-hook-pre-commit-with-gradle-task-134m" data-archivedts="20220507131429">
+            AK DevCraft. 2021. "Git pre-hook: Setup pre-commit hook for Gradle project example." Dev.to, September 17. Updated 2021-12-17. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131429/https://dev.to/akdevcraft/git-pre-hook-pre-commit-with-gradle-task-134m"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:14:29 UTC"></i></a></li>
+              <li id="Atlassian-2022">
+                  <a rel="nofollow" href="https://www.atlassian.com/git/tutorials/git-hooks" data-archivedts="20220509121803">
+            Atlassian. 2022. "Git Hooks." Tutorial, Atlassian. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220509121803/https://www.atlassian.com/git/tutorials/git-hooks"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-09 12:18:03 UTC"></i></a></li>
+              <li id="Brown-2018">
+                  <a rel="nofollow" href="https://www.linuxjournal.com/content/git-origin-story" data-archivedts="20220506123514">
+            Brown, Zack. 2018. "A Git Origin Story." Linux Journal, July 27. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123514/https://www.linuxjournal.com/content/git-origin-story"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:35:14 UTC"></i></a></li>
+              <li id="Bréhin-2017">
+                  <a rel="nofollow" href="https://delicious-insights.com/en/posts/git-hooks/" data-archivedts="20220507131357">
+            Bréhin, Maxime. 2017. "Addicted to Hooks." Blog, Delicious Insights, April 14. Updated 2022-05-05. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131357/https://delicious-insights.com/en/posts/git-hooks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:13:57 UTC"></i></a></li>
+              <li id="Florence-2010">
+                  <a rel="nofollow" href="http://ryanflorence.com/deploying-websites-with-a-tiny-git-hook/" data-archivedts="20221013104600">
+            Florence, Ryan. 2010. "Deploying Websites With a Tiny Git Hook." July 27. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221013104600/http://ryanflorence.com/deploying-websites-with-a-tiny-git-hook/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-10-13 10:46:00 UTC"></i></a></li>
+              <li id="Git-2005">
+                  <a rel="nofollow" href="https://github.com/git/git/commits/v1.0.0/run-command.c" data-archivedts="20220506123317">
+            Git. 2005. "History for git/run-command.c." v1.0.0, Git, on GitHub, December 8. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123317/https://github.com/git/git/commits/v1.0.0/run-command.c"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:33:17 UTC"></i></a></li>
+              <li id="Git-2010a">
+                  <a rel="nofollow" href="https://github.com/git/git/blob/master/Documentation/RelNotes/1.5.4.txt" data-archivedts="20220506123341">
+            Git. 2010a. "GIT v1.5.4 Release Notes." Git, on GitHub, September 7. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123341/https://github.com/git/git/blob/master/Documentation/RelNotes/1.5.4.txt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:33:41 UTC"></i></a></li>
+              <li id="Git-2010b">
+                  <a rel="nofollow" href="https://github.com/git/git/blob/master/Documentation/RelNotes/1.6.0.txt" data-archivedts="20220506123354">
+            Git. 2010b. "GIT v1.6.0 Release Notes." Git, on GitHub, September 7. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123354/https://github.com/git/git/blob/master/Documentation/RelNotes/1.6.0.txt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:33:54 UTC"></i></a></li>
+              <li id="Git-2012">
+                  <a rel="nofollow" href="https://github.com/git/git/blob/master/Documentation/RelNotes/1.6.1.txt" data-archivedts="20220506123407">
+            Git. 2012. "GIT v1.6.1 Release Notes." Git, on GitHub, October 16. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123407/https://github.com/git/git/blob/master/Documentation/RelNotes/1.6.1.txt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:34:07 UTC"></i></a></li>
+              <li id="Git-2019a">
+                  <a rel="nofollow" href="https://github.com/git/git/blob/master/Documentation/RelNotes/1.6.3.txt" data-archivedts="20220506123420">
+            Git. 2019a. "GIT v1.6.3 Release Notes." Git, on GitHub, December 3. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123420/https://github.com/git/git/blob/master/Documentation/RelNotes/1.6.3.txt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:34:20 UTC"></i></a></li>
+              <li id="Git-2019b">
+                  <a rel="nofollow" href="https://github.com/git/git/blob/master/Documentation/RelNotes/2.24.0.txt" data-archivedts="20220506123433">
+            Git. 2019b. "Git 2.24 Release Notes." Git, on GitHub, October 31. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123433/https://github.com/git/git/blob/master/Documentation/RelNotes/2.24.0.txt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:34:33 UTC"></i></a></li>
+              <li id="Git-2019c">
+                  <a rel="nofollow" href="https://github.com/git/git/blob/master/Documentation/RelNotes/2.9.0.txt" data-archivedts="20220507131229">
+            Git. 2019c. "Git 2.9 Release Notes." Git, on GitHub, December 3. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131229/https://github.com/git/git/blob/master/Documentation/RelNotes/2.9.0.txt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:12:29 UTC"></i></a></li>
+              <li id="Git-2022">
+                  <a rel="nofollow" href="https://github.com/git/git/tags" data-archivedts="20221206141846">
+            Git. 2022. "Tags." Git, on GitHub. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221206141846/https://github.com/git/git/tags"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-06 14:18:46 UTC"></i></a></li>
+              <li id="Git-SCM-2022a">
+                  <a rel="nofollow" href="https://git-scm.com/docs/githooks">
+            Git SCM. 2022a. "githooks - Hooks used by Git." Documentation, Git SCM, v2.36.0, April 18. Accessed 2022-05-06.
+          </a>
+                </li>
+              <li id="Git-SCM-2022b">
+                  <a rel="nofollow" href="https://git-scm.com/docs/gitrepository-layout" data-archivedts="20220507130956">
+            Git SCM. 2022b. "gitrepository-layout - Git Repository Layout." Documentation, Git SCM, v2.36.0, April 18. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507130956/https://git-scm.com/docs/gitrepository-layout"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:09:56 UTC"></i></a></li>
+              <li id="Git-SCM-2022c">
+                  <a rel="nofollow" href="https://git-scm.com/docs/git" data-archivedts="20220509121748">
+            Git SCM. 2022c. "git - the stupid content tracker." Documentation, Git SCM, v2.36.0, April 18. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220509121748/https://git-scm.com/docs/git"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-09 12:17:48 UTC"></i></a></li>
+              <li id="Git-SCM-2022d">
+                  <a rel="nofollow" href="https://git-scm.com/docs/git-hook" data-archivedts="20220507131024">
+            Git SCM. 2022d. "git-hook - Run git hooks." Documentation, Git SCM, v2.36.0, April 18. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131024/https://git-scm.com/docs/git-hook"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:10:24 UTC"></i></a></li>
+              <li id="Git-SCM-2022e">
+                  <a rel="nofollow" href="https://git-scm.com/docs/git-init" data-archivedts="20220507131036">
+            Git SCM. 2022e. "git-init - Create an empty Git repository or reinitialize an existing one." Documentation, Git SCM, v2.36.0, April 18. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131036/https://git-scm.com/docs/git-init"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:10:36 UTC"></i></a></li>
+              <li id="GitHub-2017">
+                  <a rel="nofollow" href="https://enterprise.github.com/releases/series/2.6" data-archivedts="20220506123534">
+            GitHub. 2017. "Release notes for the 2.6 series." GitHub Enterprise 2.6.20, April 18. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123534/https://enterprise.github.com/releases/series/2.6"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:35:34 UTC"></i></a></li>
+              <li id="GitHub-2022">
+                  <a rel="nofollow" href="https://docs.github.com/en/enterprise-server@3.4/admin/all-releases">
+            GitHub. 2022. "GitHub Enterprise Server releases." Documentation, Enterprise Server 3.4, GitHub. Accessed 2022-05-06.
+          </a>
+                </li>
+              <li id="GitLab-2022">
+                  <a rel="nofollow" href="https://docs.gitlab.com/ee/administration/server_hooks.html" data-archivedts="20220507131313">
+            GitLab. 2022. "Server hooks." Documentation, GitLab, February 14. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131313/https://docs.gitlab.com/ee/administration/server_hooks.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:13:13 UTC"></i></a></li>
+              <li id="Haggerty-2015">
+                  <a rel="nofollow" href="https://github.blog/2015-04-30-git-2-4-atomic-pushes-push-to-deploy-and-more/" data-archivedts="20220509121902">
+            Haggerty, Michael. 2015. "Git 2.4 — atomic pushes, push to deploy, and more." Blog, GitHub, April 30. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220509121902/https://github.blog/2015-04-30-git-2-4-atomic-pushes-push-to-deploy-and-more/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-09 12:19:02 UTC"></i></a></li>
+              <li id="Hettiarachchi-2020">
+                  <a rel="nofollow" href="https://charith-hettiarachchi.medium.com/git-pre-commits-hooks-and-continous-integration-continous-deployment-a83e7d6f8a6a" data-archivedts="20220507131342">
+            Hettiarachchi, Charith. 2020. "Git pre-commits hooks and Continous Integration / Continous Deployment." On Medium, February 22. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131342/https://charith-hettiarachchi.medium.com/git-pre-commits-hooks-and-continous-integration-continous-deployment-a83e7d6f8a6a"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:13:42 UTC"></i></a></li>
+              <li id="Leimonis-2019">
+                  <a rel="nofollow" href="https://www.smashingmagazine.com/2019/12/git-hooks-team-development-workflow/" data-archivedts="20220509121817">
+            Leimonis, Konstantinos. 2019. "How To Ease Your Team’s Development Workflow With Git Hooks." Smashing Magazine, December 2. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220509121817/https://www.smashingmagazine.com/2019/12/git-hooks-team-development-workflow/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-09 12:18:17 UTC"></i></a></li>
+              <li id="Loeliger-2009">
+                  <a rel="nofollow" href="https://www.foo.be/cours/dess-20122013/b/OReilly%20Version%20Control%20with%20GIT.pdf" data-archivedts="20220123213636">
+            Loeliger, Jon. 2009. "Version Control with Git." First Edition, O'Reilly. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220123213636/https://www.foo.be/cours/dess-20122013/b/OReilly%20Version%20Control%20with%20GIT.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-23 21:36:36 UTC"></i></a></li>
+              <li id="Mphego-2019">
+                  <a rel="nofollow" href="https://blog.mphomphego.co.za/blog/2019/10/03/Why-you-need-to-stop-using-Git-Hooks.html" data-archivedts="20220507131133">
+            Mphego, Mpho. 2019. "Why You Need To Stop Using Git-Hooks." Blog, October 3. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131133/https://blog.mphomphego.co.za/blog/2019/10/03/Why-you-need-to-stop-using-Git-Hooks.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:11:33 UTC"></i></a></li>
+              <li id="Nieto-and-Gummerer-2022">
+                  <a rel="nofollow" href="https://github.blog/2022-04-21-improving-git-push-times-through-faster-server-side-hooks/" data-archivedts="20220506123521">
+            Nieto, Carlos Martín and Thomas Gummerer. 2022. "Improving Git push times through faster server side hooks." Blog, GitHub, April 21. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123521/https://github.blog/2022-04-21-improving-git-push-times-through-faster-server-side-hooks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:35:21 UTC"></i></a></li>
+              <li id="Pettersen-2014">
+                  <a rel="nofollow" href="https://blog.developer.atlassian.com/securing-your-git-server/" data-archivedts="20220506123515">
+            Pettersen, Tim. 2014. "Securing your Git server against CVE-2014-9390." Blog, Atlassian, December 20. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220506123515/https://blog.developer.atlassian.com/securing-your-git-server/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-06 12:35:15 UTC"></i></a></li>
+              <li id="Straub-and-Chacon-2014a">
+                  <a rel="nofollow" href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks" data-archivedts="20221202185528">
+            Straub, Ben, and Scott Chacon. 2014a. "8.3 Customizing Git - Git Hooks." Second Edition, Apress. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221202185528/https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-12-02 18:55:28 UTC"></i></a></li>
+              <li id="Straub-and-Chacon-2014b">
+                  <a rel="nofollow" href="https://git-scm.com/book/en/v2/Customizing-Git-An-Example-Git-Enforced-Policy" data-archivedts="20221101122639">
+            Straub, Ben, and Scott Chacon. 2014b. "8.4 Customizing Git - An Example Git-Enforced Policy." Second Edition, Apress. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221101122639/https://git-scm.com/book/en/v2/Customizing-Git-An-Example-Git-Enforced-Policy"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-11-01 12:26:39 UTC"></i></a></li>
+              <li id="de-Rivas-2022">
+                  <a rel="nofollow" href="https://betterprogramming.pub/enforce-your-teams-code-style-with-git-hooks-a892e584482b" data-archivedts="20220507131330">
+            de Rivas, Fernando Moya. 2022. "Enforce Your Team’s Code-style With Git Hooks." Better Programming, on Medium, March 9. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131330/https://betterprogramming.pub/enforce-your-teams-code-style-with-git-hooks-a892e584482b"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:13:30 UTC"></i></a></li>
+              <li id="pre-commit-2022a">
+                  <a rel="nofollow" href="https://pre-commit.com/" data-archivedts="20220507131147">
+            pre-commit. 2022a. "Homepage." pre-commit. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131147/https://pre-commit.com/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:11:47 UTC"></i></a></li>
+              <li id="pre-commit-2022b">
+                  <a rel="nofollow" href="https://github.com/pre-commit/pre-commit-hooks" data-archivedts="20220507131217">
+            pre-commit. 2022b. "pre-commit-hooks." pre-commit, on GitHub, May 3. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131217/https://github.com/pre-commit/pre-commit-hooks"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:12:17 UTC"></i></a></li>
+              <li id="shabunc-2010">
+                  <a rel="nofollow" href="https://stackoverflow.com/questions/3462955/putting-git-hooks-into-a-repository" data-archivedts="20220507131412">
+            shabunc. 2010. "Putting Git hooks into a repository." StackOverflow, August 11. Updated 2021-12-29. Accessed 2022-05-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220507131412/https://stackoverflow.com/questions/3462955/putting-git-hooks-into-a-repository"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-05-07 13:14:12 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://git-scm.com/docs/githooks">Git SCM. 2022a. "githooks - Hooks used by Git." Documentation, Git SCM, v2.36.0, April 18. Accessed 2022-05-06.</a></li>
+                                      <li><a rel="nofollow" href="https://www.atlassian.com/git/tutorials/git-hooks">Atlassian. 2022. "Git Hooks." Tutorial, Atlassian. Accessed 2022-05-06.</a></li>
+                                      <li><a rel="nofollow" href="https://www.digitalocean.com/community/tutorials/how-to-use-git-hooks-to-automate-development-and-deployment-tasks">Tran, Tony and Justin Ellingwood. 2014. "How To Use Git Hooks To Automate Development and Deployment Tasks." Tutorial, Digital Ocean, August 12. Updated 2022-03-10. Accessed 2022-05-06.</a></li>
+                                      <li><a rel="nofollow" href="https://www.smashingmagazine.com/2019/12/git-hooks-team-development-workflow/">Leimonis, Konstantinos. 2019. "How To Ease Your Team’s Development Workflow With Git Hooks." Smashing Magazine, December 2. Accessed 2022-05-06.</a></li>
+                                      <li><a rel="nofollow" href="https://codeburst.io/understanding-git-hooks-in-the-easiest-way-bad9afcbb1b3">Prajapati, Ameet. 2020. "Understanding Git Hooks." Codeburst, on Medium, May 16. Accessed 2022-05-06.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 6
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3337
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1805
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                6
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              0
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              24K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Git Hooks." Version 6, December 6. Accessed 2026-11-29. https://devopediaorg.github.io/git-hooks</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    06 Dec 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 350.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/automation">automation</a>
+        <a href="/site-map/browse-articles/version%20control%20system">version control system</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/git-hooks" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/git">Git</a>
+      </li>
+<li>
+          <a href="/github-actions">GitHub Actions</a>
+      </li>
+<li>
+      Shell Scripting
+    <a href="/site-map/add-article?title=Shell%20Scripting" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Automated Code Review
+    <a href="/site-map/add-article?title=Automated%20Code%20Review" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Automatic Code Comment Generation
+    <a href="/site-map/add-article?title=Automatic%20Code%20Comment%20Generation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/continuous-integration">Continuous Integration</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1168571f408.9154e65aee8db8646fed27f4a0526987">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1168571f408.9154e65aee8db8646fed27f4a0526987">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

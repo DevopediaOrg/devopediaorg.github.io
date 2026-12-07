@@ -1,0 +1,1360 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, devbot5S">
+    <meta name="description" content="Word embedding is simply a vector representation of a word, with the vector containing real numbers. Since languages typically contain at least tens of thousands of words, simple binary word vectors can become impractical due to high number of dimensions. Word embeddings solve this problem by providing dense representations of words in a low-dimensional vector space.">
+    <title>Word Embedding</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/word-embedding" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Word Embedding">
+          <meta property="og:description" content="Word embedding is simply a vector representation of a word, with the vector containing real numbers. Since languages typically contain at least tens of thousands of words, simple binary word vectors can become impractical due to high number of dimensions. Word embeddings solve this problem by providing dense representations of words in a low-dimensional vector space.">
+          <meta property="og:url" content="https://devopediaorg.github.io/word-embedding">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2019-09-29T11:56:54Z">
+          <meta property="article:modified_time" content="2023-09-03T16:06:32Z">
+          <meta property="og:updated_time" content="2023-09-03T16:06:32Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/220/7105.1569667793.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/220/7105.1569667793.png">
+          <meta property="og:image:alt" content="Books on Wikipedia clustered by genre in just two dimensions.  Source: https://towardsdatascience.com/neural-network-embeddings-explained-4d028e6f0526">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Word embedding is simply a vector representation of a word, with the vector containing real numbers. Since languages typically contain at least tens of thousands of words, simple binary word vectors can become impractical due to high number of dimensions. Word embeddings solve this problem by providing dense representations of words in a low-dimensional vector space.">
+          <meta name="twitter:title" content="Word Embedding">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/220/7105.1569667793.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/word-embedding"
+    },
+    "headline": "Word Embedding",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/220/7105.1569667793.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, devbot5S"
+    },
+    "keywords": "algorithms, natural language processing, neural networks",
+    "wordcount": "2299",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/word-embedding",
+    "datePublished": "2019-09-29T11:56:54Z",
+    "dateCreated": "2019-09-28T10:49:16Z",
+    "dateModified": "2023-09-03T16:06:32Z",
+    "description": "Word embedding is simply a vector representation of a word, with the vector containing real numbers. Since languages typically contain at least tens of thousands of words, simple binary word vectors can become impractical due to high number of dimensions. Word embeddings solve this problem by providing dense representations of words in a low-dimensional vector space."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116487b77f8.ea54dd436d2f8894245546ea4595e777">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116487b77f8.ea54dd436d2f8894245546ea4595e777">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Word Embedding</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="220" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need word embeddings?</a></li>
+            <li><a href="#qst-ans-1">Is word embedding related to distributional semantics?</a></li>
+            <li><a href="#qst-ans-2">How can we extract semantic relationships captured within word embeddings?</a></li>
+            <li><a href="#qst-ans-3">What are some applications of word embeddings?</a></li>
+            <li><a href="#qst-ans-4">What traits do we expect from a good word embedding?</a></li>
+            <li><a href="#qst-ans-5">Which are the well-known word embeddings?</a></li>
+            <li><a href="#qst-ans-6">What's the role of the embedding layer and the softmax layer?</a></li>
+            <li><a href="#qst-ans-7">What's the process for generating word embeddings?</a></li>
+            <li><a href="#qst-ans-8">Could you share some practical tips for applying word embeddings?</a></li>
+            <li><a href="#qst-ans-9">What are some challenges with word embeddings?</a></li>
+            <li><a href="#qst-ans-10">What software tools are available for word embeddings?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    03 Sep 2023</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/neural%20networks">neural networks</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/word-embedding" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/word2vec">Word2vec</a>
+      </li>
+<li>
+      GloVe
+    <a href="/site-map/add-article?title=GloVe" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/principal-component-analysis">Principal Component Analysis</a>
+      </li>
+<li>
+      Latent Semantic Analysis
+    <a href="/site-map/add-article?title=Latent%20Semantic%20Analysis" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/neural-networks-for-nlp">Neural Networks for NLP</a>
+      </li>
+<li>
+      Domain Adaptation
+    <a href="/site-map/add-article?title=Domain%20Adaptation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2023-09-03 16:06:32</span>
+    <div class="pull-right" data-id="220" data-vid="4001"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">4001,3371</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,4001</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Correction: France changed to Germany
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2022-02-15 11:54:25</span>
+    <div class="pull-right" data-id="220" data-vid="3371"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3371,2578</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,3371</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2021-06-17 15:18:58</span>
+    <div class="pull-right" data-id="220" data-vid="2578"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2578,1679</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2578</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding a useful item to Further Reading.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-10-12 09:15:26</span>
+    <div class="pull-right" data-id="220" data-vid="1679"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1679,1675</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1679</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Download of embeddings: link added.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-10-10 04:48:03</span>
+    <div class="pull-right" data-id="220" data-vid="1675"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1675,1648</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1675</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      More details for word embed problems.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-09-29 11:56:54</span>
+    <div class="pull-right" data-id="220" data-vid="1648"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1648,1643</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1648</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding more images and content. Adding Sample Code.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-09-28 10:51:30</span>
+    <div class="pull-right" data-id="220" data-vid="1643"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1643,1642</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1643</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Uploaded three images.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-09-28 10:49:16</span>
+    <div class="pull-right" data-id="220" data-vid="1642"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1642</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version with content.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="4001" class="">2023-09-03 16:06:32 by arvindpdmn</option>
+                                <option value="3371" class="">2022-02-15 11:54:25 by devbot5S</option>
+                                <option value="2578" class="">2021-06-17 15:18:58 by arvindpdmn</option>
+                                <option value="1679" class="">2019-10-12 09:15:26 by arvindpdmn</option>
+                                <option value="1675" class="">2019-10-10 04:48:03 by arvindpdmn</option>
+                                <option value="1648" class="">2019-09-29 11:56:54 by arvindpdmn</option>
+                                <option value="1643" class="">2019-09-28 10:51:30 by arvindpdmn</option>
+                                <option value="1642" class="">2019-09-28 10:49:16 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="1560.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 404 HTTP response: http://ruder.io/a-review-of-the-recent-history-of-nlp/index.html
+References: 404 HTTP response: http://ruder.io/word-embeddings-1/index.html
+References: 404 HTTP response: http://ruder.io/word-embeddings-softmax/index.html
+References: 404 HTTP response: http://ruder.io/cross-lingual-embeddings/index.html
+
+Redirected URLs:
+References: http://lsa.colorado.edu/papers/JASIS.lsi.90.pdf &amp;amp;rarr; http://wordvec.colorado.edu/
+References: https://doi.org/10.1017/ATSIP.2019.12 &amp;amp;rarr; https://www.nowpublishers.com/article/Details/SIP-124
+References: https://skymind.ai/wiki/word2vec &amp;amp;rarr; https://yippy.ai/brand/skymind
+References: https://papers.nips.cc/paper/7368-on-the-dimensionality-of-word-embedding.pdf &amp;amp;rarr; https://proceedings.neurips.cc/paper_files/paper/2018/file/b534ba68236ba543ae44b22bd110a1d6-Paper.pdf
+">
+  <div class="item-head">
+        <span class="">2023-09-03 16:07:15</span>
+    <div class="pull-right" data-id="1560" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://ruder.io/a-review-of-the-recent-history-of-nlp/index.html" target="_blank">http://ruder.io/a-review-of-the-recent-history-of-nlp/index.html</a>
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://ruder.io/word-embeddings-1/index.html" target="_blank">http://ruder.io/word-embeddings-1/index.html</a>
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://ruder.io/word-embeddings-softmax/index.html" target="_blank">http://ruder.io/word-embeddings-softmax/index.html</a>
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://ruder.io/cross-lingual-embeddings/index.html" target="_blank">http://ruder.io/cross-lingual-embeddings/index.html</a>
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="http://lsa.colorado.edu/papers/JASIS.lsi.90.pdf" target="_blank">http://lsa.colorado.edu/papers/JASIS.lsi.90.pdf</a> → <a rel="nofollow noopener" href="http://wordvec.colorado.edu/" target="_blank">http://wordvec.colorado.edu/</a>
+<br>References: <a rel="nofollow noopener" href="https://doi.org/10.1017/ATSIP.2019.12" target="_blank">https://doi.org/10.1017/ATSIP.2019.12</a> → <a rel="nofollow noopener" href="https://www.nowpublishers.com/article/Details/SIP-124" target="_blank">https://www.nowpublishers.com/article/Details/SIP-124</a>
+<br>References: <a rel="nofollow noopener" href="https://skymind.ai/wiki/word2vec" target="_blank">https://skymind.ai/wiki/word2vec</a> → <a rel="nofollow noopener" href="https://yippy.ai/brand/skymind" target="_blank">https://yippy.ai/brand/skymind</a>
+<br>References: <a rel="nofollow noopener" href="https://papers.nips.cc/paper/7368-on-the-dimensionality-of-word-embedding.pdf" target="_blank">https://papers.nips.cc/paper/7368-on-the-dimensionality-of-word-embedding.pdf</a> → <a rel="nofollow noopener" href="https://proceedings.neurips.cc/paper_files/paper/2018/file/b534ba68236ba543ae44b22bd110a1d6-Paper.pdf" target="_blank">https://proceedings.neurips.cc/paper_files/paper/2018/file/b534ba68236ba543ae44b22bd110a1d6-Paper.pdf</a>
+<br><br>
+</li>
+<li id="610.0" class="last-one " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://doi.org/10.1017/ATSIP.2019.12 &amp;amp;rarr; https://www.cambridge.org/core/journals/apsipa-transactions-on-signal-and-information-processing/article/evaluating-word-embedding-models-methods-and-experimental-results/EDF43F837150B94E71DBB36B28B85E79
+References: https://skymind.ai/wiki/word2vec &amp;amp;rarr; https://wiki.pathmind.com/
+References: https://papers.nips.cc/paper/7368-on-the-dimensionality-of-word-embedding.pdf &amp;amp;rarr; https://papers.nips.cc/paper/2018/file/b534ba68236ba543ae44b22bd110a1d6-Paper.pdf
+">
+  <div class="item-head">
+        <span class="">2021-06-17 15:19:42</span>
+    <div class="pull-right" data-id="610" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://doi.org/10.1017/ATSIP.2019.12" target="_blank">https://doi.org/10.1017/ATSIP.2019.12</a> → <a rel="nofollow noopener" href="https://www.cambridge.org/core/journals/apsipa-transactions-on-signal-and-information-processing/article/evaluating-word-embedding-models-methods-and-experimental-results/EDF43F837150B94E71DBB36B28B85E79" target="_blank">https://www.cambridge.org/core/journals/apsipa-transactions-on-signal-and-information-processing/article/evaluating-word-embedding-models-methods-and-experimental-results/EDF43F837150B94E71DBB36B28B85E79</a>
+<br>References: <a rel="nofollow noopener" href="https://skymind.ai/wiki/word2vec" target="_blank">https://skymind.ai/wiki/word2vec</a> → <a rel="nofollow noopener" href="https://wiki.pathmind.com/" target="_blank">https://wiki.pathmind.com/</a>
+<br>References: <a rel="nofollow noopener" href="https://papers.nips.cc/paper/7368-on-the-dimensionality-of-word-embedding.pdf" target="_blank">https://papers.nips.cc/paper/7368-on-the-dimensionality-of-word-embedding.pdf</a> → <a rel="nofollow noopener" href="https://papers.nips.cc/paper/2018/file/b534ba68236ba543ae44b22bd110a1d6-Paper.pdf" target="_blank">https://papers.nips.cc/paper/2018/file/b534ba68236ba543ae44b22bd110a1d6-Paper.pdf</a>
+<br><br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need word embeddings?</a></li>
+            <li><a href="#qst-ans-1">Is word embedding related to distributional semantics?</a></li>
+            <li><a href="#qst-ans-2">How can we extract semantic relationships captured within word embeddings?</a></li>
+            <li><a href="#qst-ans-3">What are some applications of word embeddings?</a></li>
+            <li><a href="#qst-ans-4">What traits do we expect from a good word embedding?</a></li>
+            <li><a href="#qst-ans-5">Which are the well-known word embeddings?</a></li>
+            <li><a href="#qst-ans-6">What's the role of the embedding layer and the softmax layer?</a></li>
+            <li><a href="#qst-ans-7">What's the process for generating word embeddings?</a></li>
+            <li><a href="#qst-ans-8">Could you share some practical tips for applying word embeddings?</a></li>
+            <li><a href="#qst-ans-9">What are some challenges with word embeddings?</a></li>
+            <li><a href="#qst-ans-10">What software tools are available for word embeddings?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="783" height="543" src="/images/article/220/7105.1569667793.s.png" data-fullsrc="/images/article/220/7105.1569667793.png" title="Books on Wikipedia clustered by genre in just two dimensions. Source: Koehrsen 2018." alt="Books on Wikipedia clustered by genre in just two dimensions. Source: Koehrsen 2018."><div class="uk-thumbnail-caption">Books on Wikipedia clustered by genre in just two dimensions. Source: Koehrsen 2018.<sup class="inline-citation"><a href="#Koehrsen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koehrsen 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Word embedding is simply a vector representation of a word, with the vector containing real numbers. Since languages typically contain at least tens of thousands of words, simple binary word vectors can become impractical due to high number of dimensions. Word embeddings solve this problem by providing dense representations of words in a low-dimensional vector space.
+</p><p>Since mid-2010s, word embeddings have being applied to neural network-based <abbr data-title="» Natural Language Processing">NLP</abbr> tasks. Among the well-known embeddings are word2vec (Google), <abbr data-title="» Global Vectors">GloVe</abbr> (Stanford) and FastText (Facebook).<sup class="inline-citation"><a href="#Ma-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ma 2018"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Why do we need word embeddings?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="735" height="603" src="/images/article/220/8961.1569667820.s.png" data-fullsrc="/images/article/220/8961.1569667820.png" title="Word embeddings reduce the number of dimensions. Source: Goldberg 2015, fig. 1." alt="Word embeddings reduce the number of dimensions. Source: Goldberg 2015, fig. 1."><div class="uk-thumbnail-caption">Word embeddings reduce the number of dimensions. Source: Goldberg 2015, fig. 1.<sup class="inline-citation"><a href="#Goldberg-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goldberg 2015, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider an example where we have to encode "the dog DET", which is about 'dog', its previous word 'the' and whose part of speech is determiner (DET). If we represent every word and every part of speech in its own dimension, we would require a high-dimensional vector since our vocabulary will have lots of words. The vector will mostly be zeros except in three places that represent 'dog', 'the' and 'DET'. Called <em>One-Hot Encoding</em>,<sup class="inline-citation"><a href="#Koehrsen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koehrsen 2018"></a></sup> this a <strong>sparse</strong> representation.<sup class="inline-citation"><a href="#Goldberg-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goldberg 2015, sec. 3"></a></sup> 
+</p><p>Instead, word embeddings give a <strong>dense</strong> representation in a lower-dimensional space. Each entity gets a unique representation in this vector space. As shown in the figure, both words have six dimensions each and the part of speech has four dimensions. The entire vector representation is now only 16 dimensions. This makes it practical for further processing.<sup class="inline-citation"><a href="#Goldberg-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goldberg 2015, sec. 3"></a></sup> 
+</p><p>More importantly, word embeddings capture similarities. For example, even if the word 'cat' is not seen during training, it's embedding would be similar to that of 'dog'. Likewise, different tenses of the same verb are correlated.<sup class="inline-citation"><a href="#Goldberg-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goldberg 2015, sec. 3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Is word embedding related to distributional semantics?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1145" height="680" src="/images/article/220/3225.1569667846.s.png" data-fullsrc="/images/article/220/3225.1569667846.png" title="Similar words are near one another in the vector space. Source: Lynn 2018." alt="Similar words are near one another in the vector space. Source: Lynn 2018."><div class="uk-thumbnail-caption">Similar words are near one another in the vector space. Source: Lynn 2018.<sup class="inline-citation"><a href="#Lynn-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynn 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Yes. The term "word embedding" has been popularized by the deep learning community. In computational linguistics, the more preferred term is <strong>Distributional Semantic Model (<abbr data-title="» Distributional Semantic Model">DSM</abbr>)</strong>, which comes from the theory of distributional semantics. Other equivalent terms include distributed representation, semantic vector space or word space.<sup class="inline-citation"><a href="#Sahlgren-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sahlgren 2015"></a></sup> 
+</p><p>Essentially, words are not represented as a single number or symbol. Rather, the representation is distributed in a vector space of many dimensions. The notion of semantics emerges because two words that are close to each other in the vector space are somehow semantically related. Similar words form clusters in the vector space.<sup class="inline-citation"><a href="#Lynn-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynn 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How can we extract semantic relationships captured within word embeddings?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1505" height="527" src="/images/article/220/9944.1569756903.s.png" data-fullsrc="/images/article/220/9944.1569756903.png" title="Word embeddings capture useful relationships. Source: Lynn 2018." alt="Word embeddings capture useful relationships. Source: Lynn 2018."><div class="uk-thumbnail-caption">Word embeddings capture useful relationships. Source: Lynn 2018.<sup class="inline-citation"><a href="#Lynn-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynn 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Word embeddings are produced in an unsupervised manner. We don't inform the model anything about syntactic or semantic relationships among words. Yet, word embeddings seem to capture these relationships. For example, country names and their capital cities form a relationship. Relations due to gender or verb tense of words are other examples.<sup class="inline-citation"><a href="#Lynn-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynn 2018"></a></sup> 
+</p><p>To see this in practice, consider the following vector equations:<sup class="inline-citation"><a href="#Lynn-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynn 2018"></a></sup> 
+</p><p>$$king\,–\,man\,+\,woman = queen\\Paris\,–\,France\,+\,Germany = Berlin$$
+</p><p>The relationship between 'king' and 'man' is same as that between 'queen' and 'woman'. This is captured in the vector space. This means that given the word vectors for Paris, France and Germany, we can find the capital of Germany.<sup class="inline-citation"><a href="#Lynn-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynn 2018"></a></sup> The term <strong>word analogy</strong> is often used to refer to this phenomenon.<sup class="inline-citation"><a href="#Nicholson-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nicholson 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are some applications of word embeddings?</article-question>
+          <article-answer><p>Word embeddings have become useful in many downstream <abbr data-title="» Natural Language Processing">NLP</abbr> tasks.<sup class="inline-citation"><a href="#Ruder-2016a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2016a"></a></sup> Word embeddings along with neural networks have been applied successfully for text classification, thereby improving customer service, spam detection, and document classification. Machine translations have improved.<sup class="inline-citation"><a href="#Lynn-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynn 2018"></a></sup> Analyzing survey responses or verbatim comments from customers are specific examples.<sup class="inline-citation"><a href="#Gupta-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gupta 2019"></a></sup> 
+</p><p>Word embeddings help in adapting a model from one domain to another, such as from legal documents to news articles. In general, this is called <strong>domain adaptation</strong> that's useful for machine translation and transfer learning. In addition, pretrained word vectors can be adapted to domains where large training datasets are not available.<sup class="inline-citation"><a href="#Gupta-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gupta 2019"></a></sup> 
+</p><p>In recommendation systems, such as suggesting a playlist of songs, word embeddings can figure out what songs go well together in a particular context.<sup class="inline-citation"><a href="#Gupta-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gupta 2019"></a></sup> 
+</p><p>In search and information retrieval applications, word embeddings have been shown to be insensitive to spelling errors and exact keyword matches are not required. Even for words not seen during training, machine learning models work well provided such words are in the vector space. Thus, word embeddings are being preferred over older approaches such as <abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr> or bag-of-words.<sup class="inline-citation"><a href="#Lynn-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lynn 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What traits do we expect from a good word embedding?</article-question>
+          <article-answer><p>Different models give different word embeddings. A good representation should aim for the following:<sup class="inline-citation"><a href="#Wang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang et al. 2019, sec. III"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Non-conflation</strong>: A word can occur in different contexts giving rise to variants (tense, plural, etc.). Embedding should represent these differences and not conflate them.</li>
+<li><strong>Unambiguous</strong>: All meanings of the word should be represented. For example, for the word 'bow', the difference between "the bow of a ship" and "bow and arrows" should be represented.</li>
+<li><strong>Multifaced</strong>: Words have multiple facets: phonetic, morphological, syntactic, etc. Representation should change when tense changes or a prefix is added.</li>
+<li><strong>Reliable</strong>: During training, word vectors are randomly initialized. This will lead to different word embeddings from the same dataset. In any case, the final output should be reliable and show consistent performance.</li>
+<li><strong>Good Geometry</strong>: There should be a good spread of words in the vector space. In general, rare words should cluster around frequent words. Frequent unrelated words should be spread out.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Which are the well-known word embeddings?</article-question>
+          <article-answer><p>One of the first word embeddings is the <strong>Neural Network Language Model (<abbr data-title="» Neural Network Language Model">NNLM</abbr>)</strong> in which word embeddings are learnt jointly with the language model. Embeddings can also be learnt using Latent Semantic Analysis (<abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr>) or Latent Dirichlet Allocation (<abbr data-title="» Latent Dirichlet Allocation">LDA</abbr>).<sup class="inline-citation"><a href="#Mikolov-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mikolov et al. 2013"></a></sup> 
+</p><p><abbr data-title="» Neural Network Language Model">NNLM</abbr> has high complexity due to non-linear hidden layers. A tradeoff is to first learn the word vectors using a neural network with a single hidden layer, which is then used to train the <abbr data-title="» Neural Network Language Model">NNLM</abbr>. Other log-linear models are <strong>Continuous Bag-of-Words (<abbr data-title="» Continuous Bag-of-Words">CBOW</abbr>)</strong> and <strong>Continuous Skip-gram</strong>.<sup class="inline-citation"><a href="#Mikolov-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mikolov et al. 2013"></a></sup> An improved version of the latter is Skip-gram with Negative Sampling (<abbr data-title="» Skip-Gram Negative Sampling">SGNS</abbr>). These are part of the <em>word2vec</em> implementation.<sup class="inline-citation"><a href="#Sahlgren-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sahlgren 2015"></a></sup> 
+</p><p><abbr data-title="» Continuous Bag-of-Words">CBOW</abbr> and Skip-gram models use only local information. <strong>Global Vectors (<abbr data-title="» Global Vectors">GloVe</abbr>)</strong> is an approach that considers global statistical information as well. Word-to-word co-occurrence counts are used.<sup class="inline-citation"><a href="#Wang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang et al. 2019, sec. II"></a></sup> <abbr data-title="» Global Vectors">GloVe</abbr> combines <abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr> and word2vec.<sup class="inline-citation"><a href="#Brownlee-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2017"></a></sup> 
+</p><p>Rare words can be poorly estimated. <strong>FastText</strong> overcomes this by using subword information.<sup class="inline-citation"><a href="#Wang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang et al. 2019, sec. II"></a></sup> 
+</p><p>Other models include ngram2vec and dict2vec. <strong>Embeddings from Language Models (ELMo)</strong> is a representation that captures sentence level information. Based on ELMo, <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> and OpenAI <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr> are two pretrained models for other <abbr data-title="» Natural Language Processing">NLP</abbr> tasks that have been proven effective.<sup class="inline-citation"><a href="#Wang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang et al. 2019, sec. II"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What's the role of the embedding layer and the softmax layer?</article-question>
+          <article-answer><p>The general architecture of word embeddings using neural networks involves the following:<sup class="inline-citation"><a href="#Ruder-2016a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2016a"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Embedding Layer</strong>: Generates word embeddings from an index vector and a word embedding matrix.</li>
+<li><strong>Hidden Layers</strong>: These produce intermediate representations of the input. <abbr data-title="» Long Short Term Memory">LSTM</abbr>s could be used here. In word2vec, there are no hidden layers.</li>
+<li><strong>Softmax Layer</strong>: The final layer that gives the distribution over all words in the vocabulary. This is the most computationally expensive layer and much work has gone into simplifying this. Two broad categories are softmax-based approaches and sampling-based approaches.<sup class="inline-citation"><a href="#Ruder-2016b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2016b"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What's the process for generating word embeddings?</article-question>
+          <article-answer><p>We can use a neural network on a supervised task to learn word embeddings. The embeddings are weights that are tuned to minimize the loss on the task. For example, given 50K words from a collection of movie reviews, we might obtain a 100-dimensional embedding to predict sentiment. Words signifying positive sentiment will be closer in the vector space. Since embeddings are tuned for a task, selecting the right task is important.<sup class="inline-citation"><a href="#Koehrsen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koehrsen 2018"></a></sup> 
+</p><p>Word embeddings can be learnt from a standalone model and then applied to different tasks. Or it could be learnt jointly with a task-specific model. For good embeddings, we would need to train on millions or even billions of words. An easier approach is to use pretrained word embeddings (word2vec or <abbr data-title="» Global Vectors">GloVe</abbr>). They can be used "as is" if they suit the task at hand. If not, they can be updated while training your own model.<sup class="inline-citation"><a href="#Brownlee-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2017"></a></sup> 
+</p><p>In biomedical <abbr data-title="» Natural Language Processing">NLP</abbr>, it was noted that bigger corpora don't necessarily result in better embeddings. Sometimes intrinsic and extrinsic evaluation methods don't agree well. Hyperparameters that we can tune include negative sampling size, context window size, and vector dimension. Gains plateau at about 200 dimensions.<sup class="inline-citation"><a href="#Chiu-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chiu et al. 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>Could you share some practical tips for applying word embeddings?</article-question>
+          <article-answer><p>Predictive neural network models (word2vec) and count-based distributional semantic models (<abbr data-title="» Global Vectors">GloVe</abbr>) are different means to achieve the same goal. There's no qualitative difference. Word2vec has proven to be robust across a range of semantic tasks.<sup class="inline-citation"><a href="#Sahlgren-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sahlgren 2015"></a></sup> 
+</p><p>For syntactic tasks such as named entity recognition or <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging, a small dimensionality is adequate. For semantic tasks, higher dimensionality may prove more effective. It's also been noted that pretrained embeddings give better results.<sup class="inline-citation"><a href="#Ruder-2017a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2017a"></a></sup> It's been commented that 8 dimensions might suffice for small datasets and as many as 1024 dimensions for large datasets.<sup class="inline-citation"><a href="#TensorFlow-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="TensorFlow 2019"></a></sup> 
+</p><p>In 2018, selecting the optimal dimensionality was still considered an open problem. Too few dimensions, embeddings are not expressive. Too many dimensions, embeddings are overfitted and model becomes complex. Commonly, 300 dimensions are used.<sup class="inline-citation"><a href="#Yin-and-Shen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yin and Shen 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-9">
+          <article-question>What are some challenges with word embeddings?</article-question>
+          <article-answer><p>Models such as ELMo and <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>, capture surrounding context within word embeddings.<sup class="inline-citation"><a href="#Nicholson-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nicholson 2019"></a></sup> However, word embeddings don't capture "context of situation" the way linguist J.R. Firth defined it in the 1960s. To achieve true <abbr data-title="» Natural Language Understanding">NLU</abbr>, we would have to combine the statistical approach of word embeddings along with the older linguistic approach.<sup class="inline-citation"><a href="#Ball-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ball 2019"></a></sup> 
+</p><p>More generally, it's been said the deep learning isn't sample efficient. Perhaps we need something better than deep learning to tackle language with compositional properties.<sup class="inline-citation"><a href="#Marcus-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marcus 2018"></a></sup> 
+</p><p>Word embeddings don't capture phrases and sentences. For example, it would be misleading to combine word vectors to represent "Boston Globe". Embeddings for "good" and "bad" might be similar, causing problems for sentiment analysis.<sup class="inline-citation"><a href="#Elvis-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Elvis 2018"></a></sup> 
+</p><p>Word embeddings don't capture some linguistic traits. For example, vectors for 'house' and 'home' may be similar but vectors of 'like' and 'love' are not. In general, when a word has multiple meanings, called homographs or polysemy,<sup class="inline-citation"><a href="#Nicholson-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nicholson 2019"></a></sup> its vector is an average value. One solution is to consider both the word and its part of speech. Inflections also cause problem. For example, 'find' and 'locate' are close to each other but not 'found' and 'located'. Lemmatization can help before training the word vectors.<sup class="inline-citation"><a href="#Bitext-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bitext 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-10">
+          <article-question>What software tools are available for word embeddings?</article-question>
+          <article-answer><p>Both <a rel="nofollow" class="article-link" href="https://code.google.com/p/word2vec/">word2vec</a> and <a rel="nofollow" class="article-link" href="http://nlp.stanford.edu/projects/glove/"><abbr data-title="» Global Vectors">GloVe</abbr></a> implementations are available online. In some frameworks such Spark MLlib or DL4J, word2vec is readily available.<sup class="inline-citation"><a href="#Sahlgren-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sahlgren 2015"></a></sup> 
+</p><p>Some frameworks that support word embeddings are S-Space and SemanticVectors (Java); Gensim, PyDSM and DISSECT (Python).<sup class="inline-citation"><a href="#Sahlgren-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sahlgren 2015"></a></sup> 
+</p><p>Deeplearning4j provides the <code>SequenceVectors</code> class, an abstraction above word vectors. This allows us to extract features from any data that can be described as a  sequence, be it transactions, proteins or social media profiles.<sup class="inline-citation"><a href="#Nicholson-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nicholson 2019"></a></sup> 
+</p><p>A tutorial explaining <a rel="nofollow" class="article-link" href="https://www.tensorflow.org/tutorials/text/word_embeddings">word embeddings in TensorFlow</a> is available.
+</p><p>You can also <a rel="nofollow" class="article-link" href="http://vectors.nlpl.eu/repository/">download pretrained word embeddings</a>. Note that many use lemmatization while learning word embeddings.<sup class="inline-citation"><a href="#NLPL-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="NLPL 2017"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1950</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In contrast to the formal linguistics of Noam Chomsky, researchers in the 1950s explore the idea that context can be useful for linguistic representation. This is based on structuralist linguistics.<sup class="inline-citation"><a href="#Sahlgren-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sahlgren 2015"></a></sup> <strong>Distributional Hypothesis</strong> by Zellig Harris states that word meanings are associated with context. Another linguist John Firth states,<sup class="inline-citation"><a href="#Brownlee-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2017"></a></sup></p><blockquote>You shall know a word by the company it keeps!</blockquote></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1960</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Early attempts are made in the 1960s to construct features to represent semantic similarities. Hand-crafted features are used. Charles Osgood's semantic differentials is an example.<sup class="inline-citation"><a href="#Sahlgren-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sahlgren 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1990</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Deerwester et al. note that words and documents in which they occur have a semantic structure. They exploit this structure for information retrieval to match documents based on concepts rather than keywords. They map words to documents as a matrix with word counts, giving a sparse representation. They attempt at the most 100 dimensions and employ the technique of Singular Value Decomposition (<abbr data-title="» Singular Value Decomposition">SVD</abbr>). They coin the term <strong>Latent Semantic Indexing (<abbr data-title="» Latent Semantic Indexing">LSI</abbr>)</strong>.<sup class="inline-citation"><a href="#Deerwester-et-al.-1990" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Deerwester et al. 1990"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="735" height="631" src="/images/article/220/1351.1569756937.s.png" data-fullsrc="/images/article/220/1351.1569756937.png" title="Neural network with word vector C(i) for ith word. Source: Bengio et al. 2003, fig. 1." alt="Neural network with word vector C(i) for ith word. Source: Bengio et al. 2003, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Neural network with word vector C(i) for ith word. Source: Bengio et al. 2003, fig. 1.<sup class="inline-citation"><a href="#Bengio-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bengio et al. 2003, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Bengio et al. propose a language model based on neural networks, though they're not the first ones to do so. They use a feed-forward NN with one hidden layer. Words are represented as feature vectors. Model learns vectors and joint probability function of word sequences. However, they don't use the term "word embeddings". Instead, they use the term <strong>distributed representation</strong> of words.<sup class="inline-citation"><a href="#Bengio-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bengio et al. 2003"></a></sup> Note that here we're interested in similar words whereas <abbr data-title="» Latent Semantic Indexing">LSI</abbr> is about similar documents due to its application to information retrieval.<sup class="inline-citation"><a href="#Sahlgren-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sahlgren 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2008</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="417" height="680" src="/images/article/220/9944.1569756958.s.png" data-fullsrc="/images/article/220/9944.1569756958.png" title="Words to features to word vectors via lookup tables. Source: Collobert and Weston 2008, fig. 1." alt="Words to features to word vectors via lookup tables. Source: Collobert and Weston 2008, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Words to features to word vectors via lookup tables. Source: Collobert and Weston 2008, fig. 1.<sup class="inline-citation"><a href="#Collobert-and-Weston-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Collobert and Weston 2008, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Collobert and Weston show the usefulness of pretrained word embeddings.<sup class="inline-citation"><a href="#Ruder-2016a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2016a"></a></sup> Using such word embeddings, they show that a number of downstream <abbr data-title="» Natural Language Processing">NLP</abbr> tasks can be learned by a neural network. They consider both syntactic tasks (<abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging, chunking, parsing) and semantic tasks (named entity recognition, semantic role labelling, word sense disambiguation). In their approach, a word is decomposed into features and then converted to vectors using lookup tables.<sup class="inline-citation"><a href="#Collobert-and-Weston-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Collobert and Weston 2008"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At Google, Mikolov et al. develop <strong>word2vec</strong> that helps in learning standalone word embeddings from a text corpus. Efficiency comes from removing the hidden layer and approximating the objective. Word2vec enabled large-scale training.<sup class="inline-citation"><a href="#Ruder-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2018"></a></sup> Embeddings from the skip-gram model is shown to give state-of-the-art results for sentence completion, analogy and sentiment analysis.<sup class="inline-citation"><a href="#Chiu-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chiu et al. 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Stanford researchers release <strong><abbr data-title="» Global Vectors">GloVe</abbr></strong> word embedding. This has vectors of 25-300 dimensions learned from up to 840 billion tokens.<sup class="inline-citation"><a href="#Ma-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ma 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1017" height="216" src="/images/article/220/5584.1569757131.s.png" data-fullsrc="/images/article/220/5584.1569757131.png" title="Aligning word embeddings of English and Italian to enable language translation. Source: Conneau et al. 2018, fig. 1." alt="Aligning word embeddings of English and Italian to enable language translation. Source: Conneau et al. 2018, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Aligning word embeddings of English and Italian to enable language translation. Source: Conneau et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Conneau-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Conneau et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Conneau et al. apply word embeddings to language translation by aligning monolingual word embedding spaces in an unsupervised way. They don't require parallel corpora or character-level information. This can therefore benefit low-resource languages. They achieve better results as compared to supervised methods. Earlier in 2016, Sebastian Ruder published a useful survey of many cross-lingual word embeddings.<sup class="inline-citation"><a href="#Ruder-2016d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2016d"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">python</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>python</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://nlpforhackers.io/word-embeddings/</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-09-29</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># -------------------------------------------------------</span>
+<span style="color: #808080; font-style: italic;"># Example using gensim word2vec</span>
+<span style="color: #ff7700;font-weight:bold;">from</span> gensim.<span style="color: black;">models</span> <span style="color: #ff7700;font-weight:bold;">import</span> Word2Vec
+<span style="color: #ff7700;font-weight:bold;">from</span> gensim.<span style="color: black;">models</span>.<span style="color: black;">word2vec</span> <span style="color: #ff7700;font-weight:bold;">import</span> Text8Corpus
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Go here and download + unzip the Text8 Corpus: http://mattmahoney.net/dc/text8.zip</span>
+<span style="color: #808080; font-style: italic;"># We take only words that appear more than 150 times for doing a visualization later</span>
+w2v_model2 <span style="color: #66cc66;">=</span> Word2Vec<span style="color: black;">(</span>Text8Corpus<span style="color: black;">(</span><span style="color: #483d8b;">'~/Downloads/text8'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> size<span style="color: #66cc66;">=</span><span style="color: #ff4500;">100</span><span style="color: #66cc66;">,</span> window<span style="color: #66cc66;">=</span><span style="color: #ff4500;">5</span><span style="color: #66cc66;">,</span> min_count<span style="color: #66cc66;">=</span><span style="color: #ff4500;">150</span><span style="color: #66cc66;">,</span> workers<span style="color: #66cc66;">=</span><span style="color: #ff4500;">4</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Getting most similar vectors</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>w2v_model2.<span style="color: black;">wv</span>.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: #483d8b;">'paris'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('louvre', 0.7243613004684448), </span>
+<span style="color: #808080; font-style: italic;">#  ('venice', 0.7047281265258789), </span>
+<span style="color: #808080; font-style: italic;">#  ('vienna', 0.7043783068656921),</span>
+<span style="color: #808080; font-style: italic;">#  ('montparnasse', 0.7016372680664062), </span>
+<span style="color: #808080; font-style: italic;">#  ('le', 0.6870340704917908), </span>
+<span style="color: #808080; font-style: italic;">#  ('sur', 0.6818796396255493), </span>
+<span style="color: #808080; font-style: italic;">#  ('chapelle', 0.6787714958190918), </span>
+<span style="color: #808080; font-style: italic;">#  ('rodin', 0.6766049265861511), </span>
+<span style="color: #808080; font-style: italic;">#  ('bologna', 0.6761612892150879), </span>
+<span style="color: #808080; font-style: italic;">#  ('munich', 0.6749240159988403)]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># "King" - "Man" + "Woman" == "Queen"</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>w2v_model2.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: #483d8b;">'woman'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'king'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> <span style="color: black;">[</span><span style="color: #483d8b;">'man'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> topn<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('queen', 0.6777610778808594), ('throne', 0.6143913269042969), ('elizabeth', 0.593910813331604)]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># "Father" - "Boy" + "Girl" == "Mother"</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>w2v_model2.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: #483d8b;">'girl'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'father'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> <span style="color: black;">[</span><span style="color: #483d8b;">'boy'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> topn<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('mother', 0.7972878813743591), ('wife', 0.7469687461853027), ('grandmother', 0.7419005632400513)]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># "Paris" - "France" + "Italy" = "Rome"</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>w2v_model2.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: #483d8b;">'paris'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'italy'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> <span style="color: black;">[</span><span style="color: #483d8b;">'france'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> topn<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('venice', 0.7461134195327759), ('vienna', 0.7134193778038025), ('florence', 0.7019181251525879)]</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># -------------------------------------------------------</span>
+<span style="color: #808080; font-style: italic;"># Example using gensim FastText</span>
+<span style="color: #ff7700;font-weight:bold;">from</span> gensim.<span style="color: black;">models</span> <span style="color: #ff7700;font-weight:bold;">import</span> FastText
+&nbsp;
+ft_model <span style="color: #66cc66;">=</span> FastText<span style="color: black;">(</span>Text8Corpus<span style="color: black;">(</span><span style="color: #483d8b;">'~/Downloads/text8'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> size<span style="color: #66cc66;">=</span><span style="color: #ff4500;">100</span><span style="color: #66cc66;">,</span> window<span style="color: #66cc66;">=</span><span style="color: #ff4500;">5</span><span style="color: #66cc66;">,</span> min_count<span style="color: #66cc66;">=</span><span style="color: #ff4500;">150</span><span style="color: #66cc66;">,</span> workers<span style="color: #66cc66;">=</span><span style="color: #ff4500;">4</span><span style="color: #66cc66;">,</span> min_n<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> max_n<span style="color: #66cc66;">=</span><span style="color: #ff4500;">10</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Getting most similar vectors</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>ft_model.<span style="color: black;">wv</span>.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: #483d8b;">'paris'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('vienna', 0.7305958271026611), </span>
+<span style="color: #808080; font-style: italic;">#  ('venice', 0.7068097591400146), </span>
+<span style="color: #808080; font-style: italic;">#  ('florence', 0.6955196261405945), </span>
+<span style="color: #808080; font-style: italic;">#  ('brussels', 0.682724118232727), </span>
+<span style="color: #808080; font-style: italic;">#  ('leipzig', 0.6486526131629944), </span>
+<span style="color: #808080; font-style: italic;">#  ('francesco', 0.6461360454559326), </span>
+<span style="color: #808080; font-style: italic;">#  ('amsterdam', 0.6385960578918457), </span>
+<span style="color: #808080; font-style: italic;">#  ('france', 0.6323560476303101), </span>
+<span style="color: #808080; font-style: italic;">#  ('cemetery', 0.6285153031349182), </span>
+<span style="color: #808080; font-style: italic;">#  ('hamburg', 0.6284394264221191)]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># "King" - "Man" + "Woman" == "Queen"</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>ft_model.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: #483d8b;">'woman'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'king'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> <span style="color: black;">[</span><span style="color: #483d8b;">'man'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> topn<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('emperor', 0.68890380859375), ('queen', 0.6823415160179138), ('princess', 0.6764928102493286)]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># "Father" - "Boy" + "Girl" == "Mother"</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>ft_model.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: #483d8b;">'girl'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'father'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> <span style="color: black;">[</span><span style="color: #483d8b;">'boy'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> topn<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('mother', 0.7996115684509277), ('grandfather', 0.7629683613777161), ('wife', 0.7478234767913818)]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># "Paris" - "France" + "Italy" = "Rome"</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>ft_model.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: black;">[</span><span style="color: #483d8b;">'paris'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'italy'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> <span style="color: black;">[</span><span style="color: #483d8b;">'france'</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> topn<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('vienna', 0.6932680606842041), ('venice', 0.652579128742218), ('moscow', 0.6098273992538452)]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Misspell something similar to Venice and we still get a vector ...</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>ft_model.<span style="color: black;">wv</span><span style="color: black;">[</span><span style="color: #483d8b;">'veniciaaaaaa'</span><span style="color: black;">]</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [-6.31419778e-01  9.52705503e-01  1.35608479e-01  4.74076539e-01 ...</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Let's see if indeed it understood we're trying to say Venice</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>ft_model.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: #483d8b;">'veniciaaaaaa'</span><span style="color: #66cc66;">,</span> topn<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('venice', 0.7861752510070801), ('brussels', 0.771102786064148), ('francesco', 0.7474006414413452)]</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># What?</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>ft_model.<span style="color: black;">most_similar</span><span style="color: black;">(</span><span style="color: #483d8b;">'whaaaa'</span><span style="color: #66cc66;">,</span> topn<span style="color: #66cc66;">=</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: #808080; font-style: italic;"># [('what', 0.8659393787384033), ('whatever', 0.7308462858200073), ('why', 0.6594464778900146)]</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Ball-2019">
+                  <a rel="nofollow" href="https://medium.com/pat-inc/word-embedding-theoretical-limitations-6d74b687434e" data-archivedts="20200621062646">
+            Ball, John. 2019. "Word Embedding: Theoretical Limitations." Medium, February 20. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062646/https://medium.com/pat-inc/word-embedding-theoretical-limitations-6d74b687434e"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:26:46 UTC"></i></a></li>
+              <li id="Bengio-et-al.-2003">
+                  <a rel="nofollow" href="http://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf" data-archivedts="20200621062800">
+            Bengio, Yoshua, Réjean Ducharme, Pascal Vincent, and Christian Jauvin. 2003. "A Neural Probabilistic Language Model." Journal of Machine Learning Research, vol. 3, pp. 1137–1155. Accessed 2019-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062800/http://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:28:00 UTC"></i></a></li>
+              <li id="Bitext-2018">
+                  <a rel="nofollow" href="https://blog.bitext.com/main-challenges-for-word-embeddings-part-i" data-archivedts="20200621062825">
+            Bitext. 2018. "Main Challenges for Word Embeddings: Part I." Blog, Bitext, December 28. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062825/https://blog.bitext.com/main-challenges-for-word-embeddings-part-i"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:28:25 UTC"></i></a></li>
+              <li id="Brownlee-2017">
+                  <a rel="nofollow" href="https://machinelearningmastery.com/what-are-word-embeddings/">
+            Brownlee, Jason. 2017. "What Are Word Embeddings for Text?" Machine Learning Mastery, October 11. Updated 2019-08-07. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Chiu-et-al.-2016">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W16-2922" data-archivedts="20200621062809">
+            Chiu, Billy, Gamal Crichton, Anna Korhonen, and Sampo Pyysalo. 2016. "How to Train Good Word Embeddings for Biomedical NLP." Proceedings of the 15th Workshop on Biomedical Natural Language Processing, August 12, pp. 166–174, Association for Computational Linguistics. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062809/https://www.aclweb.org/anthology/W16-2922"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:28:09 UTC"></i></a></li>
+              <li id="Collobert-and-Weston-2008">
+                  <a rel="nofollow" href="https://ronan.collobert.com/pub/matos/2008_nlp_icml.pdf" data-archivedts="20200621062815">
+            Collobert, Ronan and Jason Weston. 2008. "A Unified Architecture for Natural Language Processing:Deep Neural Networks with Multitask Learning." Proceedings of the 25thInternational Confer-ence on Machine Learning. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062815/https://ronan.collobert.com/pub/matos/2008_nlp_icml.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:28:15 UTC"></i></a></li>
+              <li id="Conneau-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1710.04087" data-archivedts="20200621062838">
+            Conneau, Alexis, Guillaume Lample, Marc'Aurelio Ranzato, Ludovic Denoyer, and Hervé Jégou. 2018. "Word Translation Without Parallel Data." arXiv, v3, January 30. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062838/https://arxiv.org/abs/1710.04087"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:28:38 UTC"></i></a></li>
+              <li id="Deerwester-et-al.-1990">
+                  <a rel="nofollow" href="http://lsa.colorado.edu/papers/JASIS.lsi.90.pdf" data-archivedts="20200621062744">
+            Deerwester, S., S.T. Dumais, G.W. Furnas, T.K. Landauer, and R. Harshman. 1990. "Indexing by latent semantic analysis." Journal of the American Society for Information Science, vol. 41, no. 6 pp. 391–407." Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062744/http://lsa.colorado.edu/papers/JASIS.lsi.90.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:27:44 UTC"></i></a></li>
+              <li id="Elvis-2018">
+                  <a rel="nofollow" href="https://medium.com/dair-ai/deep-learning-for-nlp-an-overview-of-recent-trends-d0d8f40a776d" data-archivedts="20200621062907">
+            Elvis. 2018. "Deep Learning for NLP: An Overview of Recent Trends." dair.ai, via Medium, August 24. Accessed 2019-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062907/https://medium.com/dair-ai/deep-learning-for-nlp-an-overview-of-recent-trends-d0d8f40a776d"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:29:07 UTC"></i></a></li>
+              <li id="Goldberg-2015">
+                  <a rel="nofollow" href="https://u.cs.biu.ac.il/~yogo/nnlp.pdf" data-archivedts="20200621062625">
+            Goldberg, Yoav. 2015. "A Primer on Neural Network Models for Natural Language Processing." October 05. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062625/https://u.cs.biu.ac.il/~yogo/nnlp.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:26:25 UTC"></i></a></li>
+              <li id="Gupta-2019">
+                  <a rel="nofollow" href="https://dzone.com/articles/applications-of-word-embeddings-in-nlp" data-archivedts="20200621062654">
+            Gupta, Shashank. 2019. "Applications of Word Embeddings in NLP." DZone, January 03. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062654/https://dzone.com/articles/applications-of-word-embeddings-in-nlp"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:26:54 UTC"></i></a></li>
+              <li id="Koehrsen-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/neural-network-embeddings-explained-4d028e6f0526">
+            Koehrsen, Will. 2018. "Neural Network Embeddings Explained." Towards Data Science, via Medium, October 02. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Lynn-2018">
+                  <a rel="nofollow" href="https://www.shanelynn.ie/get-busy-with-word-embeddings-introduction/" data-archivedts="20200621062616">
+            Lynn, Shane. 2018. "Get Busy with Word Embeddings – An Introduction." February 08. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062616/https://www.shanelynn.ie/get-busy-with-word-embeddings-introduction/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:26:16 UTC"></i></a></li>
+              <li id="Ma-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/3-silver-bullets-of-word-embedding-in-nlp-10fa8f50cc5a?gi=d5165e9752a5" data-archivedts="20210617151957">
+            Ma, Edward. 2018. "3 silver bullets of word embeddings in NLP." Towards Data Science, via Medium, February 14. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210617151957/https://towardsdatascience.com/3-silver-bullets-of-word-embedding-in-nlp-10fa8f50cc5a?gi=d5165e9752a5"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-06-17 15:19:57 UTC"></i></a></li>
+              <li id="Marcus-2018">
+                  <a rel="nofollow" href="https://medium.com/@GaryMarcus/bengio-v-marcus-and-the-past-present-and-future-of-neural-network-models-of-language-b4f795ff352b" data-archivedts="20200621062736">
+            Marcus, Gary. 2018. "Bengio v Marcus, and the Past, Present and Future of Neural Network Models of Language." Medium, October 29. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062736/https://medium.com/@GaryMarcus/bengio-v-marcus-and-the-past-present-and-future-of-neural-network-models-of-language-b4f795ff352b"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:27:36 UTC"></i></a></li>
+              <li id="Mikolov-et-al.-2013">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1301.3781" data-archivedts="20200621062832">
+            Mikolov, Tomas, Kai Chen, Greg Corrado, and Jeffrey Dean. 2013. "Efficient Estimation of Word Representations in Vector Space." arXiv, v3, September 07. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062832/https://arxiv.org/abs/1301.3781"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:28:32 UTC"></i></a></li>
+              <li id="NLPL-2017">
+                  <a rel="nofollow" href="http://vectors.nlpl.eu/repository/" data-archivedts="20200621062603">
+            NLPL. 2017. "NLPL word embeddings repository." Nordic Language Processing Laboratory (NLPL), University of Oslo. Accessed 2019-10-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062603/http://vectors.nlpl.eu/repository/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:26:03 UTC"></i></a></li>
+              <li id="Nicholson-2019">
+                  <a rel="nofollow" href="https://skymind.ai/wiki/word2vec">
+            Nicholson, Chris. 2019. "A Beginner's Guide to Word2Vec and Neural Word Embeddings." Wiki, Skymind. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Ruder-2016a">
+                  <a rel="nofollow" href="http://ruder.io/word-embeddings-1/index.html">
+            Ruder, Sebastian. 2016a. "On word embeddings - Part 1." April 11. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Ruder-2016b">
+                  <a rel="nofollow" href="http://ruder.io/word-embeddings-softmax/index.html">
+            Ruder, Sebastian. 2016b. "On word embeddings - Part 2: Approximating the Softmax." June 13. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Ruder-2016d">
+                  <a rel="nofollow" href="http://ruder.io/cross-lingual-embeddings/index.html">
+            Ruder, Sebastian. 2016d. "A survey of cross-lingual word embedding models." November 28. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Ruder-2017a">
+                  <a rel="nofollow" href="http://ruder.io/deep-learning-nlp-best-practices/" data-archivedts="20200621062709">
+            Ruder, Sebastian. 2017a. "Deep Learning for NLP Best Practices." July 25. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062709/http://ruder.io/deep-learning-nlp-best-practices/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:27:09 UTC"></i></a></li>
+              <li id="Ruder-2018">
+                  <a rel="nofollow" href="http://ruder.io/a-review-of-the-recent-history-of-nlp/index.html">
+            Ruder, Sebastian. 2018. "A Review of the Recent History of Natural Language Processing." October 01. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Sahlgren-2015">
+                  <a rel="nofollow" href="https://www.linkedin.com/pulse/brief-history-word-embeddings-some-clarifications-magnus-sahlgren/" data-archivedts="20200621062639">
+            Sahlgren, Magnus. 2015. "A brief history of word embeddings (and some clarifications)." Pulse, LinkedIn, September 30. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062639/https://www.linkedin.com/pulse/brief-history-word-embeddings-some-clarifications-magnus-sahlgren/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:26:39 UTC"></i></a></li>
+              <li id="TensorFlow-2019">
+                  <a rel="nofollow" href="https://www.tensorflow.org/tutorials/text/word_embeddings" data-archivedts="20200621062845">
+            TensorFlow. 2019. "Word embeddings." Tutorials, September 27. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062845/https://www.tensorflow.org/tutorials/text/word_embeddings"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:28:45 UTC"></i></a></li>
+              <li id="Wang-et-al.-2019">
+                  <a rel="nofollow" href="https://doi.org/10.1017/ATSIP.2019.12">
+            Wang, Bin, Angela Wang, Fenxiao Chen, Yuncheng Wang, and C.-C. Jay Kuo. 2019. "Evaluating word embedding models: methods and experimental results." APSIPA Transactions on Signal and Information Processing, vol. 8. Accessed 2019-09-27.
+          </a>
+                </li>
+              <li id="Yin-and-Shen-2018">
+                  <a rel="nofollow" href="https://papers.nips.cc/paper/7368-on-the-dimensionality-of-word-embedding.pdf" data-archivedts="20200621062852">
+            Yin, Zi and Yuanyuan Shen. 2018. "On the Dimensionality of Word Embedding." 32nd Conference on Neural Information Processing Systems (NeurIPS 2018), ), Montreal, Canada. Accessed 2019-09-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621062852/https://papers.nips.cc/paper/7368-on-the-dimensionality-of-word-embedding.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 06:28:52 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://arxiv.org/pdf/1902.06006.pdf">Smith, Noah A. 2020. "Contextual Word Representations: A Contextual Introduction." arXiv, v3, April 17. Accessed 2021-06-17.</a></li>
+                                      <li><a rel="nofollow" href="http://blog.aylien.com/overview-word-embeddings-history-word2vec-cbow-glove/">Ruder, Sebastian. 2016. "An overview of word embeddings and their connection to distributional semantic models." Blog, AYLIEN, October 13. Accessed 2019-09-26.</a></li>
+                                      <li><a rel="nofollow" href="http://ruder.io/word-embeddings-2017/">Ruder, Sebastian. 2017b. "Word embeddings in 2017: Trends and future directions." October 21. Accessed 2019-09-26.</a></li>
+                                      <li><a rel="nofollow" href="https://machinelearningmastery.com/what-are-word-embeddings/">Brownlee, Jason. 2017. "What Are Word Embeddings for Text?" Machine Learning Mastery, October 11. Updated 2019-08-07. Accessed 2019-09-26.</a></li>
+                                      <li><a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S1877050917313480">Naili, Marwa, Anja Habacha Chaibi, and Henda Hajjami Ben Ghezala. 2017. "Comparative study of word embedding methods in topic segmentation." Procedia Computer Science, vol. 112, pp. 340-349, Elsevier. Accessed 2019-09-27.</a></li>
+                                      <li><a rel="nofollow" href="https://skymind.ai/wiki/word2vec">Nicholson, Chris. 2019. "A Beginner's Guide to Word2Vec and Neural Word Embeddings." Wiki, Skymind. Accessed 2019-09-26.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 7
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3356
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 38
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2299
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                8
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                2
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              5
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              24K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2023. "Word Embedding." Version 8, September 3. Accessed 2026-11-29. https://devopediaorg.github.io/word-embedding</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    03 Sep 2023</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/neural%20networks">neural networks</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/word-embedding" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/word2vec">Word2vec</a>
+      </li>
+<li>
+      GloVe
+    <a href="/site-map/add-article?title=GloVe" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/principal-component-analysis">Principal Component Analysis</a>
+      </li>
+<li>
+      Latent Semantic Analysis
+    <a href="/site-map/add-article?title=Latent%20Semantic%20Analysis" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/neural-networks-for-nlp">Neural Networks for NLP</a>
+      </li>
+<li>
+      Domain Adaptation
+    <a href="/site-map/add-article?title=Domain%20Adaptation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116487b77f8.ea54dd436d2f8894245546ea4595e777">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116487b77f8.ea54dd436d2f8894245546ea4595e777">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

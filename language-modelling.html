@@ -1,0 +1,1293 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, devbot5S">
+    <meta name="description" content="Consider the phrase I am going ___. If we analyse large amounts of English text, the missing word is more likely to be 'home' rather than 'house'. This also implies that we can obtain the probability of a sequence of words.  A Language Model (LM) captures the probability of a sequence of words in the language. Equivalently, it tells us how likely a given word will follow a sequence of words.">
+    <title>Language Modelling</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/language-modelling" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Language Modelling">
+          <meta property="og:description" content="Consider the phrase I am going ___. If we analyse large amounts of English text, the missing word is more likely to be 'home' rather than 'house'. This also implies that we can obtain the probability of a sequence of words.  A Language Model (LM) captures the probability of a sequence of words in the language. Equivalently, it tells us how likely a given word will follow a sequence of words.">
+          <meta property="og:url" content="https://devopediaorg.github.io/language-modelling">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2020-01-25T14:00:21Z">
+          <meta property="article:modified_time" content="2022-02-15T11:55:07Z">
+          <meta property="og:updated_time" content="2022-02-15T11:55:07Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/254/7999.1580054795.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/254/7999.1580054795.png">
+          <meta property="og:image:alt" content="Performance of some popular LMs.  Source: https://arxiv.org/abs/2001.00781">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Consider the phrase I am going ___. If we analyse large amounts of English text, the missing word is more likely to be 'home' rather than 'house'. This also implies that we can obtain the probability of a sequence of words.  A Language Model (LM) captures the probability of a sequence of words in the language. Equivalently, it tells us how likely a given word will follow a sequence of words.">
+          <meta name="twitter:title" content="Language Modelling">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/254/7999.1580054795.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/language-modelling"
+    },
+    "headline": "Language Modelling",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/254/7999.1580054795.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, devbot5S"
+    },
+    "keywords": "algorithms, natural language processing, modelling",
+    "wordcount": "2506",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/language-modelling",
+    "datePublished": "2020-01-25T14:00:21Z",
+    "dateCreated": "2020-01-21T05:29:53Z",
+    "dateModified": "2022-02-15T11:55:07Z",
+    "description": "Consider the phrase I am going ___. If we analyse large amounts of English text, the missing word is more likely to be 'home' rather than 'house'. This also implies that we can obtain the probability of a sequence of words.  A Language Model (LM) captures the probability of a sequence of words in the language. Equivalently, it tells us how likely a given word will follow a sequence of words."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11653e4d4f5.038b5517657864e286f9e76b359bdb78">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11653e4d4f5.038b5517657864e286f9e76b359bdb78">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Language Modelling</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="254" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need a language model when languages have well-defined grammar?</a></li>
+            <li><a href="#qst-ans-1">What are some applications of language models?</a></li>
+            <li><a href="#qst-ans-2">Which are the main approaches to language modelling?</a></li>
+            <li><a href="#qst-ans-3">Could you briefly describe n-gram models?</a></li>
+            <li><a href="#qst-ans-4">How can I train or make use of a neural language model?</a></li>
+            <li><a href="#qst-ans-5">Could you describe some well-known pre-trained neural language models?</a></li>
+            <li><a href="#qst-ans-6">Which are the common techniques used in neural language models?</a></li>
+            <li><a href="#qst-ans-7">How can I evaluate the performance of language models?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/language-modelling" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/n-gram-model">N-Gram Model</a>
+      </li>
+<li>
+          <a href="/bert-language-model">BERT (Language Model)</a>
+      </li>
+<li>
+      Transfer Learning
+    <a href="/site-map/add-article?title=Transfer%20Learning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/word-embedding">Word Embedding</a>
+      </li>
+<li>
+          <a href="/bidirectional-rnn">Bidirectional RNN</a>
+      </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2022-02-15 11:55:07</span>
+    <div class="pull-right" data-id="254" data-vid="3377"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3377,1944</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,3377</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2020-01-26 16:07:11</span>
+    <div class="pull-right" data-id="254" data-vid="1944"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1944,1942</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1944</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding performance image.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2020-01-25 14:00:21</span>
+    <div class="pull-right" data-id="254" data-vid="1942"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1942,1937</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1942</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing the article with content and images.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2020-01-21 05:29:53</span>
+    <div class="pull-right" data-id="254" data-vid="1937"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1937</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version. Work in progress.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3377" class="">2022-02-15 11:55:07 by devbot5S</option>
+                                <option value="1944" class="">2020-01-26 16:07:11 by arvindpdmn</option>
+                                <option value="1942" class="">2020-01-25 14:00:21 by arvindpdmn</option>
+                                <option value="1937" class="">2020-01-21 05:29:53 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need a language model when languages have well-defined grammar?</a></li>
+            <li><a href="#qst-ans-1">What are some applications of language models?</a></li>
+            <li><a href="#qst-ans-2">Which are the main approaches to language modelling?</a></li>
+            <li><a href="#qst-ans-3">Could you briefly describe n-gram models?</a></li>
+            <li><a href="#qst-ans-4">How can I train or make use of a neural language model?</a></li>
+            <li><a href="#qst-ans-5">Could you describe some well-known pre-trained neural language models?</a></li>
+            <li><a href="#qst-ans-6">Which are the common techniques used in neural language models?</a></li>
+            <li><a href="#qst-ans-7">How can I evaluate the performance of language models?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="831" height="190" src="/images/article/254/4557.1579959350.s.gif" data-fullsrc="/images/article/254/4557.1579959350.gif" title="Language models probabilistically predict next word based on previous words. Source: Phy 2019, fig. 1." alt="Language models probabilistically predict next word based on previous words. Source: Phy 2019, fig. 1."><div class="uk-thumbnail-caption">Language models probabilistically predict next word based on previous words. Source: Phy 2019, fig. 1.<sup class="inline-citation"><a href="#Phy-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Phy 2019, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider the phrase "I am going ___". If we analyse large amounts of English text, the missing word is more likely to be 'home' rather than 'house'. This also implies that we can obtain the probability of a sequence of words.<sup class="inline-citation"><a href="#Koehn-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koehn 2009, slide 1"></a></sup> 
+</p><p>A <strong>Language Model (<abbr data-title="» Language Model
+» Language Modelling">LM</abbr>)</strong> captures the probability of a sequence of words in the language. Equivalently, it tells us how likely a given word will follow a sequence of words.<sup class="inline-citation"><a href="#Brownlee-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2017"></a></sup> 
+</p><p>Traditionally, N-gram models and their variants were used as language models. Since the early 2010s, Neural Language Models (<abbr data-title="» Neural Language Model">NLM</abbr>s) were researched.<sup class="inline-citation"><a href="#Elhadad-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Elhadad 2017"></a></sup> By 2019, pre-trained <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s were used for transfer learning to improve the performance of many downstream <abbr data-title="» Natural Language Processing">NLP</abbr> tasks.<sup class="inline-citation"><a href="#Casas-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Casas 2019, slide 6"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Why do we need a language model when languages have well-defined grammar?</article-question>
+          <article-answer><p>While natural languages have grammar, they also have a huge vocabulary. There's also considerable flexibility how words can be combined. Ambiguities occur naturally in human communication. Usage also changes with time. The end result is that grammatical rules and syntactic structures can't be specified for all use cases.<sup class="inline-citation"><a href="#Brownlee-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2017"></a></sup> 
+</p><p>Language models therefore attempt to learn the "structure" of the language by analysing vast amounts of text. The approach is <strong>statistical</strong> rather than being based on brittle rules.<sup class="inline-citation"><a href="#Brownlee-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2017"></a></sup> In some sense, language models capture language syntax, semantics and even common sense knowledge.<sup class="inline-citation"><a href="#Ruder-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2018a"></a></sup> 
+</p><p>While we commonly speak of a word sequence for language modelling, we can abstract the idea to a <strong>sequence of tokens</strong>. A token could be a sentence, a phrase, a word, an n-gram, morpheme, or letter. Where lemmatization is used, multiple surface forms are reduced to a single token. An <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> specifies its method of tokenization.<sup class="inline-citation"><a href="#Chromiak-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chromiak 2017"></a></sup> <sup class="inline-citation"><a href="#Bansal-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bansal 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are some applications of language models?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="716" height="265" src="/images/article/254/5578.1579959372.s.png" data-fullsrc="/images/article/254/5578.1579959372.png" title="Predictive text applications use an LM. Source: Rathore 2018." alt="Predictive text applications use an LM. Source: Rathore 2018."><div class="uk-thumbnail-caption">Predictive text applications use an <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>. Source: Rathore 2018.<sup class="inline-citation"><a href="#Rathore-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rathore 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Language models are useful in applications that deal with <strong>text generation</strong>. Some examples are optical character recognition, handwriting recognition, speech recognition, machine translation, spelling correction, image captioning, and text summarization.<sup class="inline-citation"><a href="#Brownlee-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2017"></a></sup> 
+</p><p>In speech recognition, the phrases "no eye deer" and "no idea" may sound similar. In spelling correction, "fill the from" may show no spelling errors but in fact "fill the form" is the correct phrase. In both these examples, an <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> selects the more probable phrase.<sup class="inline-citation"><a href="#Chromiak-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chromiak 2017"></a></sup> In machine translation, <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> can tell that "high winds tonight" is a better translation than "large winds tonight".<sup class="inline-citation"><a href="#Rathore-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rathore 2018"></a></sup> 
+</p><p>Gmail's Smart Reply, which suggests short responses to emails, relies on an <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>.<sup class="inline-citation"><a href="#Rathore-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rathore 2018"></a></sup> In healthcare, <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s were shown to obtain generic representations from data of all patients. This led to better prediction models.<sup class="inline-citation"><a href="#Steinberg-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Steinberg et al. 2020"></a></sup> <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s have been used for paraphrasing text.<sup class="inline-citation"><a href="#Witteveen-and-Andrews-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Witteveen and Andrews 2019"></a></sup> 
+</p><p>Language modelling tasks themselves (such as predicting a word given surrounding words) have been useful in obtaining efficient word embeddings. These embeddings help represent words at the input of a neural network model.<sup class="inline-citation"><a href="#Bengio-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bengio et al. 2003"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Which are the main approaches to language modelling?</article-question>
+          <article-answer><p>There are two broad categories of language models:<sup class="inline-citation"><a href="#Synced-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Synced 2017"></a></sup> <sup class="inline-citation"><a href="#Brownlee-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2017"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Count-based</strong>: These are traditional statistical models such as <em>n-gram models</em>. Word co-occurrences are counted to estimate probabilities. Variants of n-gram models have also been proposed. <em>Clustering models</em> attempt to exploit similarities among words. <em>Caching models</em> exploit the fact that once a word is used, it's likely to appear again in that text. <em>Sentence mixture models</em> build different models for different sentence types.<sup class="inline-citation"><a href="#Goodman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodman 2001, sec. 1.2"></a></sup> </li>
+<li><strong>Continuous-space</strong>: These use neural networks. They use <em>word embeddings</em> as dense word representations in a real-valued vector space. Words that are semantically similar are typically close together in the vector space. Such embeddings solve the data sparsity problem of n-gram models. Unlike n-gram models, these scale well as vocabulary size increases.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Could you briefly describe n-gram models?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1378" height="409" src="/images/article/254/2197.1579959391.s.png" data-fullsrc="/images/article/254/2197.1579959391.png" title="Trigram counts and estimated word probabilities. Source: Koehn 2009, slide 5." alt="Trigram counts and estimated word probabilities. Source: Koehn 2009, slide 5."><div class="uk-thumbnail-caption">Trigram counts and estimated word probabilities. Source: Koehn 2009, slide 5.<sup class="inline-citation"><a href="#Koehn-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koehn 2009, slide 5"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Suppose a sentence S has N words, \(w_1...w_N\). Since <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> is about finding the probability of S, this is a <strong>joint</strong> probability measure over all N words. Typically, this is decomposed into a product of <strong>conditional</strong> probabilities \(P(S)=\prod_{i=1}^N P(w_i|w_1,...,w_{i-1})\), where each term is a probability of a word given the previous words in the sentence.<sup class="inline-citation"><a href="#Rosenfeld-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rosenfeld 2000, sec. 3"></a></sup> 
+</p><p>To simplify the problem, we apply <strong>Markov assumption</strong>. This is an approximation in which only some recent words matter. For a bigram model, a word is predicted based on only the preceding word. For an n-gram model, only the preceding (n-1) words are considered.<sup class="inline-citation"><a href="#Rosenfeld-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rosenfeld 2000, sec. 3"></a></sup> For instance, given a bigram model for the phrase "the cat sat on the mat", \(P(S)=P(the)\cdot P(cat|the)\cdot P(sat|cat)\cdot P(on|sat)\cdot P(the|on)\cdot P(mat|the)\). We can get these probabilities by counting word co-occurrences. For example, \(P(cat|the)=P(the\,cat)/P(the)\).<sup class="inline-citation"><a href="#Phy-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Phy 2019"></a></sup> 
+</p><p>One problem with n-gram models is <strong>data sparsity</strong>.<sup class="inline-citation"><a href="#Koehn-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koehn 2009, slide 3"></a></sup> This means that word sequences not seen in training, may be encountered in real applications, leading to zero probability.<sup class="inline-citation"><a href="#Goodman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodman 2001, sec. 1.2"></a></sup> Techniques to solve this problem include smoothing, backoff and interpolation.<sup class="inline-citation"><a href="#Goodman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodman 2001, sec. 2"></a></sup> <sup class="inline-citation"><a href="#Osborne-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Osborne 2019"></a></sup> 
+</p><p>Typically, 5-gram models are a compromise between computational complexity and performance.<sup class="inline-citation"><a href="#Goodman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodman 2001, sec. 3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>How can I train or make use of a neural language model?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1186" height="680" src="/images/article/254/1202.1579959411.s.jpg" data-fullsrc="/images/article/254/1202.1579959411.jpg" title="Pre-train a LM, transfer that learning, and fine-tune it for a specific task. Source: Casas 2019, slide 6." alt="Pre-train a LM, transfer that learning, and fine-tune it for a specific task. Source: Casas 2019, slide 6."><div class="uk-thumbnail-caption">Pre-train a <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>, transfer that learning, and fine-tune it for a specific task. Source: Casas 2019, slide 6.<sup class="inline-citation"><a href="#Casas-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Casas 2019, slide 6"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A neural language model can be learned in an unsupervised or semi-supervised manner but it needs lots of input text. Easy availability of text online (billions of words) has made this feasible. However, words at the input of a neural network must be represented as numbers. This is where word embeddings provide efficient representations.<sup class="inline-citation"><a href="#Ruder-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2018b"></a></sup> 
+</p><p>To train the <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> itself, we need a task on which the model has to learn. One task is to predict a word given its surrounding words; or predict the surrounding words given the current word. In fact, these two <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> tasks were used when creating word2vec word embeddings.<sup class="inline-citation"><a href="#Mikolov-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mikolov et al. 2013, sec. 3"></a></sup> Training an <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> in this manner is called <strong>pre-training</strong>.<sup class="inline-citation"><a href="#Ruder-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2018b"></a></sup> 
+</p><p>A pre-trained <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> can then be applied to a variety of <abbr data-title="» Natural Language Processing">NLP</abbr> tasks. However, since each task is different, we do task-specific <strong>fine-tuning</strong> of the <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>.<sup class="inline-citation"><a href="#Ruder-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2018b"></a></sup> 
+</p><p>This two-phase approach is practical since a single pre-trained <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> can be fine-tuned as the task demands. While pre-training is done on huge volumes of text, fine-tuning takes lot less effort.<sup class="inline-citation"><a href="#Ruder-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2018b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Could you describe some well-known pre-trained neural language models?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1025" height="680" src="/images/article/254/7528.1579959435.s.png" data-fullsrc="/images/article/254/7528.1579959435.png" title="Comparing some popular neural language models. Source: Casas 2019, slide 7." alt="Comparing some popular neural language models. Source: Casas 2019, slide 7."><div class="uk-thumbnail-caption">Comparing some popular neural language models. Source: Casas 2019, slide 7.<sup class="inline-citation"><a href="#Casas-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Casas 2019, slide 7"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Among the well-known <abbr data-title="» Neural Language Model">NLM</abbr>s are ELMo, ULMFiT, <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>, <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>, and <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2.<sup class="inline-citation"><a href="#Casas-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Casas 2019, slide 7"></a></sup> <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> in particular has spawned many variants: XLM, RoBERTa, XLNet, <abbr data-title="» Multi-Task Deep Neural Network">MT-DNN</abbr>, TinyBERT, ALERT, DistilBERT, and more.<sup class="inline-citation"><a href="#thunlp-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="thunlp 2019"></a></sup> 
+</p><p>While ELMo and ULMFiT use <abbr data-title="» Long Short Term Memory">LSTM</abbr>, <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 and <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> are based on transformer architecture.<sup class="inline-citation"><a href="#Casas-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Casas 2019, slide 7"></a></sup> ULMFiT and <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 are unidirectional while <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> is bidirectional.<sup class="inline-citation"><a href="#Aßenmacher-and-Heumann-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aßenmacher and Heumann 2020, table 1"></a></sup> Most models can be applied to any downstream <abbr data-title="» Natural Language Processing">NLP</abbr> task.<sup class="inline-citation"><a href="#Weng-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2019"></a></sup> 
+</p><p><abbr data-title="» Language Model
+» Language Modelling">LM</abbr> pre-training tasks themselves differ across models:
+</p><ul class="list-in-ans">
+<li><strong>Causal <abbr data-title="» Language Model
+» Language Modelling">LM</abbr></strong>: Used by <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2. Current prediction is based on previous hidden state.<sup class="inline-citation"><a href="#Ma-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ma 2019"></a></sup> </li>
+<li><strong>Masked <abbr data-title="» Language Model
+» Language Modelling">LM</abbr></strong>: Used by <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>. Some input words are masked and the task is to predict them. Since model is bidirectional, masking improves performance.<sup class="inline-citation"><a href="#Ma-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ma 2019"></a></sup> </li>
+<li><strong>Translation <abbr data-title="» Language Model
+» Language Modelling">LM</abbr></strong>: Used by XLM for better machine translation. An input sequence contains tokens from both languages, each with its language embeddings and position embeddings.<sup class="inline-citation"><a href="#Horev-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Horev 2019"></a></sup> </li>
+<li><strong>Permutation <abbr data-title="» Language Model
+» Language Modelling">LM</abbr></strong>: Used by XLNet. It uses permutation to capture bidirectional context.<sup class="inline-citation"><a href="#Yang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang et al. 2019"></a></sup> </li>
+<li><strong>Multi-Task <abbr data-title="» Language Model
+» Language Modelling">LM</abbr></strong>: Used by <abbr data-title="» Multi-Task Deep Neural Network">MT-DNN</abbr>. Model is trained on multiple tasks such as classification, text similarity and pairwise ranking. This regularizes the model better.<sup class="inline-citation"><a href="#Synced-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Synced 2019"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Which are the common techniques used in neural language models?</article-question>
+          <article-answer><p>Models with more parameters or memory units perform better. Increasing the embedding size improves performance but causes undesirable increase in number of parameters. <abbr data-title="» Long Short Term Memory">LSTM</abbr>s are better than <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s. <abbr data-title="» Long Short Term Memory">LSTM</abbr>s are much better than n-grams on rare words. Models tend to overfit on training data, for which dropout helps (10% for small models, 25% for large models). Character-level embeddings and softmax can reduce the number of parameters. They're also better at out-of-vocabulary words.<sup class="inline-citation"><a href="#Jozefowicz-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jozefowicz et al. 2016, sec. 5"></a></sup> 
+</p><p>To predict the next word, we need to compute the softmax probability. This is expensive for a large vocabulary. Among the different approaches to simplify this are hierarchical softmax, noise contrastive estimation, importance sampling, and self-normalizing partition functions.<sup class="inline-citation"><a href="#Jozefowicz-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jozefowicz et al. 2016, sec. 2.3"></a></sup> 
+</p><p>To handle rare words, there are neural <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s that make use of morphemes, word shape information (such as capitalization), or annotations (such as <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tags). The use of morphemes has led to morpheme embeddings. When combined with <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>, we obtain word embeddings. Some <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s use character-level embeddings at both input and/or output. This approach avoids morphological analysis.<sup class="inline-citation"><a href="#Kim-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kim et al. 2015, Related Work"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>How can I evaluate the performance of language models?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1151" height="680" src="/images/article/254/7999.1580054795.s.png" data-fullsrc="/images/article/254/7999.1580054795.png" title="Performance of some popular LMs. Source: Aßenmacher and Heumann 2020, table 7." alt="Performance of some popular LMs. Source: Aßenmacher and Heumann 2020, table 7."><div class="uk-thumbnail-caption">Performance of some popular <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s. Source: Aßenmacher and Heumann 2020, table 7.<sup class="inline-citation"><a href="#Aßenmacher-and-Heumann-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aßenmacher and Heumann 2020, table 7"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The common measure of <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> evaluation is called <strong>perplexity</strong>. It's a geometric average of the inverse probability of words predicted by the model. Thus, a lower perplexity implies a better model. Logarithm (base 2) of perplexity is also a common measure. This is called <strong>cross-entropy</strong>.<sup class="inline-citation"><a href="#Goodman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodman 2001, sec. 1.3"></a></sup> As a thumb rule, a reduction of 10-20% in perplexity is noteworthy.<sup class="inline-citation"><a href="#Rosenfeld-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rosenfeld 2000, sec. 2.1"></a></sup> 
+</p><p>In practice, an <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> is measured by how it performs in an actual application. This is called <em>extrinsic evaluation</em>, as opposed to perplexity that's seen as <em>intrinsic evaluation</em>. For example, in speech recognition, <strong>Word Error Rate (<abbr data-title="» Word Error Rate">WER</abbr>)</strong> is an extrinsic measure of an <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>.<sup class="inline-citation"><a href="#Arora-and-Rangarajan-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Arora and Rangarajan 2016"></a></sup> 
+</p><p>It's been difficult to compare <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s because they use different training corpora or evaluation benchmarks. Some published results are unclear about the computation complexity. Sometimes single-model performance numbers are not reported; only performance of ensemble models are reported. Language modelling can benefit from standardized pre-training corpus. Performance should be compared along with model size and resource consumption.<sup class="inline-citation"><a href="#Aßenmacher-and-Heumann-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aßenmacher and Heumann 2020"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1980</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Although smoothing techniques can be traced back to Lidstone (1920), or even earlier to Laplace (18th century), an early application of smoothing to n-gram models for <abbr data-title="» Natural Language Processing">NLP</abbr> is by Jelinek and Mercer (1980). A better smoothing technique is due to Katz (1987). More smoothing techniques are proposed in the 1990s.<sup class="inline-citation"><a href="#Chen-and-Goodman-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen and Goodman 1998"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>1989</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Bahl et al. propose <strong>decision tree</strong> for language modelling in the domain of speech recognition. Each node has a yes/no question about preceding words. Each leaf has a probability distribution over the allowable vocabulary.<sup class="inline-citation"><a href="#Bahl-et-al.-1989" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahl et al. 1989"></a></sup> Years later, it's noted that tree-based methods may outperform n-gram models but finding the right partitions are hard due to high computational cost and data sparsity.<sup class="inline-citation"><a href="#Rosenfeld-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rosenfeld 2000, sec. 3.2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1992</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In decision tree approaches, as the tree grows, each leaf contains fewer data points. This data fragmentation issue can be solved by <strong>exponential models</strong>. Pietra et al. propose one such model using Maximum Entropy distribution. Similar models are proposed in the following years. In general, these models are computationally intensive.<sup class="inline-citation"><a href="#Rosenfeld-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rosenfeld 2000, sec. 4.1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1993</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>N-gram models look at the preceding (n-1) words but for larger n, there's a data sparsity problem. Huang et al. propose a <strong>skipping n-gram model</strong> in which some preceding words may be ignored or skipped. For example, in the phrase "Show John a good time", the last word would be predicted based on P(time|Show __ a good) rather than P(time|Show John a good). Many such skipping models are proposed through the 1990s.<sup class="inline-citation"><a href="#Goodman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodman 2001, sec. 4"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1995</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Due to the success of n-gram models, researchers ignored knowledge-based approaches. Statistical approach eclipsed linguistic approach. N-gram models worked but had little knowledge of language or its deep structures. Well-known researcher Fred Jelinek notes that a combination of statistical and linguist approaches may be required. He notes that we must "put language back into language modeling".<sup class="inline-citation"><a href="#Rosenfeld-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rosenfeld 2000, sec. 1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>As a smoothing technique for <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s, the Kneser-Ney method was proposed in 1995.<sup class="inline-citation"><a href="#Chen-and-Goodman-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen and Goodman 1998, sec. 2.7"></a></sup> Chen and Goodman introduce a modification of this and name it <strong>Modified Kneser-Ney Smoothing</strong>. Unlike the single discount of Kneser-Ney, the modified method uses different discounts for one, two and more than two counts.<sup class="inline-citation"><a href="#Chen-and-Goodman-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen and Goodman 1998, sec. 3"></a></sup> Subsequently, Kneser-Ney smoothing on a 5-gram model becomes a popular baseline among researchers.<sup class="inline-citation"><a href="#Goodman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodman 2001, sec. 3"></a></sup> <sup class="inline-citation"><a href="#Mikolov-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mikolov et al. 2010"></a></sup> <sup class="inline-citation"><a href="#Jozefowicz-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jozefowicz et al. 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2001</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="735" height="631" src="/images/article/254/8129.1579959462.s.png" data-fullsrc="/images/article/254/8129.1579959462.png" title="Neural network with word vector C(i) for ith word. Source: Bengio et al. 2003, fig. 1." alt="Neural network with word vector C(i) for ith word. Source: Bengio et al. 2003, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Neural network with word vector C(i) for ith word. Source: Bengio et al. 2003, fig. 1.<sup class="inline-citation"><a href="#Bengio-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bengio et al. 2003, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Bengio et al. point out the <strong>curse of dimensionality</strong> where the large vocabulary size of natural languages makes computations difficult. They propose a <strong>Feedforward Neural Network (<abbr data-title="» Feedforward Neural Network">FNN</abbr>)</strong> that jointly learns the language model and vector representations of words.<sup class="inline-citation"><a href="#Bengio-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bengio et al. 2003"></a></sup> They refine their methods in a follow-up paper from 2003.<sup class="inline-citation"><a href="#Bengio-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bengio et al. 2003"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="849" height="680" src="/images/article/254/3554.1579959478.s.png" data-fullsrc="/images/article/254/3554.1579959478.png" title="Use of RNN for LM. Source: Noaman et al. 2018, fig. 4." alt="Use of RNN for LM. Source: Noaman et al. 2018, fig. 4."><div class="uk-thumbnail-caption milestone-img-caption">Use of <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> for <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>. Source: Noaman et al. 2018, fig. 4.<sup class="inline-citation"><a href="#Noaman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Noaman et al. 2018, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Since n-grams and <abbr data-title="» Feedforward Neural Network">FNN</abbr>s use a fixed length context, Mikolov et al. propose using a <strong>Recurrent Neural Network (<abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>)</strong> for language modelling. Using cyclic connections, information in <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s is retained for longer time. <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s can therefore capture long-term dependencies. Only the size of the hidden context layers needs to be fixed.<sup class="inline-citation"><a href="#Mikolov-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mikolov et al. 2010"></a></sup> In 2018, Noaman et al. extend this approach to better suit languages with rich morphology or large vocabulary. They tokenize a word into prefix, stem and suffix.<sup class="inline-citation"><a href="#Noaman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Noaman et al. 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1034" height="680" src="/images/article/254/6933.1579959495.s.png" data-fullsrc="/images/article/254/6933.1579959495.png" title="Two LM tasks used in creating word2vec. Source: Rong 2016, fig. 2 and 3." alt="Two LM tasks used in creating word2vec. Source: Rong 2016, fig. 2 and 3."><div class="uk-thumbnail-caption milestone-img-caption">Two <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> tasks used in creating word2vec. Source: Rong 2016, fig. 2 and 3.<sup class="inline-citation"><a href="#Rong-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rong 2016, fig. 2 and 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>At Google, Mikolov et al. develop a word embedding called <strong>word2vec</strong>. This is created by training the model on one of two <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> tasks: continuous bag-of-words (predict current word based on surrounding words) or continuous skip-gram (predict surrounding words given current word). This is a <strong>log-linear model</strong> due to the use of hierarchical softmax.<sup class="inline-citation"><a href="#Mikolov-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mikolov et al. 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="504" height="680" src="/images/article/254/7571.1579959519.s.png" data-fullsrc="/images/article/254/7571.1579959519.png" title="Convolutional of input character embeddings and word-level predictions. Source: Kim et al. 2015, fig. 1." alt="Convolutional of input character embeddings and word-level predictions. Source: Kim et al. 2015, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Convolutional of input character embeddings and word-level predictions. Source: Kim et al. 2015, fig. 1.<sup class="inline-citation"><a href="#Kim-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kim et al. 2015, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Kim et al. use character-level input embeddings. Input is fed into a <abbr data-title="» Convolutional Neural Network">CNN</abbr> followed by a highway network. An <abbr data-title="» Long Short Term Memory">LSTM</abbr> layer does the predictions, which are still at word level. They show that these character-level models have fewer parameters and outperform word-level models, particularly for languages with rich morphology (Arabic, Czech, French, German, Spanish, Russian).<sup class="inline-citation"><a href="#Kim-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kim et al. 2015"></a></sup> In 2016, Jozefowicz et al. explore CharCNN and character-level <abbr data-title="» Long Short Term Memory">LSTM</abbr> at the prediction layer.<sup class="inline-citation"><a href="#Jozefowicz-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jozefowicz et al. 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Word embeddings such as word2vec have been popular since their release in 2013. However, they can't handle polysemy (same word, different meanings). This is because they produce a single representation for the word. They capture semantic relations but are poor at higher-level concepts such as anaphora, long-term dependencies, agreement, and negation. This is where <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s become useful. A good <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> should capture lexical, syntactic, semantic and pragmatic aspects.<sup class="inline-citation"><a href="#Sieg-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sieg 2019"></a></sup> <abbr data-title="» Natural Language Processing">NLP</abbr> researcher Sebastian Ruder notes,<sup class="inline-citation"><a href="#Ruder-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2018a"></a></sup></p><blockquote>It is very likely that in a year's time <abbr data-title="» Natural Language Processing">NLP</abbr> practitioners will download pretrained language models rather than pretrained word embeddings.</blockquote></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Devlin et al. from Google publish details of an <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> they call <strong><abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr></strong>. It's deeply bidirectional, meaning that it uses both left and right contexts in all layers.<sup class="inline-citation"><a href="#Devlin-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin et al. 2019"></a></sup> In November, Google open sources pre-trained <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> models, along with TensorFlow code that does this pre-training. These models are for English.<sup class="inline-citation"><a href="#Devlin-and-Chang-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin and Chang 2018"></a></sup> Later in November, Google releases <strong>multilingual <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr></strong> that supports about 100 different languages.<sup class="inline-citation"><a href="#Google-Research-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Research GitHub 2019, multilingual.md"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1216" height="680" src="/images/article/254/4276.1579959541.s.png" data-fullsrc="/images/article/254/4276.1579959541.png" title="Cross-lingual LM proposed for machine translation. Source: Lample and Conneau 2019, fig. 1." alt="Cross-lingual LM proposed for machine translation. Source: Lample and Conneau 2019, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Cross-lingual <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> proposed for machine translation. Source: Lample and Conneau 2019, fig. 1.<sup class="inline-citation"><a href="#Lample-and-Conneau-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lample and Conneau 2019, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Lample and Conneau adapt <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> to propose a cross-lingual <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>. Model is trained on both monolingual data (unsupervised) and parallel data (supervised). At the input, each language gets its own language and position embeddings. The model uses <em>Byte-Pair Encoding (<abbr data-title="» Byte-Pair Encoding">BPE</abbr>)</em> in which sub-words are the tokens. This improves the alignment of embedding spaces across languages. They obtain state-of-the-art results.<sup class="inline-citation"><a href="#Lample-and-Conneau-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lample and Conneau 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Here are some new applications of <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>. <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> enables end-to-end Named Entity Recognition and Relation Extraction, and thereby avoids external <abbr data-title="» Natural Language Processing">NLP</abbr> tools such as a dependency parser.<sup class="inline-citation"><a href="#Giorgi-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Giorgi et al. 2019"></a></sup> <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> is applied to zero-shot text classification. This work suggests that <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>s can be used for meta-learning.<sup class="inline-citation"><a href="#Puri-and-Catanzaro-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Puri and Catanzaro 2019"></a></sup> A convolutional quantum-like <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> is used for product rating prediction.<sup class="inline-citation"><a href="#Ping-and-Chen-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ping and Chen 2019"></a></sup> <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> uses <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> along with deep topic model to capture both syntax and global semantic structure.<sup class="inline-citation"><a href="#Guo-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Guo et al. 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Arora-and-Rangarajan-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1601.00248" data-archivedts="20200620161604">
+            Arora, Kushal, and Anand Rangarajan. 2016. "Contrastive Entropy: A new evaluation metric for unnormalized language models." arXiv, v2, March 31. Accessed 2020-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161604/https://arxiv.org/abs/1601.00248"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:16:04 UTC"></i></a></li>
+              <li id="Aßenmacher-and-Heumann-2020">
+                  <a rel="nofollow" href="https://arxiv.org/abs/2001.00781" data-archivedts="20200620161550">
+            Aßenmacher, Matthias, and Christian Heumann. 2020. "On the comparability of Pre-trained Language Models." arXiv, v1, January 2020. Accessed 2020-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161550/https://arxiv.org/abs/2001.00781"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:15:50 UTC"></i></a></li>
+              <li id="Bahl-et-al.-1989">
+                  <a rel="nofollow" href="https://ieeexplore.ieee.org/document/32278" data-archivedts="20200620161557">
+            Bahl, L.R., P.F. Brown, P.V. de Souza, and R.L. Mercer. 1989. "A tree-based statistical language model for natural language speech recognition."  IEEE Transactions on Acoustics, Speech, and Signal Processing, vol. 37, no. 7, pp. 1001-1008, July. Accessed 2020-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161557/https://ieeexplore.ieee.org/document/32278"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:15:57 UTC"></i></a></li>
+              <li id="Bansal-2018">
+                  <a rel="nofollow" href="https://medium.com/@shivambansal36/language-modelling-text-generation-using-lstms-deep-learning-for-nlp-ed36b224b275" data-archivedts="20200620161822">
+            Bansal, Shivam. 2018. "Language Modelling and Text Generation using LSTMs — Deep Learning for NLP." Medium, March 26. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161822/https://medium.com/@shivambansal36/language-modelling-text-generation-using-lstms-deep-learning-for-nlp-ed36b224b275"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:18:22 UTC"></i></a></li>
+              <li id="Bengio-et-al.-2003">
+                  <a rel="nofollow" href="http://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf" data-archivedts="20200620161753">
+            Bengio, Yoshua, Réjean Ducharme, Pascal Vincent, and Christian Jauvin. 2003. "A Neural Probabilistic Language Model." Journal of Machine Learning Research, vol. 3, pp. 1137–1155, February. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161753/http://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:17:53 UTC"></i></a></li>
+              <li id="Brownlee-2017">
+                  <a rel="nofollow" href="https://machinelearningmastery.com/statistical-language-modeling-and-neural-language-models/" data-archivedts="20200620161746">
+            Brownlee, Jason. 2017. "Gentle Introduction to Statistical Language Modeling and Neural Language Models." Machine Learning Mastery, November 1. Updated 2019-08-07. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161746/https://machinelearningmastery.com/statistical-language-modeling-and-neural-language-models/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:17:46 UTC"></i></a></li>
+              <li id="Casas-2019">
+                  <a rel="nofollow" href="http://noecasas.com/files/slides/contextual_representations.pdf" data-archivedts="20200620161724">
+            Casas, Noe. 2019. "Contextual Token Representations." Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161724/http://noecasas.com/files/slides/contextual_representations.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:17:24 UTC"></i></a></li>
+              <li id="Chen-and-Goodman-1998">
+                  <a rel="nofollow" href="https://dash.harvard.edu/handle/1/25104739">
+            Chen, Stanley F. and Joshua Goodman. 1998. "An Empirical Study ofSmoothing Techniques for Language Modeling." Harvard Computer Science Group Technical Report TR-10-98, August. Accessed 2020-01-24.
+          </a>
+                </li>
+              <li id="Chromiak-2017">
+                  <a rel="nofollow" href="https://mchromiak.github.io/articles/2017/Nov/30/Explaining-Neural-Language-Modeling/#.XiVzFSPhU2w" data-archivedts="20200620161831">
+            Chromiak, Michał. 2017. "NLP: Explaining Neural Language Modeling." November 30. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161831/https://mchromiak.github.io/articles/2017/Nov/30/Explaining-Neural-Language-Modeling/#.XiVzFSPhU2w"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:18:31 UTC"></i></a></li>
+              <li id="Devlin-and-Chang-2018">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html" data-archivedts="20200620161620">
+            Devlin, Jacob and Ming-Wei Chang. 2018. "Open Sourcing BERT: State-of-the-Art Pre-training for Natural Language Processing." Google AI Blog, November 02. Accessed 2020-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161620/https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:16:20 UTC"></i></a></li>
+              <li id="Devlin-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1810.04805" data-archivedts="20200620161612">
+            Devlin, Jacob, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding." arXiv, v2, May 24. Accessed 2019-11-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161612/https://arxiv.org/abs/1810.04805"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:16:12 UTC"></i></a></li>
+              <li id="Elhadad-2017">
+                  <a rel="nofollow" href="https://www.cs.bgu.ac.il/~elhadad/nlp18/nlp02.html" data-archivedts="20200620161922">
+            Elhadad, Michael. 2017. "Language Modeling." Topics in Natural Language Processing, Dept. of CS, Ben-Gurion University, October 29. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161922/https://www.cs.bgu.ac.il/~elhadad/nlp18/nlp02.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:19:22 UTC"></i></a></li>
+              <li id="Giorgi-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1912.13415" data-archivedts="20200620161951">
+            Giorgi, John, Xindi Wang, Nicola Sahar, Won Young Shin, Gary D. Bader, and Bo Wang. 2019. "End-to-end Named Entity Recognition and Relation Extraction using Pre-trained Language Models." arXiv, v1, December 20. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161951/https://arxiv.org/abs/1912.13415"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:19:51 UTC"></i></a></li>
+              <li id="Goodman-2001">
+                  <a rel="nofollow" href="https://arxiv.org/abs/cs/0108005" data-archivedts="20200620161809">
+            Goodman, Joshua. 2001. "A Bit of Progress in Language Modeling." arXiv, v1, August 9. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161809/https://arxiv.org/abs/cs/0108005"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:18:09 UTC"></i></a></li>
+              <li id="Google-Research-GitHub-2019">
+                  <a rel="nofollow" href="https://github.com/google-research/bert" data-archivedts="20200620161541">
+            Google Research GitHub. 2019. "TensorFlow code and pre-trained models for BERT." google-research/bert, GitHub, October 18. Accessed 2020-01-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161541/https://github.com/google-research/bert"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:15:41 UTC"></i></a></li>
+              <li id="Guo-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1912.10337" data-archivedts="20200620162005">
+            Guo, Dandan, Bo Chen, Ruiying Lu, and Mingyuan Zhou. 2019. "Recurrent Hierarchical Topic-Guided Neural Language Models." arXiv, v1, December 21. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162005/https://arxiv.org/abs/1912.10337"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:20:05 UTC"></i></a></li>
+              <li id="Horev-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/xlm-enhancing-bert-for-cross-lingual-language-model-5aeed9e6f14b">
+            Horev, Rani. 2019. "XLM — Enhancing BERT for Cross-lingual Language Model." Towards Data Science, on Medium, February 12. Accessed 2020-01-21.
+          </a>
+                </li>
+              <li id="Jozefowicz-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1602.02410" data-archivedts="20200620161815">
+            Jozefowicz, Rafal, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. 2016. "Exploring the Limits of Language Modeling." arXiv, v2, February 11. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161815/https://arxiv.org/abs/1602.02410"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:18:15 UTC"></i></a></li>
+              <li id="Kim-et-al.-2015">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1508.06615" data-archivedts="20200620162018">
+            Kim, Yoon, Yacine Jernite, David Sontag, and Alexander M. Rush. 2015. "Character-Aware Neural Language Models." arXiv, v4, December 1. Accessed 2020-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162018/https://arxiv.org/abs/1508.06615"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:20:18 UTC"></i></a></li>
+              <li id="Koehn-2009">
+                  <a rel="nofollow" href="https://www.statmt.org/book/slides/07-language-models.pdf" data-archivedts="20200620161904">
+            Koehn, Philipp. 2009. "Chapter 7: Language Models." Slides based on: Statistical Machine Translation, Cambridge University Press. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161904/https://www.statmt.org/book/slides/07-language-models.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:19:04 UTC"></i></a></li>
+              <li id="Lample-and-Conneau-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1901.07291" data-archivedts="20200620161641">
+            Lample, Guillaume, and Alexis Conneau. 2019. "Cross-lingual Language Model Pretraining." arXiv, v1, January 22. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161641/https://arxiv.org/abs/1901.07291"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:16:41 UTC"></i></a></li>
+              <li id="Ma-2019">
+                  <a rel="nofollow" href="https://medium.com/towards-artificial-intelligence/cross-lingual-language-model-56a65dba9358" data-archivedts="20200620161647">
+            Ma, Edward. 2019. "Cross-lingual Language Model." Towards AI, on Medium, July 16. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161647/https://medium.com/towards-artificial-intelligence/cross-lingual-language-model-56a65dba9358"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:16:47 UTC"></i></a></li>
+              <li id="Mikolov-et-al.-2010">
+                  <a rel="nofollow" href="https://www.isca-speech.org/archive/interspeech_2010/i10_1045.html" data-archivedts="20200622042332">
+            Mikolov, Tomáš, Martin Karafiát, Lukáš Burget, Jan Černocký, and Sanjeev Khudanpur. 2010. "Recurrent Neural Network Based Language Model." INTERSPEECH 2010, 11th Annual Conference of the International Speech Communication Association, pp. 1045-1048, September 26-30. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200622042332/https://www.isca-speech.org/archive/interspeech_2010/i10_1045.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-22 04:23:32 UTC"></i></a></li>
+              <li id="Mikolov-et-al.-2013">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1301.3781" data-archivedts="20200620161703">
+            Mikolov, Tomas, Kai Chen, Greg Corrado, and Jeffrey Dean. 2013. "Efficient Estimation of Word Representations in Vector Space." arXiv, v3, September 07. Accessed 2019-10-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161703/https://arxiv.org/abs/1301.3781"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:17:03 UTC"></i></a></li>
+              <li id="Noaman-et-al.-2018">
+                  <a rel="nofollow" href="https://hcis-journal.springeropen.com/articles/10.1186/s13673-018-0133-x" data-archivedts="20200620161929">
+            Noaman, Hatem M., Shahenda S. Sarhan, and Mohsen. A. A. Rashwan. 2018. "Enhancing recurrent neural network-based language models by word tokenization." Human-centric Computing and Information Sciences, vol. 8, article no. 12, April. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161929/https://hcis-journal.springeropen.com/articles/10.1186/s13673-018-0133-x"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:19:29 UTC"></i></a></li>
+              <li id="Osborne-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/learning-nlp-language-models-with-real-data-cdff04c51c25">
+            Osborne, Sterling. 2019. "Learning NLP Language Models with Real Data." Towards Data Science, on Medium, January 27. Accessed 2020-01-21.
+          </a>
+                </li>
+              <li id="Phy-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/sentence-generation-with-n-gram-21a5eef36a1b">
+            Phy, Vitou. 2019. "Language Model Concept behind Word Suggestion Feature." Towards Data Science, on Medium, November 2. Accessed 2020-01-21.
+          </a>
+                </li>
+              <li id="Ping-and-Chen-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1912.11720" data-archivedts="20200620161958">
+            Ping, Qing, and Chaomei Chen. 2019. "Convolutional Quantum-Like Language Model with Mutual-Attention for Product Rating Prediction." arXiv, v1, December 25. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161958/https://arxiv.org/abs/1912.11720"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:19:58 UTC"></i></a></li>
+              <li id="Puri-and-Catanzaro-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1912.10165" data-archivedts="20200620161945">
+            Puri, Raul, and Bryan Catanzaro. 2019. "Zero-shot Text Classification With Generative Language Models." arXiv, v1, December 10. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161945/https://arxiv.org/abs/1912.10165"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:19:45 UTC"></i></a></li>
+              <li id="Rathore-2018">
+                  <a rel="nofollow" href="https://mohitatgithub.github.io/2018-04-03-Introduction-to-Language-Models/" data-archivedts="20200620161914">
+            Rathore, Mohit. 2018. "Introduction to Language Models." April 3. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161914/https://mohitatgithub.github.io/2018-04-03-Introduction-to-Language-Models/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:19:14 UTC"></i></a></li>
+              <li id="Rong-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1411.2738" data-archivedts="20200620161627">
+            Rong, Xin. 2016. "word2vec Parameter Learning Explained." arXiv, v4, June 5. Accessed 2020-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161627/https://arxiv.org/abs/1411.2738"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:16:27 UTC"></i></a></li>
+              <li id="Rosenfeld-2000">
+                  <a rel="nofollow" href="https://www.cs.cmu.edu/~roni/papers/survey-slm-IEEE-PROC-0004.pdf" data-archivedts="20200620161838">
+            Rosenfeld, Ronald. 2000. "Two Decades of Statistical Language Modeling: Where Do We Go from Here?" Proceedings of the IEEE, vol. 88, no. 8, pp. 1270-1278, August. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161838/https://www.cs.cmu.edu/~roni/papers/survey-slm-IEEE-PROC-0004.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:18:38 UTC"></i></a></li>
+              <li id="Ruder-2018a">
+                  <a rel="nofollow" href="http://ruder.io/nlp-imagenet/" data-archivedts="20200620161710">
+            Ruder, Sebastian. 2018a. "NLP's ImageNet moment has arrived." July 12. Accessed 2020-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161710/http://ruder.io/nlp-imagenet/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:17:10 UTC"></i></a></li>
+              <li id="Ruder-2018b">
+                  <a rel="nofollow" href="http://ruder.io/a-review-of-the-recent-history-of-nlp/index.html" data-archivedts="20200620161717">
+            Ruder, Sebastian. 2018b. "A Review of the Recent History of Natural Language Processing." October 01. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161717/http://ruder.io/a-review-of-the-recent-history-of-nlp/index.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:17:17 UTC"></i></a></li>
+              <li id="Sieg-2019">
+                  <a rel="nofollow" href="https://medium.com/@adriensieg/from-pre-trained-word-embeddings-to-pre-trained-language-models-focus-on-bert-343815627598">
+            Sieg, Adrien. 2019. "FROM Pre-trained Word Embeddings TO Pre-trained Language Models — Focus on BERT." Medium, August 29. Accessed 2020-01-21.
+          </a>
+                </li>
+              <li id="Steinberg-et-al.-2020">
+                  <a rel="nofollow" href="https://arxiv.org/abs/2001.05295" data-archivedts="20200620161937">
+            Steinberg, Ethan, Ken Jung, Jason A. Fries, Conor K. Corbin, Stephen R. Pfohl, and Nigam H. Shah. 2020. "Language Models Are An Effective Patient Representation Learning Technique For Electronic Health Record Data." arXiv, v1, January 6. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161937/https://arxiv.org/abs/2001.05295"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:19:37 UTC"></i></a></li>
+              <li id="Synced-2017">
+                  <a rel="nofollow" href="https://medium.com/syncedreview/language-model-a-survey-of-the-state-of-the-art-technology-64d1a2e5a466" data-archivedts="20200620161847">
+            Synced. 2017. "Language Model: A Survey of the State-of-the-Art Technology." Synced, on Medium, September 10. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161847/https://medium.com/syncedreview/language-model-a-survey-of-the-state-of-the-art-technology-64d1a2e5a466"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:18:47 UTC"></i></a></li>
+              <li id="Synced-2019">
+                  <a rel="nofollow" href="https://medium.com/syncedreview/microsofts-new-mt-dnn-outperforms-google-bert-b5fa15b1a03e" data-archivedts="20200620161856">
+            Synced. 2019. "Microsoft’s New MT-DNN Outperforms Google BERT." Synced, on Medium, February 16. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161856/https://medium.com/syncedreview/microsofts-new-mt-dnn-outperforms-google-bert-b5fa15b1a03e"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:18:56 UTC"></i></a></li>
+              <li id="Weng-2019">
+                  <a rel="nofollow" href="https://lilianweng.github.io/lil-log/2019/01/31/generalized-language-models.html" data-archivedts="20200620161739">
+            Weng, Lilian. 2019. "Generalized Language Models." Lil'Log, on GitHub.io, January 31. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161739/https://lilianweng.github.io/lil-log/2019/01/31/generalized-language-models.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:17:39 UTC"></i></a></li>
+              <li id="Witteveen-and-Andrews-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1911.09661" data-archivedts="20200620162011">
+            Witteveen, Sam, and Martin Andrews. 2019. "Paraphrasing with Large Language Models." arXiv, v1, November 21. Accessed 2020-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162011/https://arxiv.org/abs/1911.09661"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:20:11 UTC"></i></a></li>
+              <li id="Yang-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1906.08237" data-archivedts="20200620161634">
+            Yang, Zhilin, Zihang Dai, Yiming Yang, Jaime Carbonell, Ruslan Salakhutdinov, and Quoc V. Le. 2019. "XLNet: Generalized Autoregressive Pretraining for Language Understanding." arXiv, v1, June 19. Accessed 2019-12-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161634/https://arxiv.org/abs/1906.08237"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:16:34 UTC"></i></a></li>
+              <li id="thunlp-2019">
+                  <a rel="nofollow" href="https://github.com/thunlp/PLMpapers" data-archivedts="20200620161656">
+            thunlp. 2019. "Must-read papers on pre-trained language models." PLMPapers, thunlp on GitHub, November. Accessed 2020-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620161656/https://github.com/thunlp/PLMpapers"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:16:56 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://lilianweng.github.io/lil-log/2019/01/31/generalized-language-models.html">Weng, Lilian. 2019. "Generalized Language Models." Lil'Log, on GitHub.io, January 31. Accessed 2020-01-21.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/cs/0108005">Goodman, Joshua. 2001. "A Bit of Progress in Language Modeling." arXiv, v1, August 9. Accessed 2020-01-21.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1602.02410">Jozefowicz, Rafal, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. 2016. "Exploring the Limits of Language Modeling." arXiv, v2, February 11. Accessed 2020-01-21.</a></li>
+                                      <li><a rel="nofollow" href="https://www.cs.cmu.edu/~roni/papers/survey-slm-IEEE-PROC-0004.pdf">Rosenfeld, Ronald. 2000. "Two Decades of Statistical Language Modeling: Where Do We Go from Here?" Proceedings of the IEEE, vol. 88, no. 8, pp. 1270-1278, August. Accessed 2020-01-21.</a></li>
+                                      <li><a rel="nofollow" href="https://humboldt-wi.github.io/blog/research/information_systems_1819/group4_ulmfit/">Faltl, Sandra, Michael Schimpk, and Constantin Hackober. 2019. "Universal Language Model Fine-Tuning (ULMFiT): State-of-the-Art in Text Analysis." Blog, Chair of Information System at HU-Berlin, February 7. Accessed 2020-01-21.</a></li>
+                                      <li><a rel="nofollow" href="https://www.analyticsvidhya.com/blog/2019/08/comprehensive-guide-language-model-nlp-python-code/">Rizvi, Mohd Sanad Zaki. 2019. "A Comprehensive Guide to Build your own Language Model in Python!" Blog, Analytics Vidhya, August 8. Accessed 2020-01-21.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2573
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 6
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2506
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                4
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              12K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Language Modelling." Version 4, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/language-modelling</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/language-modelling" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/n-gram-model">N-Gram Model</a>
+      </li>
+<li>
+          <a href="/bert-language-model">BERT (Language Model)</a>
+      </li>
+<li>
+      Transfer Learning
+    <a href="/site-map/add-article?title=Transfer%20Learning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/word-embedding">Word Embedding</a>
+      </li>
+<li>
+          <a href="/bidirectional-rnn">Bidirectional RNN</a>
+      </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11653e4d4f5.038b5517657864e286f9e76b359bdb78">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11653e4d4f5.038b5517657864e286f9e76b359bdb78">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

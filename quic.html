@@ -1,0 +1,1303 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="QUIC is a transport protocol that's an alternative to TCP. QUIC sits on top of UDP and uses TLS 1.3 for securing its payload. It was initially designed for HTTP use case but later evolved to accommodate a variety of use cases. HTTP on top of QUIC is often called HTTP/3.">
+    <title>QUIC</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/quic" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="QUIC">
+          <meta property="og:description" content="QUIC is a transport protocol that's an alternative to TCP. QUIC sits on top of UDP and uses TLS 1.3 for securing its payload. It was initially designed for HTTP use case but later evolved to accommodate a variety of use cases. HTTP on top of QUIC is often called HTTP/3.">
+          <meta property="og:url" content="https://devopediaorg.github.io/quic">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2021-01-24T11:42:48Z">
+          <meta property="article:modified_time" content="2021-03-08T15:46:17Z">
+          <meta property="og:updated_time" content="2021-03-08T15:46:17Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/309/2863.1611460804.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/309/2863.1611460804.jpg">
+          <meta property="og:image:alt" content="Decoding a QUIC packet in Wireshark.  Source: https://www.cellstream.com/resources/wireshark-profiles-repository">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="QUIC is a transport protocol that's an alternative to TCP. QUIC sits on top of UDP and uses TLS 1.3 for securing its payload. It was initially designed for HTTP use case but later evolved to accommodate a variety of use cases. HTTP on top of QUIC is often called HTTP/3.">
+          <meta name="twitter:title" content="QUIC">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/309/2863.1611460804.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/quic"
+    },
+    "headline": "QUIC",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/309/2863.1611460804.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "networking, protocol, standardization, performance, 5g tech",
+    "wordcount": "2373",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/quic",
+    "datePublished": "2021-01-24T11:42:48Z",
+    "dateCreated": "2021-01-20T07:10:22Z",
+    "dateModified": "2021-03-08T15:46:17Z",
+    "description": "QUIC is a transport protocol that's an alternative to TCP. QUIC sits on top of UDP and uses TLS 1.3 for securing its payload. It was initially designed for HTTP use case but later evolved to accommodate a variety of use cases. HTTP on top of QUIC is often called HTTP/3."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116658002de.3dc30b718223ce619d70c8c7a64fd1f1">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116658002de.3dc30b718223ce619d70c8c7a64fd1f1">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">QUIC</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="309" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the problems with TCP/IP networking stack that QUIC aims to solve?</a></li>
+            <li><a href="#qst-ans-1">What are the key features of QUIC?</a></li>
+            <li><a href="#qst-ans-2">Aren't problems of TCP/IP already solved by TFO and SCTP?</a></li>
+            <li><a href="#qst-ans-3">What are QUIC, gQUIC and iQUIC?</a></li>
+            <li><a href="#qst-ans-4">What are some essentials terms about QUIC?</a></li>
+            <li><a href="#qst-ans-5">What are some criticisms of QUIC?</a></li>
+            <li><a href="#qst-ans-6">Could you compare the performance of QUIC against TCP/IP?</a></li>
+            <li><a href="#qst-ans-7">What are some resources to get started with QUIC?</a></li>
+            <li><a href="#qst-ans-8">Could you share some tools for debugging or analysing QUIC traffic?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    08 Mar 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/protocol">protocol</a>
+        <a href="/site-map/browse-articles/standardization">standardization</a>
+        <a href="/site-map/browse-articles/performance">performance</a>
+        <a href="/site-map/browse-articles/5g%20tech">5g tech</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/quic" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      QUIC Packet and Frame Formats
+    <a href="/site-map/add-article?title=QUIC%20Packet%20and%20Frame%20Formats" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      QUIC Streams and Connections
+    <a href="/site-map/add-article?title=QUIC%20Streams%20and%20Connections" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      QUIC Security
+    <a href="/site-map/add-article?title=QUIC%20Security" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      QPACK
+    <a href="/site-map/add-article?title=QPACK" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Network Ossification
+    <a href="/site-map/add-article?title=Network%20Ossification" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Transport Layer Security
+    <a href="/site-map/add-article?title=Transport%20Layer%20Security" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2021-03-08 15:46:17</span>
+    <div class="pull-right" data-id="309" data-vid="2435"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2435,2367</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2435</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding 5g tag to article
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-01-24 11:42:48</span>
+    <div class="pull-right" data-id="309" data-vid="2367"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2367,2366</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2367</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing article and publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-01-24 04:01:10</span>
+    <div class="pull-right" data-id="309" data-vid="2366"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2366,2361</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2366</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding content. Work in progress.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-01-21 16:51:46</span>
+    <div class="pull-right" data-id="309" data-vid="2361"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2361,2356</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2361</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding Summary text with image.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-01-20 07:10:22</span>
+    <div class="pull-right" data-id="309" data-vid="2356"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2356</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding initial questions, tags and See Also items.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2435" class="">2021-03-08 15:46:17 by arvindpdmn</option>
+                                <option value="2367" class="">2021-01-24 11:42:48 by arvindpdmn</option>
+                                <option value="2366" class="">2021-01-24 04:01:10 by arvindpdmn</option>
+                                <option value="2361" class="">2021-01-21 16:51:46 by arvindpdmn</option>
+                                <option value="2356" class="">2021-01-20 07:10:22 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the problems with TCP/IP networking stack that QUIC aims to solve?</a></li>
+            <li><a href="#qst-ans-1">What are the key features of QUIC?</a></li>
+            <li><a href="#qst-ans-2">Aren't problems of TCP/IP already solved by TFO and SCTP?</a></li>
+            <li><a href="#qst-ans-3">What are QUIC, gQUIC and iQUIC?</a></li>
+            <li><a href="#qst-ans-4">What are some essentials terms about QUIC?</a></li>
+            <li><a href="#qst-ans-5">What are some criticisms of QUIC?</a></li>
+            <li><a href="#qst-ans-6">Could you compare the performance of QUIC against TCP/IP?</a></li>
+            <li><a href="#qst-ans-7">What are some resources to get started with QUIC?</a></li>
+            <li><a href="#qst-ans-8">Could you share some tools for debugging or analysing QUIC traffic?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1224" height="562" src="/images/article/309/6754.1611247655.s.png" data-fullsrc="/images/article/309/6754.1611247655.png" title="QUIC's place in the networking stack. Source: Iyengar 2017, slide 15." alt="QUIC's place in the networking stack. Source: Iyengar 2017, slide 15."><div class="uk-thumbnail-caption">QUIC's place in the networking stack. Source: Iyengar 2017, slide 15.<sup class="inline-citation"><a href="#Iyengar-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar 2017, slide 15"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>QUIC is a transport protocol that's an alternative to <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>. QUIC sits on top of <abbr data-title="» User Datagram Protocol">UDP</abbr> and uses <em><abbr data-title="» Transport Layer Security">TLS</abbr> 1.3</em> for securing its payload. It was initially designed for <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> use case but later evolved to accommodate a variety of use cases. <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> on top of QUIC is often called <em><abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/3</em>.<sup class="inline-citation"><a href="#Kuehlewind-and-Trammell-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kuehlewind and Trammell 2020, sec. 1"></a></sup> 
+</p><p>QUIC improves on <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> in a number of aspects: faster connection establishment, reduced head-of-line blocking, better congestion control, improved privacy and flow integrity. While measurements show that QUIC outperforms <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>, there are some scenarios where <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> does better.<sup class="inline-citation"><a href="#Kakhki-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kakhki et al. 2019"></a></sup> 
+</p><p>QUIC is being standardized by the <abbr data-title="» Internet Engineering Task Force">IETF</abbr>. As on January 2021, all documents are Internet-Drafts (<abbr data-title="» Internet-Draft">I-D</abbr>s) and none of them are standards yet.<sup class="inline-citation"><a href="#IETF-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF 2021b"></a></sup> Many open source implementations of QUIC are available in various programming languages.<sup class="inline-citation"><a href="#IETF-QUIC-WG-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF QUIC WG 2021"></a></sup> QUIC is actively used on the Internet by about 5% of web servers.<sup class="inline-citation"><a href="#W3Techs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="W3Techs 2021a"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are the problems with <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>/<abbr data-title="» Internet Protocol">IP</abbr> networking stack that QUIC aims to solve?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="900" height="532" src="/images/article/309/4402.1611487615.s.jpg" data-fullsrc="/images/article/309/4402.1611487615.jpg" title="HTTP/2's multiplexed streams are still limited by a single TCP connection. Source: Orozco 2018." alt="HTTP/2's multiplexed streams are still limited by a single TCP connection. Source: Orozco 2018."><div class="uk-thumbnail-caption"><abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/2's multiplexed streams are still limited by a single <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> connection. Source: Orozco 2018.<sup class="inline-citation"><a href="#Orozco-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Orozco 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Each <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> connection traditionally used a separate <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> connection. However, opening a <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> connection is slow. It requires three round trip times (<abbr data-title="» Round Trip Time">RTT</abbr>s): one <abbr data-title="» Round Trip Time">RTT</abbr> for first contact and two <abbr data-title="» Round Trip Time">RTT</abbr>s for <abbr data-title="» Transport Layer Security">TLS</abbr> security.<sup class="inline-citation"><a href="#Orozco-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Orozco 2018"></a></sup> Given that increasingly more of web traffic is encrypted these days, <abbr data-title="» Round Trip Time">RTT</abbr>s due to <abbr data-title="» Transport Layer Security">TLS</abbr> can't be eliminated. Though network bandwidth has increased, exchanging short packet that's typical of web traffic is hampered due to these <strong>handshake delays</strong>.<sup class="inline-citation"><a href="#Langley-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Langley et al. 2017"></a></sup> 
+</p><p><abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/2 partly mitigated <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> connection problem by allowing multiple <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> streams to share a single <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> connection. Thus, multiple <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> streams can exchange data in parallel. But since there's only one <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> connection, a packet loss would block all <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> streams. This problem is called <strong>Head-of-Line (<abbr data-title="» Head-of-Line">HOL</abbr>) blocking</strong>. It can't be solved unless we make changes to the transport layer.<sup class="inline-citation"><a href="#Nottingham-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nottingham 2018"></a></sup> Solving this could be important since more and more of web traffic is coming from smartphones over lossy mobile networks.</p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the key features of QUIC?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="483" height="680" src="/images/article/309/6504.1611487632.s.jpg" data-fullsrc="/images/article/309/6504.1611487632.jpg" title="QUIC speeds up connection setups to known servers. Source: Orozco 2018." alt="QUIC speeds up connection setups to known servers. Source: Orozco 2018."><div class="uk-thumbnail-caption">QUIC speeds up connection setups to known servers. Source: Orozco 2018.<sup class="inline-citation"><a href="#Orozco-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Orozco 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>QUIC features follow from its attempt to overcome limitations of <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>/<abbr data-title="» Internet Protocol">IP</abbr>:<sup class="inline-citation"><a href="#Mahindra-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mahindra et al. 2019"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Connection Setup</strong>: Connection to a known server is setup with <em>0-<abbr data-title="» Round Trip Time">RTT</abbr></em>. Setup time increases only for new cryptographic key exchange or version negotiation.<sup class="inline-citation"><a href="#Iyengar-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar 2017, slide 10"></a></sup> By combining cryptographic and transport handshake, setup time is less.<sup class="inline-citation"><a href="#Iyengar-and-Thomson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar and Thomson 2021, sec. 7"></a></sup> </li>
+<li><strong>Stream Multiplexing</strong>: Overcomes <abbr data-title="» Head-of-Line">HOL</abbr> blocking issue by multiplexing QUIC streams over <abbr data-title="» User Datagram Protocol">UDP</abbr>. Loss of a QUIC packet blocks only streams in that packet.<sup class="inline-citation"><a href="#Iyengar-and-Thomson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar and Thomson 2021, sec. 2"></a></sup> </li>
+<li><strong>Flow Control</strong>: Receiver specifies in terms of total bytes that a sender can send per stream and across streams.<sup class="inline-citation"><a href="#Iyengar-and-Thomson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar and Thomson 2021, sec. 4"></a></sup> </li>
+<li><strong>Congestion Control</strong>: QUIC sits in the user space, not kernel space. Hence, updates to algorithms can be done more quickly. Different applications can potentially use different algorithms. QUIC has been integrated with CUBIC and BBR algorithms.<sup class="inline-citation"><a href="#Marx-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marx 2018"></a></sup> <abbr data-title="» Round Trip Time">RTT</abbr> estimates are better.<sup class="inline-citation"><a href="#Kakhki-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kakhki et al. 2019"></a></sup> </li>
+<li><strong>Connection Migration</strong>: Connection is preserved even if underlying client <abbr data-title="» Internet Protocol">IP</abbr> address changes. Such changes are common with mobile clients, such as switching between Wi-Fi and cellular.</li></ul><p>Forward Error Correction (<abbr data-title="» Forward Error Correction">FEC</abbr>) and ACK entropy are two early features of QUIC that were later removed since maintenance costs outweighed the benefits.<sup class="inline-citation"><a href="#Iyengar-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Aren't problems of <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>/<abbr data-title="» Internet Protocol">IP</abbr> already solved by <abbr data-title="» TCP Fast Open">TFO</abbr> and <abbr data-title="» Stream Control Transmission Protocol">SCTP</abbr>?</article-question>
+          <article-answer><p>Indeed there are techniques such as TLC Snapstart and <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> Fast Open (<abbr data-title="» TCP Fast Open">TFO</abbr>) that reduce setup time. In fact, QUIC's 0-<abbr data-title="» Round Trip Time">RTT</abbr> is inspired by these earlier approaches.<sup class="inline-citation"><a href="#Roskind-2013a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Roskind 2013a"></a></sup> Likewise, Stream Control Transmission Protocol (<abbr data-title="» Stream Control Transmission Protocol">SCTP</abbr>) can multiplex at the transport layer.<sup class="inline-citation"><a href="#Nottingham-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nottingham 2018"></a></sup> 
+</p><p>However, network middleboxes interfere with the end-to-end principle. To optimize delivery of packets within the network, network operators may meddle with <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> headers, drop packets or track connections. Firewalls block unfamiliar packets. Network Address Translators (<abbr data-title="» Network Address Translation
+» Network Address Translator">NAT</abbr>s) rewrite transport headers.<sup class="inline-citation"><a href="#Langley-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Langley et al. 2017"></a></sup> These practices made it difficult to introduce changes such as <abbr data-title="» TCP Fast Open">TFO</abbr> or <abbr data-title="» Stream Control Transmission Protocol">SCTP</abbr> across the Internet. In fact, the term <strong>network ossification</strong> is used in this context.<sup class="inline-citation"><a href="#Eggert-and-Lustig-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Eggert and Lustig 2020, slides 12-13"></a></sup> 
+</p><p>QUIC can also suffer from network ossification. To prevent this, QUIC encrypts most of the protocol information, including some fields of QUIC packet headers. Middleboxes can't know much of what is carried and can't attempt to optimize delivery in non-standard ways. The long term benefit is that QUIC can evolve without worrying if middleboxes will support the changes. QUIC semantics remain end-to-end.<sup class="inline-citation"><a href="#Iyengar-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar 2019"></a></sup> <sup class="inline-citation"><a href="#Arkko-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Arkko 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are QUIC, gQUIC and iQUIC?</article-question>
+          <article-answer><p>QUIC started in Google in 2012. <abbr data-title="» Internet Engineering Task Force">IETF</abbr> started standardizing it in 2016 but as of January 2021, it's still a draft.<sup class="inline-citation"><a href="#IETF-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF 2021a"></a></sup> Meanwhile, many implementations of QUIC are already out there, some supporting Google's QUIC and others focusing on <abbr data-title="» Internet Engineering Task Force">IETF</abbr>'s QUIC.<sup class="inline-citation"><a href="#Marx-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marx 2018"></a></sup> 
+</p><p>It's common to say <em>gQUIC</em> for Google's QUIC. Sometimes the term <em>iQUIC</em> has been used to refer to <abbr data-title="» Internet Engineering Task Force">IETF</abbr>'s QUIC.<sup class="inline-citation"><a href="#Marx-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marx 2018"></a></sup> When QUIC becomes a standard and becomes more widely supported, we expect the term <em>QUIC</em> to refer to <abbr data-title="» Internet Engineering Task Force">IETF</abbr>'s QUIC. Some already use <em>QUIC</em> in this sense.<sup class="inline-citation"><a href="#Pardue-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pardue 2019"></a></sup> For now, whenever adoption or performance numbers are mentioned, it would be wise to check the version used for the study.
+</p><p>It's worth noting that gQUIC was specified as a monolith. <abbr data-title="» Internet Engineering Task Force">IETF</abbr> QUIC is more modular.<sup class="inline-citation"><a href="#Iyengar-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar 2019"></a></sup> Core QUIC transport, <abbr data-title="» Transport Layer Security">TLS</abbr> with QUIC, congestion control, header compression, <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> mapping to QUIC, version negotiation are all separate <abbr data-title="» Internet Engineering Task Force">IETF</abbr> drafts.<sup class="inline-citation"><a href="#IETF-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF 2021b"></a></sup> 
+</p><p>gQUIC's cryptographic handshake was called <em>QUIC-Crypto</em>. This inspired the creation of <em><abbr data-title="» Transport Layer Security">TLS</abbr> 1.3</em> that's used by QUIC.<sup class="inline-citation"><a href="#Iyengar-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar 2019"></a></sup> 
+</p><p>Clients and servers can support multiple versions and negotiate the version during connection setup. Version numbers <code>0x00000001-0x0000ffff</code> are reserved for the standard. gQUIC and iQUIC versions have a separate ranges.<sup class="inline-citation"><a href="#IETF-QUIC-WG-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF QUIC WG 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are some essentials terms about QUIC?</article-question>
+          <article-answer><p>Here are some essential QUIC terms to know:<sup class="inline-citation"><a href="#Iyengar-and-Thomson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar and Thomson 2021"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Stream</strong>: A lightweight, ordered byte-stream abstraction. A stream can be unidirectional or bidirectional, created by either endpoint. Streams are prioritized but priority is set by the application.</li>
+<li><strong>Frame</strong>: A unit of structured protocol information. There are many frame types. Only some of them carry streams, one stream per frame. Other frame types are for control.</li>
+<li><strong>Packet</strong>: A complete processable unit of QUIC. Multiple packets can be part of the same <abbr data-title="» User Datagram Protocol">UDP</abbr> datagram. Packets are confidentiality and integrity protection. A packet can include multiple streams but a packet loss blocks all its streams for retransmission. Preferably, a packet carries fewer streams. Packet payload is a sequence of one or more frames. Packet numbers are never reused within a connection, even for retransmissions.</li>
+<li><strong>Header</strong>: Part of a QUIC packet. Header can be long (4 types) or short (1 type). Some header fields are encrypted.</li>
+<li><strong>Connection</strong>: A shared state between client and server, which are the connection endpoints. Connection parameters are agreed during a <em>handshake phase</em>. <em>Connection <abbr data-title="» Intrusion Detection">ID</abbr></em> helps with correct packet delivery even when lower layer addressing changes.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are some criticisms of QUIC?</article-question>
+          <article-answer><p>We note these criticisms or concerns about QUIC (likely to be overcome as QUIC matures):<sup class="inline-citation"><a href="#HTTP/3-Explained-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="HTTP/3 Explained 2020"></a></sup> <sup class="inline-citation"><a href="#Marx-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marx 2018"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Security</strong>: Network attacks on <abbr data-title="» User Datagram Protocol">UDP</abbr> are common to the extent that some enterprises and operators block <abbr data-title="» User Datagram Protocol">UDP</abbr> traffic except those arriving on port 53 for <abbr data-title="» Domain Name System">DNS</abbr>. 0-<abbr data-title="» Round Trip Time">RTT</abbr> can be misused for replay attacks, which can be a problem with non-idempotent requests. QUIC traffic is also not recognized or analysed by firewalls.<sup class="inline-citation"><a href="#Liebetrau-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liebetrau 2018"></a></sup> </li>
+<li><strong>Network Control</strong>: Since transport layer headers are encrypted, network operators can't optimize their networks to manage congestion.<sup class="inline-citation"><a href="#Bouzas-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bouzas 2018"></a></sup> For example, they can't know if a packet is an ACK or a retransmission. Estimating <abbr data-title="» Round Trip Time">RTT</abbr> is more difficult. The only options appear to be a single <em>Spin Bit</em> and <abbr data-title="» Internet Protocol">IP</abbr>-level <em>Explicit Congestion Notification (<abbr data-title="» Explicit Congestion Notification">ECN</abbr>)</em>.</li>
+<li><strong>Performance</strong>: Compared to <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>, <abbr data-title="» User Datagram Protocol">UDP</abbr> implementations are less performant. QUIC takes up too much <abbr data-title="» Central Processing Unit">CPU</abbr> time. Low-end smartphones and <abbr data-title="» Internet of Things">IoT</abbr> devices will suffer.</li>
+<li><strong>Latency</strong>: 0-<abbr data-title="» Round Trip Time">RTT</abbr> works only if load balancers maintain state and route to the same server. Since multiple versions can co-exist, each version negotiation takes an extra <abbr data-title="» Round Trip Time">RTT</abbr>.</li>
+<li><strong>Fairness</strong>: Since QUIC is in user space, applications and servers could implement more aggressive Congestion Control Algorithms (<abbr data-title="» Congestion Control Algorithm">CCA</abbr>s) that make it unfair for non-QUIC connections.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Could you compare the performance of QUIC against <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>/<abbr data-title="» Internet Protocol">IP</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1366" height="549" src="/images/article/309/9608.1611487659.s.jpg" data-fullsrc="/images/article/309/9608.1611487659.jpg" title="Comparing performance of gQUIC v34 vs TCP: gQUIC outperforms TCP (red) or TCP outperforms gQUIC (blue). Source: Kakhki et al. 2019, fig. 6." alt="Comparing performance of gQUIC v34 vs TCP: gQUIC outperforms TCP (red) or TCP outperforms gQUIC (blue). Source: Kakhki et al. 2019, fig. 6."><div class="uk-thumbnail-caption">Comparing performance of gQUIC v34 vs <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>: gQUIC outperforms <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> (red) or <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> outperforms gQUIC (blue). Source: Kakhki et al. 2019, fig. 6.<sup class="inline-citation"><a href="#Kakhki-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kakhki et al. 2019, fig. 6"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In one study, gQUIC outperformed <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>+HTTPS in desktop environments, due to 0-<abbr data-title="» Round Trip Time">RTT</abbr> and quick loss recovery. In fluctuating bandwidths, QUIC did better due to better ACK handling and more accurate <abbr data-title="» Round Trip Time">RTT</abbr> estimates. However, QUIC was sensitive to out-or-order delivery, which it perceives as loss. QUIC is poorer on smartphones since it runs in user space. It's poorer in handling lots of small packets. It's also unfair to <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> by consuming more than its share of bandwidth.<sup class="inline-citation"><a href="#Kakhki-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kakhki et al. 2019"></a></sup> 
+</p><p>Researchers at RWTH Aachen University compared <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>+TLS1.3+<abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/2 versus gQUIC performance under different network conditions. <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> parameters were fine-tuned. On a lossy network, QUIC performed better. In another test, visual web page performance was not all that different. They comment that fine-tuning <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> might suffice.<sup class="inline-citation"><a href="#Wolsing-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wolsing 2019"></a></sup> 
+</p><p>Experiments by Fastly showed that QUIC performed poorly due to expensive memory copies between user space and kernel space. However, they matched <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>'s performance by delaying ACK (a QUIC extension), using a Linux feature called Generic Segmentation Offload (<abbr data-title="» Generic Segmentation Offload">GSO</abbr>), and increasing the Maximum Transmission Unit (<abbr data-title="» Maximum Transmission Unit">MTU</abbr>) length.<sup class="inline-citation"><a href="#Oku-and-Iyengar-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oku and Iyengar 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some resources to get started with QUIC?</article-question>
+          <article-answer><p><abbr data-title="» Internet Engineering Task Force">IETF</abbr>'s <a rel="nofollow" class="article-link" href="https://datatracker.ietf.org/wg/quic/about/">QUIC <abbr data-title="» Working Group">WG</abbr> webpage</a> is the place to track the latest in standardization, or download current versions of documents.<sup class="inline-citation"><a href="#IETF-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF 2021a"></a></sup> 
+</p><p>The <a rel="nofollow" class="article-link" href="https://www.chromium.org/quic">QUIC project page at Chromium</a> is worth reading.<sup class="inline-citation"><a href="#Chromium-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chromium 2021a"></a></sup> It's FAQ shows how to test a QUIC server against Chrome or build standalone QUIC server and client.<sup class="inline-citation"><a href="#Chromium-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chromium 2021b"></a></sup> 
+</p><p>Chrome browser enables QUIC by default.<sup class="inline-citation"><a href="#Schinazi-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schinazi et al. 2020"></a></sup> In other popular browsers, <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/3 and QUIC can be enabled by setting specific configuration flags.<sup class="inline-citation"><a href="#van-Damme-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van Damme 2020"></a></sup> 
+</p><p>Implementers can join the <a rel="nofollow" class="article-link" href="https://quicdev.slack.com/">quicdev Slack channel</a> to coordinate interoperability testing. There are already many implementations of QUIC, lists of which are maintained at <a rel="nofollow" class="article-link" href="https://github.com/quicwg/base-drafts/wiki/Implementations">QUIC <abbr data-title="» Working Group">WG</abbr>'s Wiki</a> and on <a rel="nofollow" class="article-link" href="https://en.wikipedia.org/wiki/QUIC">Wikipedia</a>.<sup class="inline-citation"><a href="#Wikipedia-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2021"></a></sup> An <a rel="nofollow" class="article-link" href="https://docs.google.com/spreadsheets/d/1D0tW89vOoaScs3IY9RGC0UesWGAwE6xyLk0l4JtvTVg/edit">interoperability matrix</a> is also available online.
+</p><p>We note a few of these implementations: <a rel="nofollow" class="article-link" href="https://www.chromium.org/quic/playing-with-quic">Chromium (C/C++)</a>, <a rel="nofollow" class="article-link" href="https://github.com/ngtcp2/ngtcp2">ngtcp2 (C)</a>, <a rel="nofollow" class="article-link" href="https://hg.nginx.org/nginx-quic/">nginx (C)</a>, <a rel="nofollow" class="article-link" href="https://github.com/lucas-clemente/quic-go">quic-go (Go)</a>,<sup class="inline-citation"><a href="#IETF-QUIC-WG-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF QUIC WG 2021"></a></sup> and <a rel="nofollow" class="article-link" href="https://github.com/rmarx/quicker">quicker (NodeJS/TypeScript)</a>.
+</p><p>In 2018, it was commented that only some implementations support all the advanced features. Very few map <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/3 to QUIC.<sup class="inline-citation"><a href="#Marx-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marx 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>Could you share some tools for debugging or analysing QUIC traffic?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="613" height="680" src="/images/article/309/2863.1611460804.s.jpg" data-fullsrc="/images/article/309/2863.1611460804.jpg" title="Decoding a QUIC packet in Wireshark. Source: CellStream 2021." alt="Decoding a QUIC packet in Wireshark. Source: CellStream 2021."><div class="uk-thumbnail-caption">Decoding a QUIC packet in Wireshark. Source: CellStream 2021.<sup class="inline-citation"><a href="#CellStream-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="CellStream 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>It's possible to capture QUIC traffic and <a rel="nofollow" class="article-link" href="https://dev.chromium.org/for-testers/providing-network-details">analyze it offline within Chrome</a>.<sup class="inline-citation"><a href="#Chromium-Dev-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chromium Dev 2021"></a></sup> 
+</p><p>Another tool is <a rel="nofollow" class="article-link" href="https://www.wireshark.org/">Wireshark</a>. Since packets are encrypted, it's possible to load the <abbr data-title="» Secure Sockets Layer">SSL</abbr> secret and then decrypt the packets.<sup class="inline-citation"><a href="#AskF5-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="AskF5 2020"></a></sup> CellStream has released <a rel="nofollow" class="article-link" href="https://www.cellstream.com/resources/wireshark-profiles-repository">gQUIC and <abbr data-title="» Internet Engineering Task Force">IETF</abbr> QUIC profiles for Wireshark</a>.<sup class="inline-citation"><a href="#CellStream-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="CellStream 2021"></a></sup> 
+</p><p>Multiple implementations fragmented across QUIC versions may lead to sub-optimal performance or even buggy behaviour. Since traditional network analysis tools are tuned to <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>, new tools are needed. Hasselt University has created useful <a rel="nofollow" class="article-link" href="https://quic.edm.uhasselt.be/">tools to analyse QUIC traffic</a>.<sup class="inline-citation"><a href="#Marx-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marx 2018"></a></sup> 
+</p><p>Ericsson's <a rel="nofollow" class="article-link" href="https://github.com/EricssonResearch/spindump">Spindump</a> is a tool that makes use of QUIC's Spin Bit to figure out <abbr data-title="» Round Trip Time">RTT</abbr> for individual connections and aggregates. It's written in C and supports <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>, QUIC, COAP, <abbr data-title="» Domain Name System">DNS</abbr>, ICMP, and <abbr data-title="» Stream Control Transmission Protocol">SCTP</abbr> traffic. It's also available as a library that can be linked with other programs.<sup class="inline-citation"><a href="#EricssonResearch-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="EricssonResearch 2020"></a></sup> <sup class="inline-citation"><a href="#Arkko-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Arkko 2019"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1244" height="615" src="/images/article/309/1786.1611460825.s.png" data-fullsrc="/images/article/309/1786.1611460825.png" title="QUIC evolves the transport layer, following improvements in other layers. Source: Eggert and Lustig 2020, slide 22." alt="QUIC evolves the transport layer, following improvements in other layers. Source: Eggert and Lustig 2020, slide 22."><div class="uk-thumbnail-caption milestone-img-caption">QUIC evolves the transport layer, following improvements in other layers. Source: Eggert and Lustig 2020, slide 22.<sup class="inline-citation"><a href="#Eggert-and-Lustig-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Eggert and Lustig 2020, slide 22"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Google's work on SPDY protocol becomes the starting point for the standardization of <strong><abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/2</strong> by <abbr data-title="» Internet Engineering Task Force">IETF</abbr>.<sup class="inline-citation"><a href="#Nottingham-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nottingham 2015"></a></sup> Previously, Google made improvements to the physical layer by building its own carrier-grade networks and <abbr data-title="» Content Delivery Network">CDN</abbr>s. While <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/2 allows multiple <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> sessions share a single <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> connection, a single packet loss affects all sessions of that connection. This becomes the motivation to innovate at the transport layer, thus kickstarting QUIC work.<sup class="inline-citation"><a href="#Eggert-and-Lustig-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Eggert and Lustig 2020, slide 22"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Google engineer Roskind makes public <strong>QUIC's design document</strong>. He notes that <abbr data-title="» Round Trip Time">RTT</abbr> is limited by speed of light. It's high on mobile networks. At best, we can try to reduce the number of <abbr data-title="» Round Trip Time">RTT</abbr>s. QUIC is a proposal to do just that. Roskind notes that prototype implementations are ready for real-world experiments.<sup class="inline-citation"><a href="#Roskind-2013a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Roskind 2013a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>Wireshark 1.12.0</strong> is released.<sup class="inline-citation"><a href="#Wireshark-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wireshark 2021"></a></sup> This release introduces support for Google's QUIC.<sup class="inline-citation"><a href="#Wireshark-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wireshark 2014"></a></sup> In August 2020, it's reported that Wireshark's support of Google's gQUIC and <abbr data-title="» Internet Engineering Task Force">IETF</abbr>'s QUIC is still evolving.<sup class="inline-citation"><a href="#Maynard-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Maynard 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong><abbr data-title="» Internet Engineering Task Force">IETF</abbr> accepts QUIC</strong> as an Internet-Draft. QUIC was proposed to <abbr data-title="» Internet Engineering Task Force">IETF</abbr> a year earlier in June 2015. <abbr data-title="» Internet Engineering Task Force">IETF</abbr> also renames the protocol to simply <em>QUIC</em> from its original expanded form of <em>Quick <abbr data-title="» User Datagram Protocol">UDP</abbr>-Based Internet Connection</em>. Thus, QUIC should not be treated as an acronym.<sup class="inline-citation"><a href="#IETF-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF 2021c"></a></sup> The QUIC Working Group is chartered in October. Version 00 of Internet-Draft titled <em>QUIC: A <abbr data-title="» User Datagram Protocol">UDP</abbr>-Based Multiplexed and Secure Transport</em> is published in November.<sup class="inline-citation"><a href="#Iyengar-and-Thomson-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyengar and Thomson 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In an interview, we come to learn that 3GPP Core Networks and Terminals (CT) Working Groups are interfacing with <abbr data-title="» Internet Engineering Task Force">IETF</abbr> on how to adopt <strong>QUIC for 5G networks</strong>. QUIC may be considered for 5G Release 16. 3GPP expresses concerns about protocol headers being encrypted. They therefore provide <abbr data-title="» Internet Engineering Task Force">IETF</abbr> with requirements from network providers who often like to know more about the traffic that they carry.<sup class="inline-citation"><a href="#Mayer-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mayer 2018"></a></sup> Meanwhile, Openwave Mobility reports more than 20% of video traffic on the networks of 30 mobile operators use QUIC. YouTube is a significant factor in this growth.<sup class="inline-citation"><a href="#Bouzas-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bouzas 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The term <strong><abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/3</strong> is proposed in <abbr data-title="» Internet Engineering Task Force">IETF</abbr> as the new name for <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> over QUIC, which has also been called <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/2 over QUIC. Essentially, it's a mapping of <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> semantics over QUIC. Its wire format isn't compatible with <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/2.<sup class="inline-citation"><a href="#Pardue-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pardue 2019"></a></sup> <abbr data-title="» Internet Engineering Task Force">IETF</abbr> Internet-Draft version 17 titled <em>Hypertext Transfer Protocol Version 3 (<abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr>/3)</em> is published in December.<sup class="inline-citation"><a href="#Bishop-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bishop 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">May<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The engineering team at Uber reports that QUIC outperforms <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>. They used <em>Cronet</em> networking library for Android. In production apps, they find that QUIC reduces tail-end latencies by 10-30% even on low connectivity networks. Tail-end latencies are a big problem for Uber, being almost six times the median values.<sup class="inline-citation"><a href="#Mahindra-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mahindra et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Google Chrome browser includes <abbr data-title="» Internet Engineering Task Force">IETF</abbr>'s QUIC (v29) in addition to Google's QUIC (Q050). However, <abbr data-title="» Internet Engineering Task Force">IETF</abbr> QUIC 0-<abbr data-title="» Round Trip Time">RTT</abbr> is not yet supported. Google claims that <abbr data-title="» Internet Engineering Task Force">IETF</abbr> QUIC outperforms <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> over <abbr data-title="» Transport Layer Security">TLS</abbr> 1.3 over <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>. Google search latency is less by 2%. YouTube rebuffer time is less by 9%. Client throughput is up by 3% (desktop) and 7% (mobile). Google also notes that QUIC carries a third of Google traffic.<sup class="inline-citation"><a href="#Schinazi-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schinazi et al. 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Measurements collected by W3Techs show that about 5% of web servers use QUIC.<sup class="inline-citation"><a href="#W3Techs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="W3Techs 2021a"></a></sup> This has grown from about 2.8% in January. Of all sites that use QUIC, about 80% use LiteSpeed server.<sup class="inline-citation"><a href="#W3Techs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="W3Techs 2021b"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1209" height="680" src="/images/article/309/2282.1611487683.s.png" data-fullsrc="/images/article/309/2282.1611487683.png" title="IETF draft version 29 of QUIC is widely supported. Source: Netray 2021." alt="IETF draft version 29 of QUIC is widely supported. Source: Netray 2021."><div class="uk-thumbnail-caption milestone-img-caption"><abbr data-title="» Internet Engineering Task Force">IETF</abbr> draft version 29 of QUIC is widely supported. Source: Netray 2021.<sup class="inline-citation"><a href="#Netray-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Netray 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Weekly scans at netray.io show that <abbr data-title="» Internet Engineering Task Force">IETF</abbr> draft version 29 of QUIC is widely supported.<sup class="inline-citation"><a href="#Netray-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Netray 2021"></a></sup> Version 29 was published in June 2020. The most recent one is version 34, published in January 2021.<sup class="inline-citation"><a href="#IETF-Datatracker-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF Datatracker 2021"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Arkko-2019">
+                  <a rel="nofollow" href="https://www.ericsson.com/en/blog/2019/1/quic" data-archivedts="20210124040421">
+            Arkko, Jari. 2019. "Gearing-up for modern Internet transport." Blog, Ericsson, January 28. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040421/https://www.ericsson.com/en/blog/2019/1/quic"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:04:21 UTC"></i></a></li>
+              <li id="AskF5-2020">
+                  <a rel="nofollow" href="https://support.f5.com/csp/article/K05822509" data-archivedts="20210124040630">
+            AskF5. 2020. "K05822509: Decrypting HTTP/3 over QUIC with Wireshark." AskF5, February 11. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040630/https://support.f5.com/csp/article/K05822509"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:06:30 UTC"></i></a></li>
+              <li id="Bishop-2018">
+                  <a rel="nofollow" href="https://tools.ietf.org/html/draft-ietf-quic-http-17" data-archivedts="20210124040938">
+            Bishop, M, (ed). 2018. "Hypertext Transfer Protocol Version 3 (HTTP/3)." draft-ietf-quic-http-17, IETF, December 18. Accessed 2021-01-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040938/https://tools.ietf.org/html/draft-ietf-quic-http-17"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:09:38 UTC"></i></a></li>
+              <li id="Bouzas-2018">
+                  <a rel="nofollow" href="https://owmobility.com/meteoric-rise-google-quic-worrying-mobile-operators/" data-archivedts="20210124040436">
+            Bouzas, Santiago. 2018. "Why the Meteoric Rise of Google QUIC is Worrying Mobile Operators." Enea Openwave, January 25. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040436/https://owmobility.com/meteoric-rise-google-quic-worrying-mobile-operators/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:04:36 UTC"></i></a></li>
+              <li id="CellStream-2021">
+                  <a rel="nofollow" href="https://www.cellstream.com/resources/wireshark-profiles-repository" data-archivedts="20210124040615">
+            CellStream. 2021. "Wireshark Profiles Repository." Resources, CellStream. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040615/https://www.cellstream.com/resources/wireshark-profiles-repository"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:06:15 UTC"></i></a></li>
+              <li id="Chromium-2021a">
+                  <a rel="nofollow" href="https://www.chromium.org/quic">
+            Chromium. 2021a. "QUIC, a multiplexed stream transport over UDP." Chromium. Accessed 2021-01-20.
+          </a>
+                </li>
+              <li id="Chromium-2021b">
+                  <a rel="nofollow" href="https://www.chromium.org/quic/quic-faq" data-archivedts="20210124040402">
+            Chromium. 2021b. "QUIC FAQ." Chromium. Accessed 2021-01-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040402/https://www.chromium.org/quic/quic-faq"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:04:02 UTC"></i></a></li>
+              <li id="Chromium-Dev-2021">
+                  <a rel="nofollow" href="https://dev.chromium.org/for-testers/providing-network-details" data-archivedts="20210124040734">
+            Chromium Dev. 2021. "How to capture a NetLog dump." Chromium. Accessed 2021-01-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040734/https://dev.chromium.org/for-testers/providing-network-details"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:07:34 UTC"></i></a></li>
+              <li id="Eggert-and-Lustig-2020">
+                  <a rel="nofollow" href="https://www.snia.org/sites/default/files/ESF/QUIC-Will-It-Replace-TCPIP-Final.pdf" data-archivedts="20210124040233">
+            Eggert, Lars and Tim Lustig. 2020. "QUIC-Will it Replace TCP/IP?" Live Webcast, SNIA, April 2. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040233/https://www.snia.org/sites/default/files/ESF/QUIC-Will-It-Replace-TCPIP-Final.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:02:33 UTC"></i></a></li>
+              <li id="EricssonResearch-2020">
+                  <a rel="nofollow" href="https://github.com/EricssonResearch/spindump" data-archivedts="20210124040805">
+            EricssonResearch. 2020. "spindump." EricssonResearch, on GitHub, Novemeber 11. Accessed 2021-01-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040805/https://github.com/EricssonResearch/spindump"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:08:05 UTC"></i></a></li>
+              <li id="HTTP/3-Explained-2020">
+                  <a rel="nofollow" href="https://http3-explained.haxx.se/en/criticism">
+            HTTP/3 Explained. 2020. "Common criticism." HTTP/3 Explained, June. Accessed 2021-01-20.
+          </a>
+                </li>
+              <li id="IETF-2021a">
+                  <a rel="nofollow" href="https://datatracker.ietf.org/wg/quic/about/" data-archivedts="20210124040907">
+            IETF. 2021a. "QUIC (quic)." QUIC Working Group, IETF. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040907/https://datatracker.ietf.org/wg/quic/about/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:09:07 UTC"></i></a></li>
+              <li id="IETF-2021b">
+                  <a rel="nofollow" href="https://datatracker.ietf.org/wg/quic/documents/" data-archivedts="20210121165334">
+            IETF. 2021b. "QUIC (quic): Documents." QUIC Working Group, IETF. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210121165334/https://datatracker.ietf.org/wg/quic/documents/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-21 16:53:34 UTC"></i></a></li>
+              <li id="IETF-2021c">
+                  <a rel="nofollow" href="https://datatracker.ietf.org/wg/quic/history/" data-archivedts="20210124114501">
+            IETF. 2021c. "QUIC (quic): History." QUIC Working Group, IETF. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124114501/https://datatracker.ietf.org/wg/quic/history/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 11:45:01 UTC"></i></a></li>
+              <li id="IETF-Datatracker-2021">
+                  <a rel="nofollow" href="https://datatracker.ietf.org/doc/draft-ietf-quic-transport/" data-archivedts="20210124114531">
+            IETF Datatracker. 2021. "QUIC: A UDP-Based Multiplexed and Secure Transport." Datatracker, IETF, January 14. Accessed 2021-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124114531/https://datatracker.ietf.org/doc/draft-ietf-quic-transport/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 11:45:31 UTC"></i></a></li>
+              <li id="IETF-QUIC-WG-2020">
+                  <a rel="nofollow" href="https://github.com/quicwg/base-drafts/wiki/QUIC-Versions" data-archivedts="20210124040541">
+            IETF QUIC WG. 2020. "QUIC Versions." Wiki, quicwg/base-drafts, on GitHub, December 27. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040541/https://github.com/quicwg/base-drafts/wiki/QUIC-Versions"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:05:41 UTC"></i></a></li>
+              <li id="IETF-QUIC-WG-2021">
+                  <a rel="nofollow" href="https://github.com/quicwg/base-drafts/wiki/Implementations" data-archivedts="20210121165255">
+            IETF QUIC WG. 2021. "Implementations. Wiki, quicwg/base-drafts, on GitHub, January 15. "Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210121165255/https://github.com/quicwg/base-drafts/wiki/Implementations"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-21 16:52:55 UTC"></i></a></li>
+              <li id="Iyengar-2017">
+                  <a rel="nofollow" href="https://www.ietf.org/proceedings/98/slides/slides-98-edu-sessf-quic-tutorial-00.pdf" data-archivedts="20210121165226">
+            Iyengar, J. 2017. "QUIC Tutorial: A New Internet Transport." IETF 98 Proceedings, Chicago, US, March 26.Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210121165226/https://www.ietf.org/proceedings/98/slides/slides-98-edu-sessf-quic-tutorial-00.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-21 16:52:26 UTC"></i></a></li>
+              <li id="Iyengar-2019">
+                  <a rel="nofollow" href="https://www.fastly.com/blog/maturing-of-quic" data-archivedts="20210124114345">
+            Iyengar, Jana. 2019. "The Maturing of QUIC." Blog, Fastly, November 11. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124114345/https://www.fastly.com/blog/maturing-of-quic"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 11:43:45 UTC"></i></a></li>
+              <li id="Iyengar-and-Thomson-2016">
+                  <a rel="nofollow" href="https://tools.ietf.org/html/draft-ietf-quic-transport-00" data-archivedts="20210124041010">
+            Iyengar, J. and M. Thomson, (eds). 2016. "QUIC: A UDP-Based Multiplexed and Secure Transport." Internet-Draft, v34, IETF, November 28.Accessed 2021-01-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124041010/https://tools.ietf.org/html/draft-ietf-quic-transport-00"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:10:10 UTC"></i></a></li>
+              <li id="Iyengar-and-Thomson-2021">
+                  <a rel="nofollow" href="https://www.ietf.org/archive/id/draft-ietf-quic-transport-34.html" data-archivedts="20210124114515">
+            Iyengar, J. and M. Thomson, (eds). 2021. "QUIC: A UDP-Based Multiplexed and Secure Transport." Internet-Draft, v34, IETF, January 15.Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124114515/https://www.ietf.org/archive/id/draft-ietf-quic-transport-34.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 11:45:15 UTC"></i></a></li>
+              <li id="Kakhki-et-al.-2019">
+                  <a rel="nofollow" href="https://cacm.acm.org/magazines/2019/7/237717-taking-a-long-look-at-quic/fulltext" data-archivedts="20210121165311">
+            Kakhki, Arash Molavi, Samuel Jero, David Choffnes, Cristina Nita-Rotaru, and Alan Mislove. 2019. "Taking a Long Look at QUIC: An Approach for Rigorous Evaluation of Rapidly Evolving Transport Protocols." Communications of the ACM, vol. 62, no. 7, pp. 86-94, July. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210121165311/https://cacm.acm.org/magazines/2019/7/237717-taking-a-long-look-at-quic/fulltext"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-21 16:53:11 UTC"></i></a></li>
+              <li id="Kuehlewind-and-Trammell-2020">
+                  <a rel="nofollow" href="https://www.ietf.org/archive/id/draft-ietf-quic-applicability-08.html" data-archivedts="20210121165312">
+            Kuehlewind, M. and B. Trammell. 2020. "Applicability of the QUIC Transport Protocol." Internet-Draft, v8, IETF, November 2. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210121165312/https://www.ietf.org/archive/id/draft-ietf-quic-applicability-08.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-21 16:53:12 UTC"></i></a></li>
+              <li id="Langley-et-al.-2017">
+                  <a rel="nofollow" href="https://dl.acm.org/doi/pdf/10.1145/3098822.3098842" data-archivedts="20210124040955">
+            Langley, Adam, Alistair Riddoch, Alyssa Wilk, Antonio Vicente, Charles Krasic, Dan Zhang, Fan Yang, Fedor Kouranov, Ian Swett, Janardhan Iyengar, Jeff Bailey, Jeremy Dorfman, Jim Roskind, Joanna Kulik, Patrik Westin, Raman Tenneti, Robbie Shade, Ryan Hamilton, Victor Vasiliev, Wan-Teh Chang, and Zhongyi Shi. 2017. "The QUIC Transport Protocol: Design and Internet-Scale Deployment." In Proceedings of the Conference of the ACM Special Interest Group on Data Communication (SIGCOMM '17), ACM, New York, NY, USA, pp. 183-196, August. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040955/https://dl.acm.org/doi/pdf/10.1145/3098822.3098842"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:09:55 UTC"></i></a></li>
+              <li id="Liebetrau-2018">
+                  <a rel="nofollow" href="https://www.fastvue.co/fastvue/blog/googles-quic-protocols-security-and-reporting-implications/" data-archivedts="20210124040749">
+            Liebetrau, Etienne. 2018. "How Google’s QUIC Protocol Impacts Network Security and Reporting." Blog, fastvue, June 22. Accessed 2021-01-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040749/https://www.fastvue.co/fastvue/blog/googles-quic-protocols-security-and-reporting-implications/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:07:49 UTC"></i></a></li>
+              <li id="Mahindra-et-al.-2019">
+                  <a rel="nofollow" href="https://eng.uber.com/employing-quic-protocol/" data-archivedts="20210124040248">
+            Mahindra, Rajesh, Vinoth Chandar, and Ethan Guo. 2019. "Employing QUIC Protocol to Optimize Uber’s App Performance." Uber Engineering, May 14. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040248/https://eng.uber.com/employing-quic-protocol/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:02:48 UTC"></i></a></li>
+              <li id="Marx-2018">
+                  <a rel="nofollow" href="https://calendar.perfplanet.com/2018/quic-and-http-3-too-big-to-fail/" data-archivedts="20210124040510">
+            Marx, Robin. 2018. "QUIC and HTTP/3 : Too big to fail?!" Perfplanet, December 4. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040510/https://calendar.perfplanet.com/2018/quic-and-http-3-too-big-to-fail/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:05:10 UTC"></i></a></li>
+              <li id="Mayer-2018">
+                  <a rel="nofollow" href="https://vimeo.com/252904089" data-archivedts="20210124040636">
+            Mayer, George. 2018. "3GPP CT work on 5G." 3GPPlive, on Vimeo, January 26. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040636/https://vimeo.com/252904089"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:06:36 UTC"></i></a></li>
+              <li id="Maynard-2020">
+                  <a rel="nofollow" href="https://stackoverflow.com/questions/63290913/wireshark-doesnt-show-quic-protocol" data-archivedts="20210124040748">
+            Maynard, Christopher. 2020. "Wireshark doesn't show QUIC protocol." StackOverflow, August 7. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040748/https://stackoverflow.com/questions/63290913/wireshark-doesnt-show-quic-protocol"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:07:48 UTC"></i></a></li>
+              <li id="Netray-2021">
+                  <a rel="nofollow" href="https://quic.netray.io/stats.html" data-archivedts="20210124114432">
+            Netray. 2021. "IETF-QUIC in IPv4." QUIC, Netray. Accessed 2021-01-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124114432/https://quic.netray.io/stats.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 11:44:32 UTC"></i></a></li>
+              <li id="Nottingham-2015">
+                  <a rel="nofollow" href="https://www.ietf.org/blog/2015/02/http2-approved/" data-archivedts="20210124040821">
+            Nottingham, Mark. 2015. "HTTP/2 Approved." Blog, IETF, February 17. Accessed 2021-01-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040821/https://www.ietf.org/blog/2015/02/http2-approved/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:08:21 UTC"></i></a></li>
+              <li id="Nottingham-2018">
+                  <a rel="nofollow" href="https://www.ietf.org/blog/whats-happening-quic/" data-archivedts="20210124114332">
+            Nottingham, Mark. 2018. "What's Happening with QUIC." Blog, IETF, October 29. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124114332/https://www.ietf.org/blog/whats-happening-quic/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 11:43:32 UTC"></i></a></li>
+              <li id="Oku-and-Iyengar-2020">
+                  <a rel="nofollow" href="https://www.fastly.com/blog/measuring-quic-vs-tcp-computational-efficiency" data-archivedts="20210124114432">
+            Oku, Kazuho, and Jana Iyengar. 2020. "Can QUIC match TCP’s computational efficiency?" Blog, Fastly, April 30. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124114432/https://www.fastly.com/blog/measuring-quic-vs-tcp-computational-efficiency"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 11:44:32 UTC"></i></a></li>
+              <li id="Orozco-2018">
+                  <a rel="nofollow" href="https://www.verizondigitalmedia.com/blog/how-quic-speeds-up-all-web-applications/" data-archivedts="20210124114445">
+            Orozco, Frank. 2018. "How QUIC speeds up all web applications." Blog, Verizon Media, May 23. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124114445/https://www.verizondigitalmedia.com/blog/how-quic-speeds-up-all-web-applications/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 11:44:45 UTC"></i></a></li>
+              <li id="Pardue-2019">
+                  <a rel="nofollow" href="https://blog.cloudflare.com/http-3-from-root-to-tip/" data-archivedts="20210124040513">
+            Pardue, Lucas. 2019. "HTTP/3: From root to tip." Blog, Cloudflare, January 24. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040513/https://blog.cloudflare.com/http-3-from-root-to-tip/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:05:13 UTC"></i></a></li>
+              <li id="Roskind-2013a">
+                  <a rel="nofollow" href="https://blog.chromium.org/2013/06/experimenting-with-quic.html" data-archivedts="20210124040319">
+            Roskind, Jim. 2013a. "Experimenting with QUIC." Chromium Blog, June 27. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040319/https://blog.chromium.org/2013/06/experimenting-with-quic.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:03:19 UTC"></i></a></li>
+              <li id="Schinazi-et-al.-2020">
+                  <a rel="nofollow" href="https://blog.chromium.org/2020/10/chrome-is-deploying-http3-and-ietf-quic.html">
+            Schinazi, David, Fan Yang, and Ian Swett. 2020. "Chrome is deploying HTTP/3 and IETF QUIC." Chromium Blog, October 7. Accessed 2021-01-21.
+          </a>
+                </li>
+              <li id="W3Techs-2021a">
+                  <a rel="nofollow" href="https://w3techs.com/technologies/details/ce-quic">
+            W3Techs. 2021a. "Usage statistics of QUIC for websites." W3Techs. sAccessed 2021-01-20.
+          </a>
+                </li>
+              <li id="W3Techs-2021b">
+                  <a rel="nofollow" href="https://w3techs.com/technologies/segmentation/ce-quic/web_server">
+            W3Techs. 2021b. "Distribution of web servers among websites that use QUIC." W3Techs. Accessed 2021-01-20.
+          </a>
+                </li>
+              <li id="Wikipedia-2021">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/QUIC" data-archivedts="20210124040304">
+            Wikipedia. 2021. "QUIC." Wikipedia, January 14. Accessed 2021-01-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040304/https://en.wikipedia.org/wiki/QUIC"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:03:04 UTC"></i></a></li>
+              <li id="Wireshark-2014">
+                  <a rel="nofollow" href="https://www.wireshark.org/docs/relnotes/wireshark-1.12.0.html" data-archivedts="20210124040646">
+            Wireshark. 2014. "Wireshark 1.12.0 Release Notes." Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040646/https://www.wireshark.org/docs/relnotes/wireshark-1.12.0.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:06:46 UTC"></i></a></li>
+              <li id="Wireshark-2021">
+                  <a rel="nofollow" href="https://www.wireshark.org/news/" data-archivedts="20210124040734">
+            Wireshark. 2021. "News." Wireshark. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210124040734/https://www.wireshark.org/news/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-01-24 04:07:34 UTC"></i></a></li>
+              <li id="Wolsing-2019">
+                  <a rel="nofollow" href="https://blog.apnic.net/2019/09/25/does-tcp-keep-up-the-pace-against-quic/">
+            Wolsing, Konrad. 2019. "Does TCP keep pace with QUIC?" Blog, APNIC, September 25. Accessed 2021-01-20.
+          </a>
+                </li>
+              <li id="van-Damme-2020">
+                  <a rel="nofollow" href="https://www.bram.us/2020/04/08/how-to-enable-http3-in-chrome-firefox-safari/">
+            van Damme, Bramus. 2020. "How to enable HTTP3 in Chrome / Firefox / Safari." Blog, Bram.us, April 8. Accessed 2021-01-20.
+          </a>
+                </li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.fastly.com/blog/maturing-of-quic">Iyengar, Jana. 2019. "The Maturing of QUIC." Blog, Fastly, November 11. Accessed 2021-01-20.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.cloudflare.com/http-3-from-root-to-tip/">Pardue, Lucas. 2019. "HTTP/3: From root to tip." Blog, Cloudflare, January 24. Accessed 2021-01-20.</a></li>
+                                      <li><a rel="nofollow" href="https://www.ietf.org/archive/id/draft-ietf-quic-transport-34.html">Iyengar, J. and M. Thomson, (eds). 2021. "QUIC: A UDP-Based Multiplexed and Secure Transport." Internet-Draft, v34, IETF, January 15.Accessed 2021-01-21.</a></li>
+                                      <li><a rel="nofollow" href="https://dl.acm.org/doi/pdf/10.1145/3098822.3098842">Langley, Adam, Alistair Riddoch, Alyssa Wilk, Antonio Vicente, Charles Krasic, Dan Zhang, Fan Yang, Fedor Kouranov, Ian Swett, Janardhan Iyengar, Jeff Bailey, Jeremy Dorfman, Jim Roskind, Joanna Kulik, Patrik Westin, Raman Tenneti, Robbie Shade, Ryan Hamilton, Victor Vasiliev, Wan-Teh Chang, and Zhongyi Shi. 2017. "The QUIC Transport Protocol: Design and Internet-Scale Deployment." In Proceedings of the Conference of the ACM Special Interest Group on Data Communication (SIGCOMM '17), ACM, New York, NY, USA, pp. 183-196, August. Accessed 2021-01-20.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1801.05168">Rüth, Jan, Ingmar Poese, Christoph Dietzel, and Oliver Hohlfeld. 2019. "A First Look at QUIC in the Wild." arXiv, v2, February 24. Accessed 2021-01-20.</a></li>
+                                      <li><a rel="nofollow" href="https://docs.google.com/document/d/1RNHkx_VvKWyWg6Lr8SZ-saqsQx7rFV-ev2jRFUoVD34/edit">Roskind, Jim. 2013b. "QUIC: Quick UDP Internet Connections: multiplexed stream transport over UDP." June 24. Updated 2015-06-05. Accessed 2021-01-20.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3490
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2373
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                5
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              4
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              23K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2021. "QUIC." Version 5, March 8. Accessed 2026-11-29. https://devopediaorg.github.io/quic</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    08 Mar 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 373px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/protocol">protocol</a>
+        <a href="/site-map/browse-articles/standardization">standardization</a>
+        <a href="/site-map/browse-articles/performance">performance</a>
+        <a href="/site-map/browse-articles/5g%20tech">5g tech</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/quic" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      QUIC Packet and Frame Formats
+    <a href="/site-map/add-article?title=QUIC%20Packet%20and%20Frame%20Formats" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      QUIC Streams and Connections
+    <a href="/site-map/add-article?title=QUIC%20Streams%20and%20Connections" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      QUIC Security
+    <a href="/site-map/add-article?title=QUIC%20Security" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      QPACK
+    <a href="/site-map/add-article?title=QPACK" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Network Ossification
+    <a href="/site-map/add-article?title=Network%20Ossification" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Transport Layer Security
+    <a href="/site-map/add-article?title=Transport%20Layer%20Security" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116658002de.3dc30b718223ce619d70c8c7a64fd1f1">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116658002de.3dc30b718223ce619d70c8c7a64fd1f1">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

@@ -1,0 +1,1130 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Consider the words 'am', 'are', and 'is'. These come from the same root word 'be'. Likewise, 'dinner' and 'dinners' can be reduced to 'dinner'. Variations of a word are called wordforms or surface forms. It's often complex to handle all such variations in software. By reducing these wordforms to a common root, we simplify the input. The root form is called lemma. An algorithm or program that determines lemmas from wordforms is called a lemmatizer.">
+    <title>Lemmatization</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/lemmatization" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Lemmatization">
+          <meta property="og:description" content="Consider the words 'am', 'are', and 'is'. These come from the same root word 'be'. Likewise, 'dinner' and 'dinners' can be reduced to 'dinner'. Variations of a word are called wordforms or surface forms. It's often complex to handle all such variations in software. By reducing these wordforms to a common root, we simplify the input. The root form is called lemma. An algorithm or program that determines lemmas from wordforms is called a lemmatizer.">
+          <meta property="og:url" content="https://devopediaorg.github.io/lemmatization">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2019-10-11T18:00:39Z">
+          <meta property="article:modified_time" content="2019-10-11T18:00:39Z">
+          <meta property="og:updated_time" content="2019-10-11T18:00:39Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/227/4837.1570815304.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/227/4837.1570815304.png">
+          <meta property="og:image:alt" content="Edit tree used for lemmatization.  Source: https://www.aclweb.org/anthology/D15-1272/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Consider the words 'am', 'are', and 'is'. These come from the same root word 'be'. Likewise, 'dinner' and 'dinners' can be reduced to 'dinner'. Variations of a word are called wordforms or surface forms. It's often complex to handle all such variations in software. By reducing these wordforms to a common root, we simplify the input. The root form is called lemma. An algorithm or program that determines lemmas from wordforms is called a lemmatizer.">
+          <meta name="twitter:title" content="Lemmatization">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/227/4837.1570815304.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/lemmatization"
+    },
+    "headline": "Lemmatization",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/227/4837.1570815304.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, natural language processing, modelling",
+    "wordcount": "1694",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/lemmatization",
+    "datePublished": "2019-10-11T18:00:39Z",
+    "dateCreated": "2019-10-11T17:19:47Z",
+    "dateModified": "2019-10-11T18:00:39Z",
+    "description": "Consider the words 'am', 'are', and 'is'. These come from the same root word 'be'. Likewise, 'dinner' and 'dinners' can be reduced to 'dinner'. Variations of a word are called wordforms or surface forms. It's often complex to handle all such variations in software. By reducing these wordforms to a common root, we simplify the input. The root form is called lemma. An algorithm or program that determines lemmas from wordforms is called a lemmatizer."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164ae3fc06.f554cd33ac4ff65a265710a140c87465">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164ae3fc06.f554cd33ac4ff65a265710a140c87465">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Lemmatization</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="227" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need to find the lemma of a word?</a></li>
+            <li><a href="#qst-ans-1">What are the challenges with lemmatization?</a></li>
+            <li><a href="#qst-ans-2">How is lemmatization different from stemming?</a></li>
+            <li><a href="#qst-ans-3">Which are the available models for lemmatization?</a></li>
+            <li><a href="#qst-ans-4">Which are the neural network approaches to lemmatization?</a></li>
+            <li><a href="#qst-ans-5">Could you mention some tools that can do lemmatization?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    11 Oct 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/lemmatization" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/stemming">Stemming</a>
+      </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+<li>
+      Computational Linguistics
+    <a href="/site-map/add-article?title=Computational%20Linguistics" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/neural-networks-for-nlp">Neural Networks for NLP</a>
+      </li>
+<li>
+          <a href="/part-of-speech-tagging">Part-of-Speech Tagging</a>
+      </li>
+<li>
+          <a href="/text-normalization">Text Normalization</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-10-11 18:00:39</span>
+    <div class="pull-right" data-id="227" data-vid="1677"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1677,1676</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1677</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing article and publishing.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-10-11 17:19:47</span>
+    <div class="pull-right" data-id="227" data-vid="1676"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1676</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version, no content.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1677" class="">2019-10-11 18:00:39 by arvindpdmn</option>
+                                <option value="1676" class="">2019-10-11 17:19:47 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 408px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need to find the lemma of a word?</a></li>
+            <li><a href="#qst-ans-1">What are the challenges with lemmatization?</a></li>
+            <li><a href="#qst-ans-2">How is lemmatization different from stemming?</a></li>
+            <li><a href="#qst-ans-3">Which are the available models for lemmatization?</a></li>
+            <li><a href="#qst-ans-4">Which are the neural network approaches to lemmatization?</a></li>
+            <li><a href="#qst-ans-5">Could you mention some tools that can do lemmatization?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="560" height="156" src="/images/article/227/3345.1570815128.s.png" data-fullsrc="/images/article/227/3345.1570815128.png" title="Lemmatization involves morphological analysis. Source: Bitext 2018." alt="Lemmatization involves morphological analysis. Source: Bitext 2018."><div class="uk-thumbnail-caption">Lemmatization involves morphological analysis. Source: Bitext 2018.<sup class="inline-citation"><a href="#Bitext-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bitext 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider the words 'am', 'are', and 'is'. These come from the same root word 'be'. Likewise, 'dinner' and 'dinners' can be reduced to 'dinner'. Variations of a word are called <strong>wordforms</strong>  or <strong>surface forms</strong>.<sup class="inline-citation"><a href="#Matuszek-and-Papalaskari-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Matuszek and Papalaskari 2015"></a></sup> It's often complex to handle all such variations in software. By reducing these wordforms to a common root, we simplify the input. The root form is called <strong>lemma</strong>. An algorithm or program that determines lemmas from wordforms is called a <strong>lemmatizer</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2"></a></sup> 
+</p><p>For example, Oxford English Dictionary of 1989 has about 615K lemmas as an upper bound.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2.2"></a></sup> Shakespeare's works have about 880K words,<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2.2"></a></sup> 29K wordforms, and 18K lemmas.<sup class="inline-citation"><a href="#Bergs-and-Brinton-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bergs and Brinton 2012, pp. 814"></a></sup> 
+</p><p>Lemmatization involves word morphology, which is the study of word forms.<sup class="inline-citation"><a href="#Bitext-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bitext 2018"></a></sup> Typically, we identify the morphological tags of a word before selecting the lemma.<sup class="inline-citation"><a href="#Malaviya-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malaviya et al. 2019"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Why do we need to find the lemma of a word?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1000" height="433" src="/images/article/227/5307.1570815152.s.jpg" data-fullsrc="/images/article/227/5307.1570815152.jpg" title="Part of speech helps in identifying the correct lemma. Source: McCloud 2019." alt="Part of speech helps in identifying the correct lemma. Source: McCloud 2019."><div class="uk-thumbnail-caption">Part of speech helps in identifying the correct lemma. Source: McCloud 2019.<sup class="inline-citation"><a href="#McCloud-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCloud 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Many <abbr data-title="» Natural Language Processing">NLP</abbr> tasks can benefit from lemmatization. For instance, topic modelling looks at word distribution in a document. By normalizing words to a common form, we get better results. In word embeddings, that is, representing words as real-valued vectors, removing inflected wordforms can improve downstream <abbr data-title="» Natural Language Processing">NLP</abbr> tasks.<sup class="inline-citation"><a href="#Schumacher-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schumacher 2019"></a></sup> 
+</p><p>For information retrieval (<abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>), lemmatization helps with query expansion so that suitable matches are returned even if there's not an exact word match. In document clustering, it's useful to reduce the number of tokens.<sup class="inline-citation"><a href="#Jabeen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jabeen 2018"></a></sup> It also helps in machine translation.<sup class="inline-citation"><a href="#Malaviya-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malaviya et al. 2019"></a></sup> 
+</p><p>Ultimately, the decision to use lemmas is application dependent. We should use lemmas only if they show better performance.<sup class="inline-citation"><a href="#Schumacher-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schumacher 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the challenges with lemmatization?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="771" height="486" src="/images/article/227/3357.1570815175.s.png" data-fullsrc="/images/article/227/3357.1570815175.png" title="Lemma ambiguity is high for Arabic and Urdu. Source: Bergmanis and Goldwater 2018, fig. 3." alt="Lemma ambiguity is high for Arabic and Urdu. Source: Bergmanis and Goldwater 2018, fig. 3."><div class="uk-thumbnail-caption">Lemma ambiguity is high for Arabic and Urdu. Source: Bergmanis and Goldwater 2018, fig. 3.<sup class="inline-citation"><a href="#Bergmanis-and-Goldwater-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bergmanis and Goldwater 2018, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Out-of-vocabulary (<abbr data-title="» Out of Vocabulary">OOV</abbr>) words is a challenge. For example, WordNet that's used by NLTK package for lemmatization, doesn't have the word 'carmaking'. The lemmatizer therefore doesn't relate this to 'carmaker'.<sup class="inline-citation"><a href="#Dobbins-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dobbins 2018"></a></sup> 
+</p><p>It difficult to construct rules for irregular word inflections. The word 'bring' might look like an inflected form of 'to bre' but it's not. Even more challenging is a word such as 'gehört' in German. It's a participle of 'hören' (to hear) or of 'gehören' (to belong). Both are valid but only the context of usage can help us derive the correct lemma. It's for these reasons that neural network approaches to learning rules are preferred over hand-crafted rules.<sup class="inline-citation"><a href="#Fonseca-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fonseca 2019"></a></sup> 
+</p><p>When content comes from Internet or social media, it's impractical to use predefined dictionary. This is another reason for a neural network approach with an open vocabulary.<sup class="inline-citation"><a href="#Kanerva-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kanerva et al. 2019"></a></sup> 
+</p><p>Even with neural networks, some inflected forms might never occur in training, such as, 'forbade', the past tense of 'forbid'. Many training corpora come from newspaper texts where verbs in second person are rare. This can impact lemmatization of such forms.<sup class="inline-citation"><a href="#Fonseca-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fonseca 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How is lemmatization different from stemming?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="399" height="126" src="/images/article/227/6785.1570815200.s.png" data-fullsrc="/images/article/227/6785.1570815200.png" title="Stemming versus lemmatization. Source: Kushwah 2019." alt="Stemming versus lemmatization. Source: Kushwah 2019."><div class="uk-thumbnail-caption">Stemming versus lemmatization. Source: Kushwah 2019.<sup class="inline-citation"><a href="#Kushwah-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kushwah 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Given a wordform, stemming is a simpler way to get to its root form. Stemming simply removes prefixes and suffixes. Lemmatization on the other hand does morphological analysis, uses dictionaries and often requires part of speech information.<sup class="inline-citation"><a href="#Jabeen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jabeen 2018"></a></sup> Thus, lemmatization is a more complex process.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2"></a></sup> 
+</p><p>Stems need not be dictionary words but lemmas always are. Another way to say this is that "a lemma is the base form of all its inflectional forms, whereas a stem isn't".<sup class="inline-citation"><a href="#Bitext-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bitext 2018"></a></sup> 
+</p><p>Wordforms are either inflectional (change of tense, singular/plural) or derivational (change of part of speech or meaning).<sup class="inline-citation"><a href="#Liberman-and-Prince-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liberman and Prince 1998"></a></sup> Lemmatization usually collapses inflectional forms whereas stemming does this for derivational forms.<sup class="inline-citation"><a href="#Manning-et-al.-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Manning et al. 2008, sec. 2.2.4"></a></sup> 
+</p><p>Stemming may suffice for many use cases in English. For morphologically complex languages such as Arabic, lemmatization is essential.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 2"></a></sup> 
+</p><p>There are two types of problems with stemming that lemmatization can solve:<sup class="inline-citation"><a href="#Bitext-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bitext 2018"></a></sup> <sup class="inline-citation"><a href="#Dobbins-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dobbins 2018"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Two wordforms with different lemmas may stem to the same result. Eg. 'universal' and 'university' result in same stem 'univers'.</li>
+<li>Two wordforms of same lemma may end as two different stems. Eg. 'good' and 'better' have the same lemma 'good'.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Which are the available models for lemmatization?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="717" height="477" src="/images/article/227/9945.1570815224.s.png" data-fullsrc="/images/article/227/9945.1570815224.png" title="Derivational rules are used by an FST lemmatizer. Source: Matuszek and Papalaskari 2015, slide 23." alt="Derivational rules are used by an FST lemmatizer. Source: Matuszek and Papalaskari 2015, slide 23."><div class="uk-thumbnail-caption">Derivational rules are used by an <abbr data-title="» Fast Session Transfer
+» Finite State Transducer">FST</abbr> lemmatizer. Source: Matuszek and Papalaskari 2015, slide 23.<sup class="inline-citation"><a href="#Matuszek-and-Papalaskari-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Matuszek and Papalaskari 2015, slide 23"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The classical approach is to use a <strong>Finite State Transducer (<abbr data-title="» Fast Session Transfer
+» Finite State Transducer">FST</abbr>)</strong>. <abbr data-title="» Fast Session Transfer
+» Finite State Transducer">FST</abbr> models encode vocabulary and string rewrite rules. Where there are multiple encoding rules, there's ambiguity.<sup class="inline-citation"><a href="#Kanerva-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kanerva et al. 2019"></a></sup> We can think of <abbr data-title="» Fast Session Transfer
+» Finite State Transducer">FST</abbr> as reading the surface form from an input tape and writing the lexical form to an output tape. There could be intermediate tapes for spelling changes, etc.<sup class="inline-citation"><a href="#Matuszek-and-Papalaskari-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Matuszek and Papalaskari 2015"></a></sup> 
+</p><p>One well-known tool is Helsinki Finite State Toolkit (<abbr data-title="» Helsinki Finite State Toolkit">HFST</abbr>) that makes use of other open source tools such as SFST and OpenFST.<sup class="inline-citation"><a href="#Koskenniemi-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Koskenniemi 2008"></a></sup> 
+</p><p>Chrupała formalized lemmatization in 2006 by treating it as a string-to-string transduction task. Given a word w, we get its morphological attributes m. To obtain the lemma l, we calculate the probability P(l|w,m). This uses features based on (l,w,m). It then trains a <strong>Maximum-Entropy Markov Model (<abbr data-title="» Maximum-Entropy Markov Model">MEMM</abbr>)</strong>, one each for <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tags and lemmas. Müller improved on this by using <strong>Conditional Random Fields (<abbr data-title="» Conditional Random Field">CRF</abbr>s)</strong> for jointly learning tags and lemmas.<sup class="inline-citation"><a href="#Müller-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Müller et al. 2015"></a></sup> 
+</p><p>One researcher combined the best of stemming and lemmatization.<sup class="inline-citation"><a href="#Dobbins-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dobbins 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Which are the neural network approaches to lemmatization?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1266" height="382" src="/images/article/227/6467.1570815251.s.png" data-fullsrc="/images/article/227/6467.1570815251.png" title="Seq2seq model for lemmatization. Source: Fonseca 2019." alt="Seq2seq model for lemmatization. Source: Fonseca 2019."><div class="uk-thumbnail-caption">Seq2seq model for lemmatization. Source: Fonseca 2019.<sup class="inline-citation"><a href="#Fonseca-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fonseca 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A well-known model is the <strong>Sequence-to-Sequence (seq2seq)</strong> neural network. Words and their lemmas are processed character by character. Input can include <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tags. Every input is represented using word embeddings.<sup class="inline-citation"><a href="#Fonseca-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fonseca 2019"></a></sup> 
+</p><p>To deal with lemma ambiguity, we need to make use of the context. <strong>Bidirectional <abbr data-title="» Long Short Term Memory">LSTM</abbr></strong> networks, that are based on <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s, are able to do this. They take in a sequence of words to produce context-sensitive vectors. Then the lemmatizer uses automatically generated rules (pretrained by another neural network) to arrive at the lemma. However, such ambiguity is so rare that seq2seq architecture may be more efficient.<sup class="inline-citation"><a href="#Fonseca-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fonseca 2019"></a></sup> <strong>Encoder-decoder</strong> architecture using <abbr data-title="» Gated Recurrent Unit">GRU</abbr> is another approach to handle unseen or ambiguous words.<sup class="inline-citation"><a href="#Bergmanis-and-Goldwater-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bergmanis and Goldwater 2018"></a></sup> 
+</p><p>Turku <abbr data-title="» Natural Language Processing">NLP</abbr> based on NN provides one of the state-of-the-art lemmatizers. Other good ones are UDPipe Future and Stanford <abbr data-title="» Natural Language Processing">NLP</abbr>, although the latter performs poorly for low-resource languages, for which CUNI x-ling excels.<sup class="inline-citation"><a href="#UD-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="UD 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Could you mention some tools that can do lemmatization?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="729" height="629" src="/images/article/227/3700.1570815273.s.png" data-fullsrc="/images/article/227/3700.1570815273.png" title="MorphAdorner is an online lemmatizer. Source: NUIT 2019." alt="MorphAdorner is an online lemmatizer. Source: NUIT 2019."><div class="uk-thumbnail-caption">MorphAdorner is an online lemmatizer. Source: NUIT 2019.<sup class="inline-citation"><a href="#NUIT-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="NUIT 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In Python, NLTK has <code>WordNetLemmatizer</code> class to determine lemmas. It includes the option to pass the part of speech to help us obtain the correct lemmas.<sup class="inline-citation"><a href="#McCloud-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCloud 2019"></a></sup> Other Python-based lemmatizers are in packages spaCy, TextBlob, Pattern and GenSim.<sup class="inline-citation"><a href="#Machine-Learning-Plus-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Machine Learning Plus 2018"></a></sup> 
+</p><p>Stanford's <a rel="nofollow" class="article-link" href="https://stanfordnlp.github.io/stanfordnlp/lemma.html">LemmaProcessor</a> is another Python-based lemmatizer. It allows us to select a seq2seq model, a dictionary model or a trivial identity model. For Chinese, a dictionary model is adequate. In Vietnamese, lemma is identical to original word. Hence, identity model will suffice.
+</p><p><a rel="nofollow" class="article-link" href="https://www.cis.uni-muenchen.de/~schmid/tools/TreeTagger/">TreeTagger</a> does <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging plus gives lemma information. It supports 20 natural languages. Another multilingual framework is <a rel="nofollow" class="article-link" href="https://github.com/GateNLP/gateplugin-dict-lemmatizer">GATE DictLemmatizer</a>, which is based on <abbr data-title="» Helsinki Finite State Toolkit">HFST</abbr> and word-lemma dictionaries available form Wiktionary. We can use <a rel="nofollow" class="article-link" href="https://pypi.org/project/wiktextract/">wiktextract</a> to download and process Wiktionary data dumps.<sup class="inline-citation"><a href="#Aker-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Aker et al. 2017, sec. 1"></a></sup> 
+</p><p><a rel="nofollow" class="article-link" href="http://lemmatise.ijs.si/">LemmaGen</a> is an open source multilingual platform with implementations or bindings in C++, C# and Python.<sup class="inline-citation"><a href="#LemmaGen-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="LemmaGen 2019"></a></sup> In .NET, there's <a rel="nofollow" class="article-link" href="https://www.nuget.org/packages/LemmaGenerator/">LemmaGenerator</a>.<sup class="inline-citation"><a href="#NuGet-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="NuGet 2014"></a></sup> There's a Java implementation of <a rel="nofollow" class="article-link" href="https://github.com/knowitall/morpha">Morpha</a>.</p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1968</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>It's in the 1960s that morphological analysis is formalized. Chomsky and Halle show that an ordered sequence of rewrite rules convert abstract phonological forms to surface forms through intermediate representations.<sup class="inline-citation"><a href="#Karttunen-and-Beesley-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karttunen and Beesley 2001"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1972</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Douglas C. Johnson shows that pairs of input/output can be modelled by <strong>finite state transducers</strong>. However, this result is overlooked and rediscovered later in 1981 by Ronald M. Kaplan and Martin Kay.<sup class="inline-citation"><a href="#Karttunen-and-Beesley-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karttunen and Beesley 2001"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1983</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Thus far, rules have been applied in a cascade. Kimmo Koskenniemi invents <strong>two-level morphology</strong>, where rules can be applied in parallel. Rules are seen as symbol-by-symbol constraints. Lexical lookup and morphological analysis are done in tandem. It's only in 1985 that the first two-level rules compiler is invented.<sup class="inline-citation"><a href="#Karttunen-and-Beesley-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karttunen and Beesley 2001"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1997</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Karttunen et al. show how we can <strong>compile regular expressions</strong> to create finite state transducers. The use finite state transducers for morphological analysis and generation is well known but it's application in other areas of <abbr data-title="» Natural Language Processing">NLP</abbr> are not well known. The authors show how to use them for date parsing, date validation and tokenization.<sup class="inline-citation"><a href="#Karttunen-et-al.-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karttunen et al. 1997"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2000</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In a problem related to lemmatization, Minnen et al. at the University of Sussex show how to <strong>generate words</strong> in English based on lemma, <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tag and inflection form to be generated. They write high-level descriptions or rules as regular expressions, which <em>Flex</em> compiles into finite-state automata.<sup class="inline-citation"><a href="#Minnen-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Minnen et al. 2000"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2006</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="689" height="418" src="/images/article/227/4837.1570815304.s.png" data-fullsrc="/images/article/227/4837.1570815304.png" title="Edit tree used for lemmatization. Source: Müller et al. 2015, fig. 1." alt="Edit tree used for lemmatization. Source: Müller et al. 2015, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Edit tree used for lemmatization. Source: Müller et al. 2015, fig. 1.<sup class="inline-citation"><a href="#Müller-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Müller et al. 2015, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Grzegorz Chrupała publishes <em>Simple data-driven context-sensitive lemmatization</em>. Lemmatization is modelled as a classification problem where the algorithm chooses one of many "edit trees" that can transform a word to its lemma. Such trees are induced from wordform-lemma pairs.<sup class="inline-citation"><a href="#Bergmanis-and-Goldwater-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bergmanis and Goldwater 2018, sec. 2"></a></sup> This work leads to a PhD dissertation in 2008 and the system is named <em>Morfette</em>.<sup class="inline-citation"><a href="#Chrupała-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chrupała 2008"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="749" height="380" src="/images/article/227/8426.1570815375.s.png" data-fullsrc="/images/article/227/8426.1570815375.png" title="Second-order linear chain CRF to predict lemma. Source: Müller et al. 2015, fig. 2." alt="Second-order linear chain CRF to predict lemma. Source: Müller et al. 2015, fig. 2."><div class="uk-thumbnail-caption milestone-img-caption">Second-order linear chain <abbr data-title="» Conditional Random Field">CRF</abbr> to predict lemma. Source: Müller et al. 2015, fig. 2.<sup class="inline-citation"><a href="#Müller-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Müller et al. 2015, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Many <abbr data-title="» Natural Language Processing">NLP</abbr> systems take a pipeline approach. They do tagging followed by lemmatization, since <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tags can help the lemmatizer disambiguate. But there's a mutual dependency between tagging and lemmatization. Müller et al. present a system called <em>Lemming</em> that jointly does <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging and lemmatization using Conditional Random Fields (<abbr data-title="» Conditional Random Field">CRF</abbr>s). It can also analyze <abbr data-title="» Out of Vocabulary">OOV</abbr> words. This work sets a new baseline for lemmatization on six languages.<sup class="inline-citation"><a href="#Müller-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Müller et al. 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At the SIGMORPHON Shared Task, it's noted that various neural <strong>sequence-to-sequence</strong> models give best results.<sup class="inline-citation"><a href="#Bergmanis-and-Goldwater-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bergmanis and Goldwater 2018"></a></sup> In 2018, a seq2seq model is used along with novel context representation. This model, used within TurkuNLP in the CoNLL-18 Shared Task, gives best performance on lemmatization.<sup class="inline-citation"><a href="#Kanerva-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kanerva et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Bergmanis and Goldwater use <strong>encoder-decoder</strong> NN architecture in a lemmatizer they name as <em>Lematus</em>. Both encoder and decoder are 2-layer Gated Recurrent Unit (<abbr data-title="» Gated Recurrent Unit">GRU</abbr>). They compare its performance against context-free systems. They use character contexts of each form to be lemmatized. Thus, training resources needed are less. They note that context-free systems may be adequate if a language has many unseen words but few ambiguous words.<sup class="inline-citation"><a href="#Bergmanis-and-Goldwater-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bergmanis and Goldwater 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="564" height="438" src="/images/article/227/7383.1570816713.s.png" data-fullsrc="/images/article/227/7383.1570816713.png" title="Words, morphological tags and lemmas. Source: Malaviya et al. 2019, fig. 1." alt="Words, morphological tags and lemmas. Source: Malaviya et al. 2019, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Words, morphological tags and lemmas. Source: Malaviya et al. 2019, fig. 1.<sup class="inline-citation"><a href="#Malaviya-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malaviya et al. 2019, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Malaviya et al. use a NN model to jointly learn morphological tags and lemmas. They use a encoder-decoder model with hard attention mechanism. In particular, they use a 2-layer <abbr data-title="» Long Short Term Memory">LSTM</abbr> for morphological tagging. For the lemmatizer, they use 2-layer BiLSTM encoder and 1-layer <abbr data-title="» Long Short Term Memory">LSTM</abbr> decoder. They compare their results with other state-of-the-art models: Lematus, UDPipe, Lemming, and Morfette.<sup class="inline-citation"><a href="#Malaviya-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malaviya et al. 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">WordNetLemmatizer</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">StanfordNLP</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">GenSim</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>WordNetLemmatizer</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://timmccloud.net/blog-natural-language-processing/</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-10-11</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">from</span> nltk.<span style="color: black;">stem</span> <span style="color: #ff7700;font-weight:bold;">import</span> WordNetLemmatizer
+input_words <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">'writing'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'calves'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'be'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'branded'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'horse'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'randomize'</span><span style="color: #66cc66;">,</span> 
+               <span style="color: #483d8b;">'possibly'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'provision'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'hospital'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'kept'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'scratchy'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'code'</span><span style="color: black;">]</span>
+&nbsp;
+lemmatizer <span style="color: #66cc66;">=</span> WordNetLemmatizer<span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+lemmatizer_names <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">'NOUN LEMMATIZER'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'VERB LEMMATIZER'</span><span style="color: black;">]</span> 
+formatted_text <span style="color: #66cc66;">=</span> <span style="color: #483d8b;">'{:&gt;24}'</span> * <span style="color: black;">(</span><span style="color: #008000;">len</span><span style="color: black;">(</span>lemmatizer_names<span style="color: black;">)</span> + <span style="color: #ff4500;">1</span><span style="color: black;">)</span> 
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">'<span style="color: #000099; font-weight: bold;">\n</span>'</span><span style="color: #66cc66;">,</span> formatted_text.<span style="color: black;">format</span><span style="color: black;">(</span><span style="color: #483d8b;">'INPUT WORD'</span><span style="color: #66cc66;">,</span> *lemmatizer_names<span style="color: black;">)</span><span style="color: #66cc66;">,</span> 
+      <span style="color: #483d8b;">'<span style="color: #000099; font-weight: bold;">\n</span>'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'='</span>*<span style="color: #ff4500;">75</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">for</span> word <span style="color: #ff7700;font-weight:bold;">in</span> input_words: 
+    output <span style="color: #66cc66;">=</span> <span style="color: black;">[</span>word<span style="color: #66cc66;">,</span> lemmatizer.<span style="color: black;">lemmatize</span><span style="color: black;">(</span>word<span style="color: #66cc66;">,</span> pos<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'n'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> 
+              lemmatizer.<span style="color: black;">lemmatize</span><span style="color: black;">(</span>word<span style="color: #66cc66;">,</span> pos<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'v'</span><span style="color: black;">)</span><span style="color: black;">]</span> 
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>formatted_text.<span style="color: black;">format</span><span style="color: black;">(</span>*output<span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://stanfordnlp.github.io/stanfordnlp/lemma.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-10-11</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> stanfordnlp
+&nbsp;
+nlp <span style="color: #66cc66;">=</span> stanfordnlp.<span style="color: black;">Pipeline</span><span style="color: black;">(</span>processors<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'tokenize,mwt,pos,lemma'</span><span style="color: black;">)</span>
+doc <span style="color: #66cc66;">=</span> nlp<span style="color: black;">(</span><span style="color: #483d8b;">"Barack Obama was born in Hawaii."</span><span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>*<span style="color: black;">[</span>f<span style="color: #483d8b;">'word: {word.text+" "}<span style="color: #000099; font-weight: bold;">\t</span>lemma: {word.lemma}'</span> <span style="color: #ff7700;font-weight:bold;">for</span> sent <span style="color: #ff7700;font-weight:bold;">in</span> doc.<span style="color: black;">sentences</span> <span style="color: #ff7700;font-weight:bold;">for</span> word <span style="color: #ff7700;font-weight:bold;">in</span> sent.<span style="color: black;">words</span><span style="color: black;">]</span><span style="color: #66cc66;">,</span> sep<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'<span style="color: #000099; font-weight: bold;">\n</span>'</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://www.machinelearningplus.com/nlp/lemmatization-examples-python/</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-10-10</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">from</span> gensim.<span style="color: black;">utils</span> <span style="color: #ff7700;font-weight:bold;">import</span> lemmatize
+&nbsp;
+sentence <span style="color: #66cc66;">=</span> <span style="color: #483d8b;">"The striped bats were hanging on their feet and ate best fishes"</span>
+lemmatized_out <span style="color: #66cc66;">=</span> <span style="color: black;">[</span>wd.<span style="color: black;">decode</span><span style="color: black;">(</span><span style="color: #483d8b;">'utf-8'</span><span style="color: black;">)</span>.<span style="color: black;">split</span><span style="color: black;">(</span><span style="color: #483d8b;">'/'</span><span style="color: black;">)</span><span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: black;">]</span> <span style="color: #ff7700;font-weight:bold;">for</span> wd <span style="color: #ff7700;font-weight:bold;">in</span> lemmatize<span style="color: black;">(</span>sentence<span style="color: black;">)</span><span style="color: black;">]</span>
+<span style="color: #808080; font-style: italic;">#&gt; ['striped', 'bat', 'be', 'hang', 'foot', 'eat', 'best', 'fish']</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Aker-et-al.-2017">
+                  <a rel="nofollow" href="https://www.acl-bg.org/proceedings/2017/RANLP%202017/pdf/RANLP006.pdf">
+            Aker, Ahmet, Johann Petrak, and Firas Sabbah. 2017. "An Extensible Multilingual Open Source Lemmatizer." Proceedings of Recent Advances in Natural Language Processing, pp. 40–45, September 4-6. Accessed 2019-10-11.
+          </a>
+                </li>
+              <li id="Bergmanis-and-Goldwater-2018">
+                  <a rel="nofollow" href="https://aclweb.org/anthology/N18-1126/">
+            Bergmanis, Toms, and Sharon Goldwater. 2018. "Context Sensitive Neural Lemmatization with Lematus." Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers), pp. 1391-1400, June. Accessed 2019-10-11.
+          </a>
+                </li>
+              <li id="Bergs-and-Brinton-2012">
+                  <a rel="nofollow" href="https://www.degruyter.com/view/serial/182226">
+            Bergs, Alexander, and Laurel J Brinton, eds. 2012. "English Historical Linguistics: An International Handbook." Volume 1, De Grutyer Mouton. Accessed 2019-10-10.
+          </a>
+                </li>
+              <li id="Bitext-2018">
+                  <a rel="nofollow" href="https://blog.bitext.com/what-is-the-difference-between-stemming-and-lemmatization/" data-archivedts="20200620162820">
+            Bitext. 2018. "What is the difference between stemming and lemmatization?" Blog, Bitext, February 28. Accessed 2019-09-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162820/https://blog.bitext.com/what-is-the-difference-between-stemming-and-lemmatization/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:28:20 UTC"></i></a></li>
+              <li id="Chrupała-2008">
+                  <a rel="nofollow" href="http://doras.dcu.ie/550/1/GrzegorzPhDFinal.pdf" data-archivedts="20200620163058">
+            Chrupała, Grzegorz. 2008. "Towards a Machine-Learning Architecture for Lexical Functional Grammar Parsing." PhD Dissertation, Dublin City University, April. Accessed 2019-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163058/http://doras.dcu.ie/550/1/GrzegorzPhDFinal.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:30:58 UTC"></i></a></li>
+              <li id="Dobbins-2018">
+                  <a rel="nofollow" href="https://searchingforbole.com/2018/01/10/lemmatizer/" data-archivedts="20200620162834">
+            Dobbins, Scott N. 2018. "Re-learning English: Pluralization and Lemmatization." Searching for 伯樂, January 10. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162834/https://searchingforbole.com/2018/01/10/lemmatizer/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:28:34 UTC"></i></a></li>
+              <li id="Fonseca-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/state-of-the-art-multilingual-lemmatization-f303e8ff1a8">
+            Fonseca, Erick. 2019. "State-of-the-art Multilingual Lemmatization." Towards Data Science, via Medium, March 14. Accessed 2019-10-11.
+          </a>
+                </li>
+              <li id="Jabeen-2018">
+                  <a rel="nofollow" href="https://www.datacamp.com/community/tutorials/stemming-lemmatization-python" data-archivedts="20200620162856">
+            Jabeen, Hafsa. 2018. "Stemming and Lemmatization in Python." DataCamp, October 23. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162856/https://www.datacamp.com/community/tutorials/stemming-lemmatization-python"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:28:56 UTC"></i></a></li>
+              <li id="Jurafsky-and-Martin-2019">
+                  <a rel="nofollow" href="https://web.stanford.edu/~jurafsky/slp3/2.pdf" data-archivedts="20200620163024">
+            Jurafsky, Daniel and James H. Martin. 2019. "Regular Expressions, Text Normalization, Edit Distance." Chapter 2 In: Speech and Language Processing, Third Edition draft, October 02. Accessed 2019-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163024/https://web.stanford.edu/~jurafsky/slp3/2.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:30:24 UTC"></i></a></li>
+              <li id="Kanerva-et-al.-2019">
+                  <a rel="nofollow" href="https://www.groundai.com/project/universal-lemmatizer-a-sequence-to-sequence-model-for-lemmatizing-universal-dependencies-treebanks/" data-archivedts="20200620163121">
+            Kanerva, Jenna, Filip Ginter, and Tapio Salakoski. 2019. "Universal Lemmatizer: A Sequence to Sequence Model for Lemmatizing Universal Dependencies Treebanks." August 04. Accessed 2019-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163121/https://www.groundai.com/project/universal-lemmatizer-a-sequence-to-sequence-model-for-lemmatizing-universal-dependencies-treebanks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:31:21 UTC"></i></a></li>
+              <li id="Karttunen-and-Beesley-2001">
+                  <a rel="nofollow" href="http://www.ling.helsinki.fi/~koskenni/esslli-2001-karttunen/" data-archivedts="20200620163146">
+            Karttunen, Lauri, and Kenneth R. Beesley. 2001. "A Short History of Two-Level Morphology." August 12. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163146/http://www.ling.helsinki.fi/~koskenni/esslli-2001-karttunen/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:31:46 UTC"></i></a></li>
+              <li id="Karttunen-et-al.-1997">
+                  <a rel="nofollow" href="https://web.stanford.edu/~laurik/publications/jnle-97/rele.pdf" data-archivedts="20200620163137">
+            Karttunen, Lauri, Jean-Pierre Chanod, Gregory Grefenstette, and Anne Schiller. 1997. "Regular expressions for language engineering." Natural Language Engineering, vol. 2, no. 4, pp. 305-329. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163137/https://web.stanford.edu/~laurik/publications/jnle-97/rele.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:31:37 UTC"></i></a></li>
+              <li id="Koskenniemi-2008">
+                  <a rel="nofollow" href="http://www.nytud.hu/nooj08/program/koskenniemi.pdf" data-archivedts="20200620162956">
+            Koskenniemi, Kimmo. 2008. "HFST: Modular Compatibility for Open Source Finite-state Tools." University of Helsinki, June 09. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162956/http://www.nytud.hu/nooj08/program/koskenniemi.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:29:56 UTC"></i></a></li>
+              <li id="Kushwah-2019">
+                  <a rel="nofollow" href="https://www.quora.com/What-is-difference-between-stemming-and-lemmatization">
+            Kushwah, Devendra. 2019. "What is difference between stemming and lemmatization?" Quora, May 16. Accessed 2019-10-11.
+          </a>
+                </li>
+              <li id="LemmaGen-2019">
+                  <a rel="nofollow" href="http://lemmatise.ijs.si/" data-archivedts="20200620162906">
+            LemmaGen. 2019. "Homepage." LemmaGen. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162906/http://lemmatise.ijs.si/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:29:06 UTC"></i></a></li>
+              <li id="Liberman-and-Prince-1998">
+                  <a rel="nofollow" href="https://www.ling.upenn.edu/courses/Fall_1998/ling001/morphology2.html" data-archivedts="20200620163046">
+            Liberman, Mark and Ellen Prince. 1998. "Morphology II." LING 001: Introduction to Linguistics, University of Pennsylvania, September. Accessed 2019-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163046/https://www.ling.upenn.edu/courses/Fall_1998/ling001/morphology2.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:30:46 UTC"></i></a></li>
+              <li id="Machine-Learning-Plus-2018">
+                  <a rel="nofollow" href="https://www.machinelearningplus.com/nlp/lemmatization-examples-python/" data-archivedts="20200620162943">
+            Machine Learning Plus. 2018. "Lemmatization Approaches with Examples in Python." Machine Learning Plus, October 02. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162943/https://www.machinelearningplus.com/nlp/lemmatization-examples-python/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:29:43 UTC"></i></a></li>
+              <li id="Malaviya-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1904.02306.pdf" data-archivedts="20200620163011">
+            Malaviya, Chaitanya, Shijie Wu, and Ryan Cotterell. 2019. "A Simple Joint Model for Improved Contextual Neural Lemmatization." arXiv, v2, April 05. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163011/https://arxiv.org/pdf/1904.02306.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:30:11 UTC"></i></a></li>
+              <li id="Manning-et-al.-2008">
+                  <a rel="nofollow" href="https://nlp.stanford.edu/IR-book/pdf/irbookprint.pdf" data-archivedts="20200620162841">
+            Manning, Christopher D., Prabhakar Raghavan, and Hinrich Schütze. 2008. "Introduction to Information Retrieval." Cambridge University Press. Accessed 2019-09-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162841/https://nlp.stanford.edu/IR-book/pdf/irbookprint.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:28:41 UTC"></i></a></li>
+              <li id="Matuszek-and-Papalaskari-2015">
+                  <a rel="nofollow" href="https://slideplayer.com/slide/4894089/" data-archivedts="20200620163128">
+            Matuszek, Paula and Mary-Angela Papalaskari. 2015. "Lecture 3: Morphology, Finite State Transducers." CSC 9010: Natural Language Processing, University of Colarado. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163128/https://slideplayer.com/slide/4894089/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:31:28 UTC"></i></a></li>
+              <li id="McCloud-2019">
+                  <a rel="nofollow" href="https://timmccloud.net/blog-natural-language-processing/" data-archivedts="20200620163032">
+            McCloud, Tim. 2019. "Blog: Natural Language Processing." May 09. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163032/https://timmccloud.net/blog-natural-language-processing/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:30:32 UTC"></i></a></li>
+              <li id="Minnen-et-al.-2000">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W00-1427/" data-archivedts="20200620162919">
+            Minnen, Guido, John Carroll, and Darren Pearce. 2000. "Robust, applied morphological generation." INLG’2000 Proceedings of the First International Conference on Natural Language Generation, pp. 201-208, June. Accessed 2019-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162919/https://www.aclweb.org/anthology/W00-1427/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:29:19 UTC"></i></a></li>
+              <li id="Müller-et-al.-2015">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D15-1272/" data-archivedts="20200620162925">
+            Müller, Thomas, Ryan Cotterell, Alexander Fraser, and Hinrich Schütze. 2015. "Joint Lemmatization and Morphological Tagging with Lemming." Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing, pp. 2268–2274, September. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162925/https://www.aclweb.org/anthology/D15-1272/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:29:25 UTC"></i></a></li>
+              <li id="NUIT-2019">
+                  <a rel="nofollow" href="http://morphadorner.northwestern.edu/morphadorner/lemmatizer/example/" data-archivedts="20200620163040">
+            NUIT. 2019. "English Lemmatizer Example." MorphAdorner V2.0., Northwestern University Information Technology. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163040/http://morphadorner.northwestern.edu/morphadorner/lemmatizer/example/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:30:40 UTC"></i></a></li>
+              <li id="NuGet-2014">
+                  <a rel="nofollow" href="https://www.nuget.org/packages/LemmaGenerator/" data-archivedts="20200620162912">
+            NuGet. 2014. "LemmaGenerator." v1.1.0, NuGet, June 23. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162912/https://www.nuget.org/packages/LemmaGenerator/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:29:12 UTC"></i></a></li>
+              <li id="Schumacher-2019">
+                  <a rel="nofollow" href="https://opendatagroup.github.io/data%20science/2019/03/21/preprocessing-text.html" data-archivedts="20200620162827">
+            Schumacher, Alex. 2019. "When (not) to Lemmatize or Remove Stop Words in Text Preprocessing." Open Data Group, March 21. Accessed 2019-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620162827/https://opendatagroup.github.io/data%20science/2019/03/21/preprocessing-text.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:28:27 UTC"></i></a></li>
+              <li id="UD-2018">
+                  <a rel="nofollow" href="https://universaldependencies.org/conll18/results-lemmas.html" data-archivedts="20200620163109">
+            UD. 2018. "CoNLL 2018 Shared Task." Universal Dependencies, October 28. Accessed 2019-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620163109/https://universaldependencies.org/conll18/results-lemmas.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:31:09 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://towardsdatascience.com/stemming-lemmatization-what-ba782b7c0bd8">Heidenreich, Hunter. 2018. "Stemming? Lemmatization? What?" Towards Data Science, via Medium, December 21. Accessed 2019-10-11.</a></li>
+                                      <li><a rel="nofollow" href="https://www.machinelearningplus.com/nlp/lemmatization-examples-python/">Machine Learning Plus. 2018. "Lemmatization Approaches with Examples in Python." Machine Learning Plus, October 02. Accessed 2019-10-11.</a></li>
+                                      <li><a rel="nofollow" href="https://towardsdatascience.com/state-of-the-art-multilingual-lemmatization-f303e8ff1a8">Fonseca, Erick. 2019. "State-of-the-art Multilingual Lemmatization." Towards Data Science, via Medium, March 14. Accessed 2019-10-11.</a></li>
+                                      <li><a rel="nofollow" href="https://www.groundai.com/project/universal-lemmatizer-a-sequence-to-sequence-model-for-lemmatizing-universal-dependencies-treebanks/">Kanerva, Jenna, Filip Ginter, and Tapio Salakoski. 2019. "Universal Lemmatizer: A Sequence to Sequence Model for Lemmatizing Universal Dependencies Treebanks." August 04. Accessed 2019-10-10.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/pdf/1904.02306.pdf">Malaviya, Chaitanya, Shijie Wu, and Ryan Cotterell. 2019. "A Simple Joint Model for Improved Contextual Neural Lemmatization." arXiv, v2, April 05. Accessed 2019-10-11.</a></li>
+                                      <li><a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3359276/">Liu, Haibin, Tom Christiansen, William A Baumgartner Jr, and Karin Verspoor. 2012. "BioLemmatizer: a lemmatization tool for morphological processing of biomedical text." J Biomed Semantics, vol. 3, no. 3. Accessed 2019-10-10.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2637
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1694
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                2
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              19K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2019. "Lemmatization." Version 2, October 11. Accessed 2026-11-29. https://devopediaorg.github.io/lemmatization</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    11 Oct 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/lemmatization" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/stemming">Stemming</a>
+      </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+<li>
+      Computational Linguistics
+    <a href="/site-map/add-article?title=Computational%20Linguistics" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/neural-networks-for-nlp">Neural Networks for NLP</a>
+      </li>
+<li>
+          <a href="/part-of-speech-tagging">Part-of-Speech Tagging</a>
+      </li>
+<li>
+          <a href="/text-normalization">Text Normalization</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164ae3fc06.f554cd33ac4ff65a265710a140c87465">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164ae3fc06.f554cd33ac4ff65a265710a140c87465">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

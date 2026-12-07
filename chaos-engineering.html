@@ -1,0 +1,1315 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, Govindpathak, devbot5S">
+    <meta name="description" content="Distributed software systems are an integral part of today's world. Many organizations such as Amazon and Netflix are serving billions of users through such distributed systems. These systems are inherently complex and chaotic. They have many interacting parts whose collective behaviour can be unpredictable. Moreover, frequent deployments add to the uncertainty. The most significant weaknesses should be addressed proactively, before they affect customers in production and lead to loss of revenue.">
+    <title>Chaos Engineering</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/chaos-engineering" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Chaos Engineering">
+          <meta property="og:description" content="Distributed software systems are an integral part of today's world. Many organizations such as Amazon and Netflix are serving billions of users through such distributed systems. These systems are inherently complex and chaotic. They have many interacting parts whose collective behaviour can be unpredictable. Moreover, frequent deployments add to the uncertainty. The most significant weaknesses should be addressed proactively, before they affect customers in production and lead to loss of revenue.">
+          <meta property="og:url" content="https://devopediaorg.github.io/chaos-engineering">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, Govindpathak, devbot5S">
+          <meta property="article:published_time" content="2021-12-28T01:54:19Z">
+          <meta property="article:modified_time" content="2022-02-15T11:57:14Z">
+          <meta property="og:updated_time" content="2022-02-15T11:57:14Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/374/8274.1640632913.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/374/8274.1640632913.png">
+          <meta property="og:image:alt" content="A typical workflow with Netflix ChAP.  Source: https://spectrum.ieee.org/chaos-engineering-saved-your-netflix">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Distributed software systems are an integral part of today's world. Many organizations such as Amazon and Netflix are serving billions of users through such distributed systems. These systems are inherently complex and chaotic. They have many interacting parts whose collective behaviour can be unpredictable. Moreover, frequent deployments add to the uncertainty. The most significant weaknesses should be addressed proactively, before they affect customers in production and lead to loss of revenue.">
+          <meta name="twitter:title" content="Chaos Engineering">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/374/8274.1640632913.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/chaos-engineering"
+    },
+    "headline": "Chaos Engineering",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/374/8274.1640632913.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, Govindpathak, devbot5S"
+    },
+    "keywords": "design, testing, system, debugging, maintenance",
+    "wordcount": "2181",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/chaos-engineering",
+    "datePublished": "2021-12-28T01:54:19Z",
+    "dateCreated": "2021-12-24T17:01:19Z",
+    "dateModified": "2022-02-15T11:57:14Z",
+    "description": "Distributed software systems are an integral part of today's world. Many organizations such as Amazon and Netflix are serving billions of users through such distributed systems. These systems are inherently complex and chaotic. They have many interacting parts whose collective behaviour can be unpredictable. Moreover, frequent deployments add to the uncertainty. The most significant weaknesses should be addressed proactively, before they affect customers in production and lead to loss of revenue."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116798e1809.12e53beb9285d3e0d1265dd3a08e01a8">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116798e1809.12e53beb9285d3e0d1265dd3a08e01a8">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Chaos Engineering</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="374" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the context in which Chaos Engineering is relevant?</a></li>
+            <li><a href="#qst-ans-1">What are the principles of Chaos Engineering?</a></li>
+            <li><a href="#qst-ans-2">Could you share more details into implementing Chaos Engineering?</a></li>
+            <li><a href="#qst-ans-3">What are some myths about Chaos Engineering?</a></li>
+            <li><a href="#qst-ans-4">What is Chaos Monkey?</a></li>
+            <li><a href="#qst-ans-5">What is the Simian Army and what are its different members?</a></li>
+            <li><a href="#qst-ans-6">What are the benefits of Chaos Engineering?</a></li>
+            <li><a href="#qst-ans-7">Beyond Netflix, how has the industry adopted chaos engineering?</a></li>
+            <li><a href="#qst-ans-8">What are some best practices in Chaos Engineering?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/design">design</a>
+        <a href="/site-map/browse-articles/testing">testing</a>
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/debugging">debugging</a>
+        <a href="/site-map/browse-articles/maintenance">maintenance</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/chaos-engineering" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Security Chaos Engineering
+    <a href="/site-map/add-article?title=Security%20Chaos%20Engineering" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      SaaS Testing
+    <a href="/site-map/add-article?title=SaaS%20Testing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Cloud Monitoring
+    <a href="/site-map/add-article?title=Cloud%20Monitoring" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Performance Testing in the Cloud
+    <a href="/site-map/add-article?title=Performance%20Testing%20in%20the%20Cloud" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/three-rs-of-security">Three Rs of Security</a>
+      </li>
+<li>
+          <a href="/shift-left">Shift Left</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2022-02-15 11:57:14</span>
+    <div class="pull-right" data-id="374" data-vid="3400"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3400,3040</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,3400</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2022-01-09 15:16:03</span>
+    <div class="pull-right" data-id="374" data-vid="3040"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3040,3038</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,3040</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Three new questions: context, more details, best practices. Removed one duplicated answer. Two more images. Moved ChAP to milestones. Improved sentences and formatting.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2022-01-09 04:25:42</span>
+    <div class="pull-right" data-id="374" data-vid="3038"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3038,3029</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,3038</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated summary. Changed one sentence from passive to active voice. Exact copy-paste of text from is not recommended unless it's a few words expressed as a quote.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2022-01-08 14:27:39</span>
+    <div class="pull-right" data-id="374" data-vid="3029"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3029,3028</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,3029</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Correcting formatting mistake in previous version.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2022-01-08 14:24:57</span>
+    <div class="pull-right" data-id="374" data-vid="3028"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3028,2865</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,3028</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor formatting improvements to refs. Adding blank lines in text to improve readability for other authors. Doesn't affect page rendering.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2021-12-28 01:54:19</span>
+    <div class="pull-right" data-id="374" data-vid="2865"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2865,2864</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2865</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added testing tag. See Also updated. Spelling corrections. Minor formatting improvements. Other improvements for later.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-12-27 19:34:04</span>
+    <div class="pull-right" data-id="374" data-vid="2864"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2864,2823</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2864</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Govindpathak" rel="nofollow noindex">Govindpathak</a><br>
+      </div>
+      Implemented all the changes suggested in the review.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-12-24 19:19:33</span>
+    <div class="pull-right" data-id="374" data-vid="2823"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2823,2822</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2823</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Govindpathak" rel="nofollow noindex">Govindpathak</a><br>
+      </div>
+      uploaded images
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-12-24 17:12:43</span>
+    <div class="pull-right" data-id="374" data-vid="2822"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2822,2821</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2822</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Govindpathak" rel="nofollow noindex">Govindpathak</a><br>
+      </div>
+      Uploading images
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-12-24 17:01:19</span>
+    <div class="pull-right" data-id="374" data-vid="2821"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2821</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Govindpathak" rel="nofollow noindex">Govindpathak</a><br>
+      </div>
+      First version
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3400" class="">2022-02-15 11:57:14 by devbot5S</option>
+                                <option value="3040" class="">2022-01-09 15:16:03 by arvindpdmn</option>
+                                <option value="3038" class="">2022-01-09 04:25:42 by arvindpdmn</option>
+                                <option value="3029" class="">2022-01-08 14:27:39 by arvindpdmn</option>
+                                <option value="3028" class="">2022-01-08 14:24:57 by arvindpdmn</option>
+                                <option value="2865" class="">2021-12-28 01:54:19 by arvindpdmn</option>
+                                <option value="2864" class="">2021-12-27 19:34:04 by Govindpathak</option>
+                                <option value="2823" class="">2021-12-24 19:19:33 by Govindpathak</option>
+                                <option value="2822" class="">2021-12-24 17:12:43 by Govindpathak</option>
+                                <option value="2821" class="">2021-12-24 17:01:19 by Govindpathak</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="883.0" class=" " data-edittext="I felt it was better to put back bulleted lists in some places since the original answers were expressed that way.">
+  <div class="item-head">
+        <span class="">2022-01-09 15:26:32</span>
+    <div class="pull-right" data-id="883" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  I felt it was better to put back bulleted lists in some places since the original answers were expressed that way.<br>
+</li>
+<li id="878.0" class=" " data-edittext="Yes, I agree. They look quite similar.">
+  <div class="item-head">
+        <span class="">2022-01-09 12:42:45</span>
+    <div class="pull-right" data-id="878" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Govindpathak" rel="nofollow noindex">Govindpathak</a><br>
+  </div>
+  Yes, I agree. They look quite similar.<br>
+</li>
+<li id="874.0" class=" " data-edittext="Questions on principles and phases are actually the same. Info is duplicate. Perhaps we can keep the second image and delete the answer. What do you think?">
+  <div class="item-head">
+        <span class="">2022-01-09 06:08:23</span>
+    <div class="pull-right" data-id="874" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Questions on principles and phases are actually the same. Info is duplicate. Perhaps we can keep the second image and delete the answer. What do you think?<br>
+</li>
+<li id="760.0" class=" " data-edittext="No action on first author but some general comments for future improvements. Overuse of bullet points and bolding of text observed. Netflix blog: author names are mentioned at the end: therefore these can be included in the references. Myths are taken from a single source. Another source will add value.">
+  <div class="item-head">
+        <span class="">2021-12-28 01:59:42</span>
+    <div class="pull-right" data-id="760" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  No action on first author but some general comments for future improvements. Overuse of bullet points and bolding of text observed. Netflix blog: author names are mentioned at the end: therefore these can be included in the references. Myths are taken from a single source. Another source will add value.<br>
+</li>
+<li id="759.0" class=" " data-edittext="Implemented all the changes suggested in the review.">
+  <div class="item-head">
+        <span class="">2021-12-27 19:35:01</span>
+    <div class="pull-right" data-id="759" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Govindpathak" rel="nofollow noindex">Govindpathak</a><br>
+  </div>
+  Implemented all the changes suggested in the review.<br>
+</li>
+<li id="750.0" class=" " data-edittext="0. Well-written article. Too few technically useful images. More research needed.
+1. Remove last sentence from Summary. Could be inserted in an answer to a suitable question.
+2. Q1: first para is repeat of Summary. Simplify it.
+3. Chaos Monkey: &amp;quot;randomly simulates failures&amp;quot;: what types of failures? Developers will be interested in these. We should get some idea how different it is from Simian Army.
+4. Monkey: Logo itself is not useful but can use it if you don&amp;#039;t find a better technical image. 
+5. Chaos Kong! Remove the image. In fact, at the same source there&amp;#039;s a more useful image of a chart simulating a regional outage.
+6. How is chaos engineering adapted by those outside Netflix? Or we can ask about adoption of chaos engineering by the industry.
+7. Benefits are good but real-world case studies will be better. Try to find out more. For example, company X save Y dollars due to...
+8. There are many myths about chaos engineering. There should be one question to cover this. This question should early in the discussion.
+8. No mention of ChAP? See https://spectrum.ieee.org/chaos-engineering-saved-your-netflix
+9. Other useful links:
+https://www.verica.io/blog/four-prerequisites-for-chaos-engineering/
+https://devops.com/7-important-truths-about-chaos-engineering/
+https://www.ibm.com/cloud/architecture/architecture/practices/chaos-engineering-principles/">
+  <div class="item-head">
+        <span class="">2021-12-26 12:35:31</span>
+    <div class="pull-right" data-id="750" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  0. Well-written article. Too few technically useful images. More research needed.<br>1. Remove last sentence from Summary. Could be inserted in an answer to a suitable question.<br>2. Q1: first para is repeat of Summary. Simplify it.<br>3. Chaos Monkey: "randomly simulates failures": what types of failures? Developers will be interested in these. We should get some idea how different it is from Simian Army.<br>4. Monkey: Logo itself is not useful but can use it if you don't find a better technical image. <br>5. Chaos Kong! Remove the image. In fact, at the same source there's a more useful image of a chart simulating a regional outage.<br>6. How is chaos engineering adapted by those outside Netflix? Or we can ask about adoption of chaos engineering by the industry.<br>7. Benefits are good but real-world case studies will be better. Try to find out more. For example, company X save Y dollars due to...<br>8. There are many myths about chaos engineering. There should be one question to cover this. This question should early in the discussion.<br>8. No mention of ChAP? See <a rel="nofollow noopener" href="https://spectrum.ieee.org/chaos-engineering-saved-your-netflix" target="_blank">https://spectrum.ieee.org/chaos-engineering-saved-your-netflix</a><br>9. Other useful links:<br><a rel="nofollow noopener" href="https://www.verica.io/blog/four-prerequisites-for-chaos-engineering/" target="_blank">https://www.verica.io/blog/four-prerequisites-for-chaos-engineering/</a><br><a rel="nofollow noopener" href="https://devops.com/7-important-truths-about-chaos-engineering/" target="_blank">https://devops.com/7-important-truths-about-chaos-engineering/</a><br><a rel="nofollow noopener" href="https://www.ibm.com/cloud/architecture/architecture/practices/chaos-engineering-principles/" target="_blank">https://www.ibm.com/cloud/architecture/architecture/practices/chaos-engineering-principles/</a><br>
+</li>
+<li id="743.0" class=" " data-edittext="Due to xmas break, review was delayed. Will review today.">
+  <div class="item-head">
+        <span class="">2021-12-26 03:29:49</span>
+    <div class="pull-right" data-id="743" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Due to xmas break, review was delayed. Will review today.<br>
+</li>
+<li id="732.0" class="last-one " data-edittext="The article is ready for the review.">
+  <div class="item-head">
+        <span class="">2021-12-24 19:23:04</span>
+    <div class="pull-right" data-id="732" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Govindpathak" rel="nofollow noindex">Govindpathak</a><br>
+  </div>
+  The article is ready for the review.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the context in which Chaos Engineering is relevant?</a></li>
+            <li><a href="#qst-ans-1">What are the principles of Chaos Engineering?</a></li>
+            <li><a href="#qst-ans-2">Could you share more details into implementing Chaos Engineering?</a></li>
+            <li><a href="#qst-ans-3">What are some myths about Chaos Engineering?</a></li>
+            <li><a href="#qst-ans-4">What is Chaos Monkey?</a></li>
+            <li><a href="#qst-ans-5">What is the Simian Army and what are its different members?</a></li>
+            <li><a href="#qst-ans-6">What are the benefits of Chaos Engineering?</a></li>
+            <li><a href="#qst-ans-7">Beyond Netflix, how has the industry adopted chaos engineering?</a></li>
+            <li><a href="#qst-ans-8">What are some best practices in Chaos Engineering?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>Distributed software systems are an integral part of today's world. Many organizations such as Amazon and Netflix are serving billions of users through such distributed systems. These systems are inherently complex and chaotic. They have many interacting parts whose collective behaviour can be unpredictable. Moreover, frequent deployments add to the uncertainty. The most significant weaknesses should be addressed proactively, before they affect customers in production and lead to loss of revenue.<sup class="inline-citation"><a href="#chaos-eng-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="chaos-eng 2019"></a></sup> 
+</p><p><strong>Chaos Engineering</strong> addresses these challenges by injecting failures into the system in a controlled manner. We then observe how resilient is the system. Where we find significant flaws, we seek solutions. Chaos Engineering leads to more failure-resistant systems.<sup class="inline-citation"><a href="#chaos-eng-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="chaos-eng 2019"></a></sup> 
+</p><p>It's been said that,<sup class="inline-citation"><a href="#chaos-eng-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="chaos-eng 2019"></a></sup> 
+</p><blockquote>Chaos Engineering is the discipline of experimenting on a system in order to build confidence in the system’s capability to withstand turbulent conditions in production.</blockquote>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the context in which Chaos Engineering is relevant?</article-question>
+          <article-answer><p>In a distributed system, even when each component is well-tested, there could be problems when these components come together.<sup class="inline-citation"><a href="#chaos-eng-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="chaos-eng 2019"></a></sup> Distributed systems are by nature vulnerable to network connectivity issues of low bandwidth, high latency, packet loss or complete link failure. Each component can also fail in unexpected ways. It's hard to test for many real-world failures in a typical software development lifecycle.<sup class="inline-citation"><a href="#Butow-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Butow 2021"></a></sup> 
+</p><p>It's possible to design a system to be fault tolerant. Even when one component fails, this should affect the system minimally. The system as a whole is designed to be better than the sum of its parts. But design alone isn't enough. We need to be confident that the system will perform despite failures. This is where Chaos Engineering becomes relevant.<sup class="inline-citation"><a href="#Izrailevsky-and-Tseitlin-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Izrailevsky and Tseitlin 2011"></a></sup> 
+</p><p>Chaos Engineering starts by establishing normal steady state behaviour in terms of observable metrics. Then we inject failures in a controlled manner and record the same metrics. The hypothesis is that such failures don't affect the system. If the hypothesis fails, we know that we need to improve the system to handle those specific failures.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the principles of Chaos Engineering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="700" height="420" src="/images/article/374/8994.1640365477.s.jpg" data-fullsrc="/images/article/374/8994.1640365477.jpg" title="Principles of Chaos Engineering. Source: Rosenthal 2021." alt="Principles of Chaos Engineering. Source: Rosenthal 2021."><div class="uk-thumbnail-caption">Principles of Chaos Engineering. Source: Rosenthal 2021.<sup class="inline-citation"><a href="#Rosenthal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rosenthal 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The main principles of Chaos Engineering are as follows:<sup class="inline-citation"><a href="#chaos-eng-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="chaos-eng 2019"></a></sup> <sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Build a Hypothesis around Steady State Behavior</strong>: Measure system output over a short period of time. This is the steady state. It indicates normal behavior. Hypothesize that the steady state will continue during experiments. Steady state should be based on measurable output, not internal attributes of the system. Throughput, error rates, latency percentiles, etc. could be metrics that define steady state behavior.</li>
+<li><strong>Vary Real-world Events</strong>: Inject real-world events such as server crashes, malformed responses, or traffic spikes. Observe what happens. Compare against the steady state. Any deviation disproves the hypothesis.</li>
+<li><strong>Run Experiments in Production</strong>: Prefer to experiment directly in production. This ensures authenticity and relevance of the currently deployed system.</li>
+<li><strong>Automate Experiments to Run Continuously</strong>: Running experiments manually is unsustainable. Automate the process.</li>
+<li><strong>Minimize Blast Radius</strong>: Ideally, experiments shouldn't affect customers. At least, minimize the negative impact on customers.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Could you share more details into implementing Chaos Engineering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="700" height="593" src="/images/article/374/3075.1640371521.s.png" data-fullsrc="/images/article/374/3075.1640371521.png" title="Phases of Chaos Engineering. Source: Hornsby 2019." alt="Phases of Chaos Engineering. Source: Hornsby 2019."><div class="uk-thumbnail-caption">Phases of Chaos Engineering. Source: Hornsby 2019.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Amazon uses number of orders as a metric since they found that page load times affect this metric . Netflix uses the number of times a user clicks play, which is affected by system failures. Given that metrics are central to Chaos Engineering, they should be easy to measure, report and visualize.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> 
+</p><p>When metrics show problems, monitor how long it took to notice the problem, notify engineers, and do self-recovery. Do a post-mortem of every problem: what happened, what was the impact, why it occurred, and how to prevent it. Prioritize fixing these problems over developing new features.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> 
+</p><p>Experiments could inject complete failures or affect performance in any component. Terminate the recommendation engine, the caching service or the load balancer. Increase inter-service latency or packet drops. Failures can even be at the <abbr data-title="» Understemming Index
+» User Interface">UI</abbr> layer. If a <abbr data-title="» Understemming Index
+» User Interface">UI</abbr> widget fails to load, do the other widgets expand to fill up the extra space? Get the whole team involved since each one is likely to propose a different type of experiment. Study the specifications to identify possible experiments.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are some myths about Chaos Engineering?</article-question>
+          <article-answer><p>The following will describe and dispel some myths about Chaos Engineering:<sup class="inline-citation"><a href="#Newman-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Newman 2020"></a></sup> <sup class="inline-citation"><a href="#Pawlikowski-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pawlikowski 2021"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Chaos</strong>: It's not about introducing chaos. Experiments are done in a controlled manner. Engineers select which systems should be affected and to what extent. They monitor continuously. If customers get affected, the experiment is stopped.</li>
+<li><strong>Reliability</strong>: Apart from adding new features, developers also care about reliability. Developers perform unit testing. Chaos Engineering complements their efforts by finding problems in real-world scenarios. But it's not about testing in production. We expect well-tested systems to come into production.</li>
+<li><strong>Tooling</strong>: Chaos Engineering doesn't require any specialized hardware/software tools. In most cases, access to the host <abbr data-title="» Operating System">OS</abbr> or containers is adequate.</li>
+<li><strong>Observability</strong>: Basic metrics can suffice, often readily available in cloud platforms. We don't need to wait to implement complex metrics collection.</li>
+<li><strong>Scale</strong>: Chaos Engineering is not just for large distributed systems. It could be applied to even monoliths that need to be understood better.</li>
+<li><strong>ROI</strong>: Teams need to invest time upfront but this is worthwhile. It saves time later by minimizing production outages and troubleshooting. Chaos Engineering gives insights into optimal use of resources, increase productivity, and grow the business.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What is Chaos Monkey?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="225" height="227" src="/images/article/374/7667.1640371020.s.png" data-fullsrc="/images/article/374/7667.1640371020.png" title="Chaos Monkey logo. Source: Netflix 2021." alt="Chaos Monkey logo. Source: Netflix 2021."><div class="uk-thumbnail-caption">Chaos Monkey logo. Source: Netflix 2021.<sup class="inline-citation"><a href="#Netflix-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Netflix 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Chaos Monkey is a software tool developed at Netflix that randomly simulates failures of production instances. In the world of microservices, it should be possible to lose an instance, and replace that with another instance without loss of application functionality or consistency. Instances are meant to be stateless; that is, they don't store data. Depending on the traffic load, instances are meant to be created and destroyed at will. Chaos Monkey validates this capability.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> 
+</p><p>Imagine a wild weaponized monkey "randomly shooting down instances and chewing through cables." This is where we get the name Chaos Monkey. In the early years of Netflix, it was common practice to run Chaos Monkey during business hours, monitor for changes and identify weaknesses. This led to better auto-recovery mechanisms.<sup class="inline-citation"><a href="#Izrailevsky-and-Tseitlin-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Izrailevsky and Tseitlin 2011"></a></sup> <sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> 
+</p><p>The myth that Chaos Engineering breaks things in production comes from the early use of Chaos Monkey.<sup class="inline-citation"><a href="#Andrus-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Andrus 2020"></a></sup> Today, we have many more tools to exercise Chaos Engineering. The randomness of Chaos Monkey is a useful starting point when the system's a black box. With better knowledge of how the system works, more fine-grained and controlled experiments can be done.<sup class="inline-citation"><a href="#Pawlikowski-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pawlikowski 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What is the Simian Army and what are its different members?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="600" height="293" src="/images/article/374/2443.1640530850.s.png" data-fullsrc="/images/article/374/2443.1640530850.png" title="Chaos Kong simulating regional outage in US-West-2 region. Source: Basiri et al. 2015." alt="Chaos Kong simulating regional outage in US-West-2 region. Source: Basiri et al. 2015."><div class="uk-thumbnail-caption">Chaos Kong simulating regional outage in US-West-2 region. Source: Basiri et al. 2015.<sup class="inline-citation"><a href="#Basiri-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basiri et al. 2015"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The Simian Army is a suite of  failure-inducing tools designed to add more functionalities beyond Chaos Monkey. Some tools inject failures while others take proactive actions to avoid future failures. Its members include:<sup class="inline-citation"><a href="#Izrailevsky-and-Tseitlin-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Izrailevsky and Tseitlin 2011"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Latency Monkey</strong>: It causes artificial delays or even service shutdowns in RESTful client-server communications.</li>
+<li><strong>Conformity Monkey</strong>: It finds out instances that don't adhere to predefined rule sets and shuts them down.</li>
+<li><strong>Doctor Monkey</strong>: It performs health checks (<abbr data-title="» Central Processing Unit">CPU</abbr> load, memory usage, etc.) to detect unhealthy instances and removes them.</li>
+<li><strong>Janitor Monkey</strong>: It ensures that the cloud environment is running free of clutter and waste.</li>
+<li><strong>Security Monkey</strong>: It finds security violations or vulnerabilities and terminates the violating instances.</li>
+<li><strong>10–18 Monkey</strong>: It detects configurations and runtime problems in instances that are accessible across multiple geographic regions, involving multiple languages and character sets.</li>
+<li><strong>Chaos Gorilla</strong>: It simulates an outage of an entire <abbr data-title="» Amazon Web Services">AWS</abbr> availability zone. Services should automatically rebalance to the other active availability zones.</li>
+<li><strong>Chaos Kong</strong>: It simulates region outages. An <abbr data-title="» Amazon Web Services">AWS</abbr> Region has multiple availability zones.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are the benefits of Chaos Engineering?</article-question>
+          <article-answer><p>Chaos Engineering has different benefits depending on the perspective:<sup class="inline-citation"><a href="#Butow-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Butow 2021"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Customer</strong>: Chaos Engineering predicts or prevents failures before they happen. This results in increased availability and durability of services.</li>
+<li><strong>Business</strong>: Chaos Engineering helps in preventing extremely large losses in revenue and maintenance costs, which can occur due to failures in production hours of businesses.</li>
+<li><strong>Technical</strong>: The insights from experiments help reduce incidents, increase understanding of system failure modes, improve system design and detect high-severity incidents faster.</li></ul><p>A 2021 study reported that increased availability, lower mean time to resolution (<abbr data-title="» Mean Time to Repair
+» Mean Time to Resolution
+» Mean Time to Restore">MTTR</abbr>), lower mean time to detection (<abbr data-title="» Mean Time to Detect
+» Mean Time to Detection">MTTD</abbr>), fewer bugs in production, and fewer outages are some of the benefits. Those who practise Chaos Engineering can achieve more than 99.9% service availability.<sup class="inline-citation"><a href="#Butow-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Butow 2021"></a></sup> 
+</p><p>In 2015, Amazon’s DynamoDB service experienced an availability issue in their US-EAST-1 region. This issue caused many other additional <abbr data-title="» Amazon Web Services">AWS</abbr> services to fail. It resulted in the unavailability of some of Internet's biggest sites and applications. However, Netflix services were affected only in a minor way, thanks to their Chaos Engineering practices.<sup class="inline-citation"><a href="#Basiri-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basiri et al. 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>Beyond Netflix, how has the industry adopted chaos engineering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="510" height="309" src="/images/article/374/7520.1641740419.s.png" data-fullsrc="/images/article/374/7520.1641740419.png" title="Types of failures used at DBS Bank. Source: DBS 2021, 7:11." alt="Types of failures used at DBS Bank. Source: DBS 2021, 7:11."><div class="uk-thumbnail-caption">Types of failures used at DBS Bank. Source: DBS 2021, 7:11.<sup class="inline-citation"><a href="#DBS-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DBS 2021, 7:11"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In 2019, a DevOps and Cloud InfoQ Trends report showed that chaos engineering was emerging from the "innovator adoption" stage to the "early adoption" stage.<sup class="inline-citation"><a href="#Andrus-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Andrus 2020"></a></sup> The primary adopters of chaos engineering have been e-commerce and big tech. Downtime directly impacts revenue in e-commerce. Big tech is about better returns from better reliability.<sup class="inline-citation"><a href="#Andrus-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Andrus 2020"></a></sup> 
+</p><p>By 2020, many businesses from large financial institutions to health care organizations were adopting Chaos Engineering in their culture.<sup class="inline-citation"><a href="#Andrus-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Andrus 2020"></a></sup> Big organizations such as Uber, JP Morgan Chase and GrubHub have also adopted chaos engineering to maximize their service quality.<sup class="inline-citation"><a href="#Jones-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jones 2020"></a></sup> 
+</p><p>Singapore's DBS Bank tried out tools Pumba, Toxiproxy and Vizceral. Their approach was to do Chaos Engineering in non-production environments and collect only metrics in production. They still got many insights and made their applications more fault tolerant. They applied Chaos Engineering across the entire software development lifecycle.<sup class="inline-citation"><a href="#DBS-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DBS 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What are some best practices in Chaos Engineering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1050" height="583" src="/images/article/374/4462.1641740433.s.png" data-fullsrc="/images/article/374/4462.1641740433.png" title="Some essentials to have before practising Chaos Engineering. Source: Hornsby 2019." alt="Some essentials to have before practising Chaos Engineering. Source: Hornsby 2019."><div class="uk-thumbnail-caption">Some essentials to have before practising Chaos Engineering. Source: Hornsby 2019.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Before starting on Chaos Engineering, design the system to be resilient at many levels: infrastructure, networking, data, application, people and culture.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> Adopt architectural patterns to achieve this.<sup class="inline-citation"><a href="#Hornsby-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2018"></a></sup> Three techniques adopted at Netflix are timeouts, retries and fallbacks.<sup class="inline-citation"><a href="#Basiri-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basiri et al. 2019, sec. I.C"></a></sup> 
+</p><p>When proposing a hypothesis, start with what you know and what you understand. Then move towards what you don't know and don't understand. A useful question to ask is, "What could go wrong?"<sup class="inline-citation"><a href="#Butow-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Butow 2021"></a></sup> Inject only one failure at the time.
+</p><p>A company can have a dedicated Chaos Engineering team of 2-5 engineers. But Chaos Engineering is not the responsibility of this team alone. It's been observed that some teams are quick to embrace it: Traffic Team (e.g. Nginx, Apache, <abbr data-title="» Domain Name System">DNS</abbr>), Streaming Team (e.g. Kafka), Storage Team (e.g. S3), Data Team (e.g. Hadoop/<abbr data-title="» Hadoop Distributed File System">HDFS</abbr>), and Database Team (e.g. MySQL, Amazon RDS, PostgreSQL).<sup class="inline-citation"><a href="#Butow-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Butow 2021"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2000</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In the early part of this decade, Amazon creates a program named <em>GameDay</em>. Its purpose is to inject failures into critical systems, and then use monitoring tools and alerts to obtain greater insight into how well Amazon's retail website responds to these failures. GameDay brings out architectural flaws and other defects. While initially successful, the program is later halted due to its impact on customer-facing services.<sup class="inline-citation"><a href="#Hornsby-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hornsby 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Netflix Engineering Team creates <strong>Chaos Monkey</strong>.<sup class="inline-citation"><a href="#Butow-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Butow 2021"></a></sup> It's created in response to Netflix's move from physical infrastructure to <abbr data-title="» Amazon Web Services">AWS</abbr> cloud infrastructure. Chaos Monkey is meant to test the capability that the loss of an instance doesn't affect the Netflix streaming experience.<sup class="inline-citation"><a href="#Gremlin-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gremlin 2018"></a></sup> Chaos Monkey has its limitations. It requires Spinnaker and MySQL. It lacks recovery capabilities and a user inteface.<sup class="inline-citation"><a href="#Gremlin-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gremlin 2021"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="231" height="240" src="/images/article/374/2036.1640372808.s.jpg" data-fullsrc="/images/article/374/2036.1640372808.jpg" title="Logo of the Simian Army. Source: Netflix 2014." alt="Logo of the Simian Army. Source: Netflix 2014."><div class="uk-thumbnail-caption milestone-img-caption">Logo of the Simian Army. Source: Netflix 2014.<sup class="inline-citation"><a href="#Netflix-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Netflix 2014"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>After the success of Chaos Monkey, Netflix Engineering team develops <strong>Simian Army</strong>. The Simian Army adds additional failure injection modes allowing developers to test the system with different failures.<sup class="inline-citation"><a href="#Basiri-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basiri et al. 2015"></a></sup> In 2012, Netflix makes Chaos Monkey publicly available by sharing its source code on Github.<sup class="inline-citation"><a href="#Gremlin-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gremlin 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Netflix decides to create a new role in organization: <strong>the Chaos Engineer</strong>. Bruce Wong coins the term and Dan Woods shares it with the greater engineering community via Twitter.<sup class="inline-citation"><a href="#Gremlin-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gremlin 2018"></a></sup> In October, Netflix shares in blog post that they're using an internal solution called <strong>Failure Injection Testing (<abbr data-title="» Failure Injection Testing">FIT</abbr>)</strong>. <abbr data-title="» Failure Injection Testing">FIT</abbr> allows engineers to break things but control with precision the impact.<sup class="inline-citation"><a href="#Andrus-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Andrus et al. 2014"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Kolton Andrus and Matthew Fornaciari establishes <em>Gremlin</em>, the world's first <strong>managed enterprise Chaos Engineering solution</strong>. Gremlin becomes publicly available in late 2017 with multiple failure injection modes.<sup class="inline-citation"><a href="#Gremlin-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gremlin 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="713" height="451" src="/images/article/374/8274.1640632913.s.png" data-fullsrc="/images/article/374/8274.1640632913.png" title="A typical workflow with Netflix ChAP. Source: Dumiak 2021." alt="A typical workflow with Netflix ChAP. Source: Dumiak 2021."><div class="uk-thumbnail-caption milestone-img-caption">A typical workflow with Netflix <abbr data-title="» Chaos Automated Platform">ChAP</abbr>. Source: Dumiak 2021.<sup class="inline-citation"><a href="#Dumiak-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dumiak 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>At the <em><abbr data-title="» Institute of Electrical and Electronics Engineers">IEEE</abbr> International Symposium on Software Reliability Engineering</em>,<sup class="inline-citation"><a href="#Basiri-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basiri et al. 2019, References"></a></sup> Netflix engineers present their internal platform that automates chaos experiments. They call it <strong>Chaos Automated Platform (<abbr data-title="» Chaos Automated Platform">ChAP</abbr>)</strong>. It improves on <abbr data-title="» Failure Injection Testing">FIT</abbr> by routing traffic between control and experimental clusters. These clusters are created with the same configuration as production clusters. Changes in metrics are more easily observed and compared. Complex experiments can be conducted without impacting customers.<sup class="inline-citation"><a href="#Basiri-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basiri et al. 2017"></a></sup> <sup class="inline-citation"><a href="#Basiri-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Basiri et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Gremlin launches <em>Chaos Conf</em>, world's <strong>first large-scale conference</strong> on Chaos Engineering.<sup class="inline-citation"><a href="#Gremlin-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gremlin 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Amazon Web Services (<abbr data-title="» Amazon Web Services">AWS</abbr>) adds Chaos Engineering to the reliability pillar of the <abbr data-title="» Amazon Web Services">AWS</abbr> Well-Architected Framework (<abbr data-title="» Web Application Firewall
+» Well-Architected Framework">WAF</abbr>). <abbr data-title="» Amazon Web Services">AWS</abbr> announces Fault Injection Simulator (<abbr data-title="» Fault Injection Simulator">FIS</abbr>), a fully managed service for natively running chaos experiments on <abbr data-title="» Amazon Web Services">AWS</abbr> services.<sup class="inline-citation"><a href="#Gremlin-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gremlin 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Gremlin publishes the first ever <em>State of Chaos Engineering</em> report that shows how the practice of Chaos Engineering has grown among organizations, key benefits of Chaos Engineering, how often top performing teams run chaos experiments, and more.<sup class="inline-citation"><a href="#Gremlin-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gremlin 2018"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Andrus-2020">
+                  <a rel="nofollow" href="https://www.forbes.com/sites/forbestechcouncil/2020/11/23/the-future-of-chaos-engineering-across-industries/?sh=72974a057a4c" data-archivedts="20211227193609">
+            Andrus, Kolton. 2020. "The Future Of Chaos Engineering Across Industries." Forbes, November 23. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211227193609/https://www.forbes.com/sites/forbestechcouncil/2020/11/23/the-future-of-chaos-engineering-across-industries/?sh=72974a057a4c"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-27 19:36:09 UTC"></i></a></li>
+              <li id="Andrus-et-al.-2014">
+                  <a rel="nofollow" href="https://netflixtechblog.com/fit-failure-injection-testing-35d8e2a9bb2">
+            Andrus, Kolton, Naresh Gopalani, and Ben Schmaus. 2014. "FIT: Failure Injection Testing." Blog, Netflix, October 23. Accessed 2022-01-09.
+          </a>
+                </li>
+              <li id="Basiri-et-al.-2015">
+                  <a rel="nofollow" href="https://netflixtechblog.com/chaos-engineering-upgraded-878d341f15fa">
+            Basiri, Ali, Lorin Hochstein, Abhijit Thosar, and Casey Rosenthal. 2015. "Chaos Engineering Upgraded." Blog, Netflix, September 25. Accessed 2021-12-22.
+          </a>
+                </li>
+              <li id="Basiri-et-al.-2017">
+                  <a rel="nofollow" href="https://netflixtechblog.com/chap-chaos-automation-platform-53e6d528371f" data-archivedts="20211228015511">
+            Basiri, Ali, Aaron Blohowiak, Lorin Hochstein, Nora Jones, Casey Rosenthal, and Haley Tucker. 2017. "ChAP: Chaos Automation Platform." Blog, Netflix, July 26. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228015511/https://netflixtechblog.com/chap-chaos-automation-platform-53e6d528371f"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 01:55:11 UTC"></i></a></li>
+              <li id="Basiri-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/pdf/1905.04648">
+            Basiri, Ali, Lorin Hochstein, Nora Jones, and Haley Tucker. 2019. "Automating chaos experiments in production." arXiv, v1, May 12. Accessed 2022-01-09.
+          </a>
+                </li>
+              <li id="Butow-2021">
+                  <a rel="nofollow" href="https://www.gremlin.com/community/tutorials/chaos-engineering-the-history-principles-and-practice/" data-archivedts="20211224170207">
+            Butow, Tammy. 2021. "Chaos Engineering: the history, principles, and practice." Tutorial, Gremlin, May 5. Accessed 2021-12-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211224170207/https://www.gremlin.com/community/tutorials/chaos-engineering-the-history-principles-and-practice/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-24 17:02:07 UTC"></i></a></li>
+              <li id="DBS-2021">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=effnedZRURc" data-archivedts="20220110072249">
+            DBS. 2021. "How DBS dispelled the myths of Chaos Engineering." DBS, on YouTube, May 5. Accessed 2022-01-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220110072249/https://www.youtube.com/watch?v=effnedZRURc"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-10 07:22:49 UTC"></i></a></li>
+              <li id="Dumiak-2021">
+                  <a rel="nofollow" href="https://spectrum.ieee.org/chaos-engineering-saved-your-netflix" data-archivedts="20211228015455">
+            Dumiak, Michael. 2021. "Chaos Engineering Saved Your Netflix." IEEE Spectrum, March 03. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228015455/https://spectrum.ieee.org/chaos-engineering-saved-your-netflix"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 01:54:55 UTC"></i></a></li>
+              <li id="Gremlin-2018">
+                  <a rel="nofollow" href="https://www.gremlin.com/chaos-monkey/the-simian-army/" data-archivedts="20220109151734">
+            Gremlin. 2018. "The Simian Army: Overview and Resources." Gremlin, October 17. Accessed 2021-12-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220109151734/https://www.gremlin.com/chaos-monkey/the-simian-army/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-09 15:17:34 UTC"></i></a></li>
+              <li id="Gremlin-2021">
+                  <a rel="nofollow" href="https://www.gremlin.com/chaos-monkey/" data-archivedts="20211227193551">
+            Gremlin. 2021. "Chaos Monkey Guide for Engineers - Tips, Tutorials, and Training." Gremlin. Accessed 2021-12-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211227193551/https://www.gremlin.com/chaos-monkey/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-27 19:35:51 UTC"></i></a></li>
+              <li id="Hornsby-2018">
+                  <a rel="nofollow" href="https://medium.com/the-cloud-architect/patterns-for-resilient-architecture-part-1-d3b60cd8d2b6" data-archivedts="20220109151644">
+            Hornsby, Adrian. 2018. "Patterns for Resilient Architecture — Part 1." The Cloud Architect, on Medium, July 25. Accessed 2022-01-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220109151644/https://medium.com/the-cloud-architect/patterns-for-resilient-architecture-part-1-d3b60cd8d2b6"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-09 15:16:44 UTC"></i></a></li>
+              <li id="Hornsby-2019">
+                  <a rel="nofollow" href="https://medium.com/the-cloud-architect/chaos-engineering-ab0cc9fbd12a" data-archivedts="20211224170138">
+            Hornsby, Adrian. 2019. "Chaos Engineering — Part 1: The art of breaking things purposefully." The Cloud Architect, on Medium, July 01. Accessed 2021-12-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211224170138/https://medium.com/the-cloud-architect/chaos-engineering-ab0cc9fbd12a"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-24 17:01:38 UTC"></i></a></li>
+              <li id="Izrailevsky-and-Tseitlin-2011">
+                  <a rel="nofollow" href="https://netflixtechblog.com/the-netflix-simian-army-16e57fbab116" data-archivedts="20211224170243">
+            Izrailevsky, Yury, and Ariel Tseitlin. 2011. "The Netflix Simian Army." Blog, Netflix, July 19. Accessed 2021-12-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211224170243/https://netflixtechblog.com/the-netflix-simian-army-16e57fbab116"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-24 17:02:43 UTC"></i></a></li>
+              <li id="Jones-2020">
+                  <a rel="nofollow" href="https://techhq.com/2020/10/jpmc-uber-grubhub-3-tech-giants-talk-chaos-engineering/" data-archivedts="20211228015440">
+            Jones, Mark. 2020. "JPMC, Uber, GrubHub — tech giants talk chaos engineering." Techq, October 05. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228015440/https://techhq.com/2020/10/jpmc-uber-grubhub-3-tech-giants-talk-chaos-engineering/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 01:54:40 UTC"></i></a></li>
+              <li id="Netflix-2014">
+                  <a rel="nofollow" href="https://commons.wikimedia.org/wiki/File:Netflix_simianarmy-768x797.jpg" data-archivedts="20211224192012">
+            Netflix. 2014. "File:Netflix simianarmy-768x797.jpg." Wikimedia Commons, April 02. Accessed 2021-12-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211224192012/https://commons.wikimedia.org/wiki/File:Netflix_simianarmy-768x797.jpg"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-24 19:20:12 UTC"></i></a></li>
+              <li id="Netflix-2021">
+                  <a rel="nofollow" href="https://netflix.github.io/chaosmonkey/" data-archivedts="20211224192018">
+            Netflix. 2021. "Chaos Monkey: Home." Docs, Netflix. Accessed 2021-12-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211224192018/https://netflix.github.io/chaosmonkey/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-24 19:20:18 UTC"></i></a></li>
+              <li id="Newman-2020">
+                  <a rel="nofollow" href="https://devops.com/7-important-truths-about-chaos-engineering/" data-archivedts="20211227193540">
+            Newman, Andre. 2020. "7 Important Truths About Chaos Engineering." DevOps, November 19. Accessed 2021-12-27.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211227193540/https://devops.com/7-important-truths-about-chaos-engineering/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-27 19:35:40 UTC"></i></a></li>
+              <li id="Pawlikowski-2021">
+                  <a rel="nofollow" href="https://cloudcomputing-news.net/news/2021/apr/28/breaking-the-top-five-myths-around-chaos-engineering/" data-archivedts="20220109151629">
+            Pawlikowski, Mikolaj. 2021. "Breaking the top five myths around chaos engineering." CloudTech, Cloud Computing News, April 28. Accessed 2022-01-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220109151629/https://cloudcomputing-news.net/news/2021/apr/28/breaking-the-top-five-myths-around-chaos-engineering/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-09 15:16:29 UTC"></i></a></li>
+              <li id="Rosenthal-2021">
+                  <a rel="nofollow" href="https://www.verica.io/blog/the-advanced-principles-of-chaos-engineering/" data-archivedts="20211224171256">
+            Rosenthal, Casey. 2021. "The Advanced Principles of Chaos Engineering." Blog, Verica, May 27. Accessed 2021-12-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211224171256/https://www.verica.io/blog/the-advanced-principles-of-chaos-engineering/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-24 17:12:56 UTC"></i></a></li>
+              <li id="chaos-eng-2019">
+                  <a rel="nofollow" href="https://principlesofchaos.org/" data-archivedts="20211228015503">
+            chaos-eng. 2019. "Principles of Chaos Engineering." chaos-eng, on GitHub, March. Accessed 2021-12-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211228015503/https://principlesofchaos.org/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-28 01:55:03 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://principlesofchaos.org/">chaos-eng. 2019. "Principles of Chaos Engineering." chaos-eng, on GitHub, March. Accessed 2021-12-23.</a></li>
+                                      <li><a rel="nofollow" href="https://medium.com/the-cloud-architect/chaos-engineering-ab0cc9fbd12a">Hornsby, Adrian. 2019. "Chaos Engineering — Part 1: The art of breaking things purposefully." The Cloud Architect, on Medium, July 01. Accessed 2021-12-24.</a></li>
+                                      <li><a rel="nofollow" href="https://netflixtechblog.com/chaos-engineering-upgraded-878d341f15fa">Basiri, Ali, Lorin Hochstein, Abhijit Thosar, and Casey Rosenthal. 2015. "Chaos Engineering Upgraded." Blog, Netflix, September 25. Accessed 2021-12-22.</a></li>
+                                      <li><a rel="nofollow" href="https://www.gremlin.com/community/tutorials/chaos-engineering-the-history-principles-and-practice/">Butow, Tammy. 2021. "Chaos Engineering: the history, principles, and practice." Tutorial, Gremlin, May 5. Accessed 2021-12-23.</a></li>
+                                      <li><a rel="nofollow" href="https://netflixtechblog.com/the-netflix-simian-army-16e57fbab116">Izrailevsky, Yury, and Ariel Tseitlin. 2011. "The Netflix Simian Army." Blog, Netflix, July 19. Accessed 2021-12-24.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1928
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="Govindpathak" src="/images/avatar/2747.581454949.1666390416.jpg" alt="Avatar of user Govindpathak">
+    <a href="/user/Govindpathak" rel="nofollow noindex">Govindpathak</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1630
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 9
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2181
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                3
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                10
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                8
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              11K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Chaos Engineering." Version 10, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/chaos-engineering</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 320.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/design">design</a>
+        <a href="/site-map/browse-articles/testing">testing</a>
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/debugging">debugging</a>
+        <a href="/site-map/browse-articles/maintenance">maintenance</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/chaos-engineering" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Security Chaos Engineering
+    <a href="/site-map/add-article?title=Security%20Chaos%20Engineering" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      SaaS Testing
+    <a href="/site-map/add-article?title=SaaS%20Testing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Cloud Monitoring
+    <a href="/site-map/add-article?title=Cloud%20Monitoring" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Performance Testing in the Cloud
+    <a href="/site-map/add-article?title=Performance%20Testing%20in%20the%20Cloud" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/three-rs-of-security">Three Rs of Security</a>
+      </li>
+<li>
+          <a href="/shift-left">Shift Left</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116798e1809.12e53beb9285d3e0d1265dd3a08e01a8">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116798e1809.12e53beb9285d3e0d1265dd3a08e01a8">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

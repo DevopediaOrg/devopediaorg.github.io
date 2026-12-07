@@ -1,0 +1,1163 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="tintin, arvindpdmn">
+    <meta name="description" content="With the wide adoption of container-based applications, systems became more complex and security risks increased. This laid the groundwork for container security. Vulnerabilities like dirty copy-on-write only furthered this thinking. This led to a shift left in security along the software development lifecycle, making it a key part of each stage in container app development, also known as DevSecOps. The goal is to build secure containers from the ground up without reducing time to market.">
+    <title>Container Security</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/container-security" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://www.youtube.com">
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.doubleclick.net">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link rel="preconnect" href="https://www.google.com">
+        <link rel="preconnect" href="https://i.ytimg.com">
+        <link rel="preconnect" href="https://yt3.ggpht.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Container Security">
+          <meta property="og:description" content="With the wide adoption of container-based applications, systems became more complex and security risks increased. This laid the groundwork for container security. Vulnerabilities like dirty copy-on-write only furthered this thinking. This led to a shift left in security along the software development lifecycle, making it a key part of each stage in container app development, also known as DevSecOps. The goal is to build secure containers from the ground up without reducing time to market.">
+          <meta property="og:url" content="https://devopediaorg.github.io/container-security">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="tintin, arvindpdmn">
+          <meta property="article:published_time" content="2019-08-09T14:20:50Z">
+          <meta property="article:modified_time" content="2022-08-23T12:54:33Z">
+          <meta property="og:updated_time" content="2022-08-23T12:54:33Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/204/1960.1565354364.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/204/1960.1565354364.jpg">
+          <meta property="og:image:alt" content="Comparing container security features of three platforms.  Source: https://www.nccgroup.trust/globalassets/our-research/us/whitepapers/2016/april/ncc_group_understanding_hardening_linux_containers-1-1.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="With the wide adoption of container-based applications, systems became more complex and security risks increased. This laid the groundwork for container security. Vulnerabilities like dirty copy-on-write only furthered this thinking. This led to a shift left in security along the software development lifecycle, making it a key part of each stage in container app development, also known as DevSecOps. The goal is to build secure containers from the ground up without reducing time to market.">
+          <meta name="twitter:title" content="Container Security">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/204/1960.1565354364.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/container-security"
+    },
+    "headline": "Container Security",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/204/1960.1565354364.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "tintin, arvindpdmn"
+    },
+    "keywords": "tools, security, distributed computing, containerization",
+    "wordcount": "1440",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/container-security",
+    "datePublished": "2019-08-09T14:20:50Z",
+    "dateCreated": "2019-08-04T10:32:01Z",
+    "dateModified": "2022-08-23T12:54:33Z",
+    "description": "With the wide adoption of container-based applications, systems became more complex and security risks increased. This laid the groundwork for container security. Vulnerabilities like dirty copy-on-write only furthered this thinking. This led to a shift left in security along the software development lifecycle, making it a key part of each stage in container app development, also known as DevSecOps. The goal is to build secure containers from the ground up without reducing time to market."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116433f3a38.1b01b83f99ca7fc16c0c43e820555190">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116433f3a38.1b01b83f99ca7fc16c0c43e820555190">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Container Security</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="204" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the basic security mechanisms that come with containers?</a></li>
+            <li><a href="#qst-ans-1">Is it okay to run my process with root access within the container?</a></li>
+            <li><a href="#qst-ans-2">What are the various security threats facing containers?</a></li>
+            <li><a href="#qst-ans-3">What are some best practices to secure containers?</a></li>
+            <li><a href="#qst-ans-4">Isn't it better to use VMs instead of containers for better security?</a></li>
+            <li><a href="#qst-ans-5">Which tools can help me secure my containers?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    23 Aug 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/distributed%20computing">distributed computing</a>
+        <a href="/site-map/browse-articles/containerization">containerization</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/container-security" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/containerization">Containerization</a>
+      </li>
+<li>
+          <a href="/container-orchestration">Container Orchestration</a>
+      </li>
+<li>
+      DevSecOps
+    <a href="/site-map/add-article?title=DevSecOps" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/three-rs-of-security">Three Rs of Security </a>
+      </li>
+<li>
+          Cloud Security
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+      Cloud Monitoring
+    <a href="/site-map/add-article?title=Cloud%20Monitoring" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2022-08-23 12:54:33</span>
+    <div class="pull-right" data-id="204" data-vid="3769"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3769,2595</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,3769</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      YouTube embed: start argument in URL corrected.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2021-06-28 15:58:59</span>
+    <div class="pull-right" data-id="204" data-vid="2595"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2595,1538</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2595</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Spelling correction.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-08-11 05:13:29</span>
+    <div class="pull-right" data-id="204" data-vid="1538"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1538,1537</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1538</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/tintin" rel="nofollow noindex">tintin</a><br>
+      </div>
+      Spelling correction
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-08-09 17:43:01</span>
+    <div class="pull-right" data-id="204" data-vid="1537"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1537,1532</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1537</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/tintin" rel="nofollow noindex">tintin</a><br>
+      </div>
+      New milestone added about runc bug.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-08-09 14:20:50</span>
+    <div class="pull-right" data-id="204" data-vid="1532"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1532,1531</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1532</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      No changes. Publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-08-09 12:55:18</span>
+    <div class="pull-right" data-id="204" data-vid="1531"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1531,1527</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1531</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/tintin" rel="nofollow noindex">tintin</a><br>
+      </div>
+      Moved old answer to Summary. Other sections done. Ready for review. Didn't spend much time on milestones but we could add more.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-08-04 10:32:01</span>
+    <div class="pull-right" data-id="204" data-vid="1527"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1527</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Moving content from Containerization article.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3769" class="">2022-08-23 12:54:33 by arvindpdmn</option>
+                                <option value="2595" class="">2021-06-28 15:58:59 by arvindpdmn</option>
+                                <option value="1538" class="">2019-08-11 05:13:29 by tintin</option>
+                                <option value="1537" class="">2019-08-09 17:43:01 by tintin</option>
+                                <option value="1532" class="">2019-08-09 14:20:50 by arvindpdmn</option>
+                                <option value="1531" class="">2019-08-09 12:55:18 by tintin</option>
+                                <option value="1527" class="">2019-08-04 10:32:01 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="1420.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+Further Reading: 404 HTTP response: https://www.docker.com/sites/default/files/WP_IntrotoContainerSecurity_08.19.2016.pdf
+
+Redirected URLs:
+References: https://hytrust.com/cloudcontrol-for-containers/ &amp;amp;rarr; https://www.entrust.com/digital-security/cloud-security-posture-management/cloudcontrol-containers
+References: https://www.esecurityplanet.com/products/top-container-and-kubernetes-security-vendors.html &amp;amp;rarr; https://www.esecurityplanet.com/products/container-and-kubernetes-security-vendors/
+References: https://www.twistlock.com/2017/07/06/ultimate-guide-container-security/ &amp;amp;rarr; https://www.paloaltonetworks.com/prisma/cloud
+References: https://blog.docker.com/2015/08/docker-1-8-content-trust-toolbox-registry-orchestration/ &amp;amp;rarr; https://www.docker.com/blog/
+Further Reading: https://www.redhat.com/en/resources/container-security-openshift-cloud-devops-whitepaper &amp;amp;rarr; https://www.redhat.com/en/resources/layered-approach-container-kubernetes-security-whitepaper
+">
+  <div class="item-head">
+        <span class="">2022-08-23 12:54:59</span>
+    <div class="pull-right" data-id="1420" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>Further Reading: 404 HTTP response: <a rel="nofollow noopener" href="https://www.docker.com/sites/default/files/WP_IntrotoContainerSecurity_08.19.2016.pdf" target="_blank">https://www.docker.com/sites/default/files/WP_IntrotoContainerSecurity_08.19.2016.pdf</a>
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://hytrust.com/cloudcontrol-for-containers/" target="_blank">https://hytrust.com/cloudcontrol-for-containers/</a> → <a rel="nofollow noopener" href="https://www.entrust.com/digital-security/cloud-security-posture-management/cloudcontrol-containers" target="_blank">https://www.entrust.com/digital-security/cloud-security-posture-management/cloudcontrol-containers</a>
+<br>References: <a rel="nofollow noopener" href="https://www.esecurityplanet.com/products/top-container-and-kubernetes-security-vendors.html" target="_blank">https://www.esecurityplanet.com/products/top-container-and-kubernetes-security-vendors.html</a> → <a rel="nofollow noopener" href="https://www.esecurityplanet.com/products/container-and-kubernetes-security-vendors/" target="_blank">https://www.esecurityplanet.com/products/container-and-kubernetes-security-vendors/</a>
+<br>References: <a rel="nofollow noopener" href="https://www.twistlock.com/2017/07/06/ultimate-guide-container-security/" target="_blank">https://www.twistlock.com/2017/07/06/ultimate-guide-container-security/</a> → <a rel="nofollow noopener" href="https://www.paloaltonetworks.com/prisma/cloud" target="_blank">https://www.paloaltonetworks.com/prisma/cloud</a>
+<br>References: <a rel="nofollow noopener" href="https://blog.docker.com/2015/08/docker-1-8-content-trust-toolbox-registry-orchestration/" target="_blank">https://blog.docker.com/2015/08/docker-1-8-content-trust-toolbox-registry-orchestration/</a> → <a rel="nofollow noopener" href="https://www.docker.com/blog/" target="_blank">https://www.docker.com/blog/</a>
+<br>Further Reading: <a rel="nofollow noopener" href="https://www.redhat.com/en/resources/container-security-openshift-cloud-devops-whitepaper" target="_blank">https://www.redhat.com/en/resources/container-security-openshift-cloud-devops-whitepaper</a> → <a rel="nofollow noopener" href="https://www.redhat.com/en/resources/layered-approach-container-kubernetes-security-whitepaper" target="_blank">https://www.redhat.com/en/resources/layered-approach-container-kubernetes-security-whitepaper</a>
+<br><br>
+</li>
+<li id="618.0" class="last-one " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://www.esecurityplanet.com/products/top-container-and-kubernetes-security-vendors.html &amp;amp;rarr; https://www.esecurityplanet.com/products/container-and-kubernetes-security-vendors/
+References: https://www.twistlock.com/2017/07/06/ultimate-guide-container-security/ &amp;amp;rarr; https://www.paloaltonetworks.com/prisma/cloud
+References: https://blog.docker.com/2015/08/docker-1-8-content-trust-toolbox-registry-orchestration/ &amp;amp;rarr; https://www.docker.com/
+References: https://www.researchgate.net/publication/316602321 &amp;amp;rarr; https://www.researchgate.net/publication/316602321_Understanding_Container_Isolation_Mechanisms_for_Building_Security-Sensitive_Private_Cloud
+Further Reading: https://www.redhat.com/en/resources/container-security-openshift-cloud-devops-whitepaper &amp;amp;rarr; https://www.redhat.com/en/resources/layered-approach-security-detail
+">
+  <div class="item-head">
+        <span class="">2021-06-28 15:59:40</span>
+    <div class="pull-right" data-id="618" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://www.esecurityplanet.com/products/top-container-and-kubernetes-security-vendors.html" target="_blank">https://www.esecurityplanet.com/products/top-container-and-kubernetes-security-vendors.html</a> → <a rel="nofollow noopener" href="https://www.esecurityplanet.com/products/container-and-kubernetes-security-vendors/" target="_blank">https://www.esecurityplanet.com/products/container-and-kubernetes-security-vendors/</a>
+<br>References: <a rel="nofollow noopener" href="https://www.twistlock.com/2017/07/06/ultimate-guide-container-security/" target="_blank">https://www.twistlock.com/2017/07/06/ultimate-guide-container-security/</a> → <a rel="nofollow noopener" href="https://www.paloaltonetworks.com/prisma/cloud" target="_blank">https://www.paloaltonetworks.com/prisma/cloud</a>
+<br>References: <a rel="nofollow noopener" href="https://blog.docker.com/2015/08/docker-1-8-content-trust-toolbox-registry-orchestration/" target="_blank">https://blog.docker.com/2015/08/docker-1-8-content-trust-toolbox-registry-orchestration/</a> → <a rel="nofollow noopener" href="https://www.docker.com/" target="_blank">https://www.docker.com/</a>
+<br>References: <a rel="nofollow noopener" href="https://www.researchgate.net/publication/316602321" target="_blank">https://www.researchgate.net/publication/316602321</a> → <a rel="nofollow noopener" href="https://www.researchgate.net/publication/316602321_Understanding_Container_Isolation_Mechanisms_for_Building_Security-Sensitive_Private_Cloud" target="_blank">https://www.researchgate.net/publication/316602321_Understanding_Container_Isolation_Mechanisms_for_Building_Security-Sensitive_Private_Cloud</a>
+<br>Further Reading: <a rel="nofollow noopener" href="https://www.redhat.com/en/resources/container-security-openshift-cloud-devops-whitepaper" target="_blank">https://www.redhat.com/en/resources/container-security-openshift-cloud-devops-whitepaper</a> → <a rel="nofollow noopener" href="https://www.redhat.com/en/resources/layered-approach-security-detail" target="_blank">https://www.redhat.com/en/resources/layered-approach-security-detail</a>
+<br><br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 421.25px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the basic security mechanisms that come with containers?</a></li>
+            <li><a href="#qst-ans-1">Is it okay to run my process with root access within the container?</a></li>
+            <li><a href="#qst-ans-2">What are the various security threats facing containers?</a></li>
+            <li><a href="#qst-ans-3">What are some best practices to secure containers?</a></li>
+            <li><a href="#qst-ans-4">Isn't it better to use VMs instead of containers for better security?</a></li>
+            <li><a href="#qst-ans-5">Which tools can help me secure my containers?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1194" height="680" src="/images/article/204/1960.1565354364.s.jpg" data-fullsrc="/images/article/204/1960.1565354364.jpg" title="Comparing container security features of three platforms. Source: Grattafiori 2016, sec. 9.13." alt="Comparing container security features of three platforms. Source: Grattafiori 2016, sec. 9.13."><div class="uk-thumbnail-caption">Comparing container security features of three platforms. Source: Grattafiori 2016, sec. 9.13.<sup class="inline-citation"><a href="#Grattafiori-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Grattafiori 2016, sec. 9.13"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>With the wide adoption of container-based applications, systems became more complex and security risks increased. This laid the groundwork for container security. Vulnerabilities like dirty copy-on-write only furthered this thinking. This led to a shift left in security along the software development lifecycle, making it a key part of each stage in container app development, also known as <strong>DevSecOps</strong>. The goal is to build secure containers from the ground up without reducing time to market.
+</p><p>DevOps practice has enabled faster release cycles. At runtime, an application may dynamically scale to hundreds or even thousands of containers. It's impossible to have manual policies to secure these containers. Moreover, a production environment involves many layers such as images, registries, orchestrators and container runtimes.<sup class="inline-citation"><a href="#Tozzi-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tozzi 2017"></a></sup> Hence, traditional security practices can't be directly applied to securing containers.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Which are the basic security mechanisms that come with containers?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="850" height="258" src="/images/article/204/4816.1565354386.s.png" data-fullsrc="/images/article/204/4816.1565354386.png" title="Usage of Linux kernel capabilities by container platforms. Source: Ali Babar and Ramsey 2017, table 5." alt="Usage of Linux kernel capabilities by container platforms. Source: Ali Babar and Ramsey 2017, table 5."><div class="uk-thumbnail-caption">Usage of Linux kernel capabilities by container platforms. Source: Ali Babar and Ramsey 2017, table 5.<sup class="inline-citation"><a href="#Ali-Babar-and-Ramsey-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ali Babar and Ramsey 2017, table 5"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In terms of filesystem, networking and processes, containers are isolated from one another using <strong>namespaces</strong>. To control access to resources such as <abbr data-title="» Central Processing Unit">CPU</abbr> and <abbr data-title="» Random Access Memory">RAM</abbr>, there's <strong>cgroups</strong>.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> 
+</p><p>To control kernel calls from a container, we use Linux kernel features called <strong>capabilities</strong> and <strong>seccomp</strong>. Capabilities provides fine-grained access control such as denying "mount" operations or access to raw sockets. Even if someone gains root access within a container, the damage they can do is limited.<sup class="inline-citation"><a href="#Docker-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Docker Docs 2019a"></a></sup> Secure computing mode (seccomp) disables access to system calls except those allowed. Both these adopt a whitelist approach.<sup class="inline-citation"><a href="#Docker-Docs-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Docker Docs 2019b"></a></sup> 
+</p><p>Red Hat distributions comes with SELinux while Debian distributions come with AppArmor. Both these are security modules that provide access control by implementing <strong>Mandatory Access Control (<abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>)</strong>. Only users and processes with sufficient permissions can perform various actions. The access policies can't be changed by users.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> 
+</p><p>We can also run the kernel with GRSEC and PAX to provide extra compile-time and runtime safety checks.<sup class="inline-citation"><a href="#Docker-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Docker Docs 2019a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Is it okay to run my process with root access within the container?</article-question>
+          <article-answer><p>Some processes running on typical servers run with root privileges. Examples are SSH daemon, cron daemon, logging daemons, kernel modules, and network configuration tools. It may therefore appear that these processes need to run with root privileges inside a container. In reality, such tasks are handled by the infrastructure surrounding the container such as the host machine or the container platform. Even when a specific process needs root privilege, limit access using <em>capabilities</em>.<sup class="inline-citation"><a href="#Docker-Docs-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Docker Docs 2019a"></a></sup> 
+</p><p>In general, stick to the <strong>principle of least privilege</strong>. Don't give more permissions than needed. One way to implement this is to use known user <abbr data-title="» Intrusion Detection">ID</abbr> and group <abbr data-title="» Intrusion Detection">ID</abbr> that have the minimum required privileges. An alternative available in Docker is to use a command-line option; example, <code>docker run --user 1001 ...</code>, which avoids root access.<sup class="inline-citation"><a href="#Campbell-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Campbell 2017"></a></sup> 
+</p><p>Most processes inside containers are app services and should not require root access. Docker itself requires root access but not the containers.<sup class="inline-citation"><a href="#Campbell-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Campbell 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the various security threats facing containers?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="751" height="591" src="/images/article/204/5992.1565354411.s.png" data-fullsrc="/images/article/204/5992.1565354411.png" title="Threats and attack surfaces of containers. Source: HyTrust 2019." alt="Threats and attack surfaces of containers. Source: HyTrust 2019."><div class="uk-thumbnail-caption">Threats and attack surfaces of containers. Source: HyTrust 2019.<sup class="inline-citation"><a href="#HyTrust-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="HyTrust 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» National Institute for Standards and Technology
+» National Institute of Standards and Technology">NIST</abbr> has identified key threats to containers:<sup class="inline-citation"><a href="#Souppaya-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Souppaya et al. 2017, sec. 3"></a></sup> <sup class="inline-citation"><a href="#McAllister-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McAllister 2018"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Image</strong>: An image may lack security updates or become outdated, particularly when security bugs have been discovered after the image was created. Image may contain a misconfiguration, such as running a command with a greater privilege than needed. Image may include malware, particularly when a base layer comes from a third party or untrusted source. Secrets such as SSH private keys may be in the image as clear texts.</li>
+<li><strong>Registry</strong>: Images stored at registries may be stale. Registries themselves can be compromised. Pulling images over insecure connections is also an issue.</li>
+<li><strong>Orchestrator</strong>: If access privileges are not properly scoped, users can access and affect containers that don't belong to them. Wrong configurations may allow unauthorized nodes to join a cluster.</li>
+<li><strong>Container</strong>: At runtime, a malicious software can affect other containers or the host <abbr data-title="» Operating System">OS</abbr>. App vulnerabilities can affect the container. Unplanned or unsanctioned containers, especially in a development environment, are a risk.</li>
+<li><strong>Host</strong>: The host itself has an attack surface. Because the kernel is shared, runtime isolation is not as high as that of hypervisors.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are some best practices to secure containers?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1020" height="680" src="/images/article/204/3618.1565354438.s.png" data-fullsrc="/images/article/204/3618.1565354438.png" title="Automate image scans and runtime audits. Source: Mouat 2016." alt="Automate image scans and runtime audits. Source: Mouat 2016."><div class="uk-thumbnail-caption">Automate image scans and runtime audits. Source: Mouat 2016.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>We list some industry best practices to secure containers:
+</p><ul class="list-in-ans">
+<li>Called image provenance, have a system such as <em>Docker Content Trust</em> to identify the source of an image that's running in production.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> </li>
+<li>Containers must run with minimum resources and privileges. Use <em>AppArmor</em> or <em>SELinux</em> to enforce access control. Perhaps the most important advice is to not use root privilege to run the container's main process.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> </li>
+<li>At runtime, detect threats and respond to the same automatically.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> </li>
+<li>Vulnerability scanning, regular auditing, and software updates must be automated.<sup class="inline-citation"><a href="#McAllister-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McAllister 2018"></a></sup> <sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> </li>
+<li>Since containers are not permanent, traditional operational models may not work. Organizations may have to formalize new models.<sup class="inline-citation"><a href="#McAllister-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McAllister 2018"></a></sup> </li>
+<li>Use <em>Docker Bench for Security</em> to know if you're following best practices around container deployment.<sup class="inline-citation"><a href="#Shoenberger-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shoenberger 2019"></a></sup> </li>
+<li>Minimize the use of third-party images and use only signed images.<sup class="inline-citation"><a href="#Trend-Micro-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Trend Micro 2019"></a></sup> </li>
+<li>Mount the host filesystem as read-only or disable UNIX sockets, thus limiting access to an attacker.<sup class="inline-citation"><a href="#Trend-Micro-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Trend Micro 2019"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Isn't it better to use <abbr data-title="» Virtual Machine">VM</abbr>s instead of containers for better security?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="640" height="383" src="/images/article/204/8601.1565354477.s.jpg" data-fullsrc="/images/article/204/8601.1565354477.jpg" title="Kata brings the security of VMs to containers. Source: Fulton III 2017." alt="Kata brings the security of VMs to containers. Source: Fulton III 2017."><div class="uk-thumbnail-caption">Kata brings the security of <abbr data-title="» Virtual Machine">VM</abbr>s to containers. Source: Fulton III 2017.<sup class="inline-citation"><a href="#Fulton-III-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fulton III 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Containers offer only software-based isolation using namespaces and cgroups. Multiple containers share the same kernel. If one container is compromised, the attacker can potentially gain access to other containers on the host. This is where the hypervisor layer of <abbr data-title="» Virtual Machine">VM</abbr>s provides hardware-enforced isolation.<sup class="inline-citation"><a href="#Fulton-III-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fulton III 2017"></a></sup> 
+</p><p>But it's possible to mix both <abbr data-title="» Virtual Machine">VM</abbr>s and containers. By running multiple containers inside a <abbr data-title="» Virtual Machine">VM</abbr>, we get the performance of containers without sacrificing the security of hypervisor. It's common among cloud providers to isolate tenants using <abbr data-title="» Virtual Machine">VM</abbr>s. For greater security, we can use <abbr data-title="» Virtual Machine">VM</abbr>s to separate containers that need to run at different security levels. For example, a billing service may run at a higher security level compared to a user-facing web service.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> 
+</p><p>Joyent and IBM isolate tenants by running containers on bare metal without using <abbr data-title="» Virtual Machine">VM</abbr>s. Hyper, Intel and VMware are building fast <abbr data-title="» Virtual Machine">VM</abbr>-based frameworks with the aim of getting the best of both worlds.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> The idea is to secure a container without the bloat of a <abbr data-title="» Virtual Machine">VM</abbr>. This is being called <strong>Kata Containers</strong>. It uses <em>runV</em> container runtime.<sup class="inline-citation"><a href="#Fulton-III-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fulton III 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Which tools can help me secure my containers?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><div class="video-embed"><iframe class="uk-responsive-width" src="https://www.youtube.com/embed/dCSD6bZyE1w?start=61" title="Embedded video" allowfullscreen=""></iframe></div><div class="uk-thumbnail-caption">Tips to select the right tool for container security. Source: Prevent Breach 2018.<sup class="inline-citation"><a href="#Prevent-Breach-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Prevent Breach 2018"></a></sup> </div></figure><p>While container platforms and containers themselves offer a basic level of security, this isn't enough. There's a need to scan container images or monitor a running container. There are many vendors offering products that do these. Some of them are Alert Logic, Anchore, Aporeto, Aqua Security, Capsule8, NeuVector, Qualys, StackRox, Sysdig, and Twistlock.<sup class="inline-citation"><a href="#Kerner-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kerner 2018"></a></sup> 
+</p><p>Any good tool should have visibility of containers, images and host processes. It should validate container signatures. It should alert when there are image drifts. It should monitor slaves and masters of Swarm or Kubernetes clusters. Tool should have an easy-to-use dashboard. It should make use of image metadata to enable filtering by labels and tags. It should classify threats by severity and priority. Select a tool that integrates well with your <abbr data-title="» Continuous Integration">CI</abbr>/<abbr data-title="» Check Digit
+» Collaboration Detector
+» Continuous Delivery
+» Continuous Delivery/Deployment
+» Continuous Deployment">CD</abbr> pipeline.<sup class="inline-citation"><a href="#Prevent-Breach-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Prevent Breach 2018"></a></sup> 
+</p><p>Google's Container Registry vulnerability scanning,<sup class="inline-citation"><a href="#Kaul-and-Oviedo-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kaul and Oviedo 2018"></a></sup> Red Hat's Atomic Scan, IBM's Bluemix Vulnerability Advisor, CoreOS Clair, Docker Security Scanning, Aqua Security's Peekr, and Twistlock Trust can do security scanning. Runtime threat detection and response are offered by Aqua Security, Joyent Triton SmartOS, Twistlock and Red Hat OpenShift.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>Docker Content Trust (<abbr data-title="» Docker Content Trust">DCT</abbr>)</strong> is released as a new feature in Docker Engine 1.8.<sup class="inline-citation"><a href="#Firshman-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Firshman 2015"></a></sup> This adds a digital signature to an image before it's pushed to the registry. When images are pulled, the signatures are verified. Through the implementation of The Update Framework (<abbr data-title="» The Update Framework">TUF</abbr>), rollback attacks and freeze attacks are also prevented.<sup class="inline-citation"><a href="#Mouat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mouat 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>By using a vulnerability in the Linux kernel, called Dirty Copy-on-Write or <abbr data-title="» Common Vulnerabilities and Exposures">CVE</abbr>-2016-5195, one researcher creates an exploit that achieves <strong>container escape</strong>, essentially allowing the attacker to do things outside the container. The exploit uses Linux's virtual Dynamic Shared Object (<abbr data-title="» Virtual Dynamic Shared Object">vDSO</abbr>).<sup class="inline-citation"><a href="#Lawrence-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lawrence 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1458" height="680" src="/images/article/204/4221.1565354501.s.png" data-fullsrc="/images/article/204/4221.1565354501.png" title="Container image scanning within CI/CD pipeline. Source: Kaul and Oviedo 2018." alt="Container image scanning within CI/CD pipeline. Source: Kaul and Oviedo 2018."><div class="uk-thumbnail-caption milestone-img-caption">Container image scanning within <abbr data-title="» Continuous Integration">CI</abbr>/<abbr data-title="» Check Digit
+» Collaboration Detector
+» Continuous Delivery
+» Continuous Delivery/Deployment
+» Continuous Deployment">CD</abbr> pipeline. Source: Kaul and Oviedo 2018.<sup class="inline-citation"><a href="#Kaul-and-Oviedo-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kaul and Oviedo 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Google launches beta version of <strong>Container Registry vulnerability scanning</strong>. This helps within a <abbr data-title="» Continuous Integration">CI</abbr>/<abbr data-title="» Check Digit
+» Collaboration Detector
+» Continuous Delivery
+» Continuous Delivery/Deployment
+» Continuous Deployment">CD</abbr> pipeline and prevents deployment of images that have vulnerabilities.<sup class="inline-citation"><a href="#Kaul-and-Oviedo-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kaul and Oviedo 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Two researchers discover a way to escape from a container into the host system and obtain root privileges. This is possible with a compromised container even if it's using the default or hardened configuration. The exploit overwrites <code>docker-runc</code> binary on the host with malicious software.<sup class="inline-citation"><a href="#Iwaniuk-and-Popławski-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iwaniuk and Popławski 2019"></a></sup> This bug in runc, called <abbr data-title="» Common Vulnerabilities and Exposures">CVE</abbr>-2019-5736, affects Docker and other container platforms. A patch is released in February.<sup class="inline-citation"><a href="#Jennings-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jennings 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Ali-Babar-and-Ramsey-2017">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/316602321">
+            Ali Babar, Muhammad and Ben Ramsey. 2017. "Understanding Container Isolation Mechanisms for Building Security-Sensitive Private Cloud." Centre for Research on Engineering Software Technologies, University of Adelaide, via ResearchGate, January. Accessed 2019-08-09.
+          </a>
+                </li>
+              <li id="Campbell-2017">
+                  <a rel="nofollow" href="https://medium.com/@mccode/processes-in-containers-should-not-run-as-root-2feae3f0df3b" data-archivedts="20200620120741">
+            Campbell, Marc. 2017. "Processes In Containers Should Not Run As Root." Medium, September 28. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120741/https://medium.com/@mccode/processes-in-containers-should-not-run-as-root-2feae3f0df3b"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:07:41 UTC"></i></a></li>
+              <li id="Docker-Docs-2019a">
+                  <a rel="nofollow" href="https://docs.docker.com/engine/security/security/" data-archivedts="20200620120749">
+            Docker Docs. 2019a. "Docker security." Docker v19.03, August 02. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120749/https://docs.docker.com/engine/security/security/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:07:49 UTC"></i></a></li>
+              <li id="Docker-Docs-2019b">
+                  <a rel="nofollow" href="https://docs.docker.com/engine/security/seccomp/" data-archivedts="20200620120755">
+            Docker Docs. 2019b. "Seccomp security profiles for Docker." Docker v19.03, August 02. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120755/https://docs.docker.com/engine/security/seccomp/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:07:55 UTC"></i></a></li>
+              <li id="Firshman-2015">
+                  <a rel="nofollow" href="https://blog.docker.com/2015/08/docker-1-8-content-trust-toolbox-registry-orchestration/">
+            Firshman, Ben. 2015. "Announcing Docker 1.8: Content Trust, Toolbox, and Updates to Registry and Orchestration." Blog, Docker, August 12. Accessed 2019-08-09.
+          </a>
+                </li>
+              <li id="Fulton-III-2017">
+                  <a rel="nofollow" href="https://thenewstack.io/kata-containers-secure-lightweight-virtual-machines-container-environments/" data-archivedts="20200620120735">
+            Fulton III, Scott M. 2017. "Kata Containers: Secure, Lightweight Virtual Machines for Container Environments." The New Stack, December 18. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120735/https://thenewstack.io/kata-containers-secure-lightweight-virtual-machines-container-environments/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:07:35 UTC"></i></a></li>
+              <li id="Grattafiori-2016">
+                  <a rel="nofollow" href="https://www.nccgroup.trust/globalassets/our-research/us/whitepapers/2016/april/ncc_group_understanding_hardening_linux_containers-1-1.pdf" data-archivedts="20210628155944">
+            Grattafiori, Aaron. 2016. "Understanding and Hardening Linux Containers." NCC Group Whitepaper, Version 1.1, June 29. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210628155944/https://www.nccgroup.trust/globalassets/our-research/us/whitepapers/2016/april/ncc_group_understanding_hardening_linux_containers-1-1.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-06-28 15:59:44 UTC"></i></a></li>
+              <li id="HyTrust-2019">
+                  <a rel="nofollow" href="https://hytrust.com/cloudcontrol-for-containers/">
+            HyTrust. 2019. "HyTrust CloudControl 6.0 Container Edition." Accessed 2019-08-09.
+          </a>
+                </li>
+              <li id="Iwaniuk-and-Popławski-2019">
+                  <a rel="nofollow" href="https://blog.dragonsector.pl/2019/02/cve-2019-5736-escape-from-docker-and.html" data-archivedts="20200620120815">
+            Iwaniuk, Adam, and Borys Popławski. 2019. "CVE-2019-5736: Escape from Docker and Kubernetes containers to root on host." Blog, Dragon Sector, February 13. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120815/https://blog.dragonsector.pl/2019/02/cve-2019-5736-escape-from-docker-and.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:08:15 UTC"></i></a></li>
+              <li id="Jennings-2019">
+                  <a rel="nofollow" href="https://techbeacon.com/security/hackers-love-docker-container-catastrophe-3-2-1" data-archivedts="20200620120808">
+            Jennings, Richi. 2019. "Hackers love Docker: Container catastrophe in 3, 2, 1..." TechBeacon, February 14. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120808/https://techbeacon.com/security/hackers-love-docker-container-catastrophe-3-2-1"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:08:08 UTC"></i></a></li>
+              <li id="Kaul-and-Oviedo-2018">
+                  <a rel="nofollow" href="https://cloud.google.com/blog/products/containers-kubernetes/guard-against-security-vulnerabilities-with-container-registry-vulnerability-scanning" data-archivedts="20200620120648">
+            Kaul, Nikhil and Juan Sebastian Oviedo. 2018. "Guard against security vulnerabilities in your software supply chain with Container Registry vulnerability scanning." Blog, Google Cloud, September 20. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120648/https://cloud.google.com/blog/products/containers-kubernetes/guard-against-security-vulnerabilities-with-container-registry-vulnerability-scanning"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:06:48 UTC"></i></a></li>
+              <li id="Kerner-2018">
+                  <a rel="nofollow" href="https://www.esecurityplanet.com/products/top-container-and-kubernetes-security-vendors.html" data-archivedts="20200620120711">
+            Kerner, Sean Michael. 2018. "10 Top Container and Kubernetes Security Vendors." eSecurity Planet, December 26. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120711/https://www.esecurityplanet.com/products/top-container-and-kubernetes-security-vendors.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:07:11 UTC"></i></a></li>
+              <li id="Lawrence-2016">
+                  <a rel="nofollow" href="https://blog.paranoidsoftware.com/dirty-cow-cve-2016-5195-docker-container-escape/" data-archivedts="20200620120801">
+            Lawrence, Gabriel. 2016. "Dirty COW - (CVE-2016-5195) - Docker Container Escape." Blog, Paranoid Software, October 26. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120801/https://blog.paranoidsoftware.com/dirty-cow-cve-2016-5195-docker-container-escape/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:08:01 UTC"></i></a></li>
+              <li id="McAllister-2018">
+                  <a rel="nofollow" href="https://techbeacon.com/enterprise-it/container-security-what-you-need-know-about-nist-standards" data-archivedts="20200620120728">
+            McAllister, Neil. 2018. "Container security: What you need to know about the NIST standards." TechBeacon, May 04. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120728/https://techbeacon.com/enterprise-it/container-security-what-you-need-know-about-nist-standards"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:07:28 UTC"></i></a></li>
+              <li id="Mouat-2016">
+                  <a rel="nofollow" href="https://thenewstack.io/assessing-the-state-current-container-security/" data-archivedts="20200620120641">
+            Mouat, Adrian. 2016. "Assessing the Current State of Container Security." The New Stack, September 12. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120641/https://thenewstack.io/assessing-the-state-current-container-security/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:06:41 UTC"></i></a></li>
+              <li id="Prevent-Breach-2018">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=dCSD6bZyE1w" data-archivedts="20200620120634">
+            Prevent Breach. 2018. "Container Security: What to Look For." Prevent Breach, via YouTube, June 27. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120634/https://www.youtube.com/watch?v=dCSD6bZyE1w"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:06:34 UTC"></i></a></li>
+              <li id="Shoenberger-2019">
+                  <a rel="nofollow" href="https://www.threatstack.com/blog/docker-security-tips-best-practices" data-archivedts="20200620120655">
+            Shoenberger, John. 2019. "Docker Security Tips &amp; Best Practices." Threat Stack, January 03. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120655/https://www.threatstack.com/blog/docker-security-tips-best-practices"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:06:55 UTC"></i></a></li>
+              <li id="Souppaya-et-al.-2017">
+                  <a rel="nofollow" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf" data-archivedts="20200620120718">
+            Souppaya, Murugiah, John Morello, and Karen Scarfone. 2017. "Application Container Security Guide." NIST Special Publication 800-190, September. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120718/https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:07:18 UTC"></i></a></li>
+              <li id="Tozzi-2017">
+                  <a rel="nofollow" href="https://www.twistlock.com/2017/07/06/ultimate-guide-container-security/">
+            Tozzi, Chris. 2017. "The Ultimate Guide to Container Security." Twistlock, July 06. Accessed 2019-08-09.
+          </a>
+                </li>
+              <li id="Trend-Micro-2019">
+                  <a rel="nofollow" href="https://www.trendmicro.com/vinfo/us/security/news/security-technology/container-security-examining-potential-threats-to-the-container-environment" data-archivedts="20200620120702">
+            Trend Micro. 2019. "Container Security: Examining Potential Threats to the Container Environment." Trend Micro, May 14. Accessed 2019-08-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620120702/https://www.trendmicro.com/vinfo/us/security/news/security-technology/container-security-examining-potential-threats-to-the-container-environment"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:07:02 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://neuvector.com/container-security/15-tips-run-time-container-security-strategy/">Huang, Fei. 2016. "15 Tips for a Run-time Container Security Strategy." NeuVector, October 11. Updated 2018-03-22. Accessed 2019-08-09.</a></li>
+                                      <li><a rel="nofollow" href="https://www.trendmicro.com/vinfo/us/security/news/security-technology/container-security-examining-potential-threats-to-the-container-environment">Trend Micro. 2019. "Container Security: Examining Potential Threats to the Container Environment." Trend Micro, May 14. Accessed 2019-08-09.</a></li>
+                                      <li><a rel="nofollow" href="https://www.redhat.com/en/resources/container-security-openshift-cloud-devops-whitepaper">RedHat. 2019. "Ten layers of container security." Resources, RedHat. Accessed 2019-08-09.</a></li>
+                                      <li><a rel="nofollow" href="https://www.docker.com/sites/default/files/WP_IntrotoContainerSecurity_08.19.2016.pdf">Docker. 2016. "Introduction to Container Security." White paper, Docker, August. Accessed 2019-08-09.</a></li>
+                                      <li><a rel="nofollow" href="https://www.nccgroup.trust/globalassets/our-research/us/whitepapers/2016/april/ncc_group_understanding_hardening_linux_containers-1-1.pdf">Grattafiori, Aaron. 2016. "Understanding and Hardening Linux Containers." NCC Group Whitepaper, Version 1.1, June 29. Accessed 2019-08-09.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="tintin" src="/images/avatar/45.944961848.1566006856.png" alt="Avatar of user tintin">
+    <a href="/user/tintin" rel="nofollow noindex">tintin</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1435
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 108
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1440
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                7
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                2
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              6
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              8531
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Container Security." Version 7, August 23. Accessed 2026-11-29. https://devopediaorg.github.io/container-security</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    23 Aug 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/distributed%20computing">distributed computing</a>
+        <a href="/site-map/browse-articles/containerization">containerization</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/container-security" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/containerization">Containerization</a>
+      </li>
+<li>
+          <a href="/container-orchestration">Container Orchestration</a>
+      </li>
+<li>
+      DevSecOps
+    <a href="/site-map/add-article?title=DevSecOps" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/three-rs-of-security">Three Rs of Security </a>
+      </li>
+<li>
+          Cloud Security
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+      Cloud Monitoring
+    <a href="/site-map/add-article?title=Cloud%20Monitoring" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116433f3a38.1b01b83f99ca7fc16c0c43e820555190">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116433f3a38.1b01b83f99ca7fc16c0c43e820555190">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

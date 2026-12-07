@@ -1,0 +1,1288 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Given a sequence of N-1 words, an N-gram model predicts the most probable word that might follow this sequence. It's a probabilistic model that's trained on a corpus of text. Such a model is useful in many NLP applications including speech recognition, machine translation and predictive text input.">
+    <title>N-Gram Model</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/n-gram-model" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        <link rel="preconnect" href="https://www.youtube.com">
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.doubleclick.net">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link rel="preconnect" href="https://www.google.com">
+        <link rel="preconnect" href="https://i.ytimg.com">
+        <link rel="preconnect" href="https://yt3.ggpht.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="N-Gram Model">
+          <meta property="og:description" content="Given a sequence of N-1 words, an N-gram model predicts the most probable word that might follow this sequence. It's a probabilistic model that's trained on a corpus of text. Such a model is useful in many NLP applications including speech recognition, machine translation and predictive text input.">
+          <meta property="og:url" content="https://devopediaorg.github.io/n-gram-model">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2019-09-26T12:12:22Z">
+          <meta property="article:modified_time" content="2023-03-01T17:49:08Z">
+          <meta property="og:updated_time" content="2023-03-01T17:49:08Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/219/7769.1569499135.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/219/7769.1569499135.jpg">
+          <meta property="og:image:alt" content="Perplexity helps us compare different N-gram models.  Source: https://slideplayer.com/slide/4173894/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Given a sequence of N-1 words, an N-gram model predicts the most probable word that might follow this sequence. It's a probabilistic model that's trained on a corpus of text. Such a model is useful in many NLP applications including speech recognition, machine translation and predictive text input.">
+          <meta name="twitter:title" content="N-Gram Model">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/219/7769.1569499135.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/n-gram-model"
+    },
+    "headline": "N-Gram Model",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/219/7769.1569499135.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, natural language processing, modelling",
+    "wordcount": "1716",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/n-gram-model",
+    "datePublished": "2019-09-26T12:12:22Z",
+    "dateCreated": "2019-09-25T07:15:21Z",
+    "dateModified": "2023-03-01T17:49:08Z",
+    "description": "Given a sequence of N-1 words, an N-gram model predicts the most probable word that might follow this sequence. It's a probabilistic model that's trained on a corpus of text. Such a model is useful in many NLP applications including speech recognition, machine translation and predictive text input."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11648209304.b74dfd3bc5c538135532a96fc0632755">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11648209304.b74dfd3bc5c538135532a96fc0632755">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">N-Gram Model</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="219" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain N-gram models with an example?</a></li>
+            <li><a href="#qst-ans-1">What are typical applications of N-gram models?</a></li>
+            <li><a href="#qst-ans-2">How do we evaluate an N-gram model?</a></li>
+            <li><a href="#qst-ans-3">What is smoothing in the context of N-gram modelling?</a></li>
+            <li><a href="#qst-ans-4">How do backoff and interpolation techniques help N-gram models?</a></li>
+            <li><a href="#qst-ans-5">What are some limitations of N-gram models?</a></li>
+            <li><a href="#qst-ans-6">What software tools are available to do N-gram modelling?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    01 Mar 2023</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/n-gram-model" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/language-modelling">Language Modelling</a>
+      </li>
+<li>
+          <a href="/hidden-markov-model">Hidden Markov Model</a>
+      </li>
+<li>
+          <a href="/text-corpus-for-nlp">Text Corpus for NLP</a>
+      </li>
+<li>
+      Kneser-Ney Smoothing
+    <a href="/site-map/add-article?title=Kneser-Ney%20Smoothing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Information Theory
+    <a href="/site-map/add-article?title=Information%20Theory" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Katz Backoff
+    <a href="/site-map/add-article?title=Katz%20Backoff" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2023-03-01 17:49:08</span>
+    <div class="pull-right" data-id="219" data-vid="3924"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3924,2479</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,3924</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Replacing dead video link.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2021-03-29 03:16:46</span>
+    <div class="pull-right" data-id="219" data-vid="2479"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2479,2205</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,2479</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Replaced missing YouTube video with an alternative.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2020-08-12 09:14:36</span>
+    <div class="pull-right" data-id="219" data-vid="2205"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2205,1941</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2205</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      LDC acronym corrected.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2020-01-25 13:05:09</span>
+    <div class="pull-right" data-id="219" data-vid="1941"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1941,1882</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1941</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding more milestones.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2020-01-06 07:52:55</span>
+    <div class="pull-right" data-id="219" data-vid="1882"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1882,1639</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1882</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated See Also
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-09-27 11:49:37</span>
+    <div class="pull-right" data-id="219" data-vid="1639"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1639,1637</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1639</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Add citations.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-09-26 12:12:22</span>
+    <div class="pull-right" data-id="219" data-vid="1637"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1637,1636</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1637</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing all content. Publishing.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-09-25 07:15:21</span>
+    <div class="pull-right" data-id="219" data-vid="1636"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1636</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3924" class="">2023-03-01 17:49:08 by arvindpdmn</option>
+                                <option value="2479" class="">2021-03-29 03:16:46 by arvindpdmn</option>
+                                <option value="2205" class="">2020-08-12 09:14:36 by arvindpdmn</option>
+                                <option value="1941" class="">2020-01-25 13:05:09 by arvindpdmn</option>
+                                <option value="1882" class="">2020-01-06 07:52:55 by arvindpdmn</option>
+                                <option value="1639" class="">2019-09-27 11:49:37 by arvindpdmn</option>
+                                <option value="1637" class="">2019-09-26 12:12:22 by arvindpdmn</option>
+                                <option value="1636" class="">2019-09-25 07:15:21 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li><li id="1526.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 404 HTTP response: https://www.coursera.org/lecture/language-processing/smoothing-what-if-we-see-new-n-grams-EHWHb
+
+Redirected URLs:
+References: https://dl.acm.org/citation.cfm?id=860528 &amp;amp;rarr; https://dl.acm.org/doi/10.1145/860435.860528
+References: https://developer.ibm.com/articles/cc-patterns-artificial-intelligence-part2/ &amp;amp;rarr; https://developer.ibm.com/learningpaths/get-started-artificial-intelligence/
+References: https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf &amp;amp;rarr; https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df
+">
+  <div class="item-head">
+        <span class="">2023-03-01 17:50:05</span>
+    <div class="pull-right" data-id="1526" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="https://www.coursera.org/lecture/language-processing/smoothing-what-if-we-see-new-n-grams-EHWHb" target="_blank">https://www.coursera.org/lecture/language-processing/smoothing-what-if-we-see-new-n-grams-EHWHb</a>
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://dl.acm.org/citation.cfm?id=860528" target="_blank">https://dl.acm.org/citation.cfm?id=860528</a> → <a rel="nofollow noopener" href="https://dl.acm.org/doi/10.1145/860435.860528" target="_blank">https://dl.acm.org/doi/10.1145/860435.860528</a>
+<br>References: <a rel="nofollow noopener" href="https://developer.ibm.com/articles/cc-patterns-artificial-intelligence-part2/" target="_blank">https://developer.ibm.com/articles/cc-patterns-artificial-intelligence-part2/</a> → <a rel="nofollow noopener" href="https://developer.ibm.com/learningpaths/get-started-artificial-intelligence/" target="_blank">https://developer.ibm.com/learningpaths/get-started-artificial-intelligence/</a>
+<br>References: <a rel="nofollow noopener" href="https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf" target="_blank">https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf</a> → <a rel="nofollow noopener" href="https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df" target="_blank">https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df</a>
+<br><br>
+</li>
+<li id="545.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 404 HTTP response: http://www.albertauyeung.com/post/generating-ngrams-python/
+
+Redirected URLs:
+References: https://dl.acm.org/citation.cfm?id=860528 &amp;amp;rarr; https://dl.acm.org/doi/10.1145/860435.860528
+References: https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf &amp;amp;rarr; https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df
+">
+  <div class="item-head">
+        <span class="">2021-03-29 03:17:18</span>
+    <div class="pull-right" data-id="545" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://www.albertauyeung.com/post/generating-ngrams-python/" target="_blank">http://www.albertauyeung.com/post/generating-ngrams-python/</a>
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://dl.acm.org/citation.cfm?id=860528" target="_blank">https://dl.acm.org/citation.cfm?id=860528</a> → <a rel="nofollow noopener" href="https://dl.acm.org/doi/10.1145/860435.860528" target="_blank">https://dl.acm.org/doi/10.1145/860435.860528</a>
+<br>References: <a rel="nofollow noopener" href="https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf" target="_blank">https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf</a> → <a rel="nofollow noopener" href="https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df" target="_blank">https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df</a>
+<br><br>
+</li>
+<li id="429.0" class="last-one " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 404 HTTP response: http://www.albertauyeung.com/post/generating-ngrams-python/
+
+Redirected URLs:
+References: https://dl.acm.org/citation.cfm?id=860528 &amp;amp;rarr; https://dl.acm.org/action/cookieAbsent
+References: http://www.albertauyeung.com/post/generating-ngrams-python/ &amp;amp;rarr; https://albertauyeung.github.io/post/generating-ngrams-python/
+References: https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf &amp;amp;rarr; https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df
+">
+  <div class="item-head">
+        <span class="">2020-08-12 09:15:32</span>
+    <div class="pull-right" data-id="429" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://www.albertauyeung.com/post/generating-ngrams-python/" target="_blank">http://www.albertauyeung.com/post/generating-ngrams-python/</a>
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://dl.acm.org/citation.cfm?id=860528" target="_blank">https://dl.acm.org/citation.cfm?id=860528</a> → <a rel="nofollow noopener" href="https://dl.acm.org/action/cookieAbsent" target="_blank">https://dl.acm.org/action/cookieAbsent</a>
+<br>References: <a rel="nofollow noopener" href="http://www.albertauyeung.com/post/generating-ngrams-python/" target="_blank">http://www.albertauyeung.com/post/generating-ngrams-python/</a> → <a rel="nofollow noopener" href="https://albertauyeung.github.io/post/generating-ngrams-python/" target="_blank">https://albertauyeung.github.io/post/generating-ngrams-python/</a>
+<br>References: <a rel="nofollow noopener" href="https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf" target="_blank">https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf</a> → <a rel="nofollow noopener" href="https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df" target="_blank">https://www.semanticscholar.org/paper/Comparative-n-gram-analysis-of-whole-genome-protein-Ganapathiraju-Weisser/de88c65d6d541b6ea01717e9804eea0b347305ad?p2df</a>
+<br><br>
+</li>
+
+          
+
+
+
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 469px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain N-gram models with an example?</a></li>
+            <li><a href="#qst-ans-1">What are typical applications of N-gram models?</a></li>
+            <li><a href="#qst-ans-2">How do we evaluate an N-gram model?</a></li>
+            <li><a href="#qst-ans-3">What is smoothing in the context of N-gram modelling?</a></li>
+            <li><a href="#qst-ans-4">How do backoff and interpolation techniques help N-gram models?</a></li>
+            <li><a href="#qst-ans-5">What are some limitations of N-gram models?</a></li>
+            <li><a href="#qst-ans-6">What software tools are available to do N-gram modelling?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1561" height="476" src="/images/article/219/7356.1569499094.s.png" data-fullsrc="/images/article/219/7356.1569499094.png" title="Unigrams, bigrams and trigrams. Source: Mehmood 2019." alt="Unigrams, bigrams and trigrams. Source: Mehmood 2019."><div class="uk-thumbnail-caption">Unigrams, bigrams and trigrams. Source: Mehmood 2019.<sup class="inline-citation"><a href="#Mehmood-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mehmood 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Given a sequence of N-1 words, an N-gram model predicts the most probable word that might follow this sequence. It's a probabilistic model that's trained on a corpus of text. Such a model is useful in many <abbr data-title="» Natural Language Processing">NLP</abbr> applications including speech recognition, machine translation and predictive text input.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4"></a></sup> 
+</p><p>An N-gram model is built by counting how often word sequences occur in corpus text and then estimating the probabilities. Since a simple N-gram model has limitations, improvements are often made via smoothing, interpolation and backoff.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4"></a></sup> 
+</p><p>An N-gram model is one type of a <strong>Language Model (<abbr data-title="» Language Model
+» Language Modelling">LM</abbr>)</strong>, which is about finding the probability distribution over word sequences.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain N-gram models with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><div class="video-embed"><iframe class="uk-responsive-width" src="https://www.youtube.com/embed/dkUtavsPqNA" title="Embedded video" allowfullscreen=""></iframe></div><div class="uk-thumbnail-caption">Introduction to N-gram models. Source: Jurafsky 2019.<sup class="inline-citation"><a href="#Jurafsky-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky 2019"></a></sup> </div></figure><p>Consider two sentences: "There was heavy rain" vs. "There was heavy flood". From experience, we know that the former sentence sounds better. An N-gram model will tell us that "heavy rain" occurs much more often than "heavy flood" in the training corpus. Thus, the first sentence is more probable and will be selected by the model.<sup class="inline-citation"><a href="#Sookocheff-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sookocheff 2015"></a></sup> 
+</p><p>A model that simply relies on how often a word occurs without looking at previous words is called <strong>unigram</strong>. If a model considers only the previous word to predict the current word, then it's called <strong>bigram</strong>. If two previous words are considered, then it's a <strong>trigram</strong> model.
+</p><p>An n-gram model for the above example would calculate the following probability:<sup class="inline-citation"><a href="#Sookocheff-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sookocheff 2015"></a></sup> 
+</p><p>P('There was heavy rain') = P('There', 'was', 'heavy', 'rain') = P('There')P('was'|'There')P('heavy'|'There was')P('rain'|'There was heavy')
+</p><p>Since it's impractical to calculate these conditional probabilities, using <em>Markov assumption</em>, we approximate this to a bigram model:<sup class="inline-citation"><a href="#Sookocheff-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sookocheff 2015"></a></sup> 
+</p><p>P('There was heavy rain') ~ P('There')P('was'|'There')P('heavy'|'was')P('rain'|'heavy')</p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are typical applications of N-gram models?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1030" height="350" src="/images/article/219/3996.1569499117.s.png" data-fullsrc="/images/article/219/3996.1569499117.png" title="A trigram model generates more natural sentences. Source: Jurafsky and Martin 2009, fig. 4.4." alt="A trigram model generates more natural sentences. Source: Jurafsky and Martin 2009, fig. 4.4."><div class="uk-thumbnail-caption">A trigram model generates more natural sentences. Source: Jurafsky and Martin 2009, fig. 4.4.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, fig. 4.4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In speech recognition, input may be noisy and this can lead to wrong speech-to-text conversions. N-gram models can correct this based on their knowledge of the probabilities. Likewise, N-gram models are used in machine translation to produce more natural sentences in the target language.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4"></a></sup> 
+</p><p>When correcting for spelling errors, sometimes dictionary lookups will not help. For example, in the phrase "in about fifteen mineuts" the word 'minuets' is a valid dictionary word but it's incorrect in this context. N-gram models can correct such errors.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4"></a></sup> 
+</p><p>N-gram models are usually at word level. It's also been used at character level to do stemming, that is, separate the root word from the suffix.<sup class="inline-citation"><a href="#Mayfield-and-McNamee-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mayfield and McNamee 2003"></a></sup> By looking at N-gram statistics, we could also classify languages or differentiate between US and UK spellings. For example, 'sz' is common in Czech; 'gb' and 'kp' are common in Igbo.<sup class="inline-citation"><a href="#Ogbuji-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ogbuji 2018"></a></sup> 
+</p><p>In general, many <abbr data-title="» Natural Language Processing">NLP</abbr> applications benefit from N-gram models including part-of-speech tagging, natural language generation, word similarity, sentiment extraction and predictive text input.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How do we evaluate an N-gram model?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="942" height="672" src="/images/article/219/7769.1569499135.s.jpg" data-fullsrc="/images/article/219/7769.1569499135.jpg" title="Perplexity helps us compare different N-gram models. Source: Ablimit et al. 2015, slide 45." alt="Perplexity helps us compare different N-gram models. Source: Ablimit et al. 2015, slide 45."><div class="uk-thumbnail-caption">Perplexity helps us compare different N-gram models. Source: Ablimit et al. 2015, slide 45.<sup class="inline-citation"><a href="#Ablimit-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ablimit et al. 2015, slide 45"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The best way to evaluate a model is to check how well it predicts in end-to-end application testing. This approach is called <strong>extrinsic evaluation</strong> but it's time consuming and expensive. An alternative approach is to define a suitable metric and evaluate independent of the application. This is called <strong>intrinsic evaluation</strong>. This doesn't guarantee application performance but it's a quick first step to check algorithmic performance.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.4"></a></sup> 
+</p><p>A common metric is to use <strong>perplexity</strong>, often written as PP. Given a test set \(W = w_1 w_2 \dots w_n\), \(PP(W) = P(w_1 w_2 \dots w_n)^{-1/N}\). Because of the inverse relationship with probability, minimizing perplexity implies maximizing the test set probability.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.4"></a></sup> Perplexity can also be related to the concept of entropy in information theory.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.10"></a></sup> 
+</p><p>It's important in any N-gram model to include markers at start and end of sentences. This ensures that the total probability of the whole language sums to one. However, all calculations should include the end markers but not the start markers in the count of word tokens.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.4"></a></sup> <sup class="inline-citation"><a href="#Machine-Learning-TV-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Machine Learning TV 2018, 6:18-9:18"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What is smoothing in the context of N-gram modelling?</article-question>
+          <article-answer><p>It's quite possible that some word sequences occur in test data that were never seen during training. When this happens, the probability of the sequence equals zero. Evaluation is also difficult since perplexity metric becomes infinite.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.5"></a></sup> 
+</p><p>The usual way to solve this is to give non-zero counts to N-grams that are seen in testing but not in training. We can't just add 1 to all the zero counts since the overall probability distribution will not be normalized. Instead, we remove some probability mass from non-zero counts (called <strong>discounting</strong>) and add them to the zero counts. The overall process is called <strong>smoothing</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.5"></a></sup> 
+</p><p>The simplest technique is <strong>Laplace Smoothing</strong> where we add 1 to all counts including non-zero counts. An alternative is to add k, with k tuned using test data.<sup class="inline-citation"><a href="#Potapenko-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Potapenko 2018"></a></sup> Other techniques include Good-Turing Discounting, Witten-Bell Discounting, and Kneser-Ney Smoothing. All of these try to estimate the count of things never seen based on count of things seen once. <strong>Kneser-Ney Smoothing</strong> provides a good baseline and it's based on <strong>absolute discounting</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.5.2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>How do backoff and interpolation techniques help N-gram models?</article-question>
+          <article-answer><p>Smoothing solves the zero-count problem but there are techniques to help us better estimate the probabilities of unseen n-gram sequences.
+</p><p>Suppose we want to get trigram probability of a certain word sequence that never occurs. We can estimate this using the bigram probability. If the latter is also not possible, we use unigram probability. This technique is called <strong>backoff</strong>. One such technique that's popular is called <strong>Katz Backoff</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.6"></a></sup> 
+</p><p><strong>Interpolation</strong> is another technique in which we can estimate an n-gram probability based on a linear combination of all lower-order probabilities. For instance, a 4-gram probability can be estimated using a combination of trigram, bigram and unigram probabilities. The weights in which these are combined can also be estimated by reserving some part of the corpus for this purpose.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.6"></a></sup> 
+</p><p>While backoff considers each lower order one at a time, interpolation considers all the lower order probabilities together.</p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are some limitations of N-gram models?</article-question>
+          <article-answer><p>A model trained on the works of Shakespeare will not give good predictions when applied to another genre. We need to therefore ensure that the training corpus looks similar to the test corpus.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.3.1"></a></sup> 
+</p><p>There's also the problem of <strong>Out of Vocabulary (<abbr data-title="» Out of Vocabulary">OOV</abbr>)</strong> words. These are words that appear during testing but not in training. One way to solve this is to start with a fixed vocabulary and convert <abbr data-title="» Out of Vocabulary">OOV</abbr> words in training to <code>UNK</code> pseudo-word.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.3.2"></a></sup> 
+</p><p>In one study, when applied to sentiment analysis, a bigram model outperformed a unigram model but the number of features doubled. Thus, scaling N-gram models to larger datasets or moving to a higher N needs good feature selection techniques.<sup class="inline-citation"><a href="#Thiel-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Thiel 2016"></a></sup> 
+</p><p>N-gram models poorly capture longer-distance context. It's been shown that after 6-grams, performance gains are limited. Other language models such cache <abbr data-title="» Language Model
+» Language Modelling">LM</abbr>, topic-based <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> and latent semantic indexing do better.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.9.4"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What software tools are available to do N-gram modelling?</article-question>
+          <article-answer><p>R has a few useful packages including <em>ngram</em>, <em>tm</em>, <em>tau</em> and <em>RWeka</em>.<sup class="inline-citation"><a href="#Schmidt-and-Heckendorf-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schmidt and Heckendorf 2017"></a></sup> Package <em>tidytext</em> has functions to do N-gram analysis.<sup class="inline-citation"><a href="#Silge-and-Robinson-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Silge and Robinson 2019"></a></sup> 
+</p><p>In Python, NTLK has the function <code>nltk.utils.ngrams()</code>.<sup class="inline-citation"><a href="#Yeung-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yeung 2018"></a></sup> A more comprehensive package is <a rel="nofollow" class="article-link" href="https://www.nltk.org/api/nltk.lm.html">nltk.lm</a>. Outside NLTK, the <em>ngram</em> package can compute n-gram string similarity.<sup class="inline-citation"><a href="#NGram-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="NGram 2017"></a></sup> 
+</p><p>Written in C++ and open sourced, <a rel="nofollow" class="article-link" href="http://www.speech.sri.com/projects/srilm/">SRILM</a> is a useful toolkit for building language models. This includes the tool <code>ngram-format</code> that can read or write N-grams models in the popular <em><abbr data-title="» Advanced Research Projects Agency">ARPA</abbr> backoff format</em>, which was invented by Doug Paul at MIT Lincoln Labs.<sup class="inline-citation"><a href="#SRILM-Manpage-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SRILM Manpage 2004"></a></sup> 
+</p><p>A <a rel="nofollow" class="article-link" href="https://rpubs.com/lspinheiro/markovmodel">demo of an N-gram predictive model</a> implemented in R Shiny can be tried out online.
+</p><p><a rel="nofollow" class="article-link" href="https://books.google.com/ngrams">Ngram Viewer</a> is a useful research tool by Google. It's based on material collected for Google Books. Given a sequence of words, it shows how the N-gram counts have changed over the years.<sup class="inline-citation"><a href="#Ogbuji-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ogbuji 2018"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>1948</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="534" height="285" src="/images/article/219/4471.1569499164.s.png" data-fullsrc="/images/article/219/4471.1569499164.png" title="A bigram model of five letters due to Shannon. Source: Shannon 1948, fig. 4." alt="A bigram model of five letters due to Shannon. Source: Shannon 1948, fig. 4."><div class="uk-thumbnail-caption milestone-img-caption">A bigram model of five letters due to Shannon. Source: Shannon 1948, fig. 4.<sup class="inline-citation"><a href="#Shannon-1948" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shannon 1948, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In his paper titled <em>A Mathematical Theory of Communication</em>, Claude Shannon describes an example in which the next letter depends on the previous one based on defined probabilities. This is an application of Markov process to natural languages.<sup class="inline-citation"><a href="#Shannon-1948" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shannon 1948"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1980</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Although smoothing techniques can be traced back to Lidstone (1920), or even earlier to Laplace (18th century), an early application of smoothing to n-gram models for <abbr data-title="» Natural Language Processing">NLP</abbr> is by Jelinek and Mercer (1980). A better smoothing technique is due to Katz (1987). More smoothing techniques are proposed in the 1990s.<sup class="inline-citation"><a href="#Chen-and-Goodman-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen and Goodman 1998"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1991</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Jelinek and team at the IBM Research Division adapt a trigram <abbr data-title="» Language Model
+» Language Modelling">LM</abbr> to match the current document better. By caching a recent history of words, they propose <strong>Cache Trigram Language Model (<abbr data-title="» Cache Trigram Language Model">CTLM</abbr>)</strong>. They show that for long text of 500-800 words, there's a drop in error rate by about 24%.<sup class="inline-citation"><a href="#Jelinek-et-al.-1991" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jelinek et al. 1991"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1993</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>N-gram models look at the preceding (n-1) words but for larger n, there's a data sparsity problem. Huang et al. propose a <strong>skipping n-gram model</strong> in which some preceding words may be ignored or skipped. For example, in the phrase "Show John a good time", the last word would be predicted based on P(time|Show __ a good) rather than P(time|Show John a good). Many such skipping models are proposed through the 1990s.<sup class="inline-citation"><a href="#Goodman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodman 2001, sec. 4"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1995</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Kneser and Ney propose improved backoff and discounting. It's based on the concept of <strong>absolute discounting</strong> in which a small constant is removed from all non-zero counts. <strong>Kneser-Ney Smoothing</strong> improves on absolute discounting by estimating the count of a word in a new context based on the number of different contexts in which the word has already appeared.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 4.9.1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Chen and Goodman at Harvard University give an empirical comparison of different smoothing techniques.<sup class="inline-citation"><a href="#Chen-and-Goodman-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen and Goodman 1998"></a></sup> Other papers from them around the late 1990s become influential in this area of research. Due to their work, <strong>Interpolated Kneser-Ney</strong> has become a popular language model.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, ch. 4, Historical Notes"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>1999</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Version 0.99 of the <strong>SRILM toolkit</strong> is open sourced for public use.<sup class="inline-citation"><a href="#Stolcke-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stolcke 2002"></a></sup> Earlier versions of SRILM can be traced back to 1995. Version 1.00 is released in June 2000. Version 1.7.3 comes out in September 2019.<sup class="inline-citation"><a href="#SRILM-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SRILM Docs 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2002</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Researchers at Carnegie Mellon University apply N-grams to model whole-genome protein sequences.<sup class="inline-citation"><a href="#Ganapathiraju-et-al.-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ganapathiraju et al. 2002"></a></sup> Their research triggers further application of N-gram models to computational biology.<sup class="inline-citation"><a href="#Osmanbeyoglu-and-Ganapathiraju-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Osmanbeyoglu and Ganapathiraju 2011"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2006</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>For the benefit of research in linguistics, Google releases a dataset of counts of about a billion five-word sequences that appear at least 40 times from a text of trillion words. The dataset becomes available via the Linguistic Data Consortium (<abbr data-title="» Linguistic Data Consortium
+» Local Decision Circle">LDC</abbr>).<sup class="inline-citation"><a href="#Franz-and-Brants-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Franz and Brants 2006"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">python</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">R</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>python</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: http://www.albertauyeung.com/post/generating-ngrams-python/</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-09-26</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> <span style="color: #dc143c;">re</span>
+<span style="color: #ff7700;font-weight:bold;">from</span> nltk.<span style="color: black;">util</span> <span style="color: #ff7700;font-weight:bold;">import</span> ngrams
+&nbsp;
+s <span style="color: #66cc66;">=</span> <span style="color: #483d8b;">"Natural-language processing (NLP) is an area of computer science "</span> \
+    <span style="color: #483d8b;">"and artificial intelligence concerned with the interactions "</span> \
+    <span style="color: #483d8b;">"between computers and human (natural) languages."</span>
+&nbsp;
+s <span style="color: #66cc66;">=</span> s.<span style="color: black;">lower</span><span style="color: black;">(</span><span style="color: black;">)</span>
+s <span style="color: #66cc66;">=</span> <span style="color: #dc143c;">re</span>.<span style="color: black;">sub</span><span style="color: black;">(</span>r<span style="color: #483d8b;">'[^a-zA-Z0-9<span style="color: #000099; font-weight: bold;">\s</span>]'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">' '</span><span style="color: #66cc66;">,</span> s<span style="color: black;">)</span>
+tokens <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #dc143c;">token</span> <span style="color: #ff7700;font-weight:bold;">for</span> <span style="color: #dc143c;">token</span> <span style="color: #ff7700;font-weight:bold;">in</span> s.<span style="color: black;">split</span><span style="color: black;">(</span><span style="color: #483d8b;">" "</span><span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">if</span> <span style="color: #dc143c;">token</span> <span style="color: #66cc66;">!=</span> <span style="color: #483d8b;">""</span><span style="color: black;">]</span>
+output <span style="color: #66cc66;">=</span> <span style="color: #008000;">list</span><span style="color: black;">(</span>ngrams<span style="color: black;">(</span>tokens<span style="color: #66cc66;">,</span> <span style="color: #ff4500;">5</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="rsplus" style="font-family:monospace;"><span style="color: #228B22;"># Source: https://www.tidytextmining.com/ngrams.html</span>
+<span style="color: #228B22;"># Accessed: 2019-09-26</span>
+&nbsp;
+<span style="color: #0000FF; font-weight: bold;">library</span><span style="color: #080;">(</span>dplyr<span style="color: #080;">)</span>
+<span style="color: #0000FF; font-weight: bold;">library</span><span style="color: #080;">(</span>tidyr<span style="color: #080;">)</span>
+<span style="color: #0000FF; font-weight: bold;">library</span><span style="color: #080;">(</span>tidytext<span style="color: #080;">)</span>
+<span style="color: #0000FF; font-weight: bold;">library</span><span style="color: #080;">(</span>janeaustenr<span style="color: #080;">)</span>
+&nbsp;
+austen_bigrams <span style="color: #080;">&lt;-</span> austen_books<span style="color: #080;">(</span><span style="color: #080;">)</span> <span style="color: #080;">%&gt;%</span>
+    unnest_tokens<span style="color: #080;">(</span>bigram, <span style="color: #0000FF; font-weight: bold;">text</span>, token <span style="color: #080;">=</span> <span style="color: #ff0000;">"ngrams"</span>, n <span style="color: #080;">=</span> <span style="color: #ff0000;">2</span><span style="color: #080;">)</span>
+&nbsp;
+bigrams_separated <span style="color: #080;">&lt;-</span> austen_bigrams <span style="color: #080;">%&gt;%</span>
+  separate<span style="color: #080;">(</span>bigram, <span style="color: #0000FF; font-weight: bold;">c</span><span style="color: #080;">(</span><span style="color: #ff0000;">"word1"</span>, <span style="color: #ff0000;">"word2"</span><span style="color: #080;">)</span>, sep <span style="color: #080;">=</span> <span style="color: #ff0000;">" "</span><span style="color: #080;">)</span>
+&nbsp;
+bigrams_filtered <span style="color: #080;">&lt;-</span> bigrams_separated <span style="color: #080;">%&gt;%</span>
+  <span style="color: #0000FF; font-weight: bold;">filter</span><span style="color: #080;">(</span><span style="color: #080;">!</span>word1 <span style="color: #080;">%</span>in<span style="color: #080;">%</span> stop_words$word<span style="color: #080;">)</span> <span style="color: #080;">%&gt;%</span>
+  <span style="color: #0000FF; font-weight: bold;">filter</span><span style="color: #080;">(</span><span style="color: #080;">!</span>word2 <span style="color: #080;">%</span>in<span style="color: #080;">%</span> stop_words$word<span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #228B22;"># new bigram counts:</span>
+bigram_counts <span style="color: #080;">&lt;-</span> bigrams_filtered <span style="color: #080;">%&gt;%</span> 
+  count<span style="color: #080;">(</span>word1, word2, <span style="color: #0000FF; font-weight: bold;">sort</span> <span style="color: #080;">=</span> TRUE<span style="color: #080;">)</span>
+&nbsp;
+bigram_counts
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Ablimit-et-al.-2015">
+                  <a rel="nofollow" href="https://slideplayer.com/slide/4173894/" data-archivedts="20200620172906">
+            Ablimit, Mijit, Tatsuya Kawahara, and Askar Hamdulla. 2015. "Lexicon Optimization Approaches for Language Models of Agglutinative Language." SlidePlayer. Accessed 2019-09-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172906/https://slideplayer.com/slide/4173894/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:29:06 UTC"></i></a></li>
+              <li id="Chen-and-Goodman-1998">
+                  <a rel="nofollow" href="https://dash.harvard.edu/handle/1/25104739">
+            Chen, Stanley F. and Joshua Goodman. 1998. "An Empirical Study of Smoothing Techniques for Language Modeling." Harvard Computer Science Group Technical Report TR-10-98. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Franz-and-Brants-2006">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2006/08/all-our-n-gram-are-belong-to-you.html" data-archivedts="20200620173030">
+            Franz, Alex and Thorsten Brants. 2006. "All Our N-gram are Belong to You." Google AI Blog, August 03. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620173030/https://ai.googleblog.com/2006/08/all-our-n-gram-are-belong-to-you.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:30:30 UTC"></i></a></li>
+              <li id="Ganapathiraju-et-al.-2002">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/05b7/255740a412ac860526fd9d6cb54e0539595b.pdf">
+            Ganapathiraju, M., D. Weisser, R. Rosenfeld, J. Carbonell, R. Reddy, and J. Klein-Seetharaman. 2002. "Comparative n-gram analysis of whole-genome protein sequences." Proceedings of HLT 2002, Second International Conference on Human Language Technology Research, M. Marcus, ed., Morgan  Kaufmann,  San Francisco. Accessed 2019-09-26.
+          </a>
+                </li>
+              <li id="Goodman-2001">
+                  <a rel="nofollow" href="https://arxiv.org/abs/cs/0108005" data-archivedts="20200620172816">
+            Goodman, Joshua. 2001. "A Bit of Progress in Language Modeling." arXiv, v1, August 9. Accessed 2020-01-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172816/https://arxiv.org/abs/cs/0108005"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:28:16 UTC"></i></a></li>
+              <li id="Jelinek-et-al.-1991">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/H91-1057/" data-archivedts="20200620173058">
+            Jelinek, F., B. Merialdo, S. Roukos, and M. Strauss. 1991. "A Dynamic Language Model for Speech Recognition." Speech and Natural Language: Proceedings of a Workshop Held at Pacific Grove, California, pp. 293-295, February 19-22. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620173058/https://www.aclweb.org/anthology/H91-1057/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:30:58 UTC"></i></a></li>
+              <li id="Jurafsky-2019">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=dkUtavsPqNA">
+            Jurafsky, Daniel. 2019. "Introduction to N grams." Via André Ribeiro Miranda, on YouTube, February 24. Accessed 2023-03-01.
+          </a>
+                </li>
+              <li id="Jurafsky-and-Martin-2009">
+                  <a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B04%5D%20N-grams.pdf" data-archivedts="20200620172830">
+            Jurafsky, Daniel and James H. Martin. 2009. "N-grams." Chapter 4 in: Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-09-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172830/https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B04%5D%20N-grams.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:28:30 UTC"></i></a></li>
+              <li id="Machine-Learning-TV-2018">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=GiyMGBuu45w" data-archivedts="20200620172856">
+            Machine Learning TV. 2018. "NLP: Understanding the N-gram language models." Machine Learning TV, on YouTube, August 12. Accessed 2019-09-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172856/https://www.youtube.com/watch?v=GiyMGBuu45w"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:28:56 UTC"></i></a></li>
+              <li id="Mayfield-and-McNamee-2003">
+                  <a rel="nofollow" href="https://dl.acm.org/citation.cfm?id=860528">
+            Mayfield, James, and Paul McNamee. 2003. "Single n-gram stemming." Proceedings of the 26th annual international ACM SIGIR conference on Research and development in information retrieval, pp. 415-416, Toronto, Canada, July 28 - August 01. Accessed 2019-09-25.
+          </a>
+                </li>
+              <li id="Mehmood-2019">
+                  <a rel="nofollow" href="https://arshadmehmood.com/development/generate-unigrams-bigrams-trigrams-ngrams-etc-in-python/" data-archivedts="20200620173104">
+            Mehmood, Arshad. 2019. "Generate Unigrams Bigrams Trigrams Ngrams Etc In Python." March 19. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620173104/https://arshadmehmood.com/development/generate-unigrams-bigrams-trigrams-ngrams-etc-in-python/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:31:04 UTC"></i></a></li>
+              <li id="NGram-2017">
+                  <a rel="nofollow" href="https://pythonhosted.org/ngram/ngram.html" data-archivedts="20200620172943">
+            NGram. 2017. "NGram Module Documentation." v3.3.2, via Python Hosted, June 20. Accessed 2019-09-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172943/https://pythonhosted.org/ngram/ngram.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:29:43 UTC"></i></a></li>
+              <li id="Ogbuji-2018">
+                  <a rel="nofollow" href="https://developer.ibm.com/articles/cc-patterns-artificial-intelligence-part2/" data-archivedts="20200812091539">
+            Ogbuji, Uche. 2018. "Word analysis and N-grams in a variety of practical applications." IBM Developer, April 18. Accessed 2019-09-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200812091539/https://developer.ibm.com/articles/cc-patterns-artificial-intelligence-part2/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-08-12 09:15:39 UTC"></i></a></li>
+              <li id="Osmanbeyoglu-and-Ganapathiraju-2011">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3027111/" data-archivedts="20200620173049">
+            Osmanbeyoglu, Hatice Ulku and Madhavi K Ganapathiraju. 2011. "N-gram analysis of 970 microbial organisms reveals presence of biological language models." BMC Bioinformatics, vol. 12, no. 12. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620173049/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3027111/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:30:49 UTC"></i></a></li>
+              <li id="Potapenko-2018">
+                  <a rel="nofollow" href="https://www.coursera.org/lecture/language-processing/smoothing-what-if-we-see-new-n-grams-EHWHb">
+            Potapenko, Anna. 2018. "Natural Language Processing." National Research University, Higher School of Economics, via Coursera. Accessed 2019-09-25.
+          </a>
+                </li>
+              <li id="SRILM-Docs-2019">
+                  <a rel="nofollow" href="http://www.speech.sri.com/projects/srilm/docs/CHANGES" data-archivedts="20200620173009">
+            SRILM Docs. 2019. "Version History." SRI International, September 09. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620173009/http://www.speech.sri.com/projects/srilm/docs/CHANGES"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:30:09 UTC"></i></a></li>
+              <li id="SRILM-Manpage-2004">
+                  <a rel="nofollow" href="http://www.speech.sri.com/projects/srilm/manpages/ngram-format.5.html" data-archivedts="20200620173024">
+            SRILM Manpage. 2004. "ngram-format." SRI International. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620173024/http://www.speech.sri.com/projects/srilm/manpages/ngram-format.5.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:30:24 UTC"></i></a></li>
+              <li id="Schmidt-and-Heckendorf-2017">
+                  <a rel="nofollow" href="https://cran.r-project.org/web/packages/ngram/vignettes/ngram-guide.pdf" data-archivedts="20200620172928">
+            Schmidt, Drew and Christian Heckendorf. 2017. "Guide to the ngram Package." V3.0.4, CRAN, November 17. Accessed 2019-09-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172928/https://cran.r-project.org/web/packages/ngram/vignettes/ngram-guide.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:29:28 UTC"></i></a></li>
+              <li id="Shannon-1948">
+                  <a rel="nofollow" href="https://archive.org/details/bstj27-3-379" data-archivedts="20200620173002">
+            Shannon, C. E. 1948. "A Mathematical Theory of Communication." The Bell System Technical Journal, vol. 27, pp. 379–423, July. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620173002/https://archive.org/details/bstj27-3-379"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:30:02 UTC"></i></a></li>
+              <li id="Silge-and-Robinson-2019">
+                  <a rel="nofollow" href="https://www.tidytextmining.com/ngrams.html" data-archivedts="20200620172955">
+            Silge, Julia and David Robinson. 2019. "Relationships between words: n-grams and correlations." Chapter 4 In: Text Mining with R, A Tidy Approach, February 02. Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172955/https://www.tidytextmining.com/ngrams.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:29:55 UTC"></i></a></li>
+              <li id="Sookocheff-2015">
+                  <a rel="nofollow" href="https://sookocheff.com/post/nlp/n-gram-modeling/" data-archivedts="20200620172823">
+            Sookocheff, Kevin. 2015. "Modeling Natural Language with N-Gram Models." July 25. Accessed 2019-09-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172823/https://sookocheff.com/post/nlp/n-gram-modeling/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:28:23 UTC"></i></a></li>
+              <li id="Stolcke-2002">
+                  <a rel="nofollow" href="http://www.speech.sri.com/projects/srilm/papers/icslp2002-srilm.pdf" data-archivedts="20200620173017">
+            Stolcke, Andreas. 2002. "SRILM--An Extensible Language Modeling Toolkit." Proceedings of the 7th International Conference on Spoken Language Processing (ICSLP 2002). Accessed 2019-09-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620173017/http://www.speech.sri.com/projects/srilm/papers/icslp2002-srilm.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:30:17 UTC"></i></a></li>
+              <li id="Thiel-2016">
+                  <a rel="nofollow" href="https://www.knime.com/blog/sentiment-analysis-with-n-grams" data-archivedts="20200620172838">
+            Thiel, Kilian. 2016. "Sentiment Analysis with N-grams." Blog, KNIME, January 08. Accessed 2019-09-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620172838/https://www.knime.com/blog/sentiment-analysis-with-n-grams"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 17:28:38 UTC"></i></a></li>
+              <li id="Yeung-2018">
+                  <a rel="nofollow" href="http://www.albertauyeung.com/post/generating-ngrams-python/">
+            Yeung, Albert Au. 2018. "Generating N-grams from Sentences Python." June 03. Accessed 2019-09-25.
+          </a>
+                </li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B04%5D%20N-grams.pdf">Jurafsky, Daniel and James H. Martin. 2009. "N-grams." Chapter 4 in: Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-09-07.</a></li>
+                                      <li><a rel="nofollow" href="https://developer.ibm.com/articles/cc-patterns-artificial-intelligence-part2/">Ogbuji, Uche. 2018. "Word analysis and N-grams in a variety of practical applications." IBM Developer, April 18. Accessed 2019-09-25.</a></li>
+                                      <li><a rel="nofollow" href="http://www.albertauyeung.com/post/generating-ngrams-python/">Yeung, Albert Au. 2018. "Generating N-grams from Sentences Python." June 03. Accessed 2019-09-25.</a></li>
+                                      <li><a rel="nofollow" href="https://www.aclweb.org/anthology/J06-4004">Mariòo, José B., Rafael E. Banchs, Josep M. Crego, Adrià de Gispert, Patrik Lambert, José A. R. Fonollosa, and Marta R. Costa-jussà. 2006. "N-gram-based Machine Translation." J. Computational Linguistics, MIT Press, vol. 32, no. 4, pp. 527-549, December. Accessed 2019-09-26.</a></li>
+                                      <li><a rel="nofollow" href="https://people.cs.umass.edu/~mccallum/papers/tng-icdm07.pdf">Wang, Xuerui, Andrew McCallum, and Xing Wei. 2007. "Topical N-grams: Phrase and Topic Discovery,with an Application to Information Retrieval." Seventh IEEE International Conference on Data Mining (ICDM 2007), October 28-31. Accessed 2019-09-26.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 8
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 7871
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1716
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                8
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                3
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              26
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              99K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2023. "N-Gram Model." Version 8, March 1. Accessed 2026-11-29. https://devopediaorg.github.io/n-gram-model</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    01 Mar 2023</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/n-gram-model" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/language-modelling">Language Modelling</a>
+      </li>
+<li>
+          <a href="/hidden-markov-model">Hidden Markov Model</a>
+      </li>
+<li>
+          <a href="/text-corpus-for-nlp">Text Corpus for NLP</a>
+      </li>
+<li>
+      Kneser-Ney Smoothing
+    <a href="/site-map/add-article?title=Kneser-Ney%20Smoothing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Information Theory
+    <a href="/site-map/add-article?title=Information%20Theory" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Katz Backoff
+    <a href="/site-map/add-article?title=Katz%20Backoff" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11648209304.b74dfd3bc5c538135532a96fc0632755">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11648209304.b74dfd3bc5c538135532a96fc0632755">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

@@ -1,0 +1,1255 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Example showing POS ambiguity. Source: Màrquez et al. 2000, table 1. In the processing of natural languages, each word in a sentence is tagged with its part of speech. These tags then become useful for higher-level applications. Common parts of speech in English are noun, verb, adjective, adverb, etc.">
+    <title>Part-of-Speech Tagging</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/part-of-speech-tagging" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Part-of-Speech Tagging">
+          <meta property="og:description" content="Example showing POS ambiguity. Source: Màrquez et al. 2000, table 1. In the processing of natural languages, each word in a sentence is tagged with its part of speech. These tags then become useful for higher-level applications. Common parts of speech in English are noun, verb, adjective, adverb, etc.">
+          <meta property="og:url" content="https://devopediaorg.github.io/part-of-speech-tagging">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2019-09-08T16:22:22Z">
+          <meta property="article:modified_time" content="2019-09-08T16:34:44Z">
+          <meta property="og:updated_time" content="2019-09-08T16:34:44Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/212/2423.1567957534.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/212/2423.1567957534.jpg">
+          <meta property="og:image:alt" content="Main tags (with examples) in the Penn TreeBank tagset.  Source: http://www.cs.cornell.edu/courses/cs5740/2017sp/lectures/10-seq.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Example showing POS ambiguity. Source: Màrquez et al. 2000, table 1. In the processing of natural languages, each word in a sentence is tagged with its part of speech. These tags then become useful for higher-level applications. Common parts of speech in English are noun, verb, adjective, adverb, etc.">
+          <meta name="twitter:title" content="Part-of-Speech Tagging">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/212/2423.1567957534.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/part-of-speech-tagging"
+    },
+    "headline": "Part-of-Speech Tagging",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/212/2423.1567957534.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, natural language processing, modelling",
+    "wordcount": "2391",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/part-of-speech-tagging",
+    "datePublished": "2019-09-08T16:22:22Z",
+    "dateCreated": "2019-08-31T07:52:00Z",
+    "dateModified": "2019-09-08T16:34:44Z",
+    "description": "Example showing POS ambiguity. Source: M\u00e0rquez et al. 2000, table 1. In the processing of natural languages, each word in a sentence is tagged with its part of speech. These tags then become useful for higher-level applications. Common parts of speech in English are noun, verb, adjective, adverb, etc."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164607bd57.fdba7d5234bb4abc7f8eddbe9648e779">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164607bd57.fdba7d5234bb4abc7f8eddbe9648e779">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Part-of-Speech Tagging</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="212" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you give an overview of POS tagging?</a></li>
+            <li><a href="#qst-ans-1">What's the relevance of POS tagging for NLP?</a></li>
+            <li><a href="#qst-ans-2">What are the sources of information for performing POS tagging?</a></li>
+            <li><a href="#qst-ans-3">Which are the main types of POS taggers?</a></li>
+            <li><a href="#qst-ans-4">In machine learning terminology, is POS tagging supervised or unsupervised?</a></li>
+            <li><a href="#qst-ans-5">In HMM, given a word sequence, how do we determine the equivalent POS tag sequence?</a></li>
+            <li><a href="#qst-ans-6">What are some practical techniques for POS tagging?</a></li>
+            <li><a href="#qst-ans-7">How have researchers adapted standard POS tagging methods for custom applications?</a></li>
+            <li><a href="#qst-ans-8">Could you describe some tools for doing POS tagging?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    08 Sep 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/part-of-speech-tagging" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          Multilingual POS Tagging
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+          <a href="/hidden-markov-model">Hidden Markov Model</a>
+      </li>
+<li>
+      Dependency Parsing
+    <a href="/site-map/add-article?title=Dependency%20Parsing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/named-entity-recognition">Named Entity Recognition</a>
+      </li>
+<li>
+          <a href="/word-sense-disambiguation">Word Sense Disambiguation</a>
+      </li>
+<li>
+          <a href="/text-corpus-for-nlp">Text Corpus for NLP</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-09-08 16:34:44</span>
+    <div class="pull-right" data-id="212" data-vid="1588"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1588,1587</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1588</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding one more Further Reading item
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-09-08 16:22:22</span>
+    <div class="pull-right" data-id="212" data-vid="1587"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1587,1571</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1587</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing article.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-08-31 07:52:00</span>
+    <div class="pull-right" data-id="212" data-vid="1571"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1571</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Questions and See Also identified. Tags selected. Multilingual to be separate article.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1588" class="">2019-09-08 16:34:44 by arvindpdmn</option>
+                                <option value="1587" class="">2019-09-08 16:22:22 by arvindpdmn</option>
+                                <option value="1571" class="">2019-08-31 07:52:00 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you give an overview of POS tagging?</a></li>
+            <li><a href="#qst-ans-1">What's the relevance of POS tagging for NLP?</a></li>
+            <li><a href="#qst-ans-2">What are the sources of information for performing POS tagging?</a></li>
+            <li><a href="#qst-ans-3">Which are the main types of POS taggers?</a></li>
+            <li><a href="#qst-ans-4">In machine learning terminology, is POS tagging supervised or unsupervised?</a></li>
+            <li><a href="#qst-ans-5">In HMM, given a word sequence, how do we determine the equivalent POS tag sequence?</a></li>
+            <li><a href="#qst-ans-6">What are some practical techniques for POS tagging?</a></li>
+            <li><a href="#qst-ans-7">How have researchers adapted standard POS tagging methods for custom applications?</a></li>
+            <li><a href="#qst-ans-8">Could you describe some tools for doing POS tagging?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1069" height="445" src="/images/article/212/5288.1567957241.s.png" data-fullsrc="/images/article/212/5288.1567957241.png" title="Example showing POS ambiguity. Source: Màrquez et al. 2000, table 1." alt="Example showing POS ambiguity. Source: Màrquez et al. 2000, table 1."><div class="uk-thumbnail-caption">Example showing <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> ambiguity. Source: Màrquez et al. 2000, table 1.<sup class="inline-citation"><a href="#Màrquez-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Màrquez et al. 2000, table 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In the processing of natural languages, each word in a sentence is tagged with its part of speech. These tags then become useful for higher-level applications. Common parts of speech in English are noun, verb, adjective, adverb, etc.<sup class="inline-citation"><a href="#Ruder-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2019"></a></sup> 
+</p><p>The main problem with <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging is <strong>ambiguity</strong>. In English, many common words have multiple meanings and therefore multiple <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr>. The job of a <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagger is to resolve this ambiguity accurately based on the context of use. For example, the word "shot" can be a noun or a verb. When used as a verb, it could be in past tense or past participle.<sup class="inline-citation"><a href="#Màrquez-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Màrquez et al. 2000, sec. 1"></a></sup> 
+</p><p><abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> taggers started with a linguistic approach but later migrated towards a statistical approach.<sup class="inline-citation"><a href="#Màrquez-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Màrquez et al. 2000, sec. 1"></a></sup> State-of-the-art models achieve accuracy better than 97%.<sup class="inline-citation"><a href="#Ruder-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2019"></a></sup> <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging research done with English text corpus has been adapted to many other languages.<sup class="inline-citation"><a href="#Naseem-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Naseem et al. 2009"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you give an overview of <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/212/3684.1567957260.svg" data-fullsrc="/images/article/212/3684.1567957260.svg" title="Architecture diagram of POS tagging. Source: Devopedia 2019." alt="Architecture diagram of POS tagging. Source: Devopedia 2019."><div class="uk-thumbnail-caption">Architecture diagram of <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging. Source: Devopedia 2019.<i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagger takes in a phrase or sentence and assigns the most probable part-of-speech tag to each word. In practice, input is often pre-processed. One common pre-processing task is to tokenize the input so that the tagger sees a sequence of words and punctuations.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.3"></a></sup> <sup class="inline-citation"><a href="#Geitgey-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geitgey 2018"></a></sup> Other tasks such as stop word removals, punctuation removals and lemmatization may be done before tagging.<sup class="inline-citation"><a href="#Jones-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jones 2017"></a></sup> 
+</p><p>The set of predefined tags is called the <strong>tagset</strong>. This is essential information that the tagger must be given. Example tags are NNS for a plural noun, VBD for a past tense verb, or JJ for an adjective. A tagset can also include punctuations.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, fig. 5.6"></a></sup> 
+</p><p>Rather than design our own tagset, the common practice is to use well-known tagsets: 87-tag Brown tagset, 45-tag Penn Treebank tagset, 61-tag C5 tagset, or 146-tag C7 tagset.<sup class="inline-citation"><a href="#Neves-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Neves 2015, slide 15"></a></sup> In the architecture diagram, we have shown the 45-tag Penn Treebank tagset.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, fig. 5.6"></a></sup> Sketch Engine is a place to <a rel="nofollow" class="article-link" href="https://www.sketchengine.eu/tagsets/">download tagsets</a>.</p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What's the relevance of <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging for <abbr data-title="» Natural Language Processing">NLP</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1396" height="610" src="/images/article/212/5307.1567957282.s.png" data-fullsrc="/images/article/212/5307.1567957282.png" title="Most words in English are unambiguous but many common words are ambiguous. Source: Jurafsky and Martin 2009, fig. 5.10." alt="Most words in English are unambiguous but many common words are ambiguous. Source: Jurafsky and Martin 2009, fig. 5.10."><div class="uk-thumbnail-caption">Most words in English are unambiguous but many common words are ambiguous. Source: Jurafsky and Martin 2009, fig. 5.10.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, fig. 5.10"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging is a basic task in <abbr data-title="» Natural Language Processing">NLP</abbr>. It's an essential pre-processing task before doing syntactic parsing or semantic analysis. It benefits many <abbr data-title="» Natural Language Processing">NLP</abbr> applications including information retrieval, information extraction, text-to-speech systems, corpus linguistics,<sup class="inline-citation"><a href="#Màrquez-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Màrquez et al. 2000, sec. 1"></a></sup> named entity recognition, question answering, word sense disambiguation,<sup class="inline-citation"><a href="#Shanmugamani-and-Arumugam-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shanmugamani and Arumugam 2018"></a></sup> and more.
+</p><p>If a <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagger gives poor accuracy, this has an adverse effect on other tasks that follow. This is commonly called <strong>downstream error propagation</strong>. To improve accuracy, some researchers have proposed combining <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging with other processing. For example, joint <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging and dependency parsing is an approach to improve accuracy compared to independent modelling.<sup class="inline-citation"><a href="#Nguyen-and-Verspoor-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nguyen and Verspoor 2018, sec. 1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the sources of information for performing <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging?</article-question>
+          <article-answer><p>Sometimes a word on its own can give useful clues. For example, 'the' is a determiner. Prefix 'un-' suggests an adjective, such as 'unfathomable'. Suffix '-ly' suggests adverb, such as 'importantly'. Capitalization can suggest proper noun, such as, 'Meridian'. Word shapes are also useful, such as '35-year' that's an adjective.<sup class="inline-citation"><a href="#Artzi-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Artzi 2017, slide 16"></a></sup> 
+</p><p>A word can be tagged based on the neighbouring words and the possible tags that those words can have. Word probabilities also play a part in selecting the right tag to resolve ambiguity. For example, 'man' is rarely used as a verb and mostly used as a noun.<sup class="inline-citation"><a href="#Artzi-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Artzi 2017, slide 15"></a></sup> 
+</p><p>In a statistical approach, we can count tag frequencies of words in a tagged corpus and then assign the most probable tag. This is called <strong>unigram tagging</strong>. A much better approach is <strong>bigram tagging</strong>. This counts the tag frequency given a particular preceding tag. Thus, a tag is seen to have dependence on previous tag. We can generalize this to <strong>n-gram tagging</strong>.<sup class="inline-citation"><a href="#Webber-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Webber 2007, slides 13-15"></a></sup> In fact, it's common to model a sequence of words and estimate the sequence of tags. This is done by the <strong>Hidden Markov Model (<abbr data-title="» Hidden Markov Model">HMM</abbr>)</strong>.<sup class="inline-citation"><a href="#Artzi-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Artzi 2017, slide 17"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Which are the main types of <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> taggers?</article-question>
+          <article-answer><p>We note the following types of <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> taggers:<sup class="inline-citation"><a href="#Daelemans-et-al.-1996" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Daelemans et al. 1996, sec. 1"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Rule-Based</strong>: A dictionary is constructed with possible tags for each word. Rules guide the tagger to disambiguate.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.4"></a></sup> Rules are either hand-crafted, learned or both. An example rule might say, "If an ambiguous/unknown word X is preceded by a determiner and followed by a noun, tag it as an adjective."</li>
+<li><strong>Statistical</strong>: A text corpus is used to derive useful probabilities. Given a sequence of words, the most probable sequence of tags is selected. These are also called stochastic or probabilistic taggers. Among the common models are n-gram model, Hidden Markov Model (<abbr data-title="» Hidden Markov Model">HMM</abbr>) and Maximum Entropy Model (<abbr data-title="» Maximum Entropy Model">MEM</abbr>).<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5"></a></sup> </li>
+<li><strong>Memory-Based</strong>: A set of cases is stored in memory, each case containing a word, its context and suitable tag. A new sentence is tagged based on best match from cases stored in memory. It's a combination of rule-based and stochastic method.<sup class="inline-citation"><a href="#Daelemans-et-al.-1996" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Daelemans et al. 1996, sec. 1"></a></sup> </li>
+<li><strong>Transformation-Based</strong>: Rules are automatically induced from data. Thus, it's a combination of rule-based and stochastic methods. Tagging is done using broad rules and then improved or transformed by applying narrower rules.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.6"></a></sup> </li>
+<li><strong>Neural Net</strong>: <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> and Bidirectional <abbr data-title="» Long Short Term Memory">LSTM</abbr> are two examples of neural network architectures for <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>In machine learning terminology, is <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging supervised or unsupervised?</article-question>
+          <article-answer><p><abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> taggers can be either supervised or unsupervised. <strong>Supervised</strong> taggers rely on a tagged corpus to create a dictionary, rules or tag sequence probabilities. They perform best when trained and applied on the same genre of text. <strong>Unsupervised</strong> taggers induce word groupings. This saves the effort of pre-tagging a corpus but word clusters are often coarse.<sup class="inline-citation"><a href="#van-Guilder-1995" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van Guilder 1995"></a></sup> 
+</p><p>A combination of both approaches is also common. For example, rules are automatically induced from an untagged corpus. The output from this is corrected by humans and resubmitted to the tagger. The tagger looks at the corrections and adjusts the rules. Many iterations of this process may be necessary.<sup class="inline-citation"><a href="#van-Guilder-1995" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van Guilder 1995"></a></sup> 
+</p><p>In 2016, it was noted that a completely unsupervised approach is not yet mature. Instead, weakly supervised approaches are adopted by aligning text, using translation probabilities (for machine translation) or transferring knowledge from resource-rich languages. Even a small amount of tagged corpus can be generalized to give better results.<sup class="inline-citation"><a href="#Schulz-and-Kuhn-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schulz and Kuhn 2016, sec. 2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>In <abbr data-title="» Hidden Markov Model">HMM</abbr>, given a word sequence, how do we determine the equivalent <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tag sequence?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1121" height="616" src="/images/article/212/4655.1567957369.s.jpg" data-fullsrc="/images/article/212/4655.1567957369.jpg" title="Most probable tag sequence is Noun-Modal-Verb-Noun. Source: Lee 2019." alt="Most probable tag sequence is Noun-Modal-Verb-Noun. Source: Lee 2019."><div class="uk-thumbnail-caption">Most probable tag sequence is Noun-Modal-Verb-Noun. Source: Lee 2019.<sup class="inline-citation"><a href="#Lee-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lee 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>We call this the <strong>decoding problem</strong>. We can observe the word sequence but the sequence of tags is hidden. We're required to find out the most probable tag sequence given the word sequence. In other words, we wish to maximize \(P(t^{n}|w^{n})\) for an n-word sequence.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.5"></a></sup> 
+</p><p>An important insight is that parts of speech (and not words) give language its structure. Thus, using Bayes' Rule, we recast the problem to the following form, \(P(t^{n}|w^{n})=P(w^{n}|t^{n})\,P(t^{n})/P(w^{n})\). \(P(w^{n}|t^{n})\) is called <strong>likelihood</strong>. \(P(t^{n})\) is called <strong>prior probability</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.5"></a></sup> 
+</p><p>Since we're maximizing over all tag sequences, the denominator can be ignored. We also make two assumptions: each word depends only on its own tag, and each tag depends only on its previous tag. We therefore need to maximize \(\prod_{i=1}^{n}P(w_i^{n}|t_i^{n})\,P(t_i|t_{i-1})\). In <abbr data-title="» Hidden Markov Model">HMM</abbr>, the terms are called <strong>emission</strong> probabilities and <strong>transition</strong> probabilities.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.5"></a></sup> 
+</p><p>These probabilities are estimated from the tagged text corpus. The standard solution is to apply <strong>Viterbi algorithm</strong>, which is a form of dynamic programming. In the example figure, we see two non-zero paths and we select the more probable one.<sup class="inline-citation"><a href="#Lee-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lee 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are some practical techniques for <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging?</article-question>
+          <article-answer><p>In any supervised statistical approach, it's recommended to divide your corpus into training set, development set (for tuning parameters) and testing set. An alternative is to use the entire corpus for training but do <strong>cross-validation</strong>. Moreover, if the corpus is too general the probabilities may not suit a particular domain; if it's too narrow, it may not generalize well across domains.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.7"></a></sup> To analyse where your model is failing, you can use confusion matrix or contingency table.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.7.1"></a></sup> 
+</p><p>When <strong>unknown words</strong> are seen, one approach is to assign a suffix and calculate the probability that the suffixed word with a particular tag occurs in a sequence. Another approach is to assign a set of default tags and calculate the probabilities.<sup class="inline-citation"><a href="#van-Guilder-1995" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van Guilder 1995"></a></sup> Or we could look at the word's internal structure, such as assigning NNS for words ending in 's'.<sup class="inline-citation"><a href="#Webber-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Webber 2007, slide 19"></a></sup> 
+</p><p>To deal with sparse data (probabilities are zero), there are <strong>smoothing</strong> techniques. A naïve technique is to add a small frequency count, say 1, to all counts. The Good-Turing method along with Katz's backoff is a better technique. Linear interpolation is another technique.<sup class="inline-citation"><a href="#Titov-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Titov 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>How have researchers adapted standard <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging methods for custom applications?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1587" height="656" src="/images/article/212/2769.1567957396.s.jpg" data-fullsrc="/images/article/212/2769.1567957396.jpg" title="Use of BLSTM for tagging learner English. Source: Nagata et al. 2018, fig. 1 &amp; 2." alt="Use of BLSTM for tagging learner English. Source: Nagata et al. 2018, fig. 1 &amp; 2."><div class="uk-thumbnail-caption">Use of BLSTM for tagging learner English. Source: Nagata et al. 2018, fig. 1 &amp; 2.<sup class="inline-citation"><a href="#Nagata-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nagata et al. 2018, fig. 1 &amp; 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Learner English is English as a foreign language. Such text often contain spelling and orthographic errors. The use of neural networks, <strong>Bidirectional <abbr data-title="» Long Short Term Memory">LSTM</abbr></strong> in particular, is found to give better accuracy than standard <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> taggers. Word embeddings, character embeddings and native language vectors are used.<sup class="inline-citation"><a href="#Nagata-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nagata et al. 2018"></a></sup> 
+</p><p>Historical English also present tagging challenges due to differences in spelling, usage and vocabulary. A combination of <strong>spelling normalization</strong> and a <strong>domain adaptation</strong> method such as feature embedding gives better results.<sup class="inline-citation"><a href="#Yang-and-Eisenstein-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang and Eisenstein 2016"></a></sup> Other approaches to historical text include neural nets, conditional random fields and self-learning techniques.<sup class="inline-citation"><a href="#Schulz-and-Kuhn-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schulz and Kuhn 2016"></a></sup> 
+</p><p>Techniques have been invented to tag Twitter data that's often sparse and noisy.<sup class="inline-citation"><a href="#Derczynski-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Derczynski et al. 2013"></a></sup> In mathematics, <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> taggers have been adapted to handle formulae and extract key phrases in mathematical publications.<sup class="inline-citation"><a href="#Schöneberg-and-Sperber-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schöneberg and Sperber 2014"></a></sup> For clinical text, tagged corpus for that genre is used. However, it was found that it's better to share annotations across corpora than simply share a pretrained model.<sup class="inline-citation"><a href="#Fan-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fan et al. 2011"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>Could you describe some tools for doing <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging?</article-question>
+          <article-answer><p>In Python, <a rel="nofollow" class="article-link" href="https://www.nltk.org/api/nltk.tag.html">nltk.tag</a> package implements many types of taggers. <a rel="nofollow" class="article-link" href="https://www.clips.uantwerpen.be/pattern">pattern</a> is a web mining module that includes ability to do <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging. Unfortunately it lacks Python 3 support.<sup class="inline-citation"><a href="#CLiPS-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="CLiPS 2018a"></a></sup> It's also available in R as <a rel="nofollow" class="article-link" href="https://github.com/bnosac/pattern.nlp">pattern.nlp</a>. <a rel="nofollow" class="article-link" href="https://textblob.readthedocs.io/en/dev/">TextBlob</a> is inspired by both NLTK and Pattern.<sup class="inline-citation"><a href="#TextBlob-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="TextBlob 2018"></a></sup> <a rel="nofollow" class="article-link" href="https://spacy.io/usage/linguistic-features#pos-tagging">spaCy</a> is another useful package.
+</p><p>Implemented in TensorFlow, SyntaxNet is based on neural networks. Parsey McParseface is a parser for English and gives good accuracy.<sup class="inline-citation"><a href="#Petrov-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Petrov 2016"></a></sup> 
+</p><p><a rel="nofollow" class="article-link" href="https://parts-of-speech.info/">Parts-of-speech.info</a> is an online tool for trying out <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging for any text input. Useful open source tools are <a rel="nofollow" class="article-link" href="http://opennlp.apache.org/">Apache OpenNLP</a>, <a rel="nofollow" class="article-link" href="https://orange.biolab.si/blog/2018/10/05/orange-now-speaks-50-languages/">Orange</a> and <a rel="nofollow" class="article-link" href="http://ufal.mff.cuni.cz/udpipe">UDPipe</a>.
+</p><p>Samet Çetin shows how to implement your own custom tagger using a logistic regression model.<sup class="inline-citation"><a href="#Çetin-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Çetin 2018"></a></sup> There's also a <a rel="nofollow" class="article-link" href="https://www.bitext.com/core-nlp-tools/">commercial tool from Bitext</a>.
+</p><p><a rel="nofollow" class="article-link" href="http://datacube.wu.ac.at./">Datacube</a> at the Vienna University of Economics and Business is a place to download text corpora, and taggers (OpenNLP or Stanford) implemented in R. Stanford tagger is said to be slow. Treetagger is limited to non-commercial use. Another R package is <a rel="nofollow" class="article-link" href="https://github.com/bnosac/RDRPOSTagger">RDRPOS tagger</a>.<sup class="inline-citation"><a href="#R-bloggers-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="R-bloggers 2017"></a></sup> A Java implementation of a <a rel="nofollow" class="article-link" href="https://nlp.stanford.edu/software/tagger.shtml">log-linear tagger from Stanford</a> is available.</p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1963</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Klein and Simmons describe a rule-based method with a focus towards initial categorical tagging rather than part-of-speech disambiguation. They identify 30 categories and achieve 90% accuracy, which may be because fewer categories implies less ambiguity.<sup class="inline-citation"><a href="#DeRose-1988" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DeRose 1988, sec. 1.1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1964</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>W. Nelson Francis and Henry Kučera at the Department of Linguistics, Brown University, publish a computer-readable general corpus to aid linguistic research on modern English. The corpus has 1 million words (500 samples of about 2000 words each). Revised editions appear later in 1971 and 1979. Called <strong>Brown Corpus</strong>, it inspires many other text corpora.<sup class="inline-citation"><a href="#Kauhanen-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kauhanen 2011"></a></sup> <a rel="nofollow" class="article-link" href="https://archive.org/details/BrownCorpus">Brown Corpus is available online</a>.</p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1971</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Greene and Rubin develop the <strong>TAGGIT</strong> system to tag the Brown Corpus from a set of 86 tags. It uses rules for tagging and obtains 77% accuracy. Human experts then do post-editing.<sup class="inline-citation"><a href="#DeRose-1988" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DeRose 1988, sec. 1.2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1976</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1227" height="680" src="/images/article/212/9858.1567957424.s.png" data-fullsrc="/images/article/212/9858.1567957424.png" title="Cutting et al. use HMM for both learning and decoding. Source: Cutting et al. 1992, fig. 1." alt="Cutting et al. use HMM for both learning and decoding. Source: Cutting et al. 1992, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Cutting et al. use <abbr data-title="» Hidden Markov Model">HMM</abbr> for both learning and decoding. Source: Cutting et al. 1992, fig. 1.<sup class="inline-citation"><a href="#Cutting-et-al.-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cutting et al. 1992, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In one of the earliest departures from rule-based method to statistical method, Bahl and Mercer apply <strong><abbr data-title="» Hidden Markov Model">HMM</abbr></strong> to the problem of <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging and use Viterbi algorithm for decoding.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.5"></a></sup> In 1992, a research team at Xerox led by Doug Cutting apply <abbr data-title="» Hidden Markov Model">HMM</abbr> in two ways: they apply the Baum-Welch algorithm to obtain the maximum likelihood estimate of the model parameters; next they apply Viterbi algorithm to decode a sequence of tags given a sequence of words.<sup class="inline-citation"><a href="#Cutting-et-al.-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cutting et al. 1992, pp. 135"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1983</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The <strong>CLAWS</strong> algorithm uses the <strong>co-locational probabilities</strong>, that is, likelihood of co-occurrence of ordered pairs of tags. These probabilities are estimated from the tagged Brown Corpus.<sup class="inline-citation"><a href="#DeRose-1988" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DeRose 1988, sec. 1.3"></a></sup> Steven J. DeRose improves on this work in 1988 with the <strong>VOLSUNGA</strong> algorithm that's more efficient and achieves 96% accuracy.<sup class="inline-citation"><a href="#DeRose-1988" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DeRose 1988"></a></sup> CLAWS and VOLSUNGA are N-gram taggers. By late 1980s, statistical approaches become popular. Rather than build complex and brittle hand-coded rules, statistical models learn these rules from text corpora.<sup class="inline-citation"><a href="#Jones-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jones 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1992</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="888" height="680" src="/images/article/212/2423.1567957534.s.jpg" data-fullsrc="/images/article/212/2423.1567957534.jpg" title="Main tags (with examples) in the Penn TreeBank tagset. Source: Artzi 2017, slide 7." alt="Main tags (with examples) in the Penn TreeBank tagset. Source: Artzi 2017, slide 7."><div class="uk-thumbnail-caption milestone-img-caption">Main tags (with examples) in the Penn TreeBank tagset. Source: Artzi 2017, slide 7.<sup class="inline-citation"><a href="#Artzi-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Artzi 2017, slide 7"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Started in 1989 at the University of Pennsylvania, the <strong>Penn Treebank</strong> is released in 1992. It's an annotated text corpus of 4.5 million words of American English.<sup class="inline-citation"><a href="#Marcus-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marcus 2011"></a></sup> The corpus is <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagged. Over half of it is also annotated with syntactic structure.<sup class="inline-citation"><a href="#Marcus-et-al.-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marcus et al. 1993, sec. 1"></a></sup> <strong>Treebank II</strong> is released in 1995.<sup class="inline-citation"><a href="#Marcus-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marcus 2011"></a></sup> The original release had 48 tags.<sup class="inline-citation"><a href="#Marcus-et-al.-1993" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Marcus et al. 1993, table 2"></a></sup> Treebank II merges some punctuation tags and results in a 45-tag tagset. Apart from <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tags, the corpus includes chunk tags, relation tags and anchor tags.<sup class="inline-citation"><a href="#CLiPS-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="CLiPS 2018b"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1992</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At a time when stochastic taggers are performing better than rule-based taggers, Eric Brill proposes a rule-based tagger that performs as well as stochastic taggers. It works by assigning the most likely estimates from a corpus but without any contextual information. It then improves on the estimate by applying patching rules, which are also learned from the corpus. One test shows 5.1% error rate with only 71 patches.<sup class="inline-citation"><a href="#Brill-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brill 1992"></a></sup> This method is later named <strong>Transformation-Based Learning (<abbr data-title="» Transformation-Based Learning">TBL</abbr>)</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 5.6"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1994</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Called Net-Tagger, Helmut Schmid uses a <strong>Multi-Layer Perceptron (<abbr data-title="» Multi-layer Perceptron">MLP</abbr>)</strong> network to solve the <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging problem. He notes that neural networks were used previously for speech recognition. Though Nakamura et al. (1990) used a 4-layer feed-forward network for tag prediction, Net-Tagger is about tag disambiguation rather than prediction. Accuracy of 96.22% is achieved with a 2-layer model.<sup class="inline-citation"><a href="#Schmid-1994" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schmid 1994"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1996</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>Maximum Entropy Model</strong> was previously used for problems such as language modelling and machine translation. A. Ratnaparkhi applies the model to <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging and achieves state-of-the-art word accuracy of 96.6%; and 85.6% for unknown words.<sup class="inline-citation"><a href="#Ratnaparkhi-1996" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ratnaparkhi 1996"></a></sup> OpenNLP <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagger uses such a model.<sup class="inline-citation"><a href="#Ferraro-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ferraro et al. 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Christopher Manning, <abbr data-title="» Natural Language Processing">NLP</abbr> researcher at Stanford University, comments that <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging has reached 97.3% token accuracy and 56% sentence accuracy. Further gains in accuracy might be possible with improved descriptive linguistics. He also argues that accuracy of 97% claimed to be achieved by humans might be an overestimate. Thus, automatic taggers are already surpassing humans.<sup class="inline-citation"><a href="#Manning-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Manning 2011"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Since 2015, many neural network based <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> taggers have shown better than 97% accuracy. In 2018, <strong>Meta-BiLSTM</strong> achieves an accuracy of 97.96%.<sup class="inline-citation"><a href="#Ruder-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ruder 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">python</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>python</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://textblob.readthedocs.io/en/dev/quickstart.html#part-of-speech-tagging</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-09-06</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #ff7700;font-weight:bold;">from</span> textblob <span style="color: #ff7700;font-weight:bold;">import</span> TextBlob
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> wiki <span style="color: #66cc66;">=</span> TextBlob<span style="color: black;">(</span><span style="color: #483d8b;">"Python is a high-level, general-purpose programming language."</span><span style="color: black;">)</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> wiki.<span style="color: black;">tags</span>
+<span style="color: black;">[</span><span style="color: black;">(</span><span style="color: #483d8b;">'Python'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'NNP'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #483d8b;">'is'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'VBZ'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #483d8b;">'a'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'DT'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #483d8b;">'high-level'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'JJ'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> 
+<span style="color: black;">(</span><span style="color: #483d8b;">'general-purpose'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'JJ'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #483d8b;">'programming'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'NN'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #483d8b;">'language'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'NN'</span><span style="color: black;">)</span><span style="color: black;">]</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Source: https://www.nltk.org/api/nltk.tag.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-09-06</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #ff7700;font-weight:bold;">from</span> nltk.<span style="color: black;">tag</span> <span style="color: #ff7700;font-weight:bold;">import</span> DefaultTagger
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> default_tagger <span style="color: #66cc66;">=</span> DefaultTagger<span style="color: black;">(</span><span style="color: #483d8b;">'NN'</span><span style="color: black;">)</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #008000;">list</span><span style="color: black;">(</span>default_tagger.<span style="color: black;">tag</span><span style="color: black;">(</span><span style="color: #483d8b;">'This is a test'</span>.<span style="color: black;">split</span><span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+<span style="color: black;">[</span><span style="color: black;">(</span><span style="color: #483d8b;">'This'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'NN'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #483d8b;">'is'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'NN'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #483d8b;">'a'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'NN'</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #483d8b;">'test'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'NN'</span><span style="color: black;">)</span><span style="color: black;">]</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Source: https://www.clips.uantwerpen.be/pattern</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-09-06</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #ff7700;font-weight:bold;">from</span> pattern.<span style="color: black;">en</span> <span style="color: #ff7700;font-weight:bold;">import</span> parse
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> s <span style="color: #66cc66;">=</span> <span style="color: #483d8b;">'The mobile web is more important than mobile apps.'</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> parse<span style="color: black;">(</span>s<span style="color: #66cc66;">,</span> relations<span style="color: #66cc66;">=</span><span style="color: #008000;">True</span><span style="color: #66cc66;">,</span> lemmata<span style="color: #66cc66;">=</span><span style="color: #008000;">True</span><span style="color: black;">)</span>
+u<span style="color: #483d8b;">'The/DT/B-NP/O/NP-SBJ-1 mobile/JJ/I-NP/O/NP-SBJ-1 web/NN/I-NP/O/NP-SBJ-1 
+is/VBZ/B-VP/O/VP-1 more/RBR/B-ADJP/O/O important/JJ/I-ADJP/O/O 
+than/IN/B-PP/B-PNP/O mobile/JJ/B-NP/I-PNP/O apps/NN/I-NP/I-PNP/O ././O/O/O'</span>
+&nbsp;
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Source: https://spacy.io/usage/linguistic-features#pos-tagging</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2019-09-06</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> spacy
+&nbsp;
+nlp <span style="color: #66cc66;">=</span> spacy.<span style="color: black;">load</span><span style="color: black;">(</span><span style="color: #483d8b;">'en_core_web_sm'</span><span style="color: black;">)</span>
+doc <span style="color: #66cc66;">=</span> nlp<span style="color: black;">(</span>u<span style="color: #483d8b;">'Apple is looking at buying U.K. startup for $1 billion'</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">for</span> <span style="color: #dc143c;">token</span> <span style="color: #ff7700;font-weight:bold;">in</span> doc:
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #dc143c;">token</span>.<span style="color: black;">text</span><span style="color: #66cc66;">,</span> <span style="color: #dc143c;">token</span>.<span style="color: black;">lemma_</span><span style="color: #66cc66;">,</span> <span style="color: #dc143c;">token</span>.<span style="color: black;">pos_</span><span style="color: #66cc66;">,</span> <span style="color: #dc143c;">token</span>.<span style="color: black;">tag_</span><span style="color: #66cc66;">,</span> <span style="color: #dc143c;">token</span>.<span style="color: black;">dep_</span><span style="color: #66cc66;">,</span>
+            <span style="color: #dc143c;">token</span>.<span style="color: black;">shape_</span><span style="color: #66cc66;">,</span> <span style="color: #dc143c;">token</span>.<span style="color: black;">is_alpha</span><span style="color: #66cc66;">,</span> <span style="color: #dc143c;">token</span>.<span style="color: black;">is_stop</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Artzi-2017">
+                  <a rel="nofollow" href="http://www.cs.cornell.edu/courses/cs5740/2017sp/lectures/10-seq.pdf" data-archivedts="20200620190948">
+            Artzi, Yoav. 2017. "Sequence Prediction and Part-of-speech Tagging." CS5740: Natural Language Processing, Cornell University. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190948/http://www.cs.cornell.edu/courses/cs5740/2017sp/lectures/10-seq.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:09:48 UTC"></i></a></li>
+              <li id="Brill-1992">
+                  <a rel="nofollow" href="https://aclweb.org/anthology/A92-1021">
+            Brill, Eric. 1992. "A simple rule-based part of speech tagger." Proceedings of the third conference on applied natural language processing, ACL, Trento, Italy, March 31-April 03, pp. 152-155. Accessed 2019-09-06.
+          </a>
+                </li>
+              <li id="CLiPS-2018a">
+                  <a rel="nofollow" href="https://www.clips.uantwerpen.be/pattern">
+            CLiPS. 2018a. "Pattern." CLiPS Research Center, June 22. Accessed 2019-08-31.
+          </a>
+                </li>
+              <li id="CLiPS-2018b">
+                  <a rel="nofollow" href="https://www.clips.uantwerpen.be/pages/mbsp-tags">
+            CLiPS. 2018b. "Penn Treebank II tag set." CLiPS Research Center, June 22. Accessed 2019-09-07.
+          </a>
+                </li>
+              <li id="Cutting-et-al.-1992">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/A92-1018" data-archivedts="20200620190729">
+            Cutting, Doug, Julian Kupiec, Jan Pedersen, and Penelope Sibun. 1992. "A practical part-of-speech tagger." Proceedings of the third conference on applied natural language processing, ACL, Trento, Italy, March 31-April 03, pp. 133-140. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190729/https://www.aclweb.org/anthology/A92-1018"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:07:29 UTC"></i></a></li>
+              <li id="Daelemans-et-al.-1996">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W96-0102" data-archivedts="20200620190742">
+            Daelemans, Walter, Jakub Zavrel, Peter Berck, and Steven Gillis. 1996. "MBT: A Memory-Based Part of Speech Tagger-Generator." Fourth Workshop on Very Large Corpora, ACL Anthology. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190742/https://www.aclweb.org/anthology/W96-0102"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:07:42 UTC"></i></a></li>
+              <li id="DeRose-1988">
+                  <a rel="nofollow" href="https://dl.acm.org/citation.cfm?id=49087">
+            DeRose, Steven J. 1988. "Grammatical category disambiguation by statistical optimization." J. Computational Linguistics, vol. 14, no. 1, Pages 31-39, MIT Press Cambridge. Accessed 2019-09-06.
+          </a>
+                </li>
+              <li id="Derczynski-et-al.-2013">
+                  <a rel="nofollow" href="http://www.derczynski.com/sheffield/papers/twitter_pos.pdf" data-archivedts="20200620191048">
+            Derczynski, Leon, Alan Ritter, Sam Clark, and Kalina Bontcheva. 2013. "Twitter Part-of-Speech Tagging for All:Overcoming Sparse and Noisy Data". Proceedings of Recent Advances in Natural Language Processing, Hissar, Bulgaria, September 7-13, pp. 198–206. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191048/http://www.derczynski.com/sheffield/papers/twitter_pos.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:10:48 UTC"></i></a></li>
+              <li id="Fan-et-al.-2011">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3243258/" data-archivedts="20200620191040">
+            Fan, Jung-wei, Rashmi Prasad, Rommel M. Yabut, Richard M. Loomis, Daniel S. Zisook, John E. Mattison, and Yang Huang. 2011. "Part-of-speech tagging for clinical text: wall or bridge between institutions?" AMIA Annu Symp Proc. 2011, pp. 382–391. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191040/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3243258/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:10:40 UTC"></i></a></li>
+              <li id="Ferraro-et-al.-2013">
+                  <a rel="nofollow" href="https://academic.oup.com/jamia/article/20/5/931/728683" data-archivedts="20200620190719">
+            Ferraro, Jeffrey P, Hal Daumé, III, Scott L DuVall, Wendy W Chapman, Henk Harkema, and Peter J Haug. 2013. "Improving performance of natural language processing part-of-speech tagging on clinical narratives through domain adaptation." Journal of the American Medical Informatics Association, vol. 20, no. 5, September, pp. 931–939. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190719/https://academic.oup.com/jamia/article/20/5/931/728683"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:07:19 UTC"></i></a></li>
+              <li id="Geitgey-2018">
+                  <a rel="nofollow" href="https://medium.com/@ageitgey/natural-language-processing-is-fun-9a0bff37854e" data-archivedts="20200620190901">
+            Geitgey, Adam. 2018. "Natural Language Processing is Fun!" Medium, July 18. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190901/https://medium.com/@ageitgey/natural-language-processing-is-fun-9a0bff37854e"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:09:01 UTC"></i></a></li>
+              <li id="Jones-2017">
+                  <a rel="nofollow" href="https://developer.ibm.com/articles/cc-cognitive-natural-language-processing/">
+            Jones, M. Tim. 2017. "Speaking out loud: An introduction to natural language processing." IBM Developer, June 13. Accessed 2019-09-06.
+          </a>
+                </li>
+              <li id="Jurafsky-and-Martin-2009">
+                  <a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B05%5D%20Part-of-Speech%20Tagging.pdf" data-archivedts="20200620190912">
+            Jurafsky, Daniel and James H. Martin. 2009. "Part-of-Speech Tagging." Chapter 5 in Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-09-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190912/https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B05%5D%20Part-of-Speech%20Tagging.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:09:12 UTC"></i></a></li>
+              <li id="Kauhanen-2011">
+                  <a rel="nofollow" href="http://www.helsinki.fi/varieng/CoRD/corpora/BROWN/index.html" data-archivedts="20200620190748">
+            Kauhanen, Henri. 2011. "The Standard Corpus of Present-Day Edited American English (the Brown Corpus)."  VARI­ENG, University of Helsinki, March 20. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190748/http://www.helsinki.fi/varieng/CoRD/corpora/BROWN/index.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:07:48 UTC"></i></a></li>
+              <li id="Lee-2019">
+                  <a rel="nofollow" href="https://www.endtoend.ai/mooc/aind/20/" data-archivedts="20200620191010">
+            Lee, Seungjae Ryan. 2019. "AIND: 20. Hidden Markov Models." endtoendAI. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191010/https://www.endtoend.ai/mooc/aind/20/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:10:10 UTC"></i></a></li>
+              <li id="Manning-2011">
+                  <a rel="nofollow" href="https://nlp.stanford.edu/pubs/CICLing2011-manning-tagging.pdf" data-archivedts="20200620190755">
+            Manning, Christopher D. 2011. "Part-of-speech tagging from 97% to 100%: is it time for some linguistics?" Proceedings of the 12th international conference on Computational linguistics and intelligent text processing - Volume Part I, pp. 171-189, Tokyo, Japan, Springer-Verlag Berlin, February 20-26. Accessed 2019-08-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190755/https://nlp.stanford.edu/pubs/CICLing2011-manning-tagging.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:07:55 UTC"></i></a></li>
+              <li id="Marcus-2011">
+                  <a rel="nofollow" href="https://www.clsp.jhu.edu/events/a-brief-history-of-the-penn-treebank-mitch-marcus-university-of-pennsylvania/" data-archivedts="20200620190735">
+            Marcus, Mitch. 2011. "A Brief History of the Penn Treebank." Center for Language and Speech Processing, Johns Hopkins University, February 15. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190735/https://www.clsp.jhu.edu/events/a-brief-history-of-the-penn-treebank-mitch-marcus-university-of-pennsylvania/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:07:35 UTC"></i></a></li>
+              <li id="Marcus-et-al.-1993">
+                  <a rel="nofollow" href="https://aclweb.org/anthology/J93-2004">
+            Marcus, Mitchell P., Mary Ann Marcinkiewicz, and Beatrice Santorini. 1993. "Building a Large Annotated Corpus of English: The Penn Treebank." Journal Computational Linguistics - Special issue on using large corpora: II, vol. 19, no. 2, pp. 313-330, MIT Press Cambridge, MA. Accessed 2019-09-06.
+          </a>
+                </li>
+              <li id="Màrquez-et-al.-2000">
+                  <a rel="nofollow" href="https://link.springer.com/content/pdf/10.1023%2FA%3A1007673816718.pdf">
+            Màrquez, Lluís, Lluís Padró, and Horacio Rodríguez. 2000. "A Machine Learning Approach to POS Tagging." Machine Learning, vol. 39, no. 1, pp. 59-91, Kluwer Academic Publishers, April. Accessed 2019-08-31.
+          </a>
+                </li>
+              <li id="Nagata-et-al.-2018">
+                  <a rel="nofollow" href="http://noisy-text.github.io/2018/pdf/W-NUT20186.pdf" data-archivedts="20200620191016">
+            Nagata, Ryo, Tomoya Mizumoto, Yuta Kikuchi, Yoshifumi Kawasaki, and Kotaro Funakoshi. 2018. "A POS Tagging Model Designed for Learner English." Proceedings of the 2018 EMNLP Workshop W-NUT: The 4th Workshop on Noisy User-generated Text, Association for Computational Linguistics, pp. 39–48, Brussels, Belgium, November 01. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191016/http://noisy-text.github.io/2018/pdf/W-NUT20186.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:10:16 UTC"></i></a></li>
+              <li id="Naseem-et-al.-2009">
+                  <a rel="nofollow" href="https://people.csail.mit.edu/regina/my_papers/jair-pos.pdf" data-archivedts="20200620190816">
+            Naseem, Tahira, Benjamin Snyder, Jacob Eisenstein, and Regina Barzilay. 2009. "Multilingual Part-of-Speech Tagging: Two Unsupervised Approaches." Journal of Artificial Intelligence Research, vol. 36, pp. 1-45, AI Access Foundation. Accessed 2019-08-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190816/https://people.csail.mit.edu/regina/my_papers/jair-pos.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:08:16 UTC"></i></a></li>
+              <li id="Neves-2015">
+                  <a rel="nofollow" href="https://hpi.de/fileadmin/user_upload/fachgebiete/plattner/teaching/NaturalLanguageProcessing/NLP2015/NLP04_POS_NER.pdf" data-archivedts="20200620190831">
+            Neves, Mariana. 2015. "Part-of-speech tagging and named-entity recognition." Natural Language Processing, Hasso Plattner Institute, May 11. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190831/https://hpi.de/fileadmin/user_upload/fachgebiete/plattner/teaching/NaturalLanguageProcessing/NLP2015/NLP04_POS_NER.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:08:31 UTC"></i></a></li>
+              <li id="Nguyen-and-Verspoor-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/K18-2008" data-archivedts="20200620190810">
+            Nguyen, Dat Quoc and Karin Verspoor. 2018. "An improved neural network model for joint POS tagging and dependency parsing." Proceedings of the CoNLL 2018 Shared Task: Multilingual Parsing from Raw Text to Universal Dependencies, pp. 81–91, Brussels, Belgium, Association for Computational Linguistics, October 31 – November 1. Accessed 2019-08-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190810/https://www.aclweb.org/anthology/K18-2008"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:08:10 UTC"></i></a></li>
+              <li id="Petrov-2016">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2016/05/announcing-syntaxnet-worlds-most.html" data-archivedts="20200620190926">
+            Petrov, Slav. 2016. "Announcing SyntaxNet: The World’s Most Accurate Parser Goes Open Source." Google AI Blog, May 12. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190926/https://ai.googleblog.com/2016/05/announcing-syntaxnet-worlds-most.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:09:26 UTC"></i></a></li>
+              <li id="R-bloggers-2017">
+                  <a rel="nofollow" href="https://www.r-bloggers.com/natural-language-processing-on-40-languages-with-the-ripple-down-rules-based-part-of-speech-tagger/" data-archivedts="20200620190853">
+            R-bloggers. 2017. "Natural Language Processing on 40 languages with the Ripple Down Rules-based Part-Of-Speech Tagger." R-bloggers, March 30. Accessed 2019-08-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190853/https://www.r-bloggers.com/natural-language-processing-on-40-languages-with-the-ripple-down-rules-based-part-of-speech-tagger/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:08:53 UTC"></i></a></li>
+              <li id="Ratnaparkhi-1996">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/W96-0213" data-archivedts="20200620190713">
+            Ratnaparkhi, Adwait. 1996. "A Maximum Entropy Model for Part-Of-Speech Tagging." Proceedings of the Conference on Empirical Methods in Natural Language Processing, Association for Computational Linguistics, pp. 133-142, May. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190713/https://www.aclweb.org/anthology/W96-0213"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:07:13 UTC"></i></a></li>
+              <li id="Ruder-2019">
+                  <a rel="nofollow" href="https://github.com/sebastianruder/NLP-progress/blob/master/english/part-of-speech_tagging.md" data-archivedts="20200620191002">
+            Ruder, Sebastian. 2019. "Part-of-speech tagging." NLP-progress, via GitHub, August 30. Accessed 2019-08-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191002/https://github.com/sebastianruder/NLP-progress/blob/master/english/part-of-speech_tagging.md"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:10:02 UTC"></i></a></li>
+              <li id="Schmid-1994">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/C94-1027" data-archivedts="20200620191102">
+            Schmid, Helmut. 1994. "Part-of-speech tagging with neural networks." Proceedings of the 15th conference on Computational linguistics, Kyoto, Japan, ACL, vol. 1, pp. 172-176, August 5-9. Accessed 2019-09-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191102/https://www.aclweb.org/anthology/C94-1027"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:11:02 UTC"></i></a></li>
+              <li id="Schulz-and-Kuhn-2016">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/L16-1684/" data-archivedts="20200620191033">
+            Schulz, Sarah, and Jonas Kuhn. 2016. "Learning from Within? Comparing PoS Tagging Approaches for Historical Text." Proceedings of the Tenth International Conference on Language Resources and Evaluation (LREC 2016), European Language Resources Association (ELRA), pp. 4316-4322, May. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191033/https://www.aclweb.org/anthology/L16-1684/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:10:33 UTC"></i></a></li>
+              <li id="Schöneberg-and-Sperber-2014">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1406.2880" data-archivedts="20200620190919">
+            Schöneberg, Ulf, and Wolfram Sperber. 2014. "POS Tagging and its Applications for Mathematics." arXiv, June 11. Accessed 2019-08-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190919/https://arxiv.org/abs/1406.2880"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:09:19 UTC"></i></a></li>
+              <li id="Shanmugamani-and-Arumugam-2018">
+                  <a rel="nofollow" href="https://www.oreilly.com/library/view/hands-on-natural-language/9781789139495/d522f254-5b56-4e3b-88f2-6fcf8f827816.xhtml" data-archivedts="20200620190846">
+            Shanmugamani, Rajalingappaa, and Rajesh Arumugam. 2018. "Applications of POS tagging." Hands-On Natural Language Processing with Python, Packt Publishing, July. Accessed 2019-08-31.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190846/https://www.oreilly.com/library/view/hands-on-natural-language/9781789139495/d522f254-5b56-4e3b-88f2-6fcf8f827816.xhtml"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:08:46 UTC"></i></a></li>
+              <li id="TextBlob-2018">
+                  <a rel="nofollow" href="https://textblob.readthedocs.io/en/dev/" data-archivedts="20200620190941">
+            TextBlob. 2018. "TextBlob: Simplified Text Processing." Release v0.15.2, November 21. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190941/https://textblob.readthedocs.io/en/dev/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:09:41 UTC"></i></a></li>
+              <li id="Titov-2015">
+                  <a rel="nofollow" href="http://ivan-titov.org/teaching/nlmi-15/lecture-4.pdf" data-archivedts="20200620191109">
+            Titov, Ivan. 2015. "Lecture 4: Smoothing, Part-of-Speech Tagging." Natural Language Models and Interfaces, Universiteit van Amsterdam. Accessed 2019-09-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191109/http://ivan-titov.org/teaching/nlmi-15/lecture-4.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:11:09 UTC"></i></a></li>
+              <li id="Webber-2007">
+                  <a rel="nofollow" href="http://www.inf.ed.ac.uk/teaching/courses/inf2a/slides/2007_inf2a_L13_slides.pdf" data-archivedts="20200620190702">
+            Webber, Bonnie. 2007. "Part of Speech Tagging." Informatics 2A: Lecture 13, University of Edinburgh, October 16. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190702/http://www.inf.ed.ac.uk/teaching/courses/inf2a/slides/2007_inf2a_L13_slides.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:07:02 UTC"></i></a></li>
+              <li id="Yang-and-Eisenstein-2016">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N16-1157" data-archivedts="20200620191027">
+            Yang, Yi and Jacob Eisenstein. 2016. "Part-of-Speech Tagging for Historical English." Proceedings of NAACL-HLT 2016, San Diego, California, Association for Computational Linguistic, pp. 1318–1328, June 12-17. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620191027/https://www.aclweb.org/anthology/N16-1157"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:10:27 UTC"></i></a></li>
+              <li id="van-Guilder-1995">
+                  <a rel="nofollow" href="http://ccl.pku.edu.cn/doubtfire/NLP/Lexical_Analysis/Word_Segmentation_Tagging/POS_Tagging_Overview/POS%20Tagging%20Overview.htm">
+            van Guilder, Linda. 1995. "Automated Part of Speech Tagging: A Brief Overview." LING361, Georgetown University. Accessed 2019-09-06.
+          </a>
+                </li>
+              <li id="Çetin-2018">
+                  <a rel="nofollow" href="https://medium.com/@cetinsamet/part-of-speech-pos-tagging-8af646a3d5bb" data-archivedts="20200620190933">
+            Çetin, Samet. 2018. "Part-Of-Speech (POS) Tagging." Medium, July 28. Accessed 2019-09-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620190933/https://medium.com/@cetinsamet/part-of-speech-pos-tagging-8af646a3d5bb"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 19:09:33 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.freecodecamp.org/news/an-introduction-to-part-of-speech-tagging-and-the-hidden-markov-model-953d45338f24/">Malhotra, Sachin and Divya Godayal. 2018. "An introduction to part-of-speech tagging and the Hidden Markov Model." freeCodeCamp, June 8. Accessed 2019-09-08.</a></li>
+                                      <li><a rel="nofollow" href="http://www.cs.cornell.edu/courses/cs5740/2017sp/lectures/10-seq.pdf">Artzi, Yoav. 2017. "Sequence Prediction and Part-of-speech Tagging." CS5740: Natural Language Processing, Cornell University. Accessed 2019-09-06.</a></li>
+                                      <li><a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B05%5D%20Part-of-Speech%20Tagging.pdf">Jurafsky, Daniel and James H. Martin. 2009. "Part-of-Speech Tagging." Chapter 5 in Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2019-09-07.</a></li>
+                                      <li><a rel="nofollow" href="http://www.nltk.org/book/ch05.html">Bird, Steven, Ewan Klein and Edward Loper. 2019. "Categorizing and Tagging Words." Chapter 5 in Natural Language Processing with Python, Version 3.0. Accessed 2019-09-06.</a></li>
+                                      <li><a rel="nofollow" href="https://repository.upenn.edu/cgi/viewcontent.cgi?article=1603&amp;context=cis_reports">Santorini, Beatrice. 1990. "Part-of-Speech Tagging Guidelines for the Penn Treebank Project." 3rd Revision, MS-CIS-90-47, LINC LAB 178,University of Pennsylvania. July. Accessed 2019-09-08.</a></li>
+                                      <li><a rel="nofollow" href="https://explosion.ai/blog/part-of-speech-pos-tagger-in-python">Honnibal, Matthew. 2013. "A Good Part-of-Speech Tagger in about 200 Lines of Python." Blog, Explosion, September 18. Accessed 2019-09-06.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3893
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2391
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              11
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              36K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2019. "Part-of-Speech Tagging." Version 3, September 8. Accessed 2026-11-29. https://devopediaorg.github.io/part-of-speech-tagging</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    08 Sep 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/part-of-speech-tagging" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          Multilingual POS Tagging
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+          <a href="/hidden-markov-model">Hidden Markov Model</a>
+      </li>
+<li>
+      Dependency Parsing
+    <a href="/site-map/add-article?title=Dependency%20Parsing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/named-entity-recognition">Named Entity Recognition</a>
+      </li>
+<li>
+          <a href="/word-sense-disambiguation">Word Sense Disambiguation</a>
+      </li>
+<li>
+          <a href="/text-corpus-for-nlp">Text Corpus for NLP</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164607bd57.fdba7d5234bb4abc7f8eddbe9648e779">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164607bd57.fdba7d5234bb4abc7f8eddbe9648e779">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

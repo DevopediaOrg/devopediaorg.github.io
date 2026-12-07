@@ -1,0 +1,1278 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="5G NR supports low-latency HARQ in TDD. Source: EventHelix 2017. 5G NR supports Hybrid ARQ, which is a combination of retransmissions and error correction. Where possible, errors are corrected. Where correction is not possible, errors are detected and packet retransmission is requested. The receiver attempts to decode the packet based on current and previous transmissions.">
+    <title>5G NR Hybrid ARQ</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/5g-nr-hybrid-arq" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="5G NR Hybrid ARQ">
+          <meta property="og:description" content="5G NR supports low-latency HARQ in TDD. Source: EventHelix 2017. 5G NR supports Hybrid ARQ, which is a combination of retransmissions and error correction. Where possible, errors are corrected. Where correction is not possible, errors are detected and packet retransmission is requested. The receiver attempts to decode the packet based on current and previous transmissions.">
+          <meta property="og:url" content="https://devopediaorg.github.io/5g-nr-hybrid-arq">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2021-12-16T14:44:24Z">
+          <meta property="article:modified_time" content="2021-12-19T15:32:07Z">
+          <meta property="og:updated_time" content="2021-12-19T15:32:07Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/345/8670.1627915920.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/345/8670.1627915920.png">
+          <meta property="og:image:alt" content="One HARQ entity at MAC per serving cell and multiple processes per entity.  Source: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/16.04.00_60/ts_138321v160400p.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="5G NR supports low-latency HARQ in TDD. Source: EventHelix 2017. 5G NR supports Hybrid ARQ, which is a combination of retransmissions and error correction. Where possible, errors are corrected. Where correction is not possible, errors are detected and packet retransmission is requested. The receiver attempts to decode the packet based on current and previous transmissions.">
+          <meta name="twitter:title" content="5G NR Hybrid ARQ">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/345/8670.1627915920.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/5g-nr-hybrid-arq"
+    },
+    "headline": "5G NR Hybrid ARQ",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/345/8670.1627915920.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "networking, protocol, wireless, 5g tech, reliability",
+    "wordcount": "2425",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/5g-nr-hybrid-arq",
+    "datePublished": "2021-12-16T14:44:24Z",
+    "dateCreated": "2021-07-02T04:04:00Z",
+    "dateModified": "2021-12-19T15:32:07Z",
+    "description": "5G NR supports low-latency HARQ in TDD. Source: EventHelix 2017. 5G NR supports Hybrid ARQ, which is a combination of retransmissions and error correction. Where possible, errors are corrected. Where correction is not possible, errors are detected and packet retransmission is requested. The receiver attempts to decode the packet based on current and previous transmissions."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1166fd3e103.fb647aba7b461dff1d4b64bf54576cb0">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1166fd3e103.fb647aba7b461dff1d4b64bf54576cb0">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">5G NR Hybrid ARQ</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="345" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need HARQ in 5G when RLC and PDCP do retransmissions?</a></li>
+            <li><a href="#qst-ans-1">What are some technical details of 5G NR HARQ?</a></li>
+            <li><a href="#qst-ans-2">Could you share more details of Incremental Redundancy as specified in 5G NR?</a></li>
+            <li><a href="#qst-ans-3">What's the role of PHY and MAC layers for HARQ operation?</a></li>
+            <li><a href="#qst-ans-4">What's the difference between TB vs CBG retransmissions?</a></li>
+            <li><a href="#qst-ans-5">Could you share details of HARQ codebooks?</a></li>
+            <li><a href="#qst-ans-6">Between data reception and its ACK/NACK, how is the timing offset determined?</a></li>
+            <li><a href="#qst-ans-7">What are the main Release 16 changes pertaining to HARQ?</a></li>
+            <li><a href="#qst-ans-8">What control information are specified for 5G NR HARQ operation?</a></li>
+            <li><a href="#qst-ans-9">How is 5G NR HARQ different from 4G/LTE HARQ?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    19 Dec 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/protocol">protocol</a>
+        <a href="/site-map/browse-articles/wireless">wireless</a>
+        <a href="/site-map/browse-articles/5g%20tech">5g tech</a>
+        <a href="/site-map/browse-articles/reliability">reliability</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/5g-nr-hybrid-arq" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/hybrid-arq">Hybrid ARQ</a>
+      </li>
+<li>
+      Automatic Repeat Request
+    <a href="/site-map/add-article?title=Automatic%20Repeat%20Request" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Forward Error Correction
+    <a href="/site-map/add-article?title=Forward%20Error%20Correction" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Soft-Decision Decoding
+    <a href="/site-map/add-article?title=Soft-Decision%20Decoding" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      5G NR Modulation and Coding
+    <a href="/site-map/add-article?title=5G%20NR%20Modulation%20and%20Coding" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/5g-nr-rlc">5G NR RLC</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2021-12-19 15:32:07</span>
+    <div class="pull-right" data-id="345" data-vid="2743"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2743,2725</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2743</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Question added for Rel16 changes.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2021-12-18 03:52:35</span>
+    <div class="pull-right" data-id="345" data-vid="2725"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2725,2708</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2725</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Modulation word removed from adaptive HARQ explanation. Understanding is that only coding rate changes. Explicit link adaptation changes AMC.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-12-16 14:44:24</span>
+    <div class="pull-right" data-id="345" data-vid="2708"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2708,2705</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2708</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing article. Added more info about RV.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-12-16 06:42:22</span>
+    <div class="pull-right" data-id="345" data-vid="2705"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2705,2623</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2705</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      All questions answered. Updated DCI image. Milestones and Further Reading are pending.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-08-02 14:55:14</span>
+    <div class="pull-right" data-id="345" data-vid="2623"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2623,2616</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2623</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added three images. Completed some answers. Work in progress.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-07-02 04:04:00</span>
+    <div class="pull-right" data-id="345" data-vid="2616"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2616</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Some questions and See Also section.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2743" class="">2021-12-19 15:32:07 by arvindpdmn</option>
+                                <option value="2725" class="">2021-12-18 03:52:35 by arvindpdmn</option>
+                                <option value="2708" class="">2021-12-16 14:44:24 by arvindpdmn</option>
+                                <option value="2705" class="">2021-12-16 06:42:22 by arvindpdmn</option>
+                                <option value="2623" class="">2021-08-02 14:55:14 by arvindpdmn</option>
+                                <option value="2616" class="">2021-07-02 04:04:00 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="662.0" class=" " data-edittext="Sidelink channel not considered in this article. Perhaps a separate article. Another topic is HARQ for multicast. See: http://5g-xcast.eu/wp-content/uploads/2020/03/IEEE-TBC-NR-Mixed-Mode_v3.pdf">
+  <div class="item-head">
+        <span class="">2021-12-17 14:10:23</span>
+    <div class="pull-right" data-id="662" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Sidelink channel not considered in this article. Perhaps a separate article. Another topic is HARQ for multicast. See: <a rel="nofollow noopener" href="http://5g-xcast.eu/wp-content/uploads/2020/03/IEEE-TBC-NR-Mixed-Mode_v3.pdf" target="_blank">http://5g-xcast.eu/wp-content/uploads/2020/03/IEEE-TBC-NR-Mixed-Mode_v3.pdf</a><br>
+</li>
+<li id="658.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 404 HTTP response: http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf
+">
+  <div class="item-head">
+        <span class="">2021-12-16 06:43:04</span>
+    <div class="pull-right" data-id="658" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf" target="_blank">http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf</a>
+<br><br>
+</li>
+<li id="639.0" class="last-one " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 404 HTTP response: http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf
+">
+  <div class="item-head">
+        <span class="">2021-08-02 14:55:27</span>
+    <div class="pull-right" data-id="639" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf" target="_blank">http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf</a>
+<br><br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need HARQ in 5G when RLC and PDCP do retransmissions?</a></li>
+            <li><a href="#qst-ans-1">What are some technical details of 5G NR HARQ?</a></li>
+            <li><a href="#qst-ans-2">Could you share more details of Incremental Redundancy as specified in 5G NR?</a></li>
+            <li><a href="#qst-ans-3">What's the role of PHY and MAC layers for HARQ operation?</a></li>
+            <li><a href="#qst-ans-4">What's the difference between TB vs CBG retransmissions?</a></li>
+            <li><a href="#qst-ans-5">Could you share details of HARQ codebooks?</a></li>
+            <li><a href="#qst-ans-6">Between data reception and its ACK/NACK, how is the timing offset determined?</a></li>
+            <li><a href="#qst-ans-7">What are the main Release 16 changes pertaining to HARQ?</a></li>
+            <li><a href="#qst-ans-8">What control information are specified for 5G NR HARQ operation?</a></li>
+            <li><a href="#qst-ans-9">How is 5G NR HARQ different from 4G/LTE HARQ?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1808" height="680" src="/images/article/345/1048.1627915960.s.png" data-fullsrc="/images/article/345/1048.1627915960.png" title="5G NR supports low-latency HARQ in TDD. Source: EventHelix 2017." alt="5G NR supports low-latency HARQ in TDD. Source: EventHelix 2017."><div class="uk-thumbnail-caption">5G <abbr data-title="» New Radio">NR</abbr> supports low-latency <abbr data-title="» Hybrid ARQ">HARQ</abbr> in <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. Source: EventHelix 2017.<sup class="inline-citation"><a href="#EventHelix-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="EventHelix 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>5G <abbr data-title="» New Radio">NR</abbr> supports Hybrid ARQ, which is a combination of retransmissions and error correction. Where possible, errors are corrected. Where correction is not possible, errors are detected and packet retransmission is requested. The receiver attempts to decode the packet based on current and previous transmissions.<sup class="inline-citation"><a href="#Wicker-1995" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wicker 1995, sec. 15.3"></a></sup> 
+</p><p>In 5G <abbr data-title="» New Radio">NR</abbr>, <abbr data-title="» Hybrid ARQ">HARQ</abbr> operates at both <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> and PHY layers. Retransmissions occur at the <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> layer. PHY layer at the receiver combines one or more transmissions to increase the chances of correct decoding.
+</p><p>The use of <abbr data-title="» Hybrid ARQ">HARQ</abbr> in 5G <abbr data-title="» New Radio">NR</abbr> benefits <abbr data-title="» Ultra-Reliable Low Latency Communications">URLLC</abbr> and eMBB use cases. <abbr data-title="» Hybrid ARQ">HARQ</abbr> typically achieves a residual error rate of 0.1-1%. Better performance can be achieved but at the cost of increased feedback signalling, higher power or lower spectral efficiency.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Why do we need <abbr data-title="» Hybrid ARQ">HARQ</abbr> in 5G when <abbr data-title="» Radio Link Control">RLC</abbr> and PDCP do retransmissions?</article-question>
+          <article-answer><p>Retransmissions in 5G <abbr data-title="» New Radio">NR</abbr> are possible at three layers: <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>, <abbr data-title="» Radio Link Control">RLC</abbr> and PDCP. <abbr data-title="» Radio Link Control">RLC</abbr> and PDCP being higher layers, the feedback signalling is slower. <abbr data-title="» Hybrid ARQ">HARQ</abbr> retransmissions at <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> react faster to channel conditions and improve performance for delay-sensitive applications. Applications requiring 100Mbps may need highly reliable connections to avoid triggering <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> congestion-avoidance mechanism. A combination of <abbr data-title="» Hybrid ARQ">HARQ</abbr>'s fast retransmissions and <abbr data-title="» Radio Link Control">RLC</abbr>'s reliable packet delivery achieves this.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13"></a></sup> 
+</p><p><abbr data-title="» Radio Link Control">RLC</abbr> retransmissions are limited to logical channels in Acknowledged Mode (<abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>). <abbr data-title="» Hybrid ARQ">HARQ</abbr> offers retransmission capability for <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Unacknowledged Mode">UM</abbr> and <abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr>. Moreover, <abbr data-title="» Radio Link Control">RLC</abbr> transmissions can potentially happen on a different component carrier or cell but <abbr data-title="» Hybrid ARQ">HARQ</abbr> retransmissions happen on the same cell as the original transmission.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.2"></a></sup> 
+</p><p>PDCP retransmissions are useful during inter-<abbr data-title="» Generation NodeB">gNB</abbr> handovers. Undelivered packets are forwarded at the PDCP layer from old to new <abbr data-title="» Generation NodeB">gNB</abbr>. <abbr data-title="» Radio Link Control">RLC</abbr> retransmissions won't work since new <abbr data-title="» Radio Link Control">RLC</abbr> entities are established in the new <abbr data-title="» Generation NodeB">gNB</abbr>. <abbr data-title="» Hybrid ARQ">HARQ</abbr> retransmissions won't work since <abbr data-title="» Hybrid ARQ">HARQ</abbr> buffers are flushed during handover.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are some technical details of 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="931" height="491" src="/images/article/345/1512.1639663917.s.png" data-fullsrc="/images/article/345/1512.1639663917.png" title="5G NR uses multiple stop-and-wait HARQ processes. Source: Malhotra 2020." alt="5G NR uses multiple stop-and-wait HARQ processes. Source: Malhotra 2020."><div class="uk-thumbnail-caption">5G <abbr data-title="» New Radio">NR</abbr> uses multiple stop-and-wait <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes. Source: Malhotra 2020.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr> is <strong>asynchronous</strong>. Transmissions and retransmissions are explicitly signalled. They can be flexibly scheduled. They're not pre-determined according to some fixed pattern. Asynchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr> is also more suited for unlicensed bands.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> 
+</p><p>5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr> is <strong>adaptive</strong>. Retransmissions can use different coding rates and redundancy bits. Receiver doesn't discard erroneous packets but stores them in its buffer. All versions are used to improve decoding. The method employed to combine different versions of the packet is called <strong>Incremental Redundancy</strong>.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> <sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1.1"></a></sup> 
+</p><p><abbr data-title="» Hybrid ARQ">HARQ</abbr> is a stop-and-wait protocol. Another packet is not sent while waiting for feedback on the current packet. Due to the round trip time, this results in underutilization of radio resources. 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr> solves this by allowing <strong>multiple concurrent <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes</strong>. Each process can have one packet pending an ACK.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> In both downlink and uplink, <abbr data-title="» User Equipment">UE</abbr> supports up to 16 <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes per cell.<sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c, sec. 5.1, 6.1"></a></sup> 
+</p><p><abbr data-title="» Hybrid ARQ">HARQ</abbr> applies to transmissions on PDSCH and PUSCH. Feedback for PDSCH comes on either PUCCH or PUSCH.<sup class="inline-citation"><a href="#Kumawat-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kumawat 2021"></a></sup> Feedback for PUSCH is via uplink grants since receiver and scheduler are in <abbr data-title="» Generation NodeB">gNB</abbr>.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Could you share more details of Incremental Redundancy as specified in 5G <abbr data-title="» New Radio">NR</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="847" height="585" src="/images/article/345/3365.1639663938.s.png" data-fullsrc="/images/article/345/3365.1639663938.png" title="Example of 5G NR HARQ's Incremental Redundancy. Source: Dahlman et al. 2018, fig. 13.3." alt="Example of 5G NR HARQ's Incremental Redundancy. Source: Dahlman et al. 2018, fig. 13.3."><div class="uk-thumbnail-caption">Example of 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr>'s Incremental Redundancy. Source: Dahlman et al. 2018, fig. 13.3.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, fig. 13.3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr> doesn't discard erroneous packets. They're stored in a buffer and combined with retransmitted packets that will be received later. This is called <strong>Hybrid ARQ with Soft-Combining</strong>. With Incremental Redundancy, retransmitted packets related to the same information bits although each packet carries a different subset of information and parity bits. Exactly what goes into each transmission is determined by 5G <abbr data-title="» New Radio">NR</abbr>'s rate matching functionality. Each transmission is called a <strong>Redundancy Version (<abbr data-title="» Redundancy Version">RV</abbr>)</strong>.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1.1"></a></sup> 
+</p><p>The error-correcting code used in 5G <abbr data-title="» New Radio">NR</abbr> is Low Density Parity Check (<abbr data-title="» Low Density Parity Code
+» Low-Density Parity Check">LDPC</abbr>) code. For <abbr data-title="» Low Density Parity Code
+» Low-Density Parity Check">LDPC</abbr>, the order in which <abbr data-title="» Redundancy Version">RV</abbr>s are received matters because some <abbr data-title="» Redundancy Version">RV</abbr>s can't be decoded on their own. The default order is 0, 2, 3 and 1. RV0 and RV3 are self-decodable. The first transmission RV0 includes all information bits (aka systematic bits).<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1.1"></a></sup> 
+</p><p><abbr data-title="» Hybrid ARQ">HARQ</abbr>'s implicit link adaptation can be superior to explicit link adaptation since additional <abbr data-title="» Redundancy Version">RV</abbr>s are sent only when needed. Explicit link adaptation is still relevant for delay-sensitive applications.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1.1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What's the role of PHY and <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> layers for <abbr data-title="» Hybrid ARQ">HARQ</abbr> operation?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1470" height="600" src="/images/article/345/8670.1627915920.s.png" data-fullsrc="/images/article/345/8670.1627915920.png" title="One HARQ entity at MAC per serving cell and multiple processes per entity. Source: Adapted from ETSI 2021e, fig. 4.2.2-2." alt="One HARQ entity at MAC per serving cell and multiple processes per entity. Source: Adapted from ETSI 2021e, fig. 4.2.2-2."><div class="uk-thumbnail-caption">One <abbr data-title="» Hybrid ARQ">HARQ</abbr> entity at <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> per serving cell and multiple processes per entity. Source: Adapted from <abbr data-title="» European Telecommunication Standards Institute">ETSI</abbr> 2021e, fig. 4.2.2-2.<sup class="inline-citation"><a href="#ETSI-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021e, fig. 4.2.2-2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>There's one <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> entity (and therefore one <abbr data-title="» Hybrid ARQ">HARQ</abbr> entity) for each serving cell. Each <abbr data-title="» Hybrid ARQ">HARQ</abbr> entity handles many <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes. <abbr data-title="» Hybrid ARQ">HARQ</abbr> entity distributes the traffic among its processes. Each process handles one <abbr data-title="» Transport Block">TB</abbr> at a time but if downlink spatial multiplexing is configured, two <abbr data-title="» Transport Block">TB</abbr>s are possible. In downlink, <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes are also used for slot aggregation, also called <abbr data-title="» Transmission Time Interval">TTI</abbr> bundling. In this case, a <abbr data-title="» Transport Block">TB</abbr> is retransmitted without waiting for ACK.<sup class="inline-citation"><a href="#ETSI-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021e, sec. 5.3.2.1"></a></sup> 
+</p><p>At <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>, New Data Indicator (<abbr data-title="» New Data Indicator
+» Non-Destructive Inspection">NDI</abbr>) is used to determine if a received <abbr data-title="» Transport Block">TB</abbr> is a new transmission or a retransmission. When <abbr data-title="» New Data Indicator
+» Non-Destructive Inspection">NDI</abbr> is toggled in <abbr data-title="» Downlink Control Information">DCI</abbr>, it implies new downlink data. Toggling <abbr data-title="» New Data Indicator
+» Non-Destructive Inspection">NDI</abbr> in uplink grant informs <abbr data-title="» User Equipment">UE</abbr> to send new data.<sup class="inline-citation"><a href="#Katyal-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Katyal 2018"></a></sup> 
+</p><p>When a retransmitted <abbr data-title="» Transport Block">TB</abbr> is received, <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> informs PHY to combine current and previous transmissions of the <abbr data-title="» Transport Block">TB</abbr>. Thus, PHY layer is responsible for soft combining and decoding.<sup class="inline-citation"><a href="#ETSI-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021e, sec. 5.3.2.1"></a></sup> However, from a 5G specification perspective, <abbr data-title="» Code Block Group">CBG</abbr> retransmissions are specified at PHY though they could have been specified at <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What's the difference between <abbr data-title="» Transport Block">TB</abbr> vs <abbr data-title="» Code Block Group">CBG</abbr> retransmissions?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="645" height="358" src="/images/article/345/5203.1639636838.s.png" data-fullsrc="/images/article/345/5203.1639636838.png" title="A TB in decomposed into CBs, which are grouped into CBGs. Source: ShareTechnote 2021b." alt="A TB in decomposed into CBs, which are grouped into CBGs. Source: ShareTechnote 2021b."><div class="uk-thumbnail-caption">A <abbr data-title="» Transport Block">TB</abbr> in decomposed into <abbr data-title="» Code Block">CB</abbr>s, which are grouped into <abbr data-title="» Code Block Group">CBG</abbr>s. Source: ShareTechnote 2021b.<sup class="inline-citation"><a href="#ShareTechnote-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ShareTechnote 2021b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Exactly one <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr> goes into one Transport Block (<abbr data-title="» Transport Block">TB</abbr>).<sup class="inline-citation"><a href="#ETSI-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021e, sec. 6.1.2"></a></sup> <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> does <abbr data-title="» Transport Block">TB</abbr> retransmissions but the problem in 5G <abbr data-title="» New Radio">NR</abbr> is that a <abbr data-title="» Transport Block">TB</abbr> can be as big as 1,277,992 bits.<sup class="inline-citation"><a href="#Wu-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wu 2020"></a></sup> Retransmitting the entire <abbr data-title="» Transport Block">TB</abbr> when only a few bits are in error wastes spectral resources. It's for this reason that 5G <abbr data-title="» New Radio">NR</abbr> has the concept of Code Block (<abbr data-title="» Code Block">CB</abbr>) and Code Block Group (<abbr data-title="» Code Block Group">CBG</abbr>).<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> 
+</p><p>A <abbr data-title="» Transport Block">TB</abbr> along with its <abbr data-title="» Cyclic Redundancy Check">CRC</abbr> is broken up into smaller units called Code Blocks. A <abbr data-title="» Code Block">CB</abbr> has a maximum size of 8448 bits. Each <abbr data-title="» Code Block">CB</abbr> is protected with its own <abbr data-title="» Cyclic Redundancy Check">CRC</abbr>. However, sending ACK/NACK for each code block can result in excessive signalling. For this reason, 2/4/6/8 code blocks are grouped into a Code Block Group. Only <abbr data-title="» Code Block Group">CBG</abbr>s are retransmitted, not the entire <abbr data-title="» Transport Block">TB</abbr>. Even the feedback signalling is based on <abbr data-title="» Code Block Group">CBG</abbr>s and not on <abbr data-title="» Code Block">CB</abbr>s.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> 
+</p><p>A <abbr data-title="» Transport Block">TB</abbr> can have only one <abbr data-title="» Code Block Group">CBG</abbr>, which in turn may have one or more <abbr data-title="» Code Block">CB</abbr>s. It's also possible for a <abbr data-title="» Transport Block">TB</abbr> to have multiple <abbr data-title="» Code Block Group">CBG</abbr>s with only one <abbr data-title="» Code Block">CB</abbr> per <abbr data-title="» Code Block Group">CBG</abbr>.<sup class="inline-citation"><a href="#ShareTechnote-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ShareTechnote 2021b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Could you share details of <abbr data-title="» Hybrid ARQ">HARQ</abbr> codebooks?</article-question>
+          <article-answer><p>A <abbr data-title="» User Equipment">UE</abbr> can acknowledge multiple <abbr data-title="» Code Block Group">CBG</abbr>s or <abbr data-title="» Transport Block">TB</abbr>s together, including the case of Carrier Aggregation (<abbr data-title="» Carrier Aggregation
+» Certificate Authority">CA</abbr>) where multiple <abbr data-title="» Transport Block">TB</abbr>s are received per <abbr data-title="» Transmission Time Interval">TTI</abbr>.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1.5"></a></sup> How many ACK/NACK bits to send and how to package these bits is defined as a <strong>codebook</strong>.
+</p><p>5G <abbr data-title="» New Radio">NR</abbr> defines four codebooks:<sup class="inline-citation"><a href="#ETSI-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021b, sec. 9.1"></a></sup> <sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1.5"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong><abbr data-title="» Code Block Group">CBG</abbr>-Based <abbr data-title="» Hybrid ARQ">HARQ</abbr>-ACK Codebook</strong>: <abbr data-title="» Radio Resource Control">RRC</abbr> configures the <abbr data-title="» User Equipment">UE</abbr> with maximum <abbr data-title="» Code Block Group">CBG</abbr>s per <abbr data-title="» Transport Block">TB</abbr> and <abbr data-title="» Code Block Group Flush Indicator">CBGFI</abbr>.<sup class="inline-citation"><a href="#ETSI-2021f" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021f, pp. 507"></a></sup> If a <abbr data-title="» Transport Block">TB</abbr> has fewer <abbr data-title="» Code Block Group">CBG</abbr>s, <abbr data-title="» User Equipment">UE</abbr> shall send NACKs for the remaining bits.</li>
+<li><strong>Type-1 <abbr data-title="» Hybrid ARQ">HARQ</abbr>-ACK Codebook</strong>: A <em>semi-static</em> codebook. The number of bits to send in an ACK/NACK report is fixed and could be potentially large. If many component carriers are configured but only a few are scheduled, this is inefficient.</li>
+<li><strong>Type-2 <abbr data-title="» Hybrid ARQ">HARQ</abbr>-ACK Codebook</strong>: A <em>dynamic</em> codebook or <em>enhanced dynamic</em> codebook (Release 16 onwards). This is more optimized since <abbr data-title="» User Equipment">UE</abbr> sends feedback only for the scheduled carriers. However, in poor channel conditions, <abbr data-title="» User Equipment">UE</abbr> may wrongly infer the number of carriers that were scheduled. To solve this problem, 5G <abbr data-title="» New Radio">NR</abbr> specifies Downlink Assignment Index (<abbr data-title="» Downlink Assignment Index">DAI</abbr>) as part of <abbr data-title="» Downlink Control Information">DCI</abbr>.</li>
+<li><strong>Type-3 <abbr data-title="» Hybrid ARQ">HARQ</abbr>-ACK Codebook</strong>: Applicable for <em>OneShotFeedback</em>. <abbr data-title="» User Equipment">UE</abbr> sends ACK/NACK report for all <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes and all <abbr data-title="» Chase Combining
+» Component Carrier
+» Country Code">CC</abbr>s configured in the PUCCH group.<sup class="inline-citation"><a href="#ETSI-2021f" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021f, pp. 515"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Between data reception and its ACK/NACK, how is the timing offset determined?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1133" height="517" src="/images/article/345/7606.1639636860.s.png" data-fullsrc="/images/article/345/7606.1639636860.png" title="Example of PDSCH-to-HARQ timing offset. Source: Dahlman et al. 2018, fig. 13.5." alt="Example of PDSCH-to-HARQ timing offset. Source: Dahlman et al. 2018, fig. 13.5."><div class="uk-thumbnail-caption">Example of PDSCH-to-<abbr data-title="» Hybrid ARQ">HARQ</abbr> timing offset. Source: Dahlman et al. 2018, fig. 13.5.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, fig. 13.5"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The offset between <abbr data-title="» Downlink Control Information">DCI</abbr> slot and start of PDSCH reception is determined by \(K_0\) and the different numerologies of PDCCH and PDSCH. Likewise, parameter \(K_2\) specifies the offset between <abbr data-title="» Downlink Control Information">DCI</abbr> slot and PUSCH transmission. Both these are configured by <abbr data-title="» Radio Resource Control">RRC</abbr>.<sup class="inline-citation"><a href="#ShareTechnote-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ShareTechnote 2021c"></a></sup> 
+</p><p>Specific to <abbr data-title="» Hybrid ARQ">HARQ</abbr> is the parameter \(K_1\). This specifies the timing between PDSCH and the ACK/NACK on PUCCH. In <abbr data-title="» Downlink Control Information">DCI</abbr> formats 1_0, 1_1 and 1_2, this is called <strong>PDSCH-to-<abbr data-title="» Hybrid ARQ">HARQ</abbr> Feedback Timing Indicator</strong>. This indicator references an <abbr data-title="» Radio Resource Control">RRC</abbr>-configured table for PDSCH.<sup class="inline-citation"><a href="#ShareTechnote-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ShareTechnote 2021c"></a></sup> Timing is indicated dynamically via <abbr data-title="» Downlink Control Information">DCI</abbr> or semi-statically via <abbr data-title="» Radio Resource Control">RRC</abbr> configuration.<sup class="inline-citation"><a href="#ETSI-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021d, sec. 5.2.5.4"></a></sup> 
+</p><p>In the above figure, three PDSCH transmissions happen but in each transmission a different timing offset is specified. The <abbr data-title="» Generation NodeB">gNB</abbr> has scheduled this in such a way that the feedback for all three transmissions arrive together. We may say a single <abbr data-title="» Hybrid ARQ">HARQ</abbr> codebook acknowledges all three transmissions.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1.4"></a></sup> 
+</p><p>If ACK/NACK is sent on PUCCH, <abbr data-title="» User Equipment">UE</abbr> uses the PUCCH resources allocated to it.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 10.2.7"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are the main Release 16 changes pertaining to <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1296" height="321" src="/images/article/345/4179.1639927826.s.png" data-fullsrc="/images/article/345/4179.1639927826.png" title="HARQ feedback polling by gNB in channel occupancy n+1. Source: Mukherjee 2020, fig. 2." alt="HARQ feedback polling by gNB in channel occupancy n+1. Source: Mukherjee 2020, fig. 2."><div class="uk-thumbnail-caption"><abbr data-title="» Hybrid ARQ">HARQ</abbr> feedback polling by <abbr data-title="» Generation NodeB">gNB</abbr> in channel occupancy n+1. Source: Mukherjee 2020, fig. 2.<sup class="inline-citation"><a href="#Mukherjee-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mukherjee 2020, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>To support <abbr data-title="» Ultra-Reliable Low Latency Communications">URLLC</abbr> use case, some changes are introduced in Release 16. Out-of-order feedback is possible so that feedback for <abbr data-title="» Ultra-Reliable Low Latency Communications">URLLC</abbr> can be prioritized over eMBB. In Release 15, a slot has only one PUCCH carrying <abbr data-title="» Hybrid ARQ">HARQ</abbr> feedback. Release 16 allows multiple PUCCHs within a slot. Moreover, a <abbr data-title="» User Equipment">UE</abbr> can have two <abbr data-title="» Hybrid ARQ">HARQ</abbr>-ACK codebooks to support both <abbr data-title="» Ultra-Reliable Low Latency Communications">URLLC</abbr> and eMBB services.<sup class="inline-citation"><a href="#Mukherjee-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mukherjee 2020, pp. 14-15"></a></sup> 
+</p><p>Before sending <abbr data-title="» Hybrid ARQ">HARQ</abbr> feedback in <abbr data-title="» New Radio">NR</abbr>-U, the <abbr data-title="» User Equipment">UE</abbr> has to gain access to the channel via Listen Before Talk (<abbr data-title="» Listen Before Talk">LBT</abbr>) with exponential backoff. This can be avoided if feedback comes in the same Channel Occupancy (<abbr data-title="» Channel Occupancy">CO</abbr>) as the downlink data. If <abbr data-title="» Channel Occupancy">CO</abbr> changes, a Release 16 <abbr data-title="» Generation NodeB">gNB</abbr> asks the <abbr data-title="» User Equipment">UE</abbr> to send <abbr data-title="» Hybrid ARQ">HARQ</abbr> feedback for specific <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes and these could come via an enhanced dynamic codebook.<sup class="inline-citation"><a href="#Mukherjee-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mukherjee 2020, pp. 14"></a></sup> 
+</p><p>In Non-Terrestrial Networks (<abbr data-title="» Non-Terrestrial Network">NTN</abbr>s), <abbr data-title="» Hybrid ARQ">HARQ</abbr> operation is a challenge due to <abbr data-title="» Round Trip Time">RTT</abbr>s in the order of hundreds of milliseconds. Release 16 has chosen to semi-statically disable <abbr data-title="» Hybrid ARQ">HARQ</abbr> and rely only on ARQ.<sup class="inline-citation"><a href="#Mukherjee-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mukherjee 2020, pp. 16"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What control information are specified for 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr> operation?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/345/6016.1639663987.svg" data-fullsrc="/images/article/345/6016.1639663987.svg" title="DCI fields for 5G NR HARQ. Source: Devopedia 2021." alt="DCI fields for 5G NR HARQ. Source: Devopedia 2021."><div class="uk-thumbnail-caption"><abbr data-title="» Downlink Control Information">DCI</abbr> fields for 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr>. Source: Devopedia 2021.<i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Downlink Control Information (<abbr data-title="» Downlink Control Information">DCI</abbr>) carries PDSCH and PUSCH scheduling information. <abbr data-title="» Downlink Control Information">DCI</abbr> comes in many formats. Formats 0_0, 0_1 and 0_2 schedule PUSCH in a cell. Formats 1_0, 1_1 and 1_2 schedule PDSCH in a cell. Other formats are not relevant to <abbr data-title="» Hybrid ARQ">HARQ</abbr>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 7.3.1"></a></sup> 
+</p><p>If multiple PUSCH are scheduled, 2-8 bits are possible for <abbr data-title="» New Data Indicator
+» Non-Destructive Inspection">NDI</abbr> and <abbr data-title="» Redundancy Version">RV</abbr> in 0_1. For PUSCH scheduling, <abbr data-title="» Downlink Assignment Index">DAI</abbr> can indicate semi-static codebook (1 bit), dynamic codebook (2 bits) or enhanced dynamic codebook (4 bits). Second <abbr data-title="» Downlink Assignment Index">DAI</abbr> can be 0/2/4 bits.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 7.3.1.1"></a></sup> 
+</p><p>If second <abbr data-title="» Transport Block">TB</abbr> is scheduled for PDSCH, <abbr data-title="» New Data Indicator
+» Non-Destructive Inspection">NDI</abbr> and <abbr data-title="» Redundancy Version">RV</abbr> are included per <abbr data-title="» Transport Block">TB</abbr>. <abbr data-title="» Downlink Assignment Index">DAI</abbr> length for PDSCH scheduling in 1_1 depends on number of <abbr data-title="» Deep Learning">DL</abbr> serving cells and other configurations. Length of PDSCH-to-<abbr data-title="» Hybrid ARQ">HARQ</abbr> feedback timing field is derived from higher layer configuration.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 7.3.1.2"></a></sup> 
+</p><p>Fields Code Block Group Transmission Information (<abbr data-title="» Code Block Group Transmission Information">CBGTI</abbr>) and Code Block Group Flush Indicator (<abbr data-title="» Code Block Group Flush Indicator">CBGFI</abbr>) are relevant only if retransmissions are based on <abbr data-title="» Code Block Group">CBG</abbr>.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 10.1.4"></a></sup> What <abbr data-title="» New Data Indicator
+» Non-Destructive Inspection">NDI</abbr> does for <abbr data-title="» Transport Block">TB</abbr>-level soft-combining, <abbr data-title="» Code Block Group Flush Indicator">CBGFI</abbr> does for <abbr data-title="» Code Block Group">CBG</abbr>-level soft-combining.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13.1.2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-9">
+          <article-question>How is 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr> different from 4G/LTE <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><p>In LTE and 5G <abbr data-title="» New Radio">NR</abbr>, retransmissions can be adaptive in uplink and downlink.<sup class="inline-citation"><a href="#ETSI-2021g" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021g, sec. 5.3.2, 5.4.2"></a></sup> 
+</p><p>The use of code blocks is common to LTE and 5G <abbr data-title="» New Radio">NR</abbr> but 5G <abbr data-title="» New Radio">NR</abbr> has introduced <abbr data-title="» Code Block Group">CBG</abbr>-based retransmissions.<sup class="inline-citation"><a href="#ETSI-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021h"></a></sup> <sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c"></a></sup> <sup class="inline-citation"><a href="#Göktepe-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Göktepe et al. 2018, sec. II"></a></sup> 
+</p><p>In 5G <abbr data-title="» New Radio">NR</abbr>, <abbr data-title="» Hybrid ARQ">HARQ</abbr> is asynchronous in downlink and uplink. In 4G/LTE, <abbr data-title="» Hybrid ARQ">HARQ</abbr> is asynchronous in downlink and synchronous in the uplink. However, Release 13 introduced asynchronous <abbr data-title="» Ubiquitous Language">UL</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr> that's used by License-Assisted Access (<abbr data-title="» License-Assisted Access
+» Licensed Assisted Access">LAA</abbr>).<sup class="inline-citation"><a href="#Zhang-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2018, sec. V.B"></a></sup> Synchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr> is not suitable in 5G <abbr data-title="» New Radio">NR</abbr> due to dynamic <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> and operation in unlicensed spectra.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> <sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, pp. 254"></a></sup> 
+</p><p>In LTE synchronous <abbr data-title="» Ubiquitous Language">UL</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr>, the same process <abbr data-title="» Intrusion Detection">ID</abbr> is used every eighth subframe.<sup class="inline-citation"><a href="#ShareTechnote-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ShareTechnote 2021a"></a></sup> An LTE <abbr data-title="» User Equipment">UE</abbr> responds with <abbr data-title="» Hybrid ARQ">HARQ</abbr> ACK 3ms after receiving the downlink data.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> 5G <abbr data-title="» New Radio">NR</abbr> has more flexibility to respond faster for <abbr data-title="» Ultra-Reliable Low Latency Communications">URLLC</abbr> use cases. In fact, first transmission and its retransmission can happen within 1ms.<sup class="inline-citation"><a href="#EventHelix-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="EventHelix 2017"></a></sup> 
+</p><p>In LTE, Physical <abbr data-title="» Hybrid ARQ">HARQ</abbr> Indicator Channel (PHICH) is a dedicated downlink channel to carry <abbr data-title="» Hybrid ARQ">HARQ</abbr> ACK/NACK for uplink traffic carried on PUSCH. Such a channel is not required in 5G <abbr data-title="» New Radio">NR</abbr> since <abbr data-title="» Hybrid ARQ">HARQ</abbr> is asynchronous.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> 
+</p><p>In LTE, the number of <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes was limited to 8 but this is increased to 16 in 5G <abbr data-title="» New Radio">NR</abbr>.<sup class="inline-citation"><a href="#Malhotra-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malhotra 2020"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1960</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At the Fourth London Symposium on Information Theory, Wozencraft and Horstein propose <abbr data-title="» Hybrid ARQ">HARQ</abbr>, although they don't use the term "<abbr data-title="» Hybrid ARQ">HARQ</abbr>".<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13"></a></sup> In a subsequent MIT Technical Report, they state, "The system is somewhat similar to human communication, in that typical errors are corrected, while grievous ones initiate a request for retransmission."<sup class="inline-citation"><a href="#Wozencraft-and-Horstein-1961" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wozencraft and Horstein 1961, Abstract"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2002</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP publishes Release 5 of 3G/UMTS specification.<sup class="inline-citation"><a href="#3GPP-Portal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP Portal 2021"></a></sup> High Speed Downlink Packet Access (<abbr data-title="» High Speed Downlink Packet Access">HSDPA</abbr>) is one of the important additions in this release. At the air interface, this includes <abbr data-title="» Hybrid ARQ">HARQ</abbr> with soft combining (chase combining or incremental redundancy) in the downlink with up to 8 <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes. It complements ARQ at the <abbr data-title="» Radio Link Control">RLC</abbr> layer. <abbr data-title="» Hybrid ARQ">HARQ</abbr> operation happens in a new sublayer called <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>-hs in the <abbr data-title="» User Equipment">UE</abbr> and NodeB.<sup class="inline-citation"><a href="#Wannstrom-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wannstrom 2021"></a></sup> <sup class="inline-citation"><a href="#Keysight-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Keysight 2012"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2005</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP publishes Release 6 of 3G/UMTS specification.<sup class="inline-citation"><a href="#3GPP-Portal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP Portal 2021"></a></sup> High Speed Uplink Packet Access (<abbr data-title="» High Speed Uplink Packet Access">HSUPA</abbr>) is one of the important additions in this release. At the air interface, this includes <abbr data-title="» Hybrid ARQ">HARQ</abbr> with soft combining (chase combining or incremental redundancy) in the uplink with up to 8 <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes. <abbr data-title="» Hybrid ARQ">HARQ</abbr> operation happens in a new sublayer called <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>-e in the <abbr data-title="» User Equipment">UE</abbr> and NodeB. During a soft handover and due to parallel <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes, RNC might receive duplicate packets and out-of-order packets. <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>-es sublayer in the RNC handles these.<sup class="inline-citation"><a href="#Wannstrom-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wannstrom 2021"></a></sup> <sup class="inline-citation"><a href="#Keysight-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Keysight 2009"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP publishes the first 4G/LTE specification, named Release 8.<sup class="inline-citation"><a href="#3GPP-Portal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP Portal 2021"></a></sup> This includes asynchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr> in downlink and synchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr> in uplink. Each direction can have up to 8 <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes. Retransmissions can be adaptive or non-adaptive.<sup class="inline-citation"><a href="#ShareTechnote-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ShareTechnote 2021d"></a></sup> Although a <abbr data-title="» Transport Block">TB</abbr> is segmented into code blocks, retransmissions happen at the level of <abbr data-title="» Transport Block">TB</abbr>.<sup class="inline-citation"><a href="#ETSI-2021g" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021g"></a></sup> <sup class="inline-citation"><a href="#ETSI-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2009"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP publishes Release 13 of 4G/LTE specification.<sup class="inline-citation"><a href="#3GPP-Portal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP Portal 2021"></a></sup> Uplink <abbr data-title="» Hybrid ARQ">HARQ</abbr> operation can now be asynchronous, a change introduced to support License-Assisted Access (<abbr data-title="» License-Assisted Access
+» Licensed Assisted Access">LAA</abbr>). This is because in unlicensed spectrum it's not possible to guarantee resources for synchronous transmission.<sup class="inline-citation"><a href="#Zhang-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2018, sec. V.B"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP approves the first specifications for 5G, called "early drop" of Release 15.<sup class="inline-citation"><a href="#Dano-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dano 2019"></a></sup> The basics of 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Hybrid ARQ">HARQ</abbr> are defined in this early release: <abbr data-title="» Hybrid ARQ">HARQ</abbr> processes, <abbr data-title="» Redundancy Version">RV</abbr>, PDSCH-to-<abbr data-title="» Hybrid ARQ">HARQ</abbr> feedback timing indicator, <abbr data-title="» Downlink Assignment Index">DAI</abbr>, <abbr data-title="» New Data Indicator
+» Non-Destructive Inspection">NDI</abbr>, <abbr data-title="» Code Block Group Transmission Information">CBGTI</abbr>, <abbr data-title="» Code Block Group Flush Indicator">CBGFI</abbr>, and semi-static and dynamic codebooks.<sup class="inline-citation"><a href="#3GPP-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP 2017, sec. 7.3.1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP publishes Release 16 specifications.<sup class="inline-citation"><a href="#Fletcher-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fletcher 2020"></a></sup> Enhanced dynamic <abbr data-title="» Hybrid ARQ">HARQ</abbr>-ACK codebook is introduced. <abbr data-title="» Downlink Control Information">DCI</abbr> formats 0_2 and 1_2 are added for PUSCH or PDSCH scheduling in one cell respectively. One-shot <abbr data-title="» Hybrid ARQ">HARQ</abbr>-ACK request is added to <abbr data-title="» Downlink Control Information">DCI</abbr> format 1_1. Other fields added to <abbr data-title="» Downlink Control Information">DCI</abbr> format 1_1 and relevant for enhanced dynamic codebook are number of requested PDSCH groups, PDSCH group index, and New Feedback Indicator (<abbr data-title="» New Feedback Indicator">NFI</abbr>).<sup class="inline-citation"><a href="#3GPP-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP 2019, sec. 7.3.1"></a></sup> <sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 7.3.1"></a></sup> For operation with shared spectrum channel access, enhanced dynamic codebook and one-shot triggering are useful.<sup class="inline-citation"><a href="#ETSI-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021d, sec. 5.2.5.4"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="3GPP-2017">
+                  <a rel="nofollow" href="https://www.3gpp.org/ftp//Specs/archive/38_series/38.212/38212-f00.zip">
+            3GPP. 2017. "TS 38.212: NR; Multiplexing and channel coding." V15.0.0, December. Accessed 2021-12-16.
+          </a>
+                </li>
+              <li id="3GPP-2019">
+                  <a rel="nofollow" href="https://www.3gpp.org/ftp//Specs/archive/38_series/38.212/38212-g00.zip" data-archivedts="20211218035337">
+            3GPP. 2019. "TS 38.212: NR; Multiplexing and channel coding." V16.0.0, December. Accessed 2021-12-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211218035337/https://www.3gpp.org/ftp//Specs/archive/38_series/38.212/38212-g00.zip"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-18 03:53:37 UTC"></i></a></li>
+              <li id="3GPP-Portal-2021">
+                  <a rel="nofollow" href="https://portal.3gpp.org/#/55934-releases" data-archivedts="20211216144605">
+            3GPP Portal. 2021. "Releases." 3GPP, October 6. Accessed 2021-12-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216144605/https://portal.3gpp.org/#/55934-releases"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 14:46:05 UTC"></i></a></li>
+              <li id="Dahlman-et-al.-2018">
+                  <a rel="nofollow" href="http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf">
+            Dahlman, Erik, Stefan Parkvall, and Johan Skold. 2018. "5G NR: The Next Generation Wireless Access Technology." Academic Press. Accessed 2021-02-23.
+          </a>
+                </li>
+              <li id="Dano-2019">
+                  <a rel="nofollow" href="https://www.lightreading.com/5g/another-set-of-5g-standards-was-just-released-but-no-one-really-cares/d/d-id/750681" data-archivedts="20211216064520">
+            Dano, Mike. 2019. "Another set of 5G standards was just released, but no one really cares." LightReading, April 5. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216064520/https://www.lightreading.com/5g/another-set-of-5g-standards-was-just-released-but-no-one-really-cares/d/d-id/750681"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 06:45:20 UTC"></i></a></li>
+              <li id="ETSI-2009">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/136200_136299/136212/08.06.00_60/ts_136212v080600p.pdf" data-archivedts="20211218035305">
+            ETSI. 2009. "TS 136 212: LTE; Evolved Universal Terrestrial Radio Access (E-UTRA); Multiplexing and channel coding." V8.6.0, April. Accessed 2021-12-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211218035305/https://www.etsi.org/deliver/etsi_ts/136200_136299/136212/08.06.00_60/ts_136212v080600p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-18 03:53:05 UTC"></i></a></li>
+              <li id="ETSI-2021a">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/16.05.00_60/ts_138212v160500p.pdf">
+            ETSI. 2021a. "TS 138 212: 5G; NR; Multiplexing and channel coding." V16.5.0, April. Accessed 2021-07-02.
+          </a>
+                </li>
+              <li id="ETSI-2021b">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/16.05.00_60/ts_138213v160500p.pdf" data-archivedts="20211216064336">
+            ETSI. 2021b. "TS 138 213: 5G; NR; Physical layer procedures for control." V16.5.0, April. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216064336/https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/16.05.00_60/ts_138213v160500p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 06:43:36 UTC"></i></a></li>
+              <li id="ETSI-2021c">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.05.00_60/ts_138214v160500p.pdf" data-archivedts="20210802145538">
+            ETSI. 2021c. "TS 138 214: 5G; NR; Physical layer procedures for data." V16.5.0, April. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145538/https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.05.00_60/ts_138214v160500p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:55:38 UTC"></i></a></li>
+              <li id="ETSI-2021d">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/16.05.00_60/ts_138300v160500p.pdf" data-archivedts="20210516131446">
+            ETSI. 2021d. "TS 138 300: 5G; NR; NR and NG-RAN Overall description; Stage-2." V16.5.0, April. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210516131446/https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/16.05.00_60/ts_138300v160500p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-16 13:14:46 UTC"></i></a></li>
+              <li id="ETSI-2021e">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/16.04.00_60/ts_138321v160400p.pdf" data-archivedts="20210802145553">
+            ETSI. 2021e. "TS 138 321: 5G; NR; Medium Access Control (MAC) protocol specification." V16.4.0, April. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145553/https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/16.04.00_60/ts_138321v160400p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:55:53 UTC"></i></a></li>
+              <li id="ETSI-2021f">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/16.04.01_60/ts_138331v160401p.pdf" data-archivedts="20210516131458">
+            ETSI. 2021f. "TS 138 331: 5G; NR; Radio Resource Control (RRC); Protocol specification." V16.4.1, April. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210516131458/https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/16.04.01_60/ts_138331v160401p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-16 13:14:58 UTC"></i></a></li>
+              <li id="ETSI-2021g">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/136300_136399/136321/16.05.00_60/ts_136321v160500p.pdf" data-archivedts="20211216064352">
+            ETSI. 2021g. "TS 136 321: LTE; Evolved Universal Terrestrial Radio Access (E-UTRA); Medium Access Control (MAC) protocol specification." V16.5.0, September. Accessed 2021-11-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216064352/https://www.etsi.org/deliver/etsi_ts/136300_136399/136321/16.05.00_60/ts_136321v160500p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 06:43:52 UTC"></i></a></li>
+              <li id="ETSI-2021h">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/136200_136299/136213/16.07.01_60/ts_136213v160701p.pdf" data-archivedts="20211216064422">
+            ETSI. 2021h. "TS 136 213: LTE; Evolved Universal Terrestrial Radio Access (E-UTRA); Physical layer procedures." V16.7.1, October. Accessed 2021-12-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216064422/https://www.etsi.org/deliver/etsi_ts/136200_136299/136213/16.07.01_60/ts_136213v160701p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 06:44:22 UTC"></i></a></li>
+              <li id="EventHelix-2017">
+                  <a rel="nofollow" href="https://medium.com/5g-nr/5g-nr-the-new-radio-interface-for-5g-2b769a59ea80" data-archivedts="20210802145641">
+            EventHelix. 2017. "5G NR: The New Radio interface for 5G." Medium, December 11. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145641/https://medium.com/5g-nr/5g-nr-the-new-radio-interface-for-5g-2b769a59ea80"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:56:41 UTC"></i></a></li>
+              <li id="Fletcher-2020">
+                  <a rel="nofollow" href="https://www.fiercewireless.com/5g/3gpp-completes-latest-5g-nr-spec-release-16" data-archivedts="20210802145615">
+            Fletcher, Bevin. 2020. "3GPP completes latest 5G NR spec with Release 16." Fierce Wireless, July 6. Accessed 2020-12-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145615/https://www.fiercewireless.com/5g/3gpp-completes-latest-5g-nr-spec-release-16"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:56:15 UTC"></i></a></li>
+              <li id="Göktepe-et-al.-2018">
+                  <a rel="nofollow" href="http://iphome.hhi.de/goektepe/assets/2reduced-cbg-harq.pdf" data-archivedts="20211216064543">
+            Göktepe, Bariş, Thomas Fehrenbach, Thomas Schierl, and Cornelius Hellge. 2018. "Reduced CBG HARQ Feedback for Efficient Multimedia Transmissions in 5G for Coexistence with URLLC Traffic." IEEE International Symposium on Broadband Multimedia Systems and Broadcasting (BMSB), Valencia, Spain, June 6-8. doi: 10.1109/BMSB.2018.8436790. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216064543/http://iphome.hhi.de/goektepe/assets/2reduced-cbg-harq.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 06:45:43 UTC"></i></a></li>
+              <li id="Katyal-2018">
+                  <a rel="nofollow" href="https://www.techplayon.com/hybrid-automatic-repeat-request-harq-in-lte-fdd/" data-archivedts="20211216064420">
+            Katyal, Neha. 2018. "Hybrid Automatic Repeat Request (HARQ) in LTE FDD." Techplayon, October 18. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216064420/https://www.techplayon.com/hybrid-automatic-repeat-request-harq-in-lte-fdd/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 06:44:20 UTC"></i></a></li>
+              <li id="Keysight-2009">
+                  <a rel="nofollow" href="https://rfmw.em.keysight.com//rfcomms/refdocs/wcdma/wcdma_gen_bse_hsupa_concepts.html" data-archivedts="20211216144703">
+            Keysight. 2009. "HSUPA Concepts." E1963A, E6703A/B/C/D/E/F/G/H/I/J/U W-CDMA/HSPA User's Guide, Keysight Technologies, January 15.Accessed 2021-12-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216144703/https://rfmw.em.keysight.com//rfcomms/refdocs/wcdma/wcdma_gen_bse_hsupa_concepts.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 14:47:03 UTC"></i></a></li>
+              <li id="Keysight-2012">
+                  <a rel="nofollow" href="https://rfmw.em.keysight.com/rfcomms/refdocs/wcdma/wcdma_gen_bse_hsdpa_concepts.html" data-archivedts="20200220223554">
+            Keysight. 2012. "HSDPA Concepts." E1963A, E6703A/B/C/D/E/F/G/H/I/J/U W-CDMA/HSPA User's Guide, Keysight Technologies, January 7. Accessed 2021-12-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200220223554/https://rfmw.em.keysight.com/rfcomms/refdocs/wcdma/wcdma_gen_bse_hsdpa_concepts.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-02-20 22:35:54 UTC"></i></a></li>
+              <li id="Kumawat-2021">
+                  <a rel="nofollow" href="https://www.techplayon.com/5g-nr-downlink-harq-codebook/" data-archivedts="20210802145624">
+            Kumawat, Subhash. 2021. "5G NR Downlink HARQ Codebook." Techplayon, May 24. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145624/https://www.techplayon.com/5g-nr-downlink-harq-codebook/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:56:24 UTC"></i></a></li>
+              <li id="Malhotra-2020">
+                  <a rel="nofollow" href="https://info-nrlte.com/2020/05/01/harq/" data-archivedts="20210802145657">
+            Malhotra, Dheeraj. 2020. "HARQ." Blog, NR LTE related tech oriented blog, May 1. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145657/https://info-nrlte.com/2020/05/01/harq/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:56:57 UTC"></i></a></li>
+              <li id="Mukherjee-2020">
+                  <a rel="nofollow" href="https://index.ggws.net/downloads/2020-05-25/1b/10.1002@9781119471509.w5GRef015.pdf">
+            Mukherjee, Amitav. 2020. "Hybrid ARQ Schemes." In: Wiley 5G Ref: The Essential 5G Reference Online, John Wiley &amp; Sons, May 16. doi: 10.1002/9781119471509.w5GRef015. Accessed 2021-12-18.
+          </a>
+                </li>
+              <li id="ShareTechnote-2021a">
+                  <a rel="nofollow" href="https://www.sharetechnote.com/html/5G/5G_Harq_Codebook.html" data-archivedts="20211216144529">
+            ShareTechnote. 2021a. "5G/NR - HARQ ACK Codebook." ShareTechnote. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216144529/https://www.sharetechnote.com/html/5G/5G_Harq_Codebook.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 14:45:29 UTC"></i></a></li>
+              <li id="ShareTechnote-2021b">
+                  <a rel="nofollow" href="https://www.sharetechnote.com/html/5G/5G_CBG.html" data-archivedts="20211216064519">
+            ShareTechnote. 2021b. "5G/NR - Channel Coding." ShareTechnote. Accessed 2021-12-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216064519/https://www.sharetechnote.com/html/5G/5G_CBG.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 06:45:19 UTC"></i></a></li>
+              <li id="ShareTechnote-2021c">
+                  <a rel="nofollow" href="https://www.sharetechnote.com/html/5G/5G_ResourceAllocation.html" data-archivedts="20211123043141">
+            ShareTechnote. 2021c. "5G/NR - Resource Allocation." ShareTechnote. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211123043141/https://www.sharetechnote.com/html/5G/5G_ResourceAllocation.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-11-23 04:31:41 UTC"></i></a></li>
+              <li id="ShareTechnote-2021d">
+                  <a rel="nofollow" href="https://www.sharetechnote.com/html/BasicProcedure_LTE_HARQ.html" data-archivedts="20200927031110">
+            ShareTechnote. 2021d. "LTE Basic Procedure: HARQ Entity/Process." ShareTechnote. Accessed 2021-12-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200927031110/https://www.sharetechnote.com/html/BasicProcedure_LTE_HARQ.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-09-27 03:11:10 UTC"></i></a></li>
+              <li id="Wannstrom-2021">
+                  <a rel="nofollow" href="https://www.3gpp.org/technologies/keywords-acronyms/99-hspa" data-archivedts="20211218035405">
+            Wannstrom, Jeanette. 2021. "HSPA." 3GPP. Accessed 2021-12-16.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211218035405/https://www.3gpp.org/technologies/keywords-acronyms/99-hspa"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-18 03:54:05 UTC"></i></a></li>
+              <li id="Wicker-1995">
+                  <a rel="nofollow" href="http://lev.serebryakov.spb.ru/_sklad/ERROR%20CONTROL%20SYSTEMS%20for%20Digital%20Communication.pdf" data-archivedts="20210802145709">
+            Wicker, S. B. 1995. "Error control systems for digital communication and storage." Prentice-Hall. Accessed 2021-07-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145709/http://lev.serebryakov.spb.ru/_sklad/ERROR%20CONTROL%20SYSTEMS%20for%20Digital%20Communication.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:57:09 UTC"></i></a></li>
+              <li id="Wozencraft-and-Horstein-1961">
+                  <a rel="nofollow" href="https://dspace.mit.edu/bitstream/handle/1721.1/4439/RLE-TR-383-04741026.pdf" data-archivedts="20210802145721">
+            Wozencraft, J. M., and M. Horstein. 1961. "Coding for Two-way Channels." Technical Report 383, MIT, January 3. Accessed 2021-07-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145721/https://dspace.mit.edu/bitstream/handle/1721.1/4439/RLE-TR-383-04741026.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:57:21 UTC"></i></a></li>
+              <li id="Wu-2020">
+                  <a rel="nofollow" href="https://www.intechopen.com/online-first/a-brief-overview-of-crc-implementation-for-5g-nr">
+            Wu, Hao. 2020. "A Brief Overview of CRC Implementation for 5G NR." IntechOpen, March 17. Accessed 2021-12-15.
+          </a>
+                </li>
+              <li id="Zhang-et-al.-2018">
+                  <a rel="nofollow" href="https://ieeexplore.ieee.org/document/8100867" data-archivedts="20211216064607">
+            Zhang, Jingjing, Mao Wang, Min Hua, Tingting Xia, Wenjie Yang, and Xiaohu You. 2018. "LTE on License-Exempt Spectrum." IEEE Communications Surveys &amp; Tutorials, vol. 20, no. 1, pp. 647-673. Accessed 2021-12-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211216064607/https://ieeexplore.ieee.org/document/8100867"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-16 06:46:07 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://index.ggws.net/downloads/2020-05-25/1b/10.1002@9781119471509.w5GRef015.pdf">Mukherjee, Amitav. 2020. "Hybrid ARQ Schemes." In: Wiley 5G Ref: The Essential 5G Reference Online, John Wiley &amp; Sons, May 16. doi: 10.1002/9781119471509.w5GRef015. Accessed 2021-12-18.</a></li>
+                                      <li><a rel="nofollow" href="https://info-nrlte.com/2020/05/01/harq/">Malhotra, Dheeraj. 2020. "HARQ." Blog, NR LTE related tech oriented blog, May 1. Accessed 2021-07-02.</a></li>
+                                      <li><a rel="nofollow" href="http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf">Dahlman, Erik, Stefan Parkvall, and Johan Skold. 2018. "Section 13.1: Hybrid-ARQ with Soft Combining." In: 5G NR: The Next Generation Wireless Access Technology, Academic Press. Accessed 2021-02-23.</a></li>
+                                      <li><a rel="nofollow" href="https://www.sharetechnote.com/html/5G/5G_HARQ.html">ShareTechnote. 2021a. "5G/NR - HARQ." ShareTechnote. Accessed 2021-07-02.</a></li>
+                                      <li><a rel="nofollow" href="https://www.sharetechnote.com/html/5G/5G_Harq_Codebook.html">ShareTechnote. 2021b. "5G/NR - HARQ ACK Codebook." ShareTechnote. Accessed 2021-07-02.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 6
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 7448
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2425
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                6
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                3
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              15
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              65K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2021. "5G NR Hybrid ARQ." Version 6, December 19. Accessed 2026-11-29. https://devopediaorg.github.io/5g-nr-hybrid-arq</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    19 Dec 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 350.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/protocol">protocol</a>
+        <a href="/site-map/browse-articles/wireless">wireless</a>
+        <a href="/site-map/browse-articles/5g%20tech">5g tech</a>
+        <a href="/site-map/browse-articles/reliability">reliability</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/5g-nr-hybrid-arq" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/hybrid-arq">Hybrid ARQ</a>
+      </li>
+<li>
+      Automatic Repeat Request
+    <a href="/site-map/add-article?title=Automatic%20Repeat%20Request" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Forward Error Correction
+    <a href="/site-map/add-article?title=Forward%20Error%20Correction" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Soft-Decision Decoding
+    <a href="/site-map/add-article?title=Soft-Decision%20Decoding" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      5G NR Modulation and Coding
+    <a href="/site-map/add-article?title=5G%20NR%20Modulation%20and%20Coding" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/5g-nr-rlc">5G NR RLC</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1166fd3e103.fb647aba7b461dff1d4b64bf54576cb0">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1166fd3e103.fb647aba7b461dff1d4b64bf54576cb0">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

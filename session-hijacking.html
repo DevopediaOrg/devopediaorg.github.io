@@ -1,0 +1,1334 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="Preena Patel, arvindpdmn">
+    <meta name="description" content="A session is an interactive information exchange between two or more communicating devices, or between a computer and a user, in computer science and networking in particular. A session is started at one point in time and eventually 'torn down' - that is, brought to an end - at a later moment. In a well-established communication session, more than one message may be sent in either direction.">
+    <title>Session Hijacking</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/session-hijacking" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Session Hijacking">
+          <meta property="og:description" content="A session is an interactive information exchange between two or more communicating devices, or between a computer and a user, in computer science and networking in particular. A session is started at one point in time and eventually 'torn down' - that is, brought to an end - at a later moment. In a well-established communication session, more than one message may be sent in either direction.">
+          <meta property="og:url" content="https://devopediaorg.github.io/session-hijacking">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="Preena Patel, arvindpdmn">
+          <meta property="article:published_time" content="2022-03-31T08:16:26Z">
+          <meta property="article:modified_time" content="2022-03-31T08:16:26Z">
+          <meta property="og:updated_time" content="2022-03-31T08:16:26Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/logo/default.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/logo/default.png">
+          <meta property="og:image:alt" content="Devopedia logo">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="A session is an interactive information exchange between two or more communicating devices, or between a computer and a user, in computer science and networking in particular. A session is started at one point in time and eventually 'torn down' - that is, brought to an end - at a later moment. In a well-established communication session, more than one message may be sent in either direction.">
+          <meta name="twitter:title" content="Session Hijacking">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/logo/default.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/session-hijacking"
+    },
+    "headline": "Session Hijacking",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/logo/default.png",
+    "author": {
+        "@type": "Person",
+        "name": "Preena Patel, arvindpdmn"
+    },
+    "keywords": "web, security, websecurity, browsers, devices",
+    "wordcount": "1780",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/session-hijacking",
+    "datePublished": "2022-03-31T08:16:26Z",
+    "dateCreated": "2022-02-19T14:42:44Z",
+    "dateModified": "2022-03-31T08:16:26Z",
+    "description": "A session is an interactive information exchange between two or more communicating devices, or between a computer and a user, in computer science and networking in particular. A session is started at one point in time and eventually 'torn down' - that is, brought to an end - at a later moment. In a well-established communication session, more than one message may be sent in either direction."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116814442e4.bb8a8558357ee14600c89264cfde9457">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116814442e4.bb8a8558357ee14600c89264cfde9457">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Session Hijacking</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="404" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the role of cookies in session hijacking?</a></li>
+            <li><a href="#qst-ans-1">What are the different types of session hijacking?</a></li>
+            <li><a href="#qst-ans-2">What are the levels of session hijacking?</a></li>
+            <li><a href="#qst-ans-3">What are the methods of session hijacking?</a></li>
+            <li><a href="#qst-ans-4">Which are some session hijacking tools and approaches used by attackers?</a></li>
+            <li><a href="#qst-ans-5">How can session hijacking attacks be prevented?</a></li>
+            <li><a href="#qst-ans-6">How does an attacker identify vulnerabilities?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    31 Mar 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/web">web</a>
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/websecurity">websecurity</a>
+        <a href="/site-map/browse-articles/browsers">browsers</a>
+        <a href="/site-map/browse-articles/devices">devices</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/session-hijacking" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/http-cookie">HTTP Cookie</a>
+      </li>
+<li>
+      Cross-Site Scripting
+    <a href="/site-map/add-article?title=Cross-Site%20Scripting" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Transport Layer Security
+    <a href="/site-map/add-article?title=Transport%20Layer%20Security" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Secure Sockets Layer
+    <a href="/site-map/add-article?title=Secure%20Sockets%20Layer" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/network-security">Network Security</a>
+      </li>
+<li>
+          <a href="/information-security-principles">Information Security Principles</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2022-03-31 08:16:26</span>
+    <div class="pull-right" data-id="404" data-vid="3605"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3605,3600</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,3605</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Publishing. Article can be improved later.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2022-03-31 04:33:50</span>
+    <div class="pull-right" data-id="404" data-vid="3600"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3600,3598</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,3600</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a><br>
+      </div>
+      Edited according to all the comments.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2022-03-30 11:34:38</span>
+    <div class="pull-right" data-id="404" data-vid="3598"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3598,3560</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,3598</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a><br>
+      </div>
+      Edited according to all the comments.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2022-03-17 05:18:14</span>
+    <div class="pull-right" data-id="404" data-vid="3560"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3560,3516</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,3560</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a><br>
+      </div>
+      Edited
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2022-03-08 07:55:20</span>
+    <div class="pull-right" data-id="404" data-vid="3516"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3516,3515</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,3516</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updating See Also. Improving grammar in questions.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2022-03-06 08:12:12</span>
+    <div class="pull-right" data-id="404" data-vid="3515"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3515,3441</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,3515</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a><br>
+      </div>
+      Edited
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-02-21 05:01:50</span>
+    <div class="pull-right" data-id="404" data-vid="3441"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3441,3435</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3441</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a><br>
+      </div>
+      Edited
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2022-02-20 07:13:25</span>
+    <div class="pull-right" data-id="404" data-vid="3435"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3435,3424</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,3435</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a><br>
+      </div>
+      Article Completed.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2022-02-19 14:42:44</span>
+    <div class="pull-right" data-id="404" data-vid="3424"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,3424</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a><br>
+      </div>
+      Article Completed- only images remaining
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3605" class="">2022-03-31 08:16:26 by arvindpdmn</option>
+                                <option value="3600" class="">2022-03-31 04:33:50 by Preena Patel</option>
+                                <option value="3598" class="">2022-03-30 11:34:38 by Preena Patel</option>
+                                <option value="3560" class="">2022-03-17 05:18:14 by Preena Patel</option>
+                                <option value="3516" class="">2022-03-08 07:55:20 by arvindpdmn</option>
+                                <option value="3515" class="">2022-03-06 08:12:12 by Preena Patel</option>
+                                <option value="3441" class="">2022-02-21 05:01:50 by Preena Patel</option>
+                                <option value="3435" class="">2022-02-20 07:13:25 by Preena Patel</option>
+                                <option value="3424" class="">2022-02-19 14:42:44 by Preena Patel</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="1289.0" class=" " data-edittext="Change desc for each edit should be descriptive of that particular edit. Just like Git commit messages, these help in quickly tracking article changes.">
+  <div class="item-head">
+        <span class="">2022-03-20 03:35:10</span>
+    <div class="pull-right" data-id="1289" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Change desc for each edit should be descriptive of that particular edit. Just like Git commit messages, these help in quickly tracking article changes.<br>
+</li>
+<li id="1286.0" class=" " data-edittext="1. First question is asking two different things.
+- Focus only on the example. When explaining the example, cookies should be introduced. Right now it looks like answer is covering two separate ideas.
+- Example: repeating previous review comment: talk about cookies, Justin&amp;#039;s session and attacker&amp;#039;s session. Also, improve the order: a little hard to understand the flow since first sentence says &amp;quot;receives an email&amp;quot; and second sentence says &amp;quot;sends the email&amp;quot;.
+2. &amp;quot;The session ID, a lengthy random&amp;quot;: sentence is not grammatically correct. &amp;quot;Installing...&amp;quot; has similar problem. &amp;quot;Prevention of clicking...&amp;quot;: convert to verb form to make the sentence more readable. 
+3. Noted the updates to active/passive answer. Answer has only one cited source. Need another equally good source. Moreover, since the current cited source has 68 pages, including in citation the exact section or page number.
+4. TCP(Transmission Control Protocol): include space before (). Likewise to other abbreviations in the article.
+5. OWASP source and relevant info from that source not captured. Consider these sources pointed out by another author:
+- https://owasp.org/www-community/attacks/Session_hijacking_attack
+- https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+6. References and Further Reading: correct the formatting. Add missing details. Refer to Author Guidelines and other published articles.
+7. Further Reading: these should include links that author can read for deeper discussion. &amp;quot;BBC News&amp;quot; doesn&amp;#039;t belong here because it&amp;#039;s a short article discussing a narrow aspect of SH.">
+  <div class="item-head">
+        <span class="">2022-03-19 08:59:42</span>
+    <div class="pull-right" data-id="1286" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. First question is asking two different things.<br>- Focus only on the example. When explaining the example, cookies should be introduced. Right now it looks like answer is covering two separate ideas.<br>- Example: repeating previous review comment: talk about cookies, Justin's session and attacker's session. Also, improve the order: a little hard to understand the flow since first sentence says "receives an email" and second sentence says "sends the email".<br>2. "The session ID, a lengthy random": sentence is not grammatically correct. "Installing..." has similar problem. "Prevention of clicking...": convert to verb form to make the sentence more readable. <br>3. Noted the updates to active/passive answer. Answer has only one cited source. Need another equally good source. Moreover, since the current cited source has 68 pages, including in citation the exact section or page number.<br>4. TCP(Transmission Control Protocol): include space before (). Likewise to other abbreviations in the article.<br>5. OWASP source and relevant info from that source not captured. Consider these sources pointed out by another author:<br>- <a rel="nofollow noopener" href="https://owasp.org/www-community/attacks/Session_hijacking_attack" target="_blank">https://owasp.org/www-community/attacks/Session_hijacking_attack</a><br>- <a rel="nofollow noopener" href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank">https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html</a><br>6. References and Further Reading: correct the formatting. Add missing details. Refer to Author Guidelines and other published articles.<br>7. Further Reading: these should include links that author can read for deeper discussion. "BBC News" doesn't belong here because it's a short article discussing a narrow aspect of SH.<br>
+</li>
+<li id="1216.0" class=" " data-edittext="1. Good improvement from previous review. Comments not implemented from previous review: 7, 10, 18 (first two points), 21 (requires shortening the answers).
+2. Two earlier good refs have been removed: Bugliesi et al., and Eggleston and Hansen. The previous comment was to improve the formatting and URLs, not delete them. 
+3. Milestones are better now but can be improved.
+4. Summary
+- description of session can be better. We don&amp;#039;t want to focus on the fact that a session is temporary. It&amp;#039;s more important to convey that session establishes identity and context for a series of message exchanges. Citation is needed for such a definition.
+- Second para is well written.
+- Unusual to include an example in Summary but example is good. I think the example can be expanded and moved to a new question. This can even be the first question. When explaining the example, talk about cookies, Justin&amp;#039;s session and attacker&amp;#039;s session. Also, improve the order: a little hard to understand the flow since first sentence says &amp;quot;receives an email&amp;quot; and second sentence says &amp;quot;sends the email&amp;quot;. 
+5. Cookie hijacking
+- cookie hijacking is an example of application level SH: can merge this detail into levels question
+- better still, merge this into the example question noted above
+6. Active/passive
+- image caption: since question is about active/passive, change caption to &amp;quot;An example of active session hijacking&amp;quot;.
+- I am not convinced by the explanations of active/passive/hybrid. The cited source Kamal has plenty of grammar and spelling errors. Doesn&amp;#039;t look like a good ref. The paper also doesn&amp;#039;t give citations for active/passive/hybrid. We need a better source. It may be that there&amp;#039;s no common industry definition of what&amp;#039;s active/passive/hybrid. At least, we should have 1-2 good references before we can answer this question. Slide 5 of http://cs3.calstatela.edu/~egean/cs5781/lecture-notes/CEHv9/Ch12.pdf gives a very simple explanation of active vs passive but its too brief and lacks details.
+6. Levels: explanation can be improved
+- make it explicit that hacks TCP and UDP layers are network SH, and hack at HTTP layer via cookie is application SH.
+- highlight differences between TCP, UDP and HTTP
+7. Prevention
+- &amp;quot;The session key is a lengthy random number&amp;quot;: stated as a fact. It should be rephrased as a best practice or recommendation. The same problem is there in the next sentence.
+- &amp;quot;Avoiding much use of public Wi-Fi&amp;quot;: general note but not particular to SH. Remove this.
+- not clear which are client-side and which are server-side prevention techniques">
+  <div class="item-head">
+        <span class="">2022-03-08 11:51:36</span>
+    <div class="pull-right" data-id="1216" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. Good improvement from previous review. Comments not implemented from previous review: 7, 10, 18 (first two points), 21 (requires shortening the answers).<br>2. Two earlier good refs have been removed: Bugliesi et al., and Eggleston and Hansen. The previous comment was to improve the formatting and URLs, not delete them. <br>3. Milestones are better now but can be improved.<br>4. Summary<br>- description of session can be better. We don't want to focus on the fact that a session is temporary. It's more important to convey that session establishes identity and context for a series of message exchanges. Citation is needed for such a definition.<br>- Second para is well written.<br>- Unusual to include an example in Summary but example is good. I think the example can be expanded and moved to a new question. This can even be the first question. When explaining the example, talk about cookies, Justin's session and attacker's session. Also, improve the order: a little hard to understand the flow since first sentence says "receives an email" and second sentence says "sends the email". <br>5. Cookie hijacking<br>- cookie hijacking is an example of application level SH: can merge this detail into levels question<br>- better still, merge this into the example question noted above<br>6. Active/passive<br>- image caption: since question is about active/passive, change caption to "An example of active session hijacking".<br>- I am not convinced by the explanations of active/passive/hybrid. The cited source Kamal has plenty of grammar and spelling errors. Doesn't look like a good ref. The paper also doesn't give citations for active/passive/hybrid. We need a better source. It may be that there's no common industry definition of what's active/passive/hybrid. At least, we should have 1-2 good references before we can answer this question. Slide 5 of <a rel="nofollow noopener" href="http://cs3.calstatela.edu/~egean/cs5781/lecture-notes/CEHv9/Ch12.pdf" target="_blank">http://cs3.calstatela.edu/~egean/cs5781/lecture-notes/CEHv9/Ch12.pdf</a> gives a very simple explanation of active vs passive but its too brief and lacks details.<br>6. Levels: explanation can be improved<br>- make it explicit that hacks TCP and UDP layers are network SH, and hack at HTTP layer via cookie is application SH.<br>- highlight differences between TCP, UDP and HTTP<br>7. Prevention<br>- "The session key is a lengthy random number": stated as a fact. It should be rephrased as a best practice or recommendation. The same problem is there in the next sentence.<br>- "Avoiding much use of public Wi-Fi": general note but not particular to SH. Remove this.<br>- not clear which are client-side and which are server-side prevention techniques<br>
+</li>
+<li id="1212.0" class=" " data-edittext="Thank you @arvindpdmn and @ajithkumardas for your review and suggestions.">
+  <div class="item-head">
+        <span class="">2022-03-06 13:25:10</span>
+    <div class="pull-right" data-id="1212" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a><br>
+  </div>
+  Thank you @arvindpdmn and @ajithkumardas for your review and suggestions.<br>
+</li>
+<li id="1197.0" class=" " data-edittext="Just a reminder to the author. See review comments given earlier.">
+  <div class="item-head">
+        <span class="">2022-03-01 13:36:31</span>
+    <div class="pull-right" data-id="1197" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Just a reminder to the author. See review comments given earlier.<br>
+</li>
+<li id="1149.0" class=" " data-edittext="@ajithkumardas, thanks for the suggestions, particularly the OWASP link.">
+  <div class="item-head">
+        <span class="">2022-02-24 09:10:18</span>
+    <div class="pull-right" data-id="1149" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  @ajithkumardas, thanks for the suggestions, particularly the OWASP link.<br>
+</li>
+<li id="1147.0" class=" " data-edittext="The summary or First Question in the discussion can include an example of SH in a real-life scenario so that it is easy to understand for a layperson.
+
+Refer this: https://us.norton.com/internetsecurity-id-theft-session-hijacking.html#
+
+PS: I am not a reviewer these are simply my personal suggestion.">
+  <div class="item-head">
+        <span class="">2022-02-24 07:20:38</span>
+    <div class="pull-right" data-id="1147" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a><br>
+  </div>
+  The summary or First Question in the discussion can include an example of SH in a real-life scenario so that it is easy to understand for a layperson.<br><br>Refer this: <a rel="nofollow noopener" href="https://us.norton.com/internetsecurity-id-theft-session-hijacking.html#" target="_blank">https://us.norton.com/internetsecurity-id-theft-session-hijacking.html#</a><br><br>PS: I am not a reviewer these are simply my personal suggestion.<br>
+</li>
+<li id="1146.0" class=" " data-edittext="For these types of topics, an OWASP reference is highly suggested to show the article stronger to the reader.
+
+https://owasp.org/www-community/attacks/Session_hijacking_attack
+
+https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">
+  <div class="item-head">
+        <span class="">2022-02-24 07:11:48</span>
+    <div class="pull-right" data-id="1146" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a><br>
+  </div>
+  For these types of topics, an OWASP reference is highly suggested to show the article stronger to the reader.<br><br><a rel="nofollow noopener" href="https://owasp.org/www-community/attacks/Session_hijacking_attack" target="_blank">https://owasp.org/www-community/attacks/Session_hijacking_attack</a><br><br><a rel="nofollow noopener" href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank">https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html</a><br>
+</li>
+<li id="1145.0" class=" " data-edittext="Content
+12. Milestones are poorly researched and written.
+13. In this chat, could you clarify how cookie hijacking differs from SH. I ask this because CH is identified as a See Also item.
+14. Summary
+- describe what&amp;#039;s a session and then get into SH. This makes the first question redundant. Basically, current content has to be reorganized.
+- &amp;quot;...is the exploitation of a valid computer session in computer science&amp;quot; : when SH is already introduced in first para, this is unnecessary. Cookies given too much space in Summary. For this level of detail, it should be in Discussion. Summary should be used to give an overview of the topic. Tip: I usually write the Summary last.
+15. Active/passive:
+- Not sure if DoS qualifies as SH. Is this DoS at the client or server side? &amp;quot;server&amp;#039;s session id&amp;quot; is not clear: session ID belongs to a client-specific session, not server.
+- Active SH: redundant and confusing terms: one of the devices, client&amp;#039;s place, digital computer, user device. Rephrasing the paragraph may solve this problem.
+- Passive SH: &amp;quot;monitors traffic between the server and the digital machine&amp;quot;: this is not correct. Monitoring unencrypted traffic is pretty common and it&amp;#039;s not considered SH. Active or passive, SH involves obtaining a valid session ID and taking control of the session. See slide 5 of http://cs3.calstatela.edu/~egean/cs5781/lecture-notes/CEHv9/Ch12.pdf
+- Hybrid SH: not generally a term used in industry. In fact, you have already noted that for active SH we must collect data passively.
+16. Levels: first sentence talks about UDP and later both TCP and UDP are mentioned. Not clear. At network level, differences between hijacking TCP and UDP sessions should be described. &amp;quot;At the appliance level&amp;quot;: does this mean that nw level hijacking depends on application level hijacking? More research needed on this.
+17. Exploits: question can be simplified to simply tools. This question can come after methods question.
+18. Methods
+- it&amp;#039;s not clear if these are network level or application level SH. Also, session ID is nowhere explained in earlier questions. SH is essentially about getting hold of the session ID and this really warrants a separate question. Answer relies on only one source. Wikipedia is not a good source, which is tagged as &amp;quot;This section needs additional citations for verification&amp;quot;. If you find other good sources, this answer can be improved and we can understand the topic better. This is one of the important questions in the article.
+- Brute force: &amp;quot;estimates the session ID and uses it&amp;quot;: it sounds simple. Answer is misleading. Brute force is a trial and error method and may not always work. Also, it&amp;#039;s not clear is the attack from a web browser or independent of the client whose session is hijacked.
+- &amp;quot;in a web server&amp;quot; and then &amp;quot;into online sites&amp;quot;: repetitive phrases. Doesn&amp;#039;t read well.
+- Malware: not clear how this is possible. Details of what the malware does is required. 
+19. Prevention
+- what&amp;#039;s session key versus session ID? Use consistent terminology.
+- &amp;quot;The session key is a lengthy random number&amp;quot;: stated as a fact. It should be rephrased as a best practice or recommendation. The same problem is there in the next sentence.
+- &amp;quot;Avoiding much use of public Wi-Fi&amp;quot;: general note but not particular to SH. Remove this.
+- not clear which are client-side and which are server-side prevention techniques
+20. MITM: this should be part of methods question. The fact that MITM is not included in methods question is strange. It&amp;#039;s an important method of SH.
+21: Identify vulnerabilities: useful content but answer must be merged with other questions: most of it can be merged with prevention (prev question). Some of it can be added into the methods question since there&amp;#039;s already an overlap here. I suspected this even during the proposal stage.
+22. Last question
+- &amp;quot;Our technology requires no training&amp;quot;: copy-paste style of writing. Authors are requested to understand the topic and summarize from multiple sources.
+- Ethically, it&amp;#039;s problematic that article mentions many tools to do SH but only one tool SessionShield for prevention. More tools to be mentioned. Ordering to be improved. Prevention tools should be placed after the question on Prevention. Merge the two if answers are short.">
+  <div class="item-head">
+        <span class="">2022-02-24 05:55:19</span>
+    <div class="pull-right" data-id="1145" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Content<br>12. Milestones are poorly researched and written.<br>13. In this chat, could you clarify how cookie hijacking differs from SH. I ask this because CH is identified as a See Also item.<br>14. Summary<br>- describe what's a session and then get into SH. This makes the first question redundant. Basically, current content has to be reorganized.<br>- "...is the exploitation of a valid computer session in computer science" : when SH is already introduced in first para, this is unnecessary. Cookies given too much space in Summary. For this level of detail, it should be in Discussion. Summary should be used to give an overview of the topic. Tip: I usually write the Summary last.<br>15. Active/passive:<br>- Not sure if DoS qualifies as SH. Is this DoS at the client or server side? "server's session id" is not clear: session ID belongs to a client-specific session, not server.<br>- Active SH: redundant and confusing terms: one of the devices, client's place, digital computer, user device. Rephrasing the paragraph may solve this problem.<br>- Passive SH: "monitors traffic between the server and the digital machine": this is not correct. Monitoring unencrypted traffic is pretty common and it's not considered SH. Active or passive, SH involves obtaining a valid session ID and taking control of the session. See slide 5 of <a rel="nofollow noopener" href="http://cs3.calstatela.edu/~egean/cs5781/lecture-notes/CEHv9/Ch12.pdf" target="_blank">http://cs3.calstatela.edu/~egean/cs5781/lecture-notes/CEHv9/Ch12.pdf</a><br>- Hybrid SH: not generally a term used in industry. In fact, you have already noted that for active SH we must collect data passively.<br>16. Levels: first sentence talks about UDP and later both TCP and UDP are mentioned. Not clear. At network level, differences between hijacking TCP and UDP sessions should be described. "At the appliance level": does this mean that nw level hijacking depends on application level hijacking? More research needed on this.<br>17. Exploits: question can be simplified to simply tools. This question can come after methods question.<br>18. Methods<br>- it's not clear if these are network level or application level SH. Also, session ID is nowhere explained in earlier questions. SH is essentially about getting hold of the session ID and this really warrants a separate question. Answer relies on only one source. Wikipedia is not a good source, which is tagged as "This section needs additional citations for verification". If you find other good sources, this answer can be improved and we can understand the topic better. This is one of the important questions in the article.<br>- Brute force: "estimates the session ID and uses it": it sounds simple. Answer is misleading. Brute force is a trial and error method and may not always work. Also, it's not clear is the attack from a web browser or independent of the client whose session is hijacked.<br>- "in a web server" and then "into online sites": repetitive phrases. Doesn't read well.<br>- Malware: not clear how this is possible. Details of what the malware does is required. <br>19. Prevention<br>- what's session key versus session ID? Use consistent terminology.<br>- "The session key is a lengthy random number": stated as a fact. It should be rephrased as a best practice or recommendation. The same problem is there in the next sentence.<br>- "Avoiding much use of public Wi-Fi": general note but not particular to SH. Remove this.<br>- not clear which are client-side and which are server-side prevention techniques<br>20. MITM: this should be part of methods question. The fact that MITM is not included in methods question is strange. It's an important method of SH.<br>21: Identify vulnerabilities: useful content but answer must be merged with other questions: most of it can be merged with prevention (prev question). Some of it can be added into the methods question since there's already an overlap here. I suspected this even during the proposal stage.<br>22. Last question<br>- "Our technology requires no training": copy-paste style of writing. Authors are requested to understand the topic and summarize from multiple sources.<br>- Ethically, it's problematic that article mentions many tools to do SH but only one tool SessionShield for prevention. More tools to be mentioned. Ordering to be improved. Prevention tools should be placed after the question on Prevention. Merge the two if answers are short.<br>
+</li>
+<li id="1144.0" class=" " data-edittext="0. Decent article but references are not good enough. This in turn impacts article quality. Needs improvements.
+
+Styling
+1. Image captions are not descriptive in some cases. Caption should use normal case: don&amp;#039;t capitalize every word.
+2. Image caption attribution not proper. &amp;quot;Source:&amp;quot; is seen but nothing after that. See examples from other articles.
+3. Lists in answers: numbering is not preferred unless describing a sequence of steps (for process, installation, etc.).
+4. Unnecessary headings: &amp;quot;Active Session Hijacking&amp;quot; etc. This can simply be bold within the paragraph. Overuse of headings in the article. I don&amp;#039;t favour this sort of styling because answers are already short at 200 words.
+
+References
+5. Ogundele et al. (IJARCCE) is a poor reference and not well written. It&amp;#039;s also one of those predatory publications. Need to find an alternative. I am particular about this because this reference is cited in many places.
+6. Baitha and Vinod is also a poor reference: same reason as above. One suggestions is that perhaps if you follow the refs mentioned in these papers you will find more reputable sources.
+7. Biswa et al. : reference should be the paper in which the image appears. Currently it&amp;#039;s pointing to the image. Reference item should include full details of the source. Kumawat is another example of this: by linking to the image directly it&amp;#039;s hard to verify since the URL is pointing to a CDN.
+8. Bugliesi et al.: source is behind a paywall. If you accessed it via another URL, that should be mentioned. Original URL is noted with its DOI. Example: * [Samelson, K., and F.L. Bauer. 1960. &amp;quot;Sequential formula translation.&amp;quot; Communications of the ACM, vol. 3, no. 2, pp. 76-83. doi: 10.1145/366959.366968. Accessed 2022-02-19.](https://sci-hub.hkvisa.net/10.1145/366959.366968)
+9. Eggleston and Hansen: patent details are not given. Example from another article: * [Gruber, Thomas R., Mohammed A. Tayyeb, Ron C. Santos, and Madhusudan Chinthakunta. 2018. &amp;quot;Multi-modal interfaces.&amp;quot; US patent US20180329677A1, November 15. Accessed 2022-02-08.](https://patents.google.com/patent/US20180329677A1/en)
+10. Overall, much better sources could have been gathered via Google Scholar. I suggest you do this first and share good refs in chat for a quick review before proceeding further.
+11. Good refs in the article (just an observation):
+- Norton ref: good reference since it&amp;#039;s on company website and the company is in the security space. Hence, this source has good reputation.
+- Joshi: article is well written, no distracting ads, author name is visible.
+
+-- More comments to follow --">
+  <div class="item-head">
+        <span class="">2022-02-24 05:55:04</span>
+    <div class="pull-right" data-id="1144" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  0. Decent article but references are not good enough. This in turn impacts article quality. Needs improvements.<br><br>Styling<br>1. Image captions are not descriptive in some cases. Caption should use normal case: don't capitalize every word.<br>2. Image caption attribution not proper. "Source:" is seen but nothing after that. See examples from other articles.<br>3. Lists in answers: numbering is not preferred unless describing a sequence of steps (for process, installation, etc.).<br>4. Unnecessary headings: "Active Session Hijacking" etc. This can simply be bold within the paragraph. Overuse of headings in the article. I don't favour this sort of styling because answers are already short at 200 words.<br><br>References<br>5. Ogundele et al. (IJARCCE) is a poor reference and not well written. It's also one of those predatory publications. Need to find an alternative. I am particular about this because this reference is cited in many places.<br>6. Baitha and Vinod is also a poor reference: same reason as above. One suggestions is that perhaps if you follow the refs mentioned in these papers you will find more reputable sources.<br>7. Biswa et al. : reference should be the paper in which the image appears. Currently it's pointing to the image. Reference item should include full details of the source. Kumawat is another example of this: by linking to the image directly it's hard to verify since the URL is pointing to a CDN.<br>8. Bugliesi et al.: source is behind a paywall. If you accessed it via another URL, that should be mentioned. Original URL is noted with its DOI. Example: * [Samelson, K., and F.L. Bauer. 1960. "Sequential formula translation." Communications of the ACM, vol. 3, no. 2, pp. 76-83. doi: 10.1145/366959.366968. Accessed 2022-02-19.](<a rel="nofollow noopener" href="https://sci-hub.hkvisa.net/10.1145/366959.366968" target="_blank">https://sci-hub.hkvisa.net/10.1145/366959.366968</a>)<br>9. Eggleston and Hansen: patent details are not given. Example from another article: * [Gruber, Thomas R., Mohammed A. Tayyeb, Ron C. Santos, and Madhusudan Chinthakunta. 2018. "Multi-modal interfaces." US patent US20180329677A1, November 15. Accessed 2022-02-08.](<a rel="nofollow noopener" href="https://patents.google.com/patent/US20180329677A1/en" target="_blank">https://patents.google.com/patent/US20180329677A1/en</a>)<br>10. Overall, much better sources could have been gathered via Google Scholar. I suggest you do this first and share good refs in chat for a quick review before proceeding further.<br>11. Good refs in the article (just an observation):<br>- Norton ref: good reference since it's on company website and the company is in the security space. Hence, this source has good reputation.<br>- Joshi: article is well written, no distracting ads, author name is visible.<br><br>-- More comments to follow --<br>
+</li>
+<li id="1126.0" class="last-one " data-edittext="1. Don&amp;#039;t like the use of bold text. It makes reading difficult. Using it for terms (MITM or VPN) and para heading (brute force, malware) are okay.
+2. First image: Highjacking: spelling error. Find a better image.
+3. Wait for other comments from main reviewer.">
+  <div class="item-head">
+        <span class="">2022-02-20 07:31:21</span>
+    <div class="pull-right" data-id="1126" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. Don't like the use of bold text. It makes reading difficult. Using it for terms (MITM or VPN) and para heading (brute force, malware) are okay.<br>2. First image: Highjacking: spelling error. Find a better image.<br>3. Wait for other comments from main reviewer.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 431.25px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the role of cookies in session hijacking?</a></li>
+            <li><a href="#qst-ans-1">What are the different types of session hijacking?</a></li>
+            <li><a href="#qst-ans-2">What are the levels of session hijacking?</a></li>
+            <li><a href="#qst-ans-3">What are the methods of session hijacking?</a></li>
+            <li><a href="#qst-ans-4">Which are some session hijacking tools and approaches used by attackers?</a></li>
+            <li><a href="#qst-ans-5">How can session hijacking attacks be prevented?</a></li>
+            <li><a href="#qst-ans-6">How does an attacker identify vulnerabilities?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/404/2544.1645419533.svg" data-fullsrc="/images/article/404/2544.1645419533.svg" title="Session hijacking. Source: Tuit." alt="Session hijacking. Source: Tuit."><div class="uk-thumbnail-caption">Session hijacking. Source: Tuit.<sup class="inline-citation"><a href="#Kumawat-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kumawat 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A <strong>session</strong> is an interactive information exchange between two or more communicating devices, or between a computer and a user, in computer science and networking in particular.
+</p><p>A session is started at one point in time and eventually 'torn down' - that is, brought to an end - at a later moment. In a well-established communication session, more than one message may be sent in either direction.<sup class="inline-citation"><a href="#Wikipedia-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2004"></a></sup> 
+</p><p>A connection-oriented communication requires the establishment of a session. In connectionless communication modes, a session is also the first stage in transmitting data.<sup class="inline-citation"><a href="#Eggleston-and-Hansen-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Eggleston and Hansen 1998"></a></sup> <sup class="inline-citation"><a href="#Wikipedia-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2004"></a></sup> 
+</p><p><strong>Session hijacking</strong>, often called <strong>cookie hijacking</strong>, is the act of taking control of an already established trustworthy session in order to steal or compromise the data of the user. In a session hijacking attack, the attacker takes control of the user's valid session, and sends packets to the server while impersonating the real user.<sup class="inline-citation"><a href="#Kamal-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kamal 2016"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the role of cookies in session hijacking?</article-question>
+          <article-answer><p><strong>Cookie hijacking</strong>, is the exploitation of a valid computer session in computer science.<sup class="inline-citation"><a href="#Wikipedia-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2006"></a></sup> It is specifically applied to the theft of a magic cookie that is used to authenticate a user to a distant service. It's crucial for web developers because the <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> cookies used to keep a session on many websites can be stolen by an attacker utilising an intermediary computer or accessing the victim's saved cookies.<sup class="inline-citation"><a href="#BBC-News-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="BBC News 2007"></a></sup> 
+</p><p>For example: Justin receives an email advertising a sale at his favourite online retailer, which he clicks on and logs in to begin shopping. After which, a session is created on the server. This maintains the state and is referenced during his any future requests. The session <abbr data-title="» Intrusion Detection">ID</abbr> generated is stored in cookies, <abbr data-title="» Uniform Resource Locator">URL</abbr>s, and hidden fields of websites, based on predictable parameters like the current time or the user's <abbr data-title="» Internet Protocol">IP</abbr> address, making them easy to determine for an attacker. The attacker sends an email with his own session <abbr data-title="» Intrusion Detection">ID</abbr> in the link to Justin. As Justin has saved credit card details for easy use in the future, the attacker after stealing the session uses the card details to go on a shopping spree.<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the different types of session hijacking?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/404/8634.1645338821.svg" data-fullsrc="/images/article/404/8634.1645338821.svg" title="An example of active session hijacking. Source: Scrivener Publishing." alt="An example of active session hijacking. Source: Scrivener Publishing."><div class="uk-thumbnail-caption">An example of active session hijacking. Source: Scrivener Publishing.<sup class="inline-citation"><a href="#Biswal-and-Pani-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Biswal and Pani 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>An <strong>active session hijacking</strong> occurs when an attacker takes control of the victim's active session and begins to communicate with the server as a legitimate user. A common way to break a user's connection to the server is to flood the target system with a large amount of traffic. The attacker gets complete control over the session after putting the victim into offline mode. Using packet sniffing tools the attacker remains in stealth mode during this process, listening and monitoring the packets transiting the network.<sup class="inline-citation"><a href="#Louis-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Louis 2011"></a></sup> <sup class="inline-citation"><a href="#Baitha-and-Vinod-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baitha and Vinod 2018"></a></sup> 
+</p><p>In a <strong>passive session hijacking attack</strong>, the attacker listens to all of the data and records it for future attacks. In most circumstances, the attacker must start with passive mode to launch any type of hijacking attack. The attacker may not succeed in impersonating a user to the server unless the user session is still active. This is a typical man-in-the-middle attack because the attacker is in-fact between the user and the server modifying and sending the packet.<sup class="inline-citation"><a href="#Louis-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Louis 2011"></a></sup> <sup class="inline-citation"><a href="#Baitha-and-Vinod-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baitha and Vinod 2018"></a></sup> 
+</p><p>In <strong>hybrid session hijacking</strong>, the attacker uses both passive and active attack techniques to successfully execute the attacks.<sup class="inline-citation"><a href="#Louis-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Louis 2011"></a></sup> <sup class="inline-citation"><a href="#Baitha-and-Vinod-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baitha and Vinod 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the levels of session hijacking?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/404/1911.1645340984.svg" data-fullsrc="/images/article/404/1911.1645340984.svg" title="Levels of session hijacking. Source: Learn Hub." alt="Levels of session hijacking. Source: Learn Hub."><div class="uk-thumbnail-caption">Levels of session hijacking. Source: Learn Hub.<sup class="inline-citation"><a href="#Joshi-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Joshi 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Hackers use <strong>Network level</strong> session hijacking to personalise their assault and breach the protocol's data flow shared by all online applications.<sup class="inline-citation"><a href="#Lin-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lin 2005"></a></sup> <strong><abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> (Transmission Control Protocol)</strong> allows dependable end-to-end communication over an unreliable&nbsp;network.<sup class="inline-citation"><a href="#Kapoor-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kapoor 2019"></a></sup> The attacker prevents the client and the server from exchanging data by forging acceptable packets for both ends that appear like actual packets, taking command of the session. <strong><abbr data-title="» User Datagram Protocol">UDP</abbr> (User Datagram Protocol)</strong> is weaker than <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> as it does not employ sequence/numbers. The hijacker fakes a server reply to a client <abbr data-title="» User Datagram Protocol">UDP</abbr> request before the server can react.<sup class="inline-citation"><a href="#Lin-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lin 2005"></a></sup> 
+</p><p>The attacker aims to hijack current sessions and establish new sessions with stolen data at the <strong>Application level</strong>.<sup class="inline-citation"><a href="#Lin-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lin 2005"></a></sup> <strong><abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> (Hyper Text Transfer Protocol)</strong> used by the World Wide Web specifies how messages are formatted and delivered between clients and servers, and what actions Web servers and browsers should take response to various instructions.<sup class="inline-citation"><a href="#Kapoor-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kapoor 2019"></a></sup> The first step in hijacking <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> sessions is obtaining Session <abbr data-title="» Intrusion Detection">ID</abbr>s. The areas to get a session <abbr data-title="» Intrusion Detection">ID</abbr> are: in the <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> GET request <abbr data-title="» Uniform Resource Locator">URL</abbr> obtained by the browser, by using cookies saved on the client's computer and within the form fields.<sup class="inline-citation"><a href="#Kapoor-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kapoor 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are the methods of session hijacking?</article-question>
+          <article-answer><p><strong>Brute force</strong> – The attacker guesses the session <abbr data-title="» Intrusion Detection">ID</abbr> and uses it to hijack the session, usually when a website's security is low and the session <abbr data-title="» Intrusion Detection">ID</abbr>s are short and easy to guess.<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p><strong>Cross-site scripting</strong> – An attacker finds security flaws in a web server and injects scripts into it, which gives the session <abbr data-title="» Intrusion Detection">ID</abbr> to the attacker.<sup class="inline-citation"><a href="#OWASP.a-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP.a 2022"></a></sup> <sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p><strong>Malware</strong> – To hijack a session, cybercriminals can deceive one into opening a link that installs malware (malicious software) on the device. It finds a session, steals the session cookie, and delivers it to the attacker.<sup class="inline-citation"><a href="#Wikipedia-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2006"></a></sup> <sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p><strong>Session Sidejacking</strong> – An attacker obtains access to a user's network traffic, usually when the user connects to an insecure Wi-Fi network, and further monitors the internet user's network traffic using "packet sniffing".<sup class="inline-citation"><a href="#Wikipedia-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2006"></a></sup> <sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p><strong>Session fixation</strong> - An attacker creates a session <abbr data-title="» Intrusion Detection">ID</abbr> and deceives the user into using it to establish a session, by sending an email to the user with a link to a login form for a website.<sup class="inline-citation"><a href="#Wikipedia-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2006"></a></sup> <sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p>In the <strong>man-in-the-middle (<abbr data-title="» Man-in-the-middle">MITM</abbr>) attack</strong>, the attacker is placed between the victim and another system and acts as an unknown proxy for one/both of the two communicating destinations.</p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Which are some session hijacking tools and approaches used by attackers?</article-question>
+          <article-answer><p><strong>CookieCadger</strong> is a free open-source tool for detecting "information leakage" in online applications. It can look for unencrypted data, including session cookies, on both wired and insecure Wi-Fi networks.<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> CookieCadger is a graphical Java software that automates sidejacking and replay of <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> requests in order to detect data leakage from applications that use unencrypted GET requests.<sup class="inline-citation"><a href="#Wikipedia-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2006"></a></sup> 
+</p><p><strong>DroidSheep</strong> is an open-source Android app that uses "packet sniffing" to extract session cookies and other exposed data from unsecured Wi-Fi web browsing sessions. DroidSheep is a basic Android tool for stealing web sessions (sidejacking).<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p>In May 2012, Google Play released an app called <strong>WhatsApp Sniffer</strong>. It may show messages from other WhatsApp users who were on the same network as the app user. WhatsApp used an XMPP(Extensible Messaging and Presence Protocol) infrastructure with encryption at the time, rather than plain-text communication.<sup class="inline-citation"><a href="#Wikipedia-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2006"></a></sup> 
+</p><p><strong>FireSheep</strong> is a Firefox browser add-on. The FireSheep addon allowed attackers to identify and copy unencrypted session cookies that might be exploited in session hijacking attacks via "packet sniffing." FireSheep took advantage of security flaws and is no longer compatible with the FireFox browser.<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How can session hijacking attacks be prevented?</article-question>
+          <article-answer><p>The session <abbr data-title="» Intrusion Detection">ID</abbr>, a piece of data used in network communications to identify a session, is recommended.<sup class="inline-citation"><a href="#OWASP.b-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP.b 2022"></a></sup> This lowers the chances of an attacker guessing a valid session <abbr data-title="» Intrusion Detection">ID</abbr> via trial and error or brute force attacks.<sup class="inline-citation"><a href="#Wikipedia-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2006"></a></sup> 
+</p><p>When you use public Wi-Fi, also use a <strong><abbr data-title="» Virtual Private Network">VPN</abbr> (virtual private network)</strong> to assist stay safe and prevent session hijackers out of your sessions is one of the best practices on the client-side. The data sent and received using a <abbr data-title="» Virtual Private Network">VPN</abbr> is encrypted.<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p>Prevent clicking on any unconfirmed link in an email unless it comes from a legitimate sender to avoid falling victim to a scam, on the client-side.<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p>Install reliable <strong>security software</strong> on devices to identify viruses and guard against malware, on the client-side including the malware used by attackers to hijack sessions.<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> 
+</p><p>Keep an eye on the site's security. Session hijacking is prevented by measures in place at reputable banks, email providers, online retailers, and social media sites. Smart website owners will enable HTTPS (Hypertext Transfer Protocol Secure) across the board, not only on the homepage. They'll also quickly identify and close security flaws. This a server-side prevention technique.<sup class="inline-citation"><a href="#Johnson-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Johnson 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>How does an attacker identify vulnerabilities?</article-question>
+          <article-answer><p>These vulnerabilities (weaknesses/defects that can be exploited by an attacker) make session hijacking possible:
+</p><p><strong>Session <abbr data-title="» Intrusion Detection">ID</abbr>s created using Fragile Algorithm:</strong>
+</p><p>A session <abbr data-title="» Intrusion Detection">ID</abbr> is a data piece used in network communications to identify a session. Websites generally create them using linear algorithms with easily calculable variables like time or <abbr data-title="» Internet Protocol">IP</abbr> address. By submitting a large number of requests, an attacker can observe a chronological pattern and generate a legitimate session <abbr data-title="» Intrusion Detection">ID</abbr>.<sup class="inline-citation"><a href="#Jain-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jain et al. 2015"></a></sup> 
+</p><p><strong>Undefined Session-Termination Time:</strong>
+</p><p>An attacker has plenty of time to guess a legitimate session <abbr data-title="» Intrusion Detection">ID</abbr> if the session expiration time is unknown. On obtaining a user's cookie file, the attacker can exploit passive session <abbr data-title="» Intrusion Detection">ID</abbr>s to get access to the user's web account.<sup class="inline-citation"><a href="#Jain-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jain et al. 2015"></a></sup> 
+</p><p><strong>Plain-Text Transmission:</strong>
+</p><p>The unencrypted data delivered over the network can readily be sniffed for Session <abbr data-title="» Intrusion Detection">ID</abbr>. <abbr data-title="» Secure Sockets Layer">SSL</abbr> is used to encrypt data during transmission and prevent it from being sniffed.<sup class="inline-citation"><a href="#Jain-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jain et al. 2015"></a></sup> 
+</p><p><strong>Small Session <abbr data-title="» Intrusion Detection">ID</abbr>s:</strong>
+</p><p>They can be easily determined by using a strong cryptographic technique. The attacker can even figure out the session <abbr data-title="» Intrusion Detection">ID</abbr> pattern.<sup class="inline-citation"><a href="#Jain-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jain et al. 2015"></a></sup> 
+</p><p><strong>Indefinite attempts:</strong>
+</p><p>For websites without an account lockout, the attacker can make multiple attempts with different session <abbr data-title="» Intrusion Detection">ID</abbr>s until the original session <abbr data-title="» Intrusion Detection">ID</abbr> is discovered.<sup class="inline-citation"><a href="#Jain-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jain et al. 2015"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2007</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Warning of webmail wi-fi hijack. Using public Wi-Fi hotspots has become a lot riskier, as security experts have revealed techniques that may capture login data over the air.<sup class="inline-citation"><a href="#BBC-News-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="BBC News 2007"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Firesheep, a Mozilla Firefox extension, is launched, providing a simple way for session hijackers to attack users of unencrypted public Wi-Fi. Websites such as Facebook, Twitter, and any others that the user adds to their preferences allow the Firesheep user to quickly access private information via cookies, endangering the personal property of public Wi-Fi users.<sup class="inline-citation"><a href="#Fitzpatrick-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fitzpatrick 2010"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Facebook is now <abbr data-title="» Secure Sockets Layer">SSL</abbr>-encrypted throughout. Not only during log-in, but also on all other pages of the Facebook social networking site, secure data transmissions via <abbr data-title="» Secure Sockets Layer">SSL</abbr> are now available. As a result, even cookies are now transferred in encrypted form, and attackers employing tools like Firesheep can no longer read and exploit them for fraudulent purposes.<sup class="inline-citation"><a href="#The-H-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="The H 2011"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Twitter adds "Always use HTTPS" option.Twitter implements a new feature that allows users to always use HTTPS when accessing Twitter.com, delivering secure data transmissions via <abbr data-title="» Secure Sockets Layer">SSL</abbr> not only during log-in, but also for other pages. This means that even cookies are now transferred in encrypted form, and attackers employing tools like the Firesheep plugin for Firefox can no longer read and exploit them for fraudulent purposes.<sup class="inline-citation"><a href="#The-H-Security-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="The H Security 2011"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>A Google Play app called WhatsApp Sniffer is released. It may show messages from other WhatsApp users who are on the same network as the app user.<sup class="inline-citation"><a href="#The-H.b-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="The H.b 2012"></a></sup> 
+ WhatsApp connects using an encrypted XMPP infrastructure rather than plain text.<sup class="inline-citation"><a href="#The-H.a-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="The H.a 2012"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="BBC-News-2007">
+                  <a rel="nofollow" href="http://news.bbc.co.uk/2/hi/technology/6929258.stm" data-archivedts="20220219144324">
+            BBC News. 2007. "Warning of webmail wi-fi hijack." BBC News, August. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144324/http://news.bbc.co.uk/2/hi/technology/6929258.stm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:43:24 UTC"></i></a></li>
+              <li id="Baitha-and-Vinod-2018">
+                  <a rel="nofollow" href="https://www.sciencepubco.com/index.php/ijet/article/view/10566" data-archivedts="20220219144311">
+            Baitha, Anuj Kumar, and Smitha Vinod. 2018. "Session Hijacking and Prevention Technique." International Journal of Engineering &amp; Technology, March. Accessed 2022-02-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144311/https://www.sciencepubco.com/index.php/ijet/article/view/10566"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:43:11 UTC"></i></a></li>
+              <li id="Biswal-and-Pani-2020">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/346610942_Cyber-Crime_Prevention_Methodology">
+            Biswal, Chandra Sekhar, and Subhendu Kumar Pani. 2020. "Cyber-Crime Prevention Methodology." Scrivener Publishing LLC, November. Accessed 2022-02-20.
+          </a>
+                </li>
+              <li id="Eggleston-and-Hansen-1998">
+                  <a rel="nofollow" href="https://www.freepatentsonline.com/5771353.html" data-archivedts="20220219144351">
+            Eggleston, Gene, and Mitch Hansen. 1998. "Sessionless-oriented protocol and session-oriented protocol." FreePatentsOnline. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144351/https://www.freepatentsonline.com/5771353.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:43:51 UTC"></i></a></li>
+              <li id="Fitzpatrick-2010">
+                  <a rel="nofollow" href="https://lifehacker.com/firesheep-sniffs-out-facebook-and-other-user-credential-5672313" data-archivedts="20220219144535">
+            Fitzpatrick, Jason. 2010. "Firesheep Sniffs Out Facebook and Other User Credentials on Wi-Fi Hotspots." Lifehacker, October. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144535/https://lifehacker.com/firesheep-sniffs-out-facebook-and-other-user-credential-5672313"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:45:35 UTC"></i></a></li>
+              <li id="Jain-et-al.-2015">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/277307339_Session_Hijacking_Threat_Analysis_and_Countermeasures" data-archivedts="20220219144606">
+            Jain, Vineeta, Divya Rishi Sahu, and Deepak Singh Tomar. 2015. "Session Hijacking: Threat Analysis and Countermeasures." ResearchGate, February. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144606/https://www.researchgate.net/publication/277307339_Session_Hijacking_Threat_Analysis_and_Countermeasures"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:46:06 UTC"></i></a></li>
+              <li id="Johnson-2021">
+                  <a rel="nofollow" href="https://us.norton.com/internetsecurity-id-theft-session-hijacking.html" data-archivedts="20220219144449">
+            Johnson, Allie. 2021. "Session hijacking: What is a session hijacking and how does it work?" NortonLifeLock. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144449/https://us.norton.com/internetsecurity-id-theft-session-hijacking.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:44:49 UTC"></i></a></li>
+              <li id="Joshi-2021">
+                  <a rel="nofollow" href="https://learn.g2.com/session-hijacking" data-archivedts="20220221050226">
+            Joshi, Sagar. 2021. "What Is Session Hijacking? How to Ensure Session Privacy." Learn Hub. Accessed 2022-02-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220221050226/https://learn.g2.com/session-hijacking"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-21 05:02:26 UTC"></i></a></li>
+              <li id="Kamal-2016">
+                  <a rel="nofollow" href="https://globaljournals.org/GJCST_Volume16/1-State-of-the-Art.pdf" data-archivedts="20220306082131">
+            Kamal, Parves. 2016. "State of the Art Survey on Session Hijacking." Global Journals Inc. (USA). Accessed 2022-03-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220306082131/https://globaljournals.org/GJCST_Volume16/1-State-of-the-Art.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-06 08:21:31 UTC"></i></a></li>
+              <li id="Kapoor-2019">
+                  <a rel="nofollow" href="http://www.infosecwriters.com/text_resources/pdf/SKapoor_SessionHijacking.pdf" data-archivedts="20220317051848">
+            Kapoor, Shray. 2019. "Session Hijacking Exploiting TCP, UDP and HTTP Sessions." InfoSecWriters. Accessed 2022-03-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220317051848/http://www.infosecwriters.com/text_resources/pdf/SKapoor_SessionHijacking.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-17 05:18:48 UTC"></i></a></li>
+              <li id="Kumawat-2021">
+                  <a rel="nofollow" href="https://twitter.com/Gautamventure/status/1359328803974217730" data-archivedts="20220306081518">
+            Kumawat, Gautam. 2021. "Session hijacking is an attack where a user session is taken over by an attacker." Tuit. Accessed 2022-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220306081518/https://twitter.com/Gautamventure/status/1359328803974217730"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-06 08:15:18 UTC"></i></a></li>
+              <li id="Lin-2005">
+                  <a rel="nofollow" href="https://www.giac.org/paper/gsec/4280/overview-session-hijacking-network-application-levels/106928" data-archivedts="20220306081536">
+            Lin, Mark. 2005. "An Overview of Session Hijacking at the Network and Application Levels." Global Information Assurance Certification Paper. Accessed 2022-03-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220306081536/https://www.giac.org/paper/gsec/4280/overview-session-hijacking-network-application-levels/106928"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-06 08:15:36 UTC"></i></a></li>
+              <li id="Louis-2011">
+                  <a rel="nofollow" href="https://uobrep.openrepository.com/bitstream/handle/10547/211810/louis2011.pdf?sequence=1">
+            Louis, Jerry. 2011. "Detection of Session Hijacking.Page:11-14." University of Bedfordshire, January. Accessed 2022-02-19.
+          </a>
+                </li>
+              <li id="OWASP.a-2022">
+                  <a rel="nofollow" href="https://owasp.org/www-community/attacks/Session_hijacking_attack" data-archivedts="20220330113546">
+            OWASP.a. 2022. "Session hijacking attack." OWASP. Accessed 2022-03-30.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220330113546/https://owasp.org/www-community/attacks/Session_hijacking_attack"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-30 11:35:46 UTC"></i></a></li>
+              <li id="OWASP.b-2022">
+                  <a rel="nofollow" href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">
+            OWASP.b. 2022. "Session Management Cheat Sheet." OWASP Cheat Sheet Series. Accessed 2022-03-30.
+          </a>
+                </li>
+              <li id="The-H-2011">
+                  <a rel="nofollow" href="http://www.h-online.com/security/news/item/Facebook-now-SSL-encrypted-throughout-1178190.html" data-archivedts="20220219144519">
+            The H. 2011. "Facebook now SSL-encrypted throughout." The H Security, January. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144519/http://www.h-online.com/security/news/item/Facebook-now-SSL-encrypted-throughout-1178190.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:45:19 UTC"></i></a></li>
+              <li id="The-H-Security-2011">
+                  <a rel="nofollow" href="http://www.h-online.com/security/news/item/Twitter-adds-Always-use-HTTPS-option-1209032.html" data-archivedts="20220219144548">
+            The H Security. 2011. "Twitter adds "Always use HTTPS" option." The H Security, March. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144548/http://www.h-online.com/security/news/item/Twitter-adds-Always-use-HTTPS-option-1209032.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:45:48 UTC"></i></a></li>
+              <li id="The-H.a-2012">
+                  <a rel="nofollow" href="http://www.h-online.com/security/news/item/WhatsApp-no-longer-sends-plain-text-1674723.html" data-archivedts="20220219144511">
+            The H.a. 2012. "WhatsApp no longer sends plain text." The H Security, August. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144511/http://www.h-online.com/security/news/item/WhatsApp-no-longer-sends-plain-text-1674723.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:45:11 UTC"></i></a></li>
+              <li id="The-H.b-2012">
+                  <a rel="nofollow" href="http://www.h-online.com/security/news/item/Sniffer-tool-displays-other-people-s-WhatsApp-messages-1574382.html" data-archivedts="20220306081523">
+            The H.b. 2012. "Sniffer tool displays other people's WhatsApp messages." The H Security. Accessed 2022-03-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220306081523/http://www.h-online.com/security/news/item/Sniffer-tool-displays-other-people-s-WhatsApp-messages-1574382.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-06 08:15:23 UTC"></i></a></li>
+              <li id="Wikipedia-2004">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Session_(computer_science)#cite_note-1" data-archivedts="20220219144338">
+            Wikipedia. 2004. "Session (computer science)" Wikipedia, the free encyclopedia. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144338/https://en.wikipedia.org/wiki/Session_(computer_science)#cite_note-1"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:43:38 UTC"></i></a></li>
+              <li id="Wikipedia-2006">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Session_hijacking" data-archivedts="20220219144420">
+            Wikipedia. 2006. "Session hijacking." Wikipedia, the free encyclopedia. Accessed 2022-02-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220219144420/https://en.wikipedia.org/wiki/Session_hijacking"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-19 14:44:20 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://cwatch.comodo.com/blog/website-security/what-is-session-hijacking/">cWatch Web. 2021. "What is Session Hijacking?" cWatch. Accessed 2022-02-06.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.malwarebytes.com/threats/browser-hijacker/">Malwarebytes Labs. 2016. "Browser hijacker." Malwarebytes. Accessed 2022-02-06.</a></li>
+                                      <li><a rel="nofollow" href="https://www.sciencepubco.com/index.php/ijet/article/view/10566">Baitha, Anuj Kumar, and Smitha Vinod. 2018. "Session Hijacking and Prevention Technique." International Journal of Engineering &amp; Technology, March. Accessed 2022-02-06.</a></li>
+                                      <li><a rel="nofollow" href="https://lifehacker.com/firesheep-sniffs-out-facebook-and-other-user-credential-5672313">Fitzpatrick, Jason. 2010. "Firesheep Sniffs Out Facebook and Other User Credentials on Wi-Fi Hotspots." Lifehacker, October. Accessed 2022-02-06.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="Preena Patel" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/Preena%20Patel" rel="nofollow noindex">Preena Patel</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 7
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3261
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 8
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 923
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1780
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                9
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                11
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              0
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              9869
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Session Hijacking." Version 9, March 31. Accessed 2026-11-29. https://devopediaorg.github.io/session-hijacking</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    31 Mar 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/web">web</a>
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/websecurity">websecurity</a>
+        <a href="/site-map/browse-articles/browsers">browsers</a>
+        <a href="/site-map/browse-articles/devices">devices</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/session-hijacking" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/http-cookie">HTTP Cookie</a>
+      </li>
+<li>
+      Cross-Site Scripting
+    <a href="/site-map/add-article?title=Cross-Site%20Scripting" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Transport Layer Security
+    <a href="/site-map/add-article?title=Transport%20Layer%20Security" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Secure Sockets Layer
+    <a href="/site-map/add-article?title=Secure%20Sockets%20Layer" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/network-security">Network Security</a>
+      </li>
+<li>
+          <a href="/information-security-principles">Information Security Principles</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116814442e4.bb8a8558357ee14600c89264cfde9457">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116814442e4.bb8a8558357ee14600c89264cfde9457">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

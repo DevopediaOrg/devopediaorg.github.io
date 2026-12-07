@@ -1,0 +1,1076 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="kkris, arvindpdmn">
+    <meta name="description" content="Deadlock is a problem that can occur when resources are shared among multiple processes. Suppose process P1 is waiting for a resource R1 currently being used by process P2. Meanwhile, P2 is waiting for resource R2 that's being used by P1. Neither process is able to proceed. This is an example of deadlock.">
+    <title>Deadlock</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/deadlock" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Deadlock">
+          <meta property="og:description" content="Deadlock is a problem that can occur when resources are shared among multiple processes. Suppose process P1 is waiting for a resource R1 currently being used by process P2. Meanwhile, P2 is waiting for resource R2 that's being used by P1. Neither process is able to proceed. This is an example of deadlock.">
+          <meta property="og:url" content="https://devopediaorg.github.io/deadlock">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="kkris, arvindpdmn">
+          <meta property="article:published_time" content="2020-05-14T07:09:58Z">
+          <meta property="article:modified_time" content="2020-05-14T07:14:20Z">
+          <meta property="og:updated_time" content="2020-05-14T07:14:20Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/269/4901.1589437382.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/269/4901.1589437382.png">
+          <meta property="og:image:alt" content="Techniques for handling system deadlocks.  Source: https://webdocs.cs.ualberta.ca/~tony/OldPapers/dead.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Deadlock is a problem that can occur when resources are shared among multiple processes. Suppose process P1 is waiting for a resource R1 currently being used by process P2. Meanwhile, P2 is waiting for resource R2 that's being used by P1. Neither process is able to proceed. This is an example of deadlock.">
+          <meta name="twitter:title" content="Deadlock">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/269/4901.1589437382.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/deadlock"
+    },
+    "headline": "Deadlock",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/269/4901.1589437382.png",
+    "author": {
+        "@type": "Person",
+        "name": "kkris, arvindpdmn"
+    },
+    "keywords": "embedded, networking, contention, shared resource",
+    "wordcount": "1671",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/deadlock",
+    "datePublished": "2020-05-14T07:09:58Z",
+    "dateCreated": "2020-05-08T04:34:45Z",
+    "dateModified": "2020-05-14T07:14:20Z",
+    "description": "Deadlock is a problem that can occur when resources are shared among multiple processes. Suppose process P1 is waiting for a resource R1 currently being used by process P2. Meanwhile, P2 is waiting for resource R2 that's being used by P1. Neither process is able to proceed. This is an example of deadlock."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11658687c12.8cb1630af29232ed51583e0da1840be9">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11658687c12.8cb1630af29232ed51583e0da1840be9">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Deadlock</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="269" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain deadlocks with an example?</a></li>
+            <li><a href="#qst-ans-1">What are some areas in computer science where deadlocks can occur?</a></li>
+            <li><a href="#qst-ans-2">Which are the necessary conditions for a deadlock to arise?</a></li>
+            <li><a href="#qst-ans-3">How do I analyze or visualize a deadlock?</a></li>
+            <li><a href="#qst-ans-4">Which are some techniques to handle a deadlock?</a></li>
+            <li><a href="#qst-ans-5">Which are some concepts closely related to deadlock?</a></li>
+            <li><a href="#qst-ans-6">As a developer, what best practices should I follow to prevent deadlocks?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    14 May 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/embedded">embedded</a>
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/contention">contention</a>
+        <a href="/site-map/browse-articles/shared%20resource">shared resource</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/deadlock" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Deadlock Avoidance
+    <a href="/site-map/add-article?title=Deadlock%20Avoidance" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Deadlock Recovery
+    <a href="/site-map/add-article?title=Deadlock%20Recovery" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Deadlocks in Databases
+    <a href="/site-map/add-article?title=Deadlocks%20in%20Databases" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Dining Philosophers Problem
+    <a href="/site-map/add-article?title=Dining%20Philosophers%20Problem" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Mutex
+    <a href="/site-map/add-article?title=Mutex" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Concurrent Computing
+    <a href="/site-map/add-article?title=Concurrent%20Computing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2020-05-14 07:14:20</span>
+    <div class="pull-right" data-id="269" data-vid="2061"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2061,2060</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2061</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/kkris" rel="nofollow noindex">kkris</a><br>
+      </div>
+      Added missing citation in Milestone.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2020-05-14 07:09:58</span>
+    <div class="pull-right" data-id="269" data-vid="2060"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2060,2059</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2060</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Publishing. Could add milestones from recent past.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2020-05-14 06:38:51</span>
+    <div class="pull-right" data-id="269" data-vid="2059"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2059,2054</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2059</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/kkris" rel="nofollow noindex">kkris</a><br>
+      </div>
+      Done with all sections.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2020-05-08 04:34:45</span>
+    <div class="pull-right" data-id="269" data-vid="2054"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2054</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/kkris" rel="nofollow noindex">kkris</a><br>
+      </div>
+      First version with initial questions
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2061" class="">2020-05-14 07:14:20 by kkris</option>
+                                <option value="2060" class="">2020-05-14 07:09:58 by arvindpdmn</option>
+                                <option value="2059" class="">2020-05-14 06:38:51 by kkris</option>
+                                <option value="2054" class="">2020-05-08 04:34:45 by kkris</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 456.75px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain deadlocks with an example?</a></li>
+            <li><a href="#qst-ans-1">What are some areas in computer science where deadlocks can occur?</a></li>
+            <li><a href="#qst-ans-2">Which are the necessary conditions for a deadlock to arise?</a></li>
+            <li><a href="#qst-ans-3">How do I analyze or visualize a deadlock?</a></li>
+            <li><a href="#qst-ans-4">Which are some techniques to handle a deadlock?</a></li>
+            <li><a href="#qst-ans-5">Which are some concepts closely related to deadlock?</a></li>
+            <li><a href="#qst-ans-6">As a developer, what best practices should I follow to prevent deadlocks?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="662" height="512" src="/images/article/269/6898.1589437284.s.png" data-fullsrc="/images/article/269/6898.1589437284.png" title="A two-process deadlock. Source: Harvard 2018." alt="A two-process deadlock. Source: Harvard 2018."><div class="uk-thumbnail-caption">A two-process deadlock. Source: Harvard 2018.<sup class="inline-citation"><a href="#Harvard-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Harvard 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Deadlock is a problem that can occur when resources are shared among multiple processes. Suppose process P1 is waiting for a resource R1 currently being used by process P2. Meanwhile, P2 is waiting for resource R2 that's being used by P1. Neither process is able to proceed. This is an example of deadlock.<sup class="inline-citation"><a href="#Holt-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Holt 1971, sec. 1.1"></a></sup> <sup class="inline-citation"><a href="#Wikipedia-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020"></a></sup> 
+</p><p>Shared resources could be files, database tables, memory, peripherals (printers, tape drives), network, etc.<sup class="inline-citation"><a href="#Goodwin-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodwin 2013, slide 8"></a></sup> <sup class="inline-citation"><a href="#Coffman-et-al.-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coffman et al. 1971, sec. 1"></a></sup> While we commonly talk of deadlocks among processes, it could be among threads, users, transactions, computers in a distributed system, etc.
+</p><p>While it's possible to design systems completely free of deadlocks, it's inefficient not to share resources or avoid multiprocessing. Instead, there are techniques to avoid, detect and recover from deadlocks.<sup class="inline-citation"><a href="#Bell-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bell 2006"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain deadlocks with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="668" height="680" src="/images/article/269/4239.1589437309.s.png" data-fullsrc="/images/article/269/4239.1589437309.png" title="Five philosophers (processes) shared resources (forks). Source: AIIMS 2013, slide 3." alt="Five philosophers (processes) shared resources (forks). Source: AIIMS 2013, slide 3."><div class="uk-thumbnail-caption">Five philosophers (processes) shared resources (forks). Source: AIIMS 2013, slide 3.<sup class="inline-citation"><a href="#AIIMS-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="AIIMS 2013, slide 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In real life, traffic deadlocks can occur at intersections.<sup class="inline-citation"><a href="#Coffman-et-al.-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coffman et al. 1971, fig. 1"></a></sup> In computer science, the classic example used to illustrate deadlock is the <strong>Dining Philosophers Problem</strong>.
+</p><p>Five philosophers are seated at a round dining table. There are five forks, each placed between two philosophers. Philosophers alternate between eating and thinking. To eat, a philosopher has to acquire both forks on either side of her plate but acquire them one at a time. Once a philosopher successfully gets both forks, she eats for a while, then puts down both forks and thinks for a while. Now her neighbouring philosophers can acquire one of the released forks and start eating if they already have another fork.<sup class="inline-citation"><a href="#Campione-and-Walrath-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Campione and Walrath 1997"></a></sup> 
+</p><p>Deadlock can occur when each philosopher acquires one fork and waits indefinitely for another fork. Thus, no philosopher can start to eat. They'll wait forever, neither eating nor thinking.<sup class="inline-citation"><a href="#Campione-and-Walrath-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Campione and Walrath 1997"></a></sup> 
+</p><p>In this analogy, philosophers are the processes. Forks are the shared resources. If resource sharing is poorly coordinated, deadlocks can occur. The system stalls. No useful work gets done.</p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are some areas in computer science where deadlocks can occur?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="528" height="276" src="/images/article/269/6207.1589437335.s.gif" data-fullsrc="/images/article/269/6207.1589437335.gif" title="Locks on database tables can create a deadlock. Source: Apache Software Foundation 2020." alt="Locks on database tables can create a deadlock. Source: Apache Software Foundation 2020."><div class="uk-thumbnail-caption">Locks on database tables can create a deadlock. Source: Apache Software Foundation 2020.<sup class="inline-citation"><a href="#Apache-Software-Foundation-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Software Foundation 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Deadlocks can occur in database applications. For example, two transactions have locks on two different tables but also require access to the other table.<sup class="inline-citation"><a href="#Apache-Software-Foundation-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Software Foundation 2020"></a></sup> This happens because operations within one transaction executes between operations of the other transaction, something that's common in concurrent systems. The problem is worse when databases are distributed.<sup class="inline-citation"><a href="#Knapp-1987" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Knapp 1987, sec. 1.1-1.3"></a></sup> 
+</p><p>Deadlocks can occur in multithreaded applications or multiprocessing systems with shared resources. For example, one process is reading a file and then attempts to print the file. However, another process is using the printer and suddenly wants access to the file held by the first process. Both processes are now deadlocked.<sup class="inline-citation"><a href="#Bell-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bell 2006, sec. 7.1"></a></sup> <sup class="inline-citation"><a href="#Goodwin-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodwin 2013, slides 11-12"></a></sup> 
+</p><p>Exclusive access to a resource is typically implemented as a lock or mutex.<sup class="inline-citation"><a href="#Harvard-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Harvard 2018"></a></sup> The term <em>mutex</em> is common when accessing critical sections of code.<sup class="inline-citation"><a href="#RPI-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="RPI 2004"></a></sup> The term <em>lock</em> is common in databases.<sup class="inline-citation"><a href="#Apache-Software-Foundation-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Software Foundation 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Which are the necessary conditions for a deadlock to arise?</article-question>
+          <article-answer><p>There are four necessary conditions for a deadlock:<sup class="inline-citation"><a href="#Coffman-et-al.-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coffman et al. 1971, fig. 1"></a></sup> <sup class="inline-citation"><a href="#Wikipedia-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Mutual Exclusion</strong>: A resource can't be assigned to more than one process at a time.</li>
+<li><strong>Hold-and-Wait</strong>: A process that's holding a resource is also waiting for another resource.</li>
+<li><strong>No Pre-emption</strong>: Process that's holding a resource can't be forced to or doesn't voluntarily give up that resource.</li>
+<li><strong>Circular Wait</strong>: Each process is waiting for a resource held by another process. This condition implies the hold-and-wait condition.<sup class="inline-citation"><a href="#Bell-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bell 2006, sec. 7.2.1"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>How do I analyze or visualize a deadlock?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="568" height="406" src="/images/article/269/5814.1589437362.s.png" data-fullsrc="/images/article/269/5814.1589437362.png" title="Resource allocation graphs. Source: Adapted from Bell 2006, figs. 7.2-7.3." alt="Resource allocation graphs. Source: Adapted from Bell 2006, figs. 7.2-7.3."><div class="uk-thumbnail-caption">Resource allocation graphs. Source: Adapted from Bell 2006, figs. 7.2-7.3.<sup class="inline-citation"><a href="#Bell-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bell 2006, figs. 7.2-7.3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Resource allocation graphs</strong> help us understand or analyze deadlocks. Resources and processes are nodes of the graphs. Directed edges connect the nodes. A directed edge from a resource to a process implies that the resource is assigned to that process. A directed edge from a process to a resource implies that the process is requesting that resource.<sup class="inline-citation"><a href="#Bell-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bell 2006"></a></sup> <sup class="inline-citation"><a href="#Goodwin-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodwin 2013, slides 19-25"></a></sup> 
+</p><p>Where there are multiple instances of a resource, a request edge terminates at the edge of the resource box. On the other hand, an assignment edge always terminates at an instance. Each instance is represented as a dot within the resource box.<sup class="inline-citation"><a href="#Bell-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bell 2006"></a></sup> <sup class="inline-citation"><a href="#Goodwin-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goodwin 2013, slide 25"></a></sup> 
+</p><p>In the figure we note two examples. Both have circular waits but only one of them is a deadlock. In sub-figure (b), P1 and P3 are waiting for R1 and R2 respectively. However, instances of R1 and R2 will become available once released by P2 and P4 respectively. There's no deadlock since P2 and P4 are not part of the circular wait and neither do they fulfil the hold-and-wait condition.<sup class="inline-citation"><a href="#Bell-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bell 2006"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Which are some techniques to handle a deadlock?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="928" height="680" src="/images/article/269/4901.1589437382.s.png" data-fullsrc="/images/article/269/4901.1589437382.png" title="Techniques for handling system deadlocks. Source: Isloor and Marsland 1980, table 1." alt="Techniques for handling system deadlocks. Source: Isloor and Marsland 1980, table 1."><div class="uk-thumbnail-caption">Techniques for handling system deadlocks. Source: Isloor and Marsland 1980, table 1.<sup class="inline-citation"><a href="#Isloor-and-Marsland-1980" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Isloor and Marsland 1980, table 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The four common ways to handle deadlocks are:<sup class="inline-citation"><a href="#Bell-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bell 2006"></a></sup> <sup class="inline-citation"><a href="#Chen-1974" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen 1974, sec. 1"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Prevention</strong>: System is designed with constraints to prevent at least one of the conditions required for a deadlock.</li>
+<li><strong>Avoidance</strong>: Algorithms decide at runtime to deny a resource request if subsequent requests might lead to a deadlock. Decisions may be conservative resulting in lower resource utilization.</li>
+<li><strong>Detection</strong>: Periodically check for deadlocks. Frequent checks imply a performance overhead. Infrequent checks imply deadlocks are not caught soon enough. Use triggers such as a drop in <abbr data-title="» Central Processing Unit">CPU</abbr> utilization to start a check. Perhaps check when a resource request can't be granted.</li>
+<li><strong>Recovery</strong>: Take action to break one of the conditions for a deadlock. One of the processes could be terminated, called <em>victim selection</em>.<sup class="inline-citation"><a href="#Bernstein-and-Newcomer-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bernstein and Newcomer 2009, ch. 6"></a></sup> Or the process is forced to release resources it holds.</li></ul><p>Deadlock prevention is easier than deadlock detection. For example, in the Dining Philosophers Problem, a simple rule will prevent deadlocks: given that the forks are numbered, each philosopher must first pick the lower-numbered fork before attempting to pick the higher-numbered fork.<sup class="inline-citation"><a href="#Campione-and-Walrath-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Campione and Walrath 1997"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Which are some concepts closely related to deadlock?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1199" height="609" src="/images/article/269/5172.1589437400.s.png" data-fullsrc="/images/article/269/5172.1589437400.png" title="Blocking calls can lead to communication deadlocks. Source: Anthony 2016, fig. 3.40." alt="Blocking calls can lead to communication deadlocks. Source: Anthony 2016, fig. 3.40."><div class="uk-thumbnail-caption">Blocking calls can lead to communication deadlocks. Source: Anthony 2016, fig. 3.40.<sup class="inline-citation"><a href="#Anthony-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Anthony 2016, fig. 3.40"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>While we often talk about processes blocked on resources, there are also <strong>communication deadlocks</strong>. In these cases, processes are waiting for messages from other processes. If two processes are waiting on each other for messages, they're in a communication deadlock. For generalization, we could consider messages as resources.<sup class="inline-citation"><a href="#Singhal-1989" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Singhal 1989, pp. 37"></a></sup> Communication deadlocks are possible in distributed databases where a transaction requests some nonlocal data and is blocked until a response arrives.<sup class="inline-citation"><a href="#Knapp-1987" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Knapp 1987, sec. 1.3"></a></sup> 
+</p><p>Sometimes the system is not in a deadlock but work is not getting or progressing slowly. For instance, a process is unable to obtain a resource for long periods of time while other processes easily obtain the same resource, perhaps because they have a higher priority. This is called <strong>starvation</strong>.<sup class="inline-citation"><a href="#Oracle-Docs-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oracle Docs 2020"></a></sup> 
+</p><p>Another problem is when processes are doing something, such as continually responding to each other or changing states,<sup class="inline-citation"><a href="#RPI-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="RPI 2004"></a></sup> but not getting their tasks done. This is not a deadlock since processes are still running. It's called a <strong>livelock</strong>.<sup class="inline-citation"><a href="#Oracle-Docs-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oracle Docs 2020"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>As a developer, what best practices should I follow to prevent deadlocks?</article-question>
+          <article-answer><p>To prevent deadlocks, request all necessary resources together. In other words, a process is not allowed to obtain one resource and then request another. If for some reason a process holds a resource and its request for another resource is denied, it must give up the first resource. Another best practice is to impose a linear order in which resources must be requested. For example, always request file access before a printer access.<sup class="inline-citation"><a href="#Coffman-et-al.-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coffman et al. 1971, sec. 3"></a></sup> 
+</p><p>Impose a constraint that a process can hold at most one lock at a time. It's also been said, "never call other people's code while holding a lock", unless that code doesn't acquire a lock.<sup class="inline-citation"><a href="#McCool-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCool et al. 2012, sec. 2.6.3"></a></sup> 
+</p><p>To share resources, prefer alternatives to mutexes or locks. The resource could be replicated. Use a higher-level pattern to synchronize operations. For instance, the <em>pipeline pattern</em> serializes accesses without using mutexes.<sup class="inline-citation"><a href="#McCool-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McCool et al. 2012, sec. 2.6.3"></a></sup> 
+</p><p>To prevent communication deadlocks, at least one process must use non-blocking IO. An alternative is to use separate threads for send and receive operations, so that the process can still send messages while blocked on the receive thread.<sup class="inline-citation"><a href="#Anthony-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Anthony 2016, sec. 3.8.2"></a></sup> <sup class="inline-citation"><a href="#Chen-1974" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen 1974"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1961</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>E. J. Braude publishes an IBM technical report titled <em>An algorithm for the detection of system deadlocks</em>.<sup class="inline-citation"><a href="#Coffman-et-al.-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coffman et al. 1971, References"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1968</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1154" height="680" src="/images/article/269/4178.1589437494.s.png" data-fullsrc="/images/article/269/4178.1589437494.png" title="Deadlock due to improper memory allocation. Source: Dijkstra 1968, pp. 74." alt="Deadlock due to improper memory allocation. Source: Dijkstra 1968, pp. 74."><div class="uk-thumbnail-caption milestone-img-caption">Deadlock due to improper memory allocation. Source: Dijkstra 1968, pp. 74.<sup class="inline-citation"><a href="#Dijkstra-1968" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dijkstra 1968, pp. 74"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In his paper titled <em>Co-operating sequential processes</em>, Dijkstra explains mutual exclusion and the use of semaphores or status variables to solve this. He then points out that the problem of deadlock, though he uses the term <strong>deadly embrace</strong> instead. He gives an example of processes holding some memory and requesting more memory, leading to a deadlock. He proposes <strong>Banker's algorithm</strong> as a method to avoid deadlocks.<sup class="inline-citation"><a href="#Dijkstra-1968" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dijkstra 1968"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1968</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Some IBM publications describe the problem of deadlocks observed in <abbr data-title="» Active Server Pages">ASP</abbr>/<abbr data-title="» Operating System">OS</abbr>/360. For example, when spooling disk space is full with input and output records, an input process and an output process can both be waiting for more disk space. Deadlocks could be avoided by rejecting new jobs once spool utilization reaches 80%; or cancelling a blocked job after a defined timeout.<sup class="inline-citation"><a href="#Holt-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Holt 1971, pp. 8-9"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>1971</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="752" height="680" src="/images/article/269/3802.1589437519.s.png" data-fullsrc="/images/article/269/3802.1589437519.png" title="Deadlock is inevitable once system enters region D. Source: Coffman et al. 1971, fig. 2." alt="Deadlock is inevitable once system enters region D. Source: Coffman et al. 1971, fig. 2."><div class="uk-thumbnail-caption milestone-img-caption">Deadlock is inevitable once system enters region D. Source: Coffman et al. 1971, fig. 2.<sup class="inline-citation"><a href="#Coffman-et-al.-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coffman et al. 1971, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Coffman et al. introduce the four necessary conditions for a deadlock. In time, these are called <strong>Coffman conditions</strong>.<sup class="inline-citation"><a href="#Wikipedia-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020"></a></sup> They also present sequence and state diagrams to explain deadlocks.<sup class="inline-citation"><a href="#Coffman-et-al.-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coffman et al. 1971"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>1974</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Within the <abbr data-title="» Advanced Research Projects Agency">ARPA</abbr> network (precursor to the Internet), deadlocks are being observed as resources are shared over the network. Robert Chen notes that the <strong>deadlock problem in networks</strong> requires a different approach from deadlocks on resources managed by a single operating system. In a message-switched system, a message travels through many store-and-forward buffers. A buffer can't be released until the message is transferred to the next buffer along the route. Deadlocks are more easily <em>realizable</em> (reachable from an empty system state) if routes are fixed and less realizable if alternatives routes (free buffers) can be found.<sup class="inline-citation"><a href="#Chen-1974" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen 1974"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>1987</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="733" height="663" src="/images/article/269/2243.1589437548.s.png" data-fullsrc="/images/article/269/2243.1589437548.png" title="A wait-for-graph model for distributed databases. Source: Knapp 1987, fig. 1." alt="A wait-for-graph model for distributed databases. Source: Knapp 1987, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">A wait-for-graph model for distributed databases. Source: Knapp 1987, fig. 1.<sup class="inline-citation"><a href="#Knapp-1987" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Knapp 1987, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Edgar Knapp writes about deadlocks in <strong>distributed databases</strong>. He presents different models of deadlocks and various deadlock detection algorithms. He models resource requests using what he calls a <strong>wait-for-graph (<abbr data-title="» Wait-for-graph">WFG</abbr>)</strong>. In the figure, the circles are nodes. Node t11 has two outstanding requests to t21 and t31. The cycle t11-t31-t33-t43-t41-t11 is in fact a deadlock.<sup class="inline-citation"><a href="#Knapp-1987" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Knapp 1987"></a></sup> Mukesh Singhal extends this work in November 1989.<sup class="inline-citation"><a href="#Singhal-1989" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Singhal 1989"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="AIIMS-2013">
+                  <a rel="nofollow" href="https://www.docsity.com/en/dining-philosophers-operating-systems-lecture-slides/293465/">
+            AIIMS. 2013. "Dining Philosophers and Uniprocessor Scheduling." Chapter 9 in: Operating Systems, Lecture 16, All India Institute of Medical Sciences. Accessed 2020-05-12.
+          </a>
+                </li>
+              <li id="Anthony-2016">
+                  <a rel="nofollow" href="http://digilib.stmik-banjarbaru.ac.id/data.bc/18.%20Programming/2016%20Systems%20Programming%20Designing%20and%20Developing%20Distributed%20Applications.pdf">
+            Anthony, Richard John. 2016. "Systems Programming: Designing and Developing Distributed Applications." Morgan Kaufmann, Elsevier, Inc. Accessed 2020-05-12.
+          </a>
+                </li>
+              <li id="Apache-Software-Foundation-2020">
+                  <a rel="nofollow" href="https://db.apache.org/derby/docs/10.0/manuals/develop/develop75.html" data-archivedts="20200620125343">
+            Apache Software Foundation. 2020. "Deadlocks." Documentation, Apache Derby 10.0, Apache Software Foundation, May 8. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125343/https://db.apache.org/derby/docs/10.0/manuals/develop/develop75.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:53:43 UTC"></i></a></li>
+              <li id="Bell-2006">
+                  <a rel="nofollow" href="https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html" data-archivedts="20200620125336">
+            Bell, John T. 2006. "Deadlocks." CS 385 Course Notes: Operating Systems, Dept. of CS, Univ. of Illinois Chicago. Updated 2013. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125336/https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:53:36 UTC"></i></a></li>
+              <li id="Bernstein-and-Newcomer-2009">
+                  <a rel="nofollow" href="https://www.elsevier.com/books/principles-of-transaction-processing/bernstein/978-1-55860-623-4" data-archivedts="20200620125246">
+            Bernstein, Philip, and Eric Newcomer. 2009. "Principles of Transaction Processing." Second Edition, Morgan Kaufmann, Elsevier, Inc. Accessed 2020-05-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125246/https://www.elsevier.com/books/principles-of-transaction-processing/bernstein/978-1-55860-623-4"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:52:46 UTC"></i></a></li>
+              <li id="Campione-and-Walrath-1997">
+                  <a rel="nofollow" href="http://journals.ecs.soton.ac.uk/java/tutorial/java/threads/deadlock.html" data-archivedts="20200620125350">
+            Campione, Mary and Kathy Walrath. 1997. "Deadlock and the Dining Philosophers." In: The Java Tutorial: Object-Oriented Programming for the Internet, online version of the book, Addison-Wesley, July 8. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125350/http://journals.ecs.soton.ac.uk/java/tutorial/java/threads/deadlock.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:53:50 UTC"></i></a></li>
+              <li id="Chen-1974">
+                  <a rel="nofollow" href="https://dl.acm.org/doi/10.1145/800182.810417">
+            Chen, Robert C. 1974. "Deadlock prevention in message switched networks." ACM '74: Proceedings of the 1974 annual conference, vol. 1, pp. 306-310, January. Accessed 2020-05-12.
+          </a>
+                </li>
+              <li id="Coffman-et-al.-1971">
+                  <a rel="nofollow" href="http://www.ccs.neu.edu/home/pjd/cs7600-s10/Tuesday_January_26_01/p67-coffman.pdf" data-archivedts="20200620125431">
+            Coffman, E.G. Jr., M.J. Elphick, and A. Shoshani. 1971. "System Deadlocks." Computing Surveys, vol. 3, no. 2, pp. 67-78, June. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125431/http://www.ccs.neu.edu/home/pjd/cs7600-s10/Tuesday_January_26_01/p67-coffman.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:54:31 UTC"></i></a></li>
+              <li id="Dijkstra-1968">
+                  <a rel="nofollow" href="https://pure.tue.nl/ws/portalfiles/portal/4279816/344354178746665.pdf" data-archivedts="20200620125442">
+            Dijkstra, E. W. 1968. "Co-operating sequential processes." In Programming languages: NATO Advanced Study Institute : lectures given at a three weeks Summer School held in Villard-le-Lans, 1966, ed. by F. Genuys, pp.43-112, London: Academic Press Inc. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125442/https://pure.tue.nl/ws/portalfiles/portal/4279816/344354178746665.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:54:42 UTC"></i></a></li>
+              <li id="Goodwin-2013">
+                  <a rel="nofollow" href="https://warwick.ac.uk/fac/sci/physics/research/condensedmatt/imr_cdt/students/david_goodwin/teaching/operating_systems/l7_deadlock2013.pdf" data-archivedts="20200620125255">
+            Goodwin, David. 2013. "Operating Systems: Lecture #7: Deadlock Resolution." Dept. of Comp Sci and Tech, Univ. of Bedfordshire, March 11. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125255/https://warwick.ac.uk/fac/sci/physics/research/condensedmatt/imr_cdt/students/david_goodwin/teaching/operating_systems/l7_deadlock2013.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:52:55 UTC"></i></a></li>
+              <li id="Harvard-2018">
+                  <a rel="nofollow" href="https://cs61.seas.harvard.edu/site/2018/Synch5/" data-archivedts="20200620125323">
+            Harvard. 2018. "Synchronization 5: Deadlock and Server Programming." CS 61: Systems Programming and Machine Organization, Harvard University. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125323/https://cs61.seas.harvard.edu/site/2018/Synch5/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:53:23 UTC"></i></a></li>
+              <li id="Holt-1971">
+                  <a rel="nofollow" href="https://archive.org/details/technicalreportc06univ/" data-archivedts="20200620125456">
+            Holt, Richard C. 1971. "On Deadlock In Computer Systems." Technical Report CSRG-6, Computer Systems Research Group, University of Toronto. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125456/https://archive.org/details/technicalreportc06univ/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:54:56 UTC"></i></a></li>
+              <li id="Isloor-and-Marsland-1980">
+                  <a rel="nofollow" href="https://webdocs.cs.ualberta.ca/~tony/OldPapers/dead.pdf" data-archivedts="20200620125423">
+            Isloor, S. S., and T. A. Marsland. 1980. "The Deadlock Problem: An Overview." Computer, IEEE Computer Society Press, vol. 13, no. 9, pp. 58-78, September. doi:10.1109/MC.1980.1653786. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125423/https://webdocs.cs.ualberta.ca/~tony/OldPapers/dead.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:54:23 UTC"></i></a></li>
+              <li id="Knapp-1987">
+                  <a rel="nofollow" href="http://cmi.ac.in/~madhavan/courses/databases10/knapp-Computing-Surveys.pdf" data-archivedts="20200709161956">
+            Knapp, Edgar. 1987. "Deadlock Detection in Distributed Databases." ACM Computing Surveys, vol. 19, no. 4, pp. 303-328, December. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200709161956/http://cmi.ac.in/~madhavan/courses/databases10/knapp-Computing-Surveys.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-09 16:19:56 UTC"></i></a></li>
+              <li id="McCool-et-al.-2012">
+                  <a rel="nofollow" href="http://digilib.stmik-banjarbaru.ac.id/data.bc/18.%20Programming/2012%20Structured%20Parallel%20Programming%20Patterns%20for%20Efficient%20Computation.pdf">
+            McCool, Michael, Arch D. Robison, and James Reinders. 2012. "Structured Parallel Programming: Patterns for Efficient Computation." Morgan Kaufmann, Elsevier, Inc. Accessed 2020-05-12.
+          </a>
+                </li>
+              <li id="Oracle-Docs-2020">
+                  <a rel="nofollow" href="https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html" data-archivedts="20200620125316">
+            Oracle Docs. 2020. "Starvation and Livelock." The Java™ Tutorials, JDK 8, Oracle. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125316/https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:53:16 UTC"></i></a></li>
+              <li id="RPI-2004">
+                  <a rel="nofollow" href="http://www.cs.rpi.edu/academics/courses/fall04/os/c10/" data-archivedts="20200620125310">
+            RPI. 2004. "Deadlock." CSCI.4210 Operating Systems, Rensselaer Polytechnic Institute. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125310/http://www.cs.rpi.edu/academics/courses/fall04/os/c10/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:53:10 UTC"></i></a></li>
+              <li id="Singhal-1989">
+                  <a rel="nofollow" href="https://www.ics.uci.edu/~cs237/reading/files/Deadlock%20Detection%20in%20Distributed%20systems.pdf">
+            Singhal, Mukesh. 1989. "Deadlock Detection in Distributed Systems." Computer, IEEE, vol. 22, no. 11, pp. 37-48, November. Accessed 2020-05-12.
+          </a>
+                </li>
+              <li id="Wikipedia-2020">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Deadlock" data-archivedts="20200620125329">
+            Wikipedia. 2020. "Deadlock." Wikipedia, April 25. Accessed 2020-05-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620125329/https://en.wikipedia.org/wiki/Deadlock"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 12:53:29 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html">Bell, John T. 2006. "Deadlocks." CS 385 Course Notes: Operating Systems, Dept. of CS, Univ. of Illinois Chicago. Updated 2013. Accessed 2020-05-12.</a></li>
+                                      <li><a rel="nofollow" href="http://www.ccs.neu.edu/home/pjd/cs7600-s10/Tuesday_January_26_01/p67-coffman.pdf">Coffman, E.G. Jr., M.J. Elphick, and A. Shoshani. 1971. "System Deadlocks." Computing Surveys, vol. 3, no. 2, pp. 67-78, June. Accessed 2020-05-12.</a></li>
+                                      <li><a rel="nofollow" href="https://www.ics.uci.edu/~cs237/reading/files/Deadlock%20Detection%20in%20Distributed%20systems.pdf">Singhal, Mukesh. 1989. "Deadlock Detection in Distributed Systems." Computer, IEEE, vol. 22, no. 11, pp. 37-48, November. Accessed 2020-05-12.</a></li>
+                                      <li><a rel="nofollow" href="https://webdocs.cs.ualberta.ca/~tony/OldPapers/dead.pdf">Isloor, S. S., and T. A. Marsland. 1980. "The Deadlock Problem: An Overview." Computer, IEEE Computer Society Press, vol. 13, no. 9, pp. 58-78, September. doi:10.1109/MC.1980.1653786. Accessed 2020-05-12.</a></li>
+                                      <li><a rel="nofollow" href="https://www.semanticscholar.org/paper/Deadlock-Resolution-Techniques%3A-An-Overview-Chahar-Dalal/42ab44b061bc0bedbd3e128914aa69b1c8ad1c6d">Chahar, Pooja, and Surjeet Dalal. 2013. "Deadlock Resolution Techniques: An Overview." International Journal of Scientific and Research Publications, vol. 3, no. 7, July. Accessed 2020-05-12.</a></li>
+                                      <li><a rel="nofollow" href="http://www-math.mit.edu/~hajiagha/deadlock8.pdf">Jain, Kamal, Mohammad Taghi Hajiaghayi, and Kunal Talwar. 2005. "The Generalized Deadlock Resolution Problem." In: Caires L., Italiano G.F., Monteiro L., Palamidessi C., Yung M. (eds), Automata, Languages and Programming, ICALP 2005, Lecture Notes in Computer Science, vol. 3580, pp. 853-865, Springer, Berlin, Heidelberg. Accessed 2020-05-12.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="kkris" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/kkris" rel="nofollow noindex">kkris</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2229
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 15
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1671
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                4
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              6
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              16K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Deadlock." Version 4, May 14. Accessed 2026-11-29. https://devopediaorg.github.io/deadlock</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    14 May 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/embedded">embedded</a>
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/contention">contention</a>
+        <a href="/site-map/browse-articles/shared%20resource">shared resource</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/deadlock" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Deadlock Avoidance
+    <a href="/site-map/add-article?title=Deadlock%20Avoidance" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Deadlock Recovery
+    <a href="/site-map/add-article?title=Deadlock%20Recovery" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Deadlocks in Databases
+    <a href="/site-map/add-article?title=Deadlocks%20in%20Databases" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Dining Philosophers Problem
+    <a href="/site-map/add-article?title=Dining%20Philosophers%20Problem" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Mutex
+    <a href="/site-map/add-article?title=Mutex" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Concurrent Computing
+    <a href="/site-map/add-article?title=Concurrent%20Computing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11658687c12.8cb1630af29232ed51583e0da1840be9">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11658687c12.8cb1630af29232ed51583e0da1840be9">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

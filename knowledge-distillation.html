@@ -1,0 +1,1428 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="Varsha2018, arvindpdmn">
+    <meta name="description" content="Deep learning is being used in a plethora of applications ranging from Computer Vision and Digital Assistants to Healthcare and Finance. The popularity of the fields of Machine Learning and Deep Learning can be attributed to the high accuracy of the obtained results, which is largely due to the average of an ensemble of thousands of models. However, such computationally intensive models cannot be deployed on mobile devices, or FPGAs for instant use. These devices have constraints on resources like limited memory and input/output ports.">
+    <title>Knowledge Distillation</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/knowledge-distillation" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Knowledge Distillation">
+          <meta property="og:description" content="Deep learning is being used in a plethora of applications ranging from Computer Vision and Digital Assistants to Healthcare and Finance. The popularity of the fields of Machine Learning and Deep Learning can be attributed to the high accuracy of the obtained results, which is largely due to the average of an ensemble of thousands of models. However, such computationally intensive models cannot be deployed on mobile devices, or FPGAs for instant use. These devices have constraints on resources like limited memory and input/output ports.">
+          <meta property="og:url" content="https://devopediaorg.github.io/knowledge-distillation">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="Varsha2018, arvindpdmn">
+          <meta property="article:published_time" content="2019-11-02T14:49:17Z">
+          <meta property="article:modified_time" content="2020-07-24T04:47:08Z">
+          <meta property="og:updated_time" content="2020-07-24T04:47:08Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/216/2269.1572706446.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/216/2269.1572706446.png">
+          <meta property="og:image:alt" content="Distilling the knowledge from a teacher to a student.  Source: https://nervanasystems.github.io/distiller/knowledge_distillation.html">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Deep learning is being used in a plethora of applications ranging from Computer Vision and Digital Assistants to Healthcare and Finance. The popularity of the fields of Machine Learning and Deep Learning can be attributed to the high accuracy of the obtained results, which is largely due to the average of an ensemble of thousands of models. However, such computationally intensive models cannot be deployed on mobile devices, or FPGAs for instant use. These devices have constraints on resources like limited memory and input/output ports.">
+          <meta name="twitter:title" content="Knowledge Distillation">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/216/2269.1572706446.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/knowledge-distillation"
+    },
+    "headline": "Knowledge Distillation",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/216/2269.1572706446.png",
+    "author": {
+        "@type": "Person",
+        "name": "Varsha2018, arvindpdmn"
+    },
+    "keywords": "design, data, machine learning, deep learning, neural networks",
+    "wordcount": "1635",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/knowledge-distillation",
+    "datePublished": "2019-11-02T14:49:17Z",
+    "dateCreated": "2019-09-10T14:30:37Z",
+    "dateModified": "2020-07-24T04:47:08Z",
+    "description": "Deep learning is being used in a plethora of applications ranging from Computer Vision and Digital Assistants to Healthcare and Finance. The popularity of the fields of Machine Learning and Deep Learning can be attributed to the high accuracy of the obtained results, which is largely due to the average of an ensemble of thousands of models. However, such computationally intensive models cannot be deployed on mobile devices, or FPGAs for instant use. These devices have constraints on resources like limited memory and input/output ports."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164715e674.ebc3062c48d0a7bebce861457cdf7ea4">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164715e674.ebc3062c48d0a7bebce861457cdf7ea4">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Knowledge Distillation</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="216" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What is a teacher-student network?</a></li>
+            <li><a href="#qst-ans-1">What is dark knowledge and softmax temperature?</a></li>
+            <li><a href="#qst-ans-2">How could I implement this Knowledge distillation?</a></li>
+            <li><a href="#qst-ans-3">How about performance?</a></li>
+            <li><a href="#qst-ans-4">What are the challenges with Knowledge Distillation?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    24 Jul 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/design">design</a>
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/deep%20learning">deep learning</a>
+        <a href="/site-map/browse-articles/neural%20networks">neural networks</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/knowledge-distillation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Model Compression in Deep Neural Networks
+    <a href="/site-map/add-article?title=Model%20Compression%20in%20Deep%20Neural%20Networks" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/artificial-neural-network">Artificial Neural Network</a>
+      </li>
+<li>
+      Deep Learning
+    <a href="/site-map/add-article?title=Deep%20Learning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/machine-learning">Machine Learning</a>
+      </li>
+<li>
+          <a href="/tensorflow">TensorFlow</a>
+      </li>
+<li>
+      Keras
+    <a href="/site-map/add-article?title=Keras" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">11</span>
+    <span class="">2020-07-24 04:47:08</span>
+    <div class="pull-right" data-id="216" data-vid="2172"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2172,1725</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">11,2172</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added missing citations. Include equation.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2019-11-02 14:54:44</span>
+    <div class="pull-right" data-id="216" data-vid="1725"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1725,1724</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,1725</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Uploaded a high res image.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2019-11-02 14:49:17</span>
+    <div class="pull-right" data-id="216" data-vid="1724"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1724,1720</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,1724</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated milestones. Added more images and refs. One more question in Discussion. Publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2019-10-29 04:07:55</span>
+    <div class="pull-right" data-id="216" data-vid="1720"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1720,1708</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,1720</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor update to citations. Review in progress. Article has multiple warnings.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2019-10-26 07:01:42</span>
+    <div class="pull-right" data-id="216" data-vid="1708"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1708,1706</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,1708</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+      </div>
+      Added one reference
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2019-10-25 15:34:57</span>
+    <div class="pull-right" data-id="216" data-vid="1706"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1706,1670</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,1706</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+      </div>
+      Edited some parts in discussion
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-10-08 14:11:49</span>
+    <div class="pull-right" data-id="216" data-vid="1670"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1670,1669</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1670</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+      </div>
+      Edited out the last item in Q&amp;A
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-10-08 14:08:13</span>
+    <div class="pull-right" data-id="216" data-vid="1669"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1669,1596</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1669</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+      </div>
+      Changed Q&amp;A item number 3
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-09-18 05:54:59</span>
+    <div class="pull-right" data-id="216" data-vid="1596"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1596,1594</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1596</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      References, citations and Further Reading in expected format. Other minor changes. Work in progress. Not publishing yet.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-09-14 10:17:42</span>
+    <div class="pull-right" data-id="216" data-vid="1594"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1594,1593</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1594</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+      </div>
+      Third draft
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-09-10 14:30:37</span>
+    <div class="pull-right" data-id="216" data-vid="1593"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1593</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+      </div>
+      First draft
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2172" class="">2020-07-24 04:47:08 by arvindpdmn</option>
+                                <option value="1725" class="">2019-11-02 14:54:44 by arvindpdmn</option>
+                                <option value="1724" class="">2019-11-02 14:49:17 by arvindpdmn</option>
+                                <option value="1720" class="">2019-10-29 04:07:55 by arvindpdmn</option>
+                                <option value="1708" class="">2019-10-26 07:01:42 by Varsha2018</option>
+                                <option value="1706" class="">2019-10-25 15:34:57 by Varsha2018</option>
+                                <option value="1670" class="">2019-10-08 14:11:49 by Varsha2018</option>
+                                <option value="1669" class="">2019-10-08 14:08:13 by Varsha2018</option>
+                                <option value="1596" class="">2019-09-18 05:54:59 by arvindpdmn</option>
+                                <option value="1594" class="">2019-09-14 10:17:42 by Varsha2018</option>
+                                <option value="1593" class="">2019-09-10 14:30:37 by Varsha2018</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="400.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 404 HTTP response: http://zpascal.net/cvpr2017/Yim_A_Gift_From_CVPR_2017_paper.pdf
+
+Redirected URLs:
+References: http://cwww.ee.nctu.edu.tw/~cfung/docs/learning/cheng2018DNN_model_compression_accel.pdf &amp;amp;rarr; https://mcube.nctu.edu.tw/~cfung/docs/learning/cheng2018DNN_model_compression_accel.pdf
+Further Reading: https://towardsdatascience.com/knowledge-distillation-and-the-concept-of-dark-knowledge-8b7aed8014ac &amp;amp;rarr; https://towardsdatascience.com/knowledge-distillation-and-the-concept-of-dark-knowledge-8b7aed8014ac?gi=3e1a0bb3dc80
+">
+  <div class="item-head">
+        <span class="">2020-07-24 04:48:04</span>
+    <div class="pull-right" data-id="400" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="http://zpascal.net/cvpr2017/Yim_A_Gift_From_CVPR_2017_paper.pdf" target="_blank">http://zpascal.net/cvpr2017/Yim_A_Gift_From_CVPR_2017_paper.pdf</a>
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="http://cwww.ee.nctu.edu.tw/~cfung/docs/learning/cheng2018DNN_model_compression_accel.pdf" target="_blank">http://cwww.ee.nctu.edu.tw/~cfung/docs/learning/cheng2018DNN_model_compression_accel.pdf</a> → <a rel="nofollow noopener" href="https://mcube.nctu.edu.tw/~cfung/docs/learning/cheng2018DNN_model_compression_accel.pdf" target="_blank">https://mcube.nctu.edu.tw/~cfung/docs/learning/cheng2018DNN_model_compression_accel.pdf</a>
+<br>Further Reading: <a rel="nofollow noopener" href="https://towardsdatascience.com/knowledge-distillation-and-the-concept-of-dark-knowledge-8b7aed8014ac" target="_blank">https://towardsdatascience.com/knowledge-distillation-and-the-concept-of-dark-knowledge-8b7aed8014ac</a> → <a rel="nofollow noopener" href="https://towardsdatascience.com/knowledge-distillation-and-the-concept-of-dark-knowledge-8b7aed8014ac?gi=3e1a0bb3dc80" target="_blank">https://towardsdatascience.com/knowledge-distillation-and-the-concept-of-dark-knowledge-8b7aed8014ac?gi=3e1a0bb3dc80</a>
+<br><br>
+</li>
+<li id="355.0" class=" " data-edittext="Hi. thank you for your post. I have a question though. In the knowledge distillation paper( Geoffry Hinton et al.) they said that the student will be trained by using both true lables and also the softened probabilities of the teacher model. But at the end of the code snippet, the new student model just have been trained with the sofetened probabilites of the teacher. How can we implement the whole idea?">
+  <div class="item-head">
+        <span class="">2020-06-22 22:01:21</span>
+    <div class="pull-right" data-id="355" data-vid="0">Sample Code<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Aryan" rel="nofollow noindex">Aryan</a><br>
+  </div>
+  Hi. thank you for your post. I have a question though. In the knowledge distillation paper( Geoffry Hinton et al.) they said that the student will be trained by using both true lables and also the softened probabilities of the teacher model. But at the end of the code snippet, the new student model just have been trained with the sofetened probabilites of the teacher. How can we implement the whole idea?<br>
+</li>
+<li id="280.0" class=" " data-edittext="Sure, sir, thanks!">
+  <div class="item-head">
+        <span class="">2019-10-26 06:30:31</span>
+    <div class="pull-right" data-id="280" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+  </div>
+  Sure, sir, thanks!<br>
+</li>
+<li id="279.0" class=" " data-edittext="Thanks for the update. Will review by tomorrow and publish. The reference issue may be because of the order of first name and surname. I will correct.">
+  <div class="item-head">
+        <span class="">2019-10-26 03:43:25</span>
+    <div class="pull-right" data-id="279" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Thanks for the update. Will review by tomorrow and publish. The reference issue may be because of the order of first name and surname. I will correct.<br>
+</li>
+<li id="278.0" class=" " data-edittext="Hello sir, I have made the edits, as suggested by you.
+Please do take a look.
+Also, I wasn&amp;#039;t able to add the following reference in the &amp;quot;References&amp;quot; section:
+* [Buciluǎ, C., Caruana, R. and Niculescu-Mizil, A., 2006, August. &amp;quot;Model compression.&amp;quot; In Proceedings of the 12th ACM SIGKDD international conference on Knowledge discovery and data mining (pp. 535-541). ACM.]
+(https://www.cs.cornell.edu/~caruana/compression.kdd06.pdf)
+Could you please add it and cite it in the place marked [2] in the Discussion?
+Thank you.">
+  <div class="item-head">
+        <span class="">2019-10-25 15:36:36</span>
+    <div class="pull-right" data-id="278" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+  </div>
+  Hello sir, I have made the edits, as suggested by you.<br>Please do take a look.<br>Also, I wasn't able to add the following reference in the "References" section:<br>* [Buciluǎ, C., Caruana, R. and Niculescu-Mizil, A., 2006, August. "Model compression." In Proceedings of the 12th ACM SIGKDD international conference on Knowledge discovery and data mining (pp. 535-541). ACM.]<br>(<a rel="nofollow noopener" href="https://www.cs.cornell.edu/~caruana/compression.kdd06.pdf)" target="_blank">https://www.cs.cornell.edu/~caruana/compression.kdd06.pdf)</a><br>Could you please add it and cite it in the place marked [2] in the Discussion?<br>Thank you.<br>
+</li>
+<li id="269.0" class=" " data-edittext="Thank you for your edits and comments, sir. I&amp;#039;ll get started on the changes tomorrow and hopefully, we should have a ready-to-publish article by the end of the week.">
+  <div class="item-head">
+        <span class="">2019-09-22 14:07:10</span>
+    <div class="pull-right" data-id="269" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+  </div>
+  Thank you for your edits and comments, sir. I'll get started on the changes tomorrow and hopefully, we should have a ready-to-publish article by the end of the week.<br>
+</li>
+<li id="267.0" class=" " data-edittext="Good effort on a really difficult topic. I am new to this topic but here are my comments based on quick online research:
+
+1. [1] and [2] used in the text but it&amp;#039;s not clear which papers are being referred. You can follow the citations/references format. The latest article version has some examples to guide you.
+
+2. Dark knowledge and softmax: the table includes the final soft values but it&amp;#039;s difficult to understand because the geometric means are not shown. It&amp;#039;s also not clear what is &amp;quot;temperature&amp;quot; or how to select this. Please study Hinton&amp;#039;s original paper. If you have difficulty, we can meet to understand the topic better.
+
+3. Implementation: the answer is repeating the earlier description of student/teacher models. I think this answer should be about implementation, practical difficulties (such as memory management, matrix manipulation, libraries, etc) and solutions.
+
+4. &amp;quot;My own experiments&amp;quot; and the table: Devopedia is not the place for original research. We can only use already published sources. For example, if your research is published in a reputable source (arXiv, journal paper, etc.) then we can include those results with reference to the published source. Please refer to Figure 3 of https://devopediaorg.github.io/site-map/author-guidelines?content-guidelines
+
+5. &amp;quot;This article published on Medium by Mahendra Kariya ...&amp;quot;: this statement simply points the reader to another source. This diminishes the value of Devopedia. We should summarize what Kariya says and then include a citation. Readers will go to the source for more information but they should get a summary on Devopedia&amp;#039;s article page.
+
+6. I think last question is redundant. These links can simply be mentioned in Further Reading.
+
+7. Image: &amp;quot;Enter the caption here. Source: (a) researchgate.net &amp;quot; We need URL of the source. Also give a descriptive caption. 
+
+8. In general, we need more references and citations. Each answer and milestone must have at least one citation. You have introduced the term &amp;quot;model compression&amp;quot; but will be good to describe this once in an answer. Reader should understand how a smaller student model is able to replace a complex teacher model. How much smaller (in terms of layers, inputs, outputs, etc.) is a student model? Some numbers will be helpful. Since this is your first full article, it will take a couple of reviews. But your subsequent articles will be faster once you get used to Devopedia system.">
+  <div class="item-head">
+        <span class="">2019-09-18 05:56:40</span>
+    <div class="pull-right" data-id="267" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Good effort on a really difficult topic. I am new to this topic but here are my comments based on quick online research:<br><br>1. [1] and [2] used in the text but it's not clear which papers are being referred. You can follow the citations/references format. The latest article version has some examples to guide you.<br><br>2. Dark knowledge and softmax: the table includes the final soft values but it's difficult to understand because the geometric means are not shown. It's also not clear what is "temperature" or how to select this. Please study Hinton's original paper. If you have difficulty, we can meet to understand the topic better.<br><br>3. Implementation: the answer is repeating the earlier description of student/teacher models. I think this answer should be about implementation, practical difficulties (such as memory management, matrix manipulation, libraries, etc) and solutions.<br><br>4. "My own experiments" and the table: Devopedia is not the place for original research. We can only use already published sources. For example, if your research is published in a reputable source (arXiv, journal paper, etc.) then we can include those results with reference to the published source. Please refer to Figure 3 of <a rel="nofollow noopener" href="https://devopediaorg.github.io/site-map/author-guidelines?content-guidelines" target="_blank">https://devopediaorg.github.io/site-map/author-guidelines?content-guidelines</a><br><br>5. "This article published on Medium by Mahendra Kariya ...": this statement simply points the reader to another source. This diminishes the value of Devopedia. We should summarize what Kariya says and then include a citation. Readers will go to the source for more information but they should get a summary on Devopedia's article page.<br><br>6. I think last question is redundant. These links can simply be mentioned in Further Reading.<br><br>7. Image: "Enter the caption here. Source: (a) researchgate.net " We need URL of the source. Also give a descriptive caption. <br><br>8. In general, we need more references and citations. Each answer and milestone must have at least one citation. You have introduced the term "model compression" but will be good to describe this once in an answer. Reader should understand how a smaller student model is able to replace a complex teacher model. How much smaller (in terms of layers, inputs, outputs, etc.) is a student model? Some numbers will be helpful. Since this is your first full article, it will take a couple of reviews. But your subsequent articles will be faster once you get used to Devopedia system.<br>
+</li>
+<li id="266.0" class=" " data-edittext="Thanks. Give me some time. We have an event tomorrow. Busy with that.">
+  <div class="item-head">
+        <span class="">2019-09-14 11:02:56</span>
+    <div class="pull-right" data-id="266" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Thanks. Give me some time. We have an event tomorrow. Busy with that.<br>
+</li>
+<li id="265.0" class=" " data-edittext="Hello sir, the article is ready for your review.
+I am not sure how to add the references, so I have left that section blank for now.
+
+Do let me know your comments.">
+  <div class="item-head">
+        <span class="">2019-09-14 10:19:00</span>
+    <div class="pull-right" data-id="265" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a><br>
+  </div>
+  Hello sir, the article is ready for your review.<br>I am not sure how to add the references, so I have left that section blank for now.<br><br>Do let me know your comments.<br>
+</li>
+<li id="264.0" class="last-one " data-edittext="Let me know when it&amp;#039;s ready for review. Keep track of the reference URLs: later we can replace [1], [2], etc. in the Devopedia syntax.">
+  <div class="item-head">
+        <span class="">2019-09-12 07:24:40</span>
+    <div class="pull-right" data-id="264" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Let me know when it's ready for review. Keep track of the reference URLs: later we can replace [1], [2], etc. in the Devopedia syntax.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 359.75px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What is a teacher-student network?</a></li>
+            <li><a href="#qst-ans-1">What is dark knowledge and softmax temperature?</a></li>
+            <li><a href="#qst-ans-2">How could I implement this Knowledge distillation?</a></li>
+            <li><a href="#qst-ans-3">How about performance?</a></li>
+            <li><a href="#qst-ans-4">What are the challenges with Knowledge Distillation?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="605" height="273" src="/images/article/216/3711.1572705253.s.png" data-fullsrc="/images/article/216/3711.1572705253.png" title="Student network is trained to mimic the output of teacher network. Source: Upadhyay 2018." alt="Student network is trained to mimic the output of teacher network. Source: Upadhyay 2018."><div class="uk-thumbnail-caption">Student network is trained to mimic the output of teacher network. Source: Upadhyay 2018.<sup class="inline-citation"><a href="#Upadhyay-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Upadhyay 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Deep learning is being used in a plethora of applications ranging from Computer Vision and Digital Assistants to Healthcare and Finance. The popularity of the fields of Machine Learning and Deep Learning can be attributed to the high accuracy of the obtained results, which is largely due to the average of an ensemble of thousands of models.<sup class="inline-citation"><a href="#Buciluǎ-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Buciluǎ et al. 2006"></a></sup> However, such computationally intensive models cannot be deployed on mobile devices, or FPGAs for instant use. These devices have constraints on resources like limited memory and input/output ports.
+</p><p>One way of mitigating this problem is to use Knowledge Distillation.<sup class="inline-citation"><a href="#Hinton-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2015"></a></sup> We train an ensemble of models or a complex model ('teacher') on the data. We then train a lighter model ('student') with the help of the complex model.<sup class="inline-citation"><a href="#Kariya-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kariya 2018a"></a></sup> The less-intensive student model can then be deployed on FPGAs.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What is a teacher-student network?</article-question>
+          <article-answer><p>The best Machine Learning models are those that average the predictions of an ensemble of thousands of models.<sup class="inline-citation"><a href="#Hinton-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2014, slide 2"></a></sup> While deploying on hardware devices like FPGAs, however, problems ensue. FPGAs have a limited number of I/O ports, which forces developers to drastically reduce the number of inputs and outputs at each layer of their network.
+</p><p>To alleviate this problem, we use two networks - a teacher and a student. Essentially, we train a bulky ensemble of models (teacher) and use a smaller, lighter model (student) for testing, prediction and deployment. The student is trained to mimic the prediction capabilities of the teacher. How we go about doing this constitutes the crux of Knowledge Distillation.
+</p><p>In other words, the ensemble is simply a function that maps input to output. Transfer the knowledge in this function to the student network is knowledge distillation.<sup class="inline-citation"><a href="#Hinton-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2014, slide 5"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What is dark knowledge and softmax temperature?</article-question>
+          <article-answer><p>In classification problems, neural networks output <em>logits</em> that are computed for each class. A <em>softmax layer</em> "normalizes" these logits \(z_i\) into probabilities \(q_i\). For a softer distribution, logits are 'softened' or divided by a constant value, called the <strong>temperature</strong> \(T\):<sup class="inline-citation"><a href="#Hinton-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2015, sec. 2"></a></sup> 
+</p><p>$$q_i = \frac{exp(z_i/T)}{\sum_j exp(z_j/T)}$$
+</p><p>When the temperature is 1, the probabilities obtained are said to be unsoftened. Hinton et.al. that, in general, the temperature depends on the number of units in the hidden layer of a network. For example, when the number of units in the hidden layer was 300, temperatures above 8 worked well, whereas when the number of units was 30, temperatures in the range of 2.5-4 worked best. Higher the temperature, softer the probabilities.<sup class="inline-citation"><a href="#Hinton-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2015, sec. 3"></a></sup> 
+</p><p>Consider a classification problem with four classes, <code>[cow, dog, cat, car]</code>. If we have an image of a dog, unsoftened hard targets would be <code>[0, 1, 0, 0]</code>. This doesn't tell much about what the ensemble has learned. By softening, we may get <code>[0.05, 0.3, 0.2, 0.005]</code>. It's clear that predicting a cow is 10 times greater than a car. It's this 'dark' knowledge that needs to be distilled from the teacher network to the student.<sup class="inline-citation"><a href="#Hinton-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2014, slide 8"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How could I implement this Knowledge distillation?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1482" height="670" src="/images/article/216/2269.1572706446.s.png" data-fullsrc="/images/article/216/2269.1572706446.png" title="Distilling the knowledge from a teacher to a student. Source: Neural Network Distiller 2019." alt="Distilling the knowledge from a teacher to a student. Source: Neural Network Distiller 2019."><div class="uk-thumbnail-caption">Distilling the knowledge from a teacher to a student. Source: Neural Network Distiller 2019.<sup class="inline-citation"><a href="#Neural-Network-Distiller-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Neural Network Distiller 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Buciluǎ et al. designed the first methods of model compression.<sup class="inline-citation"><a href="#Buciluǎ-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Buciluǎ et al. 2006"></a></sup> Later, Hinton et.al.<sup class="inline-citation"><a href="#Hinton-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2014"></a></sup> showed the means of distilling the knowledge from an ensemble of models into a single, lighter model.
+</p><p>For example, in image classification, the student would be trained on the class probabilities, or logits, output by the teacher. The logits represent a similarity metric over the classes and help in training good classifiers. Extracting this form of 'dark knowledge' from the teacher network and passing it on to the student is called <strong>distillation</strong>.
+</p><p>Kariya's Medium article provides a simple implementation of Hinton's paper. He touches upon dark knowledge and proceeds to build a simple <abbr data-title="» Convolutional Neural Network">CNN</abbr>-based network on the MNIST dataset<sup class="inline-citation"><a href="#Kariya-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kariya 2018b"></a></sup> , showing how the teacher-trained student performed better than a standalone student.<sup class="inline-citation"><a href="#Kariya-2018a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kariya 2018a"></a></sup> 
+</p><p>Implementing knowledge distillation can be a resource-intensive task. It requires the training of the student model on the teacher's logits, in addition to training the teacher model.
+</p><p>While training the student, care should be taken to avoid the vanishing gradient problem, which can occur if the learning rate of the student is too high.</p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>How about performance?</article-question>
+          <article-answer><p>The objective of distilling the knowledge from an ensemble of models into a single, lightweight model is to ease the processes of deployment and testing. It is of paramount importance that accuracy not be compromised in trying to achieve this objective.
+</p><p>In the original paper authored by Hinton et. al., the performance of the student network after knowledge distillation improved, when compared with a standalone student network. Both networks were trained on the MNIST dataset of images.<sup class="inline-citation"><a href="#Hinton-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2015"></a></sup> The accuracies of the various models have been tabulated.
+</p><p>As is obvious from the table, the best results are obtained from the bulky ensemble of models and their student alternatives must be used only in case of constrained resources.</p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are the challenges with Knowledge Distillation?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="972" height="351" src="/images/article/216/5053.1572705622.s.png" data-fullsrc="/images/article/216/5053.1572705622.png" title="A framework for visual question answering. Source: Mun et al. 2018, fig. 2." alt="A framework for visual question answering. Source: Mun et al. 2018, fig. 2."><div class="uk-thumbnail-caption">A framework for visual question answering. Source: Mun et al. 2018, fig. 2.<sup class="inline-citation"><a href="#Mun-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mun et al. 2018, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>KD is limited to classification tasks that use softmax layer. Sometimes the assumptions are too strict, such as in FitNets where student models may not suit constrained deployment environments. Other approaches to model compression may therefore be preferred over KD.<sup class="inline-citation"><a href="#Cheng-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2018, pp. 132"></a></sup> 
+</p><p>However, KD continues to be a promising area of research. In 2017, it was adapted for multiclass object detection.<sup class="inline-citation"><a href="#Chen-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2017"></a></sup> In 2018, KD was applied to construct specialized student models for visual question answering.<sup class="inline-citation"><a href="#Mun-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mun et al. 2018"></a></sup> Also in 2018, Guo et al. improved the robustness of student network so that it resists perturbations.<sup class="inline-citation"><a href="#Guo-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Guo et al. 2018"></a></sup> 
+</p><p>In some domains such as healthcare, <abbr data-title="» Deep Neural Network">DNN</abbr>s are not preferred. Decision trees are preferred since their predictions can be more easily interpreted. KD has been used to distil <abbr data-title="» Deep Neural Network">DNN</abbr> into decision tree and thereby provide good performance and interpretability.<sup class="inline-citation"><a href="#Liu-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liu et al. 2018"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1989</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Hanson and Pratt propose <strong>network pruning</strong> using biased weight decay. They call their pruned networks <em>minimal networks</em>. In the early 1990s, other pruning methods such as optimal brain damage and optimal brain surgeon are proposed.<sup class="inline-citation"><a href="#Cheng-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2018, pp. 128"></a></sup> These are early approaches to compress a neural network model. Knowledge distillation as an alternative is invented about two decades later.</p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2006</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Buciluǎ et al. publish a paper titled <em>Model Compression</em>. They present a method for “compressing” large, complex ensembles into smaller, faster models, usually without significant loss in performance. They use the ensemble to label large unlabelled datasets. They then use this labelled data to train a single model that performs as well as the ensemble. Because it's not easy to obtain large sets of unlabelled data, they develop an algorithm called <em>MUNGE</em> to generate pseudo data.<sup class="inline-citation"><a href="#Buciluǎ-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Buciluǎ et al. 2006, sec. 1"></a></sup> This work is limited to shallow networks.<sup class="inline-citation"><a href="#Cheng-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2018, pp. 131"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="814" height="348" src="/images/article/216/3216.1572705642.s.png" data-fullsrc="/images/article/216/3216.1572705642.png" title="Mimic SNN: a shallow neural network mimicking the teacher network performs as well as deep CNN. Source: Ba and Caruana 2014, fig. 1." alt="Mimic SNN: a shallow neural network mimicking the teacher network performs as well as deep CNN. Source: Ba and Caruana 2014, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Mimic <abbr data-title="» Serving Network Name">SNN</abbr>: a shallow neural network mimicking the teacher network performs as well as deep <abbr data-title="» Convolutional Neural Network">CNN</abbr>. Source: Ba and Caruana 2014, fig. 1.<sup class="inline-citation"><a href="#Ba-and-Caruana-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ba and Caruana 2014, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Ba and Caruana propose the idea of <strong>teacher-student</strong> learning method. They show that shallow models can perform as well as deep models. A complex teacher network (either a deep network or an ensemble) is trained. Instead of using the softmax output, the logits are used to train the shallow student network. Thus, the student network benefits from what the teacher network has learned without losing information via the softmax layer.<sup class="inline-citation"><a href="#Ba-and-Caruana-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ba and Caruana 2014, sec. 2.2"></a></sup> Some call this <strong>softened softmax</strong>.<sup class="inline-citation"><a href="#Cheng-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2018, pp. 132"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Hinton et al. introduce the idea of passing on the 'dark' knowledge from an ensemble of models into a lighter, deployable model.<sup class="inline-citation"><a href="#Hinton-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2014"></a></sup> In a paper published in March 2015, they explain that they're "distilling knowledge" from the complex model. The core idea is that models should generalize well to new data rather than optimize on training data. Instead of using logits, they use <strong>distillation</strong>, in which the softmax is used with a higher temperature, also called "soft targets". They note that using logits is a special case of distillation.<sup class="inline-citation"><a href="#Hinton-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hinton et al. 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1215" height="366" src="/images/article/216/2922.1572705660.s.png" data-fullsrc="/images/article/216/2922.1572705660.png" title="FitNet uses intermediate-level hints from teacher network. Source: Romero et al. 2015, fig. 1." alt="FitNet uses intermediate-level hints from teacher network. Source: Romero et al. 2015, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">FitNet uses intermediate-level hints from teacher network. Source: Romero et al. 2015, fig. 1.<sup class="inline-citation"><a href="#Romero-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Romero et al. 2015, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>FitNet</strong> aims to produce a student network that's thinner than teacher network while being of similar depth. In addition to the teacher's distilled knowledge of the final softmax layer, Fitnets also make use of intermediate-level hints from the hidden layers.<sup class="inline-citation"><a href="#Romero-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Romero et al. 2015, fig. 1"></a></sup> Yim et al. propose a variation of this in 2017 by distilling knowledge from the inner product of features of two layers.<sup class="inline-citation"><a href="#Yim-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yim et al. 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1099" height="394" src="/images/article/216/6053.1572705677.s.png" data-fullsrc="/images/article/216/6053.1572705677.png" title="In BANs, each generation of student trains the next generation. Source: Furlanello et al. 2018, fig. 1." alt="In BANs, each generation of student trains the next generation. Source: Furlanello et al. 2018, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">In <abbr data-title="» Born-Again Network">BAN</abbr>s, each generation of student trains the next generation. Source: Furlanello et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Furlanello-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Furlanello et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Furlanello et al. show that student models parameterized similar to teacher models outperform the latter. They call these <strong>Born-Again Networks (<abbr data-title="» Born-Again Network">BAN</abbr>s)</strong> where model compression is not the goal. Students are trained to predict correct labels plus match the teacher's output distribution (knowledge distillation).<sup class="inline-citation"><a href="#Furlanello-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Furlanello et al. 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Researchers at the Indian Institute of Science, Bangalore, propose <strong>Zero-Shot Knowledge Distillation (<abbr data-title="» Zero-Shot Knowledge Distillation">ZSKD</abbr>)</strong> in which they don't use teacher's training dataset or a transfer dataset for distillation. Instead, they synthesize pseudo data from the teacher's model parameters. They call this <strong>Data Impressions (<abbr data-title="» Data Impressions
+» Dependency Injection">DI</abbr>)</strong>. This is then used as a transfer dataset to perform distillation.<sup class="inline-citation"><a href="#Nayak-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nayak et al. 2019"></a></sup> Another research group, with the aim of reducing training, show that just 1% of the training data can be adequate.<sup class="inline-citation"><a href="#Li-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="832" height="680" src="/images/article/216/2761.1572705700.s.png" data-fullsrc="/images/article/216/2761.1572705700.png" title="Relational Knowledge Distillation. Source: Park et al. 2019, fig. 1." alt="Relational Knowledge Distillation. Source: Park et al. 2019, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Relational Knowledge Distillation. Source: Park et al. 2019, fig. 1.<sup class="inline-citation"><a href="#Park-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Park et al. 2019, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Park et al. look at the mutual relationships among data samples and transfer this knowledge to the student network. Called <strong>Relational Knowledge Distillation (<abbr data-title="» Relational Knowledge Distillation">RKD</abbr>)</strong>, this departs from the conventional approach of looking at individual samples.<sup class="inline-citation"><a href="#Park-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Park et al. 2019"></a></sup> Liu et al. propose something similar, calling it <strong>Instance Relationship Graph (<abbr data-title="» Instance Relationship Graph">IRG</abbr>)</strong>.<sup class="inline-citation"><a href="#Liu-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liu et al. 2019"></a></sup> Attention network is another approach to distil relationships.<sup class="inline-citation"><a href="#Lee-and-Song-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lee and Song 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Yuan et al. note the conventional KD can be reversed; that is, the teacher can also learn from the student. Another observation is that a poorly-trained teacher can improve the student. They see KD not just as similarity across categories but also as a regularization of soft targets. With this understanding, they propose <strong>Teacher-free  Knowledge Distillation (<abbr data-title="» Teacher-free Knowledge Distillation">Tf-KD</abbr>)</strong> in which a student model learns from itself.<sup class="inline-citation"><a href="#Yuan-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yuan et al. 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">python</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>python</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #ff7700;font-weight:bold;">import</span> <span style="color: #dc143c;">os</span>
+<span style="color: #dc143c;">os</span>.<span style="color: black;">environ</span><span style="color: black;">[</span><span style="color: #483d8b;">'CUDA_DEVICE_ORDER'</span><span style="color: black;">]</span><span style="color: #66cc66;">=</span> <span style="color: #483d8b;">"PCI_BUS_ID"</span>
+<span style="color: #dc143c;">os</span>.<span style="color: black;">environ</span><span style="color: black;">[</span><span style="color: #483d8b;">'CUDA_VISIBLE_DEVICE'</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span>  <span style="color: #483d8b;">'"'</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> tensorflow <span style="color: #ff7700;font-weight:bold;">as</span> tf
+<span style="color: #ff7700;font-weight:bold;">import</span> numpy <span style="color: #ff7700;font-weight:bold;">as</span> np
+<span style="color: #ff7700;font-weight:bold;">from</span> tensorflow <span style="color: #ff7700;font-weight:bold;">import</span> keras
+<span style="color: #ff7700;font-weight:bold;">from</span> tensorflow.<span style="color: black;">keras</span>.<span style="color: black;">models</span> <span style="color: #ff7700;font-weight:bold;">import</span> Sequential
+<span style="color: #ff7700;font-weight:bold;">from</span> tensorflow.<span style="color: black;">keras</span>.<span style="color: black;">layers</span> <span style="color: #ff7700;font-weight:bold;">import</span> Conv2D<span style="color: #66cc66;">,</span>MaxPooling2D<span style="color: #66cc66;">,</span>Dropout<span style="color: #66cc66;">,</span>Flatten<span style="color: #66cc66;">,</span>Dense<span style="color: #66cc66;">,</span>Activation<span style="color: #66cc66;">,</span>Lambda
+<span style="color: #ff7700;font-weight:bold;">from</span> tensorflow.<span style="color: black;">keras</span>.<span style="color: black;">optimizers</span> <span style="color: #ff7700;font-weight:bold;">import</span> SGD
+&nbsp;
+<span style="color: black;">(</span>train_data<span style="color: #66cc66;">,</span>train_labels<span style="color: black;">)</span><span style="color: #66cc66;">,</span><span style="color: black;">(</span>test_data<span style="color: #66cc66;">,</span>test_labels<span style="color: black;">)</span> <span style="color: #66cc66;">=</span> keras.<span style="color: black;">datasets</span>.<span style="color: black;">cifar10</span>.<span style="color: black;">load_data</span><span style="color: black;">(</span><span style="color: black;">)</span>
+train_data <span style="color: #66cc66;">=</span> train_data.<span style="color: black;">astype</span><span style="color: black;">(</span><span style="color: #483d8b;">'float32'</span><span style="color: black;">)</span>
+test_data <span style="color: #66cc66;">=</span> test_data.<span style="color: black;">astype</span><span style="color: black;">(</span><span style="color: #483d8b;">'float32'</span><span style="color: black;">)</span>
+train_data <span style="color: #66cc66;">=</span> train_data/<span style="color: #ff4500;">255</span>
+test_data <span style="color: #66cc66;">=</span> test_data/<span style="color: #ff4500;">255</span>
+train_labels <span style="color: #66cc66;">=</span> keras.<span style="color: black;">utils</span>.<span style="color: black;">to_categorical</span><span style="color: black;">(</span>train_labels.<span style="color: black;">astype</span><span style="color: black;">(</span><span style="color: #483d8b;">'float32'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+test_labels <span style="color: #66cc66;">=</span> keras.<span style="color: black;">utils</span>.<span style="color: black;">to_categorical</span><span style="color: black;">(</span>test_labels.<span style="color: black;">astype</span><span style="color: black;">(</span><span style="color: #483d8b;">'float32'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> swish<span style="color: black;">(</span>x<span style="color: black;">)</span>:
+   beta <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">1.5</span> 
+   <span style="color: #ff7700;font-weight:bold;">return</span> beta * x * keras.<span style="color: black;">backend</span>.<span style="color: black;">sigmoid</span><span style="color: black;">(</span>x<span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> new_softmax<span style="color: black;">(</span>logits<span style="color: #66cc66;">,</span> temperature<span style="color: #66cc66;">=</span><span style="color: #ff4500;">1</span><span style="color: black;">)</span>:
+   logits <span style="color: #66cc66;">=</span> logits/temperature
+   <span style="color: #ff7700;font-weight:bold;">return</span> np.<span style="color: black;">exp</span><span style="color: black;">(</span>logits<span style="color: black;">)</span>/np.<span style="color: #008000;">sum</span><span style="color: black;">(</span>np.<span style="color: black;">exp</span><span style="color: black;">(</span>logits<span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>train_data.<span style="color: black;">shape</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;">#teacher</span>
+model <span style="color: #66cc66;">=</span> Sequential<span style="color: black;">(</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span><span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: #66cc66;">,</span> input_shape<span style="color: #66cc66;">=</span><span style="color: black;">(</span><span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>MaxPooling2D<span style="color: black;">(</span><span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Dropout<span style="color: black;">(</span><span style="color: #ff4500;">0.2</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">64</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">64</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>MaxPooling2D<span style="color: black;">(</span><span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Dropout<span style="color: black;">(</span><span style="color: #ff4500;">0.2</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">128</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">128</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>MaxPooling2D<span style="color: black;">(</span><span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Dropout<span style="color: black;">(</span><span style="color: #ff4500;">0.2</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Flatten<span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Dense<span style="color: black;">(</span><span style="color: #ff4500;">128</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Dropout<span style="color: black;">(</span><span style="color: #ff4500;">0.2</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Dense<span style="color: black;">(</span><span style="color: #ff4500;">10</span><span style="color: #66cc66;">,</span> name<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'logits'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">add</span><span style="color: black;">(</span>Activation<span style="color: black;">(</span><span style="color: #483d8b;">'softmax'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model.<span style="color: black;">summary</span><span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+opt <span style="color: #66cc66;">=</span> SGD<span style="color: black;">(</span>lr<span style="color: #66cc66;">=</span><span style="color: #ff4500;">0.001</span><span style="color: #66cc66;">,</span> momentum<span style="color: #66cc66;">=</span><span style="color: #ff4500;">0.9</span><span style="color: black;">)</span>
+&nbsp;
+model.<span style="color: #008000;">compile</span><span style="color: black;">(</span>optimizer<span style="color: #66cc66;">=</span>opt<span style="color: #66cc66;">,</span> loss<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'categorical_crossentropy'</span><span style="color: #66cc66;">,</span> metrics<span style="color: #66cc66;">=</span><span style="color: black;">[</span><span style="color: #483d8b;">'accuracy'</span><span style="color: black;">]</span><span style="color: black;">)</span>
+model.<span style="color: black;">fit</span><span style="color: black;">(</span>train_data<span style="color: #66cc66;">,</span>train_labels<span style="color: #66cc66;">,</span>epochs<span style="color: #66cc66;">=</span><span style="color: #ff4500;">50</span><span style="color: black;">)</span>
+<span style="color: black;">(</span>loss<span style="color: #66cc66;">,</span>accuracy<span style="color: black;">)</span> <span style="color: #66cc66;">=</span> model.<span style="color: black;">evaluate</span><span style="color: black;">(</span>test_data<span style="color: #66cc66;">,</span>test_labels<span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>loss<span style="color: #66cc66;">,</span> accuracy<span style="color: black;">)</span>
+&nbsp;
+model_sans_softmax <span style="color: #66cc66;">=</span> keras.<span style="color: black;">models</span>.<span style="color: black;">Model</span><span style="color: black;">(</span>inputs<span style="color: #66cc66;">=</span>model.<span style="color: #008000;">input</span><span style="color: #66cc66;">,</span> outputs <span style="color: #66cc66;">=</span> model.<span style="color: black;">get_layer</span><span style="color: black;">(</span><span style="color: #483d8b;">'logits'</span><span style="color: black;">)</span>.<span style="color: black;">output</span><span style="color: black;">)</span>
+new_logits <span style="color: #66cc66;">=</span> model_sans_softmax.<span style="color: black;">predict</span><span style="color: black;">(</span>train_data<span style="color: black;">)</span>
+unsoftened_prob <span style="color: #66cc66;">=</span> new_softmax<span style="color: black;">(</span>new_logits<span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">"Unsoftened probabilities "</span> + <span style="color: #008000;">str</span><span style="color: black;">(</span>unsoftened_prob<span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: black;">]</span><span style="color: black;">)</span><span style="color: black;">)</span>
+temperature <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">4</span>
+softened_prob <span style="color: #66cc66;">=</span> new_softmax<span style="color: black;">(</span>new_logits<span style="color: #66cc66;">,</span> temperature<span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">"Softened probabilities "</span> + <span style="color: #008000;">str</span><span style="color: black;">(</span>softened_prob<span style="color: black;">[</span><span style="color: #ff4500;">0</span><span style="color: black;">]</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;">#student</span>
+model1 <span style="color: #66cc66;">=</span> Sequential<span style="color: black;">(</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: #66cc66;">,</span> input_shape<span style="color: #66cc66;">=</span><span style="color: black;">(</span><span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">32</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>MaxPooling2D<span style="color: black;">(</span><span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Dropout<span style="color: black;">(</span><span style="color: #ff4500;">0.2</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">8</span><span style="color: #66cc66;">,</span><span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span>kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: #66cc66;">,</span> input_shape<span style="color: #66cc66;">=</span><span style="color: black;">(</span><span style="color: #ff4500;">16</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">16</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">32</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>MaxPooling2D<span style="color: black;">(</span><span style="color: black;">(</span><span style="color: #ff4500;">4</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">4</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">4</span><span style="color: #66cc66;">,</span><span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span>kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">8</span><span style="color: #66cc66;">,</span><span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span><span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span>activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span>kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">64</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>MaxPooling2D<span style="color: black;">(</span><span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Dropout<span style="color: black;">(</span><span style="color: #ff4500;">0.2</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">128</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Conv2D<span style="color: black;">(</span><span style="color: #ff4500;">128</span><span style="color: #66cc66;">,</span> <span style="color: black;">(</span><span style="color: #ff4500;">3</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">3</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: #66cc66;">,</span> padding<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'same'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>MaxPooling2D<span style="color: black;">(</span><span style="color: black;">(</span><span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">2</span><span style="color: black;">)</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Dropout<span style="color: black;">(</span><span style="color: #ff4500;">0.2</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Flatten<span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Dense<span style="color: black;">(</span><span style="color: #ff4500;">128</span><span style="color: #66cc66;">,</span> activation<span style="color: #66cc66;">=</span>swish<span style="color: #66cc66;">,</span> kernel_initializer<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'he_uniform'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Dropout<span style="color: black;">(</span><span style="color: #ff4500;">0.2</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Dense<span style="color: black;">(</span><span style="color: #ff4500;">10</span><span style="color: #66cc66;">,</span> name<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'logits'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">add</span><span style="color: black;">(</span>Activation<span style="color: black;">(</span><span style="color: #483d8b;">'softmax'</span><span style="color: black;">)</span><span style="color: black;">)</span>
+model1.<span style="color: black;">summary</span><span style="color: black;">(</span><span style="color: black;">)</span>
+logits <span style="color: #66cc66;">=</span> model1.<span style="color: black;">get_layer</span><span style="color: black;">(</span><span style="color: #483d8b;">'logits'</span><span style="color: black;">)</span>.<span style="color: black;">output</span>
+logits <span style="color: #66cc66;">=</span> Lambda<span style="color: black;">(</span><span style="color: #ff7700;font-weight:bold;">lambda</span> x:x/temperature<span style="color: black;">)</span><span style="color: black;">(</span>logits<span style="color: black;">)</span>
+out <span style="color: #66cc66;">=</span> Activation<span style="color: black;">(</span><span style="color: #483d8b;">'softmax'</span><span style="color: #66cc66;">,</span>name<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'soft'</span><span style="color: black;">)</span><span style="color: black;">(</span>logits<span style="color: black;">)</span>
+&nbsp;
+new_student <span style="color: #66cc66;">=</span> keras.<span style="color: black;">models</span>.<span style="color: black;">Model</span><span style="color: black;">(</span>inputs<span style="color: #66cc66;">=</span>model1.<span style="color: #008000;">input</span><span style="color: #66cc66;">,</span>outputs<span style="color: #66cc66;">=</span>out<span style="color: black;">)</span>
+new_student.<span style="color: black;">summary</span><span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+new_student.<span style="color: #008000;">compile</span><span style="color: black;">(</span>optimizer<span style="color: #66cc66;">=</span>opt<span style="color: #66cc66;">,</span> loss<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'categorical_crossentropy'</span><span style="color: #66cc66;">,</span> metrics<span style="color: #66cc66;">=</span><span style="color: black;">[</span><span style="color: #483d8b;">'accuracy'</span><span style="color: black;">]</span><span style="color: black;">)</span>
+&nbsp;
+new_student.<span style="color: black;">fit</span><span style="color: black;">(</span>train_data<span style="color: #66cc66;">,</span>softened_prob<span style="color: #66cc66;">,</span>epochs<span style="color: #66cc66;">=</span><span style="color: #ff4500;">100</span><span style="color: black;">)</span>
+<span style="color: black;">(</span>loss<span style="color: #66cc66;">,</span>accuracy<span style="color: black;">)</span> <span style="color: #66cc66;">=</span> new_student.<span style="color: black;">evaluate</span><span style="color: black;">(</span>test_data<span style="color: #66cc66;">,</span>test_labels<span style="color: black;">)</span>
+<span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>loss<span style="color: #66cc66;">,</span> accuracy<span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Ba-and-Caruana-2014">
+                  <a rel="nofollow" href="https://papers.nips.cc/paper/5484-do-deep-nets-really-need-to-be-deep.pdf" data-archivedts="20200620160614">
+            Ba, Lei Jimmy and Rich Caruana. 2014. "Do Deep Nets Really Need to be Deep?" Advances in Neural Information Processing Systems 27 (NIPS 2014), pp. 2654-2662. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160614/https://papers.nips.cc/paper/5484-do-deep-nets-really-need-to-be-deep.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:06:14 UTC"></i></a></li>
+              <li id="Buciluǎ-et-al.-2006">
+                  <a rel="nofollow" href="https://www.cs.cornell.edu/~caruana/compression.kdd06.pdf" data-archivedts="20200620160546">
+            Buciluǎ, C., R. Caruana, and A. Niculescu-Mizil. 2006. "Model compression." In Proceedings of the 12th ACM SIGKDD international conference on Knowledge discovery and data mining, pp. 535-541, August. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160546/https://www.cs.cornell.edu/~caruana/compression.kdd06.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:05:46 UTC"></i></a></li>
+              <li id="Chen-et-al.-2017">
+                  <a rel="nofollow" href="http://papers.nips.cc/paper/6676-learning-efficient-object-detection-models-with-knowledge-distillation.pdf" data-archivedts="20200620160622">
+            Chen, Guobin, Wongun Choi, Xiang Yu, Tony Han, and Manmohan Chandraker. 2017. "Learning Efficient Object Detection Models with Knowledge Distillation." Advances in Neural Information Processing Systems 30 (NIPS 2017), pp. 742-751. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160622/http://papers.nips.cc/paper/6676-learning-efficient-object-detection-models-with-knowledge-distillation.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:06:22 UTC"></i></a></li>
+              <li id="Cheng-et-al.-2018">
+                  <a rel="nofollow" href="http://cwww.ee.nctu.edu.tw/~cfung/docs/learning/cheng2018DNN_model_compression_accel.pdf">
+            Cheng, Yu, Duo Wang, Pan Zhou, and Tao Zhan. 2018. "Model Compression and Acceleration for Deep Neural Networks." IEEE Signal Processing Magazine, pp. 126-136, January. Accessed 2019-10-28.
+          </a>
+                </li>
+              <li id="Furlanello-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1805.04770" data-archivedts="20200620160727">
+            Furlanello, Tommaso, Zachary C. Lipton, Michael Tschannen, Laurent Itti, and Anima Anandkumar. 2018. "Born Again Neural Networks." arXiv, v2, June 29. Accessed 2019-11-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160727/https://arxiv.org/abs/1805.04770"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:07:27 UTC"></i></a></li>
+              <li id="Guo-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1807.11158" data-archivedts="20200620160734">
+            Guo, Tianyu, Chang Xu, Shiyi He, Boxin Shi, Chao Xu, and Dacheng Tao. 2018. "Robust Student Network Learning." arXiv, v2, July 31. Accessed 2019-11-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160734/https://arxiv.org/abs/1807.11158"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:07:34 UTC"></i></a></li>
+              <li id="Hinton-et-al.-2014">
+                  <a rel="nofollow" href="https://www.ttic.edu/dl/dark14.pdf">
+            Hinton, Geoffrey, Oriol Vinyals, and Jeff Dean. 2014. "Dark knowledge." Accessed 2019-09-18.
+          </a>
+                </li>
+              <li id="Hinton-et-al.-2015">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1503.02531" data-archivedts="20200620160532">
+            Hinton, Geoffrey, Oriol Vinyals, and Jeff Dean. 2015. "Distilling the Knowledge in a Neural Network." arXiv, v1, March 09. Accessed 2019-09-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160532/https://arxiv.org/abs/1503.02531"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:05:32 UTC"></i></a></li>
+              <li id="Kariya-2018a">
+                  <a rel="nofollow" href="https://medium.com/@mahendrakariya/dark-knowledge-in-neural-networks-467e5d699181" data-archivedts="20200620160507">
+            Kariya, Mahendra. 2018a. "Dark Knowledge in Neural Networks." Medium, December 31. Accessed 2019-09-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160507/https://medium.com/@mahendrakariya/dark-knowledge-in-neural-networks-467e5d699181"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:05:07 UTC"></i></a></li>
+              <li id="Kariya-2018b">
+                  <a rel="nofollow" href="https://colab.research.google.com/drive/1EI0KiG1q2l6-gpIGHDy9LUSYjcAidt5D" data-archivedts="20200620160516">
+            Kariya, Mahendra. 2018b. "Dark Knowledge in Neural Networks." A Colab notebook, via Google CoLab. Accessed 2019-09-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160516/https://colab.research.google.com/drive/1EI0KiG1q2l6-gpIGHDy9LUSYjcAidt5D"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:05:16 UTC"></i></a></li>
+              <li id="Lee-and-Song-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1907.02226" data-archivedts="20200620160714">
+            Lee, Seunghyun, and Byung Cheol Song. 2019. "Graph-based Knowledge Distillation by Multi-head Attention Network." arXiv, v2, July 09. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160714/https://arxiv.org/abs/1907.02226"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:07:14 UTC"></i></a></li>
+              <li id="Li-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1812.01839" data-archivedts="20200620160556">
+            Li, Tianhong, Jianguo Li, Zhuang Liu, and Changshui Zhang. 2019. "Few Sample Knowledge Distillation for Efficient Network Compression." arXiv, v2, April 04. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160556/https://arxiv.org/abs/1812.01839"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:05:56 UTC"></i></a></li>
+              <li id="Liu-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1812.10924" data-archivedts="20200620160640">
+            Liu, Xuan, Xiaoguang Wang, and Stan Matwin. 2018. "Improving the Interpretability of Deep Neural Networks with Knowledge Distillation." arXiv, v1, December 28. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160640/https://arxiv.org/abs/1812.10924"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:06:40 UTC"></i></a></li>
+              <li id="Liu-et-al.-2019">
+                  <a rel="nofollow" href="http://openaccess.thecvf.com/content_CVPR_2019/papers/Liu_Knowledge_Distillation_via_Instance_Relationship_Graph_CVPR_2019_paper.pdf" data-archivedts="20200620160646">
+            Liu, Yufan, Jiajiong Cao, Bing Li, Chunfeng Yuan, Weiming Hu, Yangxi Li, and Yunqiang Duan. 2019. "Knowledge Distillation via Instance Relationship Graph." CVPR2019, June 16-20, pp. 7096-7104. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160646/http://openaccess.thecvf.com/content_CVPR_2019/papers/Liu_Knowledge_Distillation_via_Instance_Relationship_Graph_CVPR_2019_paper.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:06:46 UTC"></i></a></li>
+              <li id="Mun-et-al.-2018">
+                  <a rel="nofollow" href="https://papers.nips.cc/paper/8031-learning-to-specialize-with-knowledge-distillation-for-visual-question-answering.pdf" data-archivedts="20200620160703">
+            Mun, Jonghwan, Kimin Lee, Jinwoo Shin, and Bohyung Han. 2018. "Learning to Specialize with Knowledge Distillation for Visual Question Answering." Advances in Neural Information Processing Systems 31 (NIPS 2018), pp. 8081-8091. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160703/https://papers.nips.cc/paper/8031-learning-to-specialize-with-knowledge-distillation-for-visual-question-answering.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:07:03 UTC"></i></a></li>
+              <li id="Nayak-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1905.08114" data-archivedts="20200620160539">
+            Nayak, Gaurav Kumar, Konda Reddy Mopuri, Vaisakh Shaj, R Venkatesh Babu, and Anirban Chakraborty. 2019. "Zero-Shot Knowledge Distillation in Deep Networks." arXiv, v1, May 20. Accessed 2019-10-26.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160539/https://arxiv.org/abs/1905.08114"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:05:39 UTC"></i></a></li>
+              <li id="Neural-Network-Distiller-2019">
+                  <a rel="nofollow" href="https://nervanasystems.github.io/distiller/knowledge_distillation.html" data-archivedts="20200620160452">
+            Neural Network Distiller. 2019. "Knowledge Distillation." Documentation, Neural Network Distiller. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160452/https://nervanasystems.github.io/distiller/knowledge_distillation.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:04:52 UTC"></i></a></li>
+              <li id="Park-et-al.-2019">
+                  <a rel="nofollow" href="http://openaccess.thecvf.com/content_CVPR_2019/papers/Park_Relational_Knowledge_Distillation_CVPR_2019_paper.pdf" data-archivedts="20200620160602">
+            Park, Wonpyo, Dongju Kim, Yan Lu, and Minsu Cho. 2019. "Relational Knowledge Distillation." CVPR2019, June 16-20, pp. 3967-3976. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160602/http://openaccess.thecvf.com/content_CVPR_2019/papers/Park_Relational_Knowledge_Distillation_CVPR_2019_paper.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:06:02 UTC"></i></a></li>
+              <li id="Romero-et-al.-2015">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1412.6550" data-archivedts="20200620160633">
+            Romero, Adriana, Nicolas Ballas, Samira Ebrahimi Kahou, Antoine Chassang, Carlo Gatta, and Yoshua Bengio. 2015. "FitNets: Hints for Thin Deep Nets." arXiv, v4, March 27. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160633/https://arxiv.org/abs/1412.6550"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:06:33 UTC"></i></a></li>
+              <li id="Upadhyay-2018">
+                  <a rel="nofollow" href="https://medium.com/neuralmachine/knowledge-distillation-dc241d7c2322" data-archivedts="20200620160459">
+            Upadhyay, Ujjwal. 2018. "Knowledge Distillation." Medium, April 05. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160459/https://medium.com/neuralmachine/knowledge-distillation-dc241d7c2322"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:04:59 UTC"></i></a></li>
+              <li id="Yim-et-al.-2017">
+                  <a rel="nofollow" href="http://zpascal.net/cvpr2017/Yim_A_Gift_From_CVPR_2017_paper.pdf">
+            Yim, Junho, Donggyu Joo, Jihoon Bae, and Junmo Kim. 2017. "A Gift from Knowledge Distillation: Fast Optimization, Network Minimization and Transfer Learning." CVPR2017, July 21-26, pp. 4133-4141. Accessed 2019-10-28.
+          </a>
+                </li>
+              <li id="Yuan-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1909.11723" data-archivedts="20200620160721">
+            Yuan, Li, Francis E.H.Tay, Guilin Li, Tao Wang, and Jiashi Feng. 2019. "Revisit Knowledge Distillation: a Teacher-free Framework." arXiv, v1, September 25. Accessed 2019-10-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620160721/https://arxiv.org/abs/1909.11723"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:07:21 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://github.com/rcmalli/keras-squeezenet">Malli, Refik Can. 2019. "SqueezeNet implementation with Keras Framework." rcmalli/keras-squeezenet, on GitHub, February 19. Accessed 2019-09-18.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/pdf/1602.07360.pdf">Iandola, Forrest N., Song Han, Matthew W. Moskewicz, Khalid Ashraf, William J. Dally, and Kurt Keutzer. 2016. "SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and &lt;0.5MB model size." v4, arXiv, November 04. Accessed 2019-09-18.</a></li>
+                                      <li><a rel="nofollow" href="https://machinelearningmastery.com/how-to-develop-a-cnn-from-scratch-for-cifar-10-photo-classification/">Brownlee, Jason. 2019. "How to Develop a CNN From Scratch for CIFAR-10 Photo Classification." Machine Learning Mastery, May 13. Updated 2019-07-05. Accessed 2019-09-18.</a></li>
+                                      <li><a rel="nofollow" href="https://towardsdatascience.com/knowledge-distillation-and-the-concept-of-dark-knowledge-8b7aed8014ac">Kompella, Ravindra. 2018. "Tap into the dark knowledge using neural nets — Knowledge distillation." Towards Data Science, July 30. Accessed 2019-09-18.</a></li>
+                                      <li><a rel="nofollow" href="https://www.kaggle.com/gpreda/cnn-with-tensorflow-keras-for-fashion-mnist">Preda, Gabriel. 2018. "CNN with Tensorflow|Keras for Fashion MNIST." v19, Kaggle, November 14. Accessed 2019-09-18.</a></li>
+                                      <li><a rel="nofollow" href="https://gluon-cv.mxnet.io/build/examples_datasets/imagenet.html">Gluon. 2019. "Prepare the ImageNet dataset." Gluon. Accessed 2019-09-18.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="Varsha2018" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/Varsha2018" rel="nofollow noindex">Varsha2018</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 6
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2160
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2036
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1635
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                11
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                10
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              21
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              25K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Knowledge Distillation." Version 11, July 24. Accessed 2026-11-29. https://devopediaorg.github.io/knowledge-distillation</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    24 Jul 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 350.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/design">design</a>
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/deep%20learning">deep learning</a>
+        <a href="/site-map/browse-articles/neural%20networks">neural networks</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/knowledge-distillation" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Model Compression in Deep Neural Networks
+    <a href="/site-map/add-article?title=Model%20Compression%20in%20Deep%20Neural%20Networks" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/artificial-neural-network">Artificial Neural Network</a>
+      </li>
+<li>
+      Deep Learning
+    <a href="/site-map/add-article?title=Deep%20Learning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/machine-learning">Machine Learning</a>
+      </li>
+<li>
+          <a href="/tensorflow">TensorFlow</a>
+      </li>
+<li>
+      Keras
+    <a href="/site-map/add-article?title=Keras" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164715e674.ebc3062c48d0a7bebce861457cdf7ea4">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164715e674.ebc3062c48d0a7bebce861457cdf7ea4">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

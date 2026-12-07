@@ -1,0 +1,1025 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="dprasad, arvindpdmn">
+    <meta name="description" content="For applications in production, setting breakpoints is usually not a viable option. Logging is the preferred approach to troubleshoot problems in production. For runtime efficiency, storage and analysis we often want to log only the most important messages. However, when an error occurs, a more detailed log is needed to find the root cause. But turning on full debug or trace level logging can result in huge logs and slow down analysis.">
+    <title>Log Level Per Request</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/log-level-per-request" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Log Level Per Request">
+          <meta property="og:description" content="For applications in production, setting breakpoints is usually not a viable option. Logging is the preferred approach to troubleshoot problems in production. For runtime efficiency, storage and analysis we often want to log only the most important messages. However, when an error occurs, a more detailed log is needed to find the root cause. But turning on full debug or trace level logging can result in huge logs and slow down analysis.">
+          <meta property="og:url" content="https://devopediaorg.github.io/log-level-per-request">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="dprasad, arvindpdmn">
+          <meta property="article:published_time" content="2019-10-04T10:25:01Z">
+          <meta property="article:modified_time" content="2019-10-24T13:36:08Z">
+          <meta property="og:updated_time" content="2019-10-24T13:36:08Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/223/5668.1570183473.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/223/5668.1570183473.png">
+          <meta property="og:image:alt" content="Use of correlation IDs in AWS.  Source: https://theburningmonk.com/2017/09/capture-and-forward-correlation-ids-through-different-lambda-event-sources/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="For applications in production, setting breakpoints is usually not a viable option. Logging is the preferred approach to troubleshoot problems in production. For runtime efficiency, storage and analysis we often want to log only the most important messages. However, when an error occurs, a more detailed log is needed to find the root cause. But turning on full debug or trace level logging can result in huge logs and slow down analysis.">
+          <meta name="twitter:title" content="Log Level Per Request">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/223/5668.1570183473.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/log-level-per-request"
+    },
+    "headline": "Log Level Per Request",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/223/5668.1570183473.png",
+    "author": {
+        "@type": "Person",
+        "name": "dprasad, arvindpdmn"
+    },
+    "keywords": "system, microservices, debugging, logging",
+    "wordcount": "1270",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/log-level-per-request",
+    "datePublished": "2019-10-04T10:25:01Z",
+    "dateCreated": "2019-10-03T16:51:14Z",
+    "dateModified": "2019-10-24T13:36:08Z",
+    "description": "For applications in production, setting breakpoints is usually not a viable option. Logging is the preferred approach to troubleshoot problems in production. For runtime efficiency, storage and analysis we often want to log only the most important messages. However, when an error occurs, a more detailed log is needed to find the root cause. But turning on full debug or trace level logging can result in huge logs and slow down analysis."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164984912d.cc795e4963eec9b1cfa84981b68e9b5b">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164984912d.cc795e4963eec9b1cfa84981b68e9b5b">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Log Level Per Request</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="223" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">Why is log level per request important for microservices?</a></li>
+            <li><a href="#qst-ans-1">What should I expect from a good implementation of log level per request?</a></li>
+            <li><a href="#qst-ans-2">What are some possible techniques for implementing log level per request?</a></li>
+            <li><a href="#qst-ans-3">Isn't log level per request same as event tracing?</a></li>
+            <li><a href="#qst-ans-4">Could you name some tools that support log level per request?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    24 Oct 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/microservices">microservices</a>
+        <a href="/site-map/browse-articles/debugging">debugging</a>
+        <a href="/site-map/browse-articles/logging">logging</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/log-level-per-request" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Distributed Tracing
+    <a href="/site-map/add-article?title=Distributed%20Tracing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      OpenTracing
+    <a href="/site-map/add-article?title=OpenTracing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Event Correlation
+    <a href="/site-map/add-article?title=Event%20Correlation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Event Streaming
+    <a href="/site-map/add-article?title=Event%20Streaming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/microservices">Microservices</a>
+      </li>
+<li>
+      Log Analytics
+    <a href="/site-map/add-article?title=Log%20Analytics" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-10-24 13:36:08</span>
+    <div class="pull-right" data-id="223" data-vid="1704"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1704,1662</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1704</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added tools supporting OpenTracing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-10-04 10:25:01</span>
+    <div class="pull-right" data-id="223" data-vid="1662"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1662,1661</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1662</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Publishing. No comments.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-10-04 10:18:17</span>
+    <div class="pull-right" data-id="223" data-vid="1661"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1661,1660</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1661</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/dprasad" rel="nofollow noindex">dprasad</a><br>
+      </div>
+      Completing content with images.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-10-03 16:51:14</span>
+    <div class="pull-right" data-id="223" data-vid="1660"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1660</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/dprasad" rel="nofollow noindex">dprasad</a><br>
+      </div>
+      First version with questions.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1704" class="">2019-10-24 13:36:08 by arvindpdmn</option>
+                                <option value="1662" class="">2019-10-04 10:25:01 by arvindpdmn</option>
+                                <option value="1661" class="">2019-10-04 10:18:17 by dprasad</option>
+                                <option value="1660" class="">2019-10-03 16:51:14 by dprasad</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 385.75px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">Why is log level per request important for microservices?</a></li>
+            <li><a href="#qst-ans-1">What should I expect from a good implementation of log level per request?</a></li>
+            <li><a href="#qst-ans-2">What are some possible techniques for implementing log level per request?</a></li>
+            <li><a href="#qst-ans-3">Isn't log level per request same as event tracing?</a></li>
+            <li><a href="#qst-ans-4">Could you name some tools that support log level per request?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>For applications in production, setting breakpoints is usually not a viable option. Logging is the preferred approach to troubleshoot problems in production.<sup class="inline-citation"><a href="#Swersky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swersky 2018"></a></sup> For runtime efficiency, storage and analysis we often want to log only the most important messages. However, when an error occurs, a more detailed log is needed to find the root cause. But turning on full debug or trace level logging can result in huge logs and slow down analysis.<sup class="inline-citation"><a href="#Ristić-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ristić 2018"></a></sup> 
+</p><p>The idea of log level per request is to increase the level of logging only for that request that's causing the error.<sup class="inline-citation"><a href="#ThoughtWorks-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ThoughtWorks 2018"></a></sup> <sup class="inline-citation"><a href="#Heusingfeld-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heusingfeld 2015"></a></sup> Executions triggered by other requests will continue to be logged in the default manner. This approach is particularly useful for microservices architecture where a single request can involve multiple microservices, all of which are possibly handling hundreds of requests per second.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Why is log level per request important for microservices?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1020" height="594" src="/images/article/223/6185.1570183449.s.png" data-fullsrc="/images/article/223/6185.1570183449.png" title="A single request may involve many microservices. Source: Arsov 2017." alt="A single request may involve many microservices. Source: Arsov 2017."><div class="uk-thumbnail-caption">A single request may involve many microservices. Source: Arsov 2017.<sup class="inline-citation"><a href="#Arsov-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Arsov 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Complex large-scale applications are moving away from monolithic architecture to microservices architecture. But failures are hard to troubleshoot in microservices. A single <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> request can trigger a sequence of calls and responses across many microservices. This distributed nature of microservices makes it hard to debug problems such as malformed data. It's harder to track down performance issues.<sup class="inline-citation"><a href="#Swersky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swersky 2018"></a></sup> 
+</p><p>In monolithic applications, it's easy to put breakpoints and follow the sequence of function calls to understand the problem, at least in a development environment. This isn't possible for microservices, particularly in production. Log level per request therefore helps us obtain detailed logs pertaining to a particular problem.<sup class="inline-citation"><a href="#Swersky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swersky 2018"></a></sup> In general, logging, monitoring and measuring comes under <strong>instrumentation</strong>.<sup class="inline-citation"><a href="#Progress-Sitefinity-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Progress Sitefinity Docs 2019"></a></sup> 
+</p><p>For example, a microservice may be called in dozens of user scenarios only one of which is causing an error. Detailed debug logging can be turned on for this single scenario. We avoid overwhelming the system with debug level logging for all other high-level user requests.</p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What should I expect from a good implementation of log level per request?</article-question>
+          <article-answer><p>To change log level on a per request basis, you shouldn't be asked to recompile the application. It should be possible to set the log level easily for different environments: development, production, user acceptance testing, non-functional testing, etc. Log level should be configurable for each application or component, and independent of event-raising code.<sup class="inline-citation"><a href="#Skelton-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Skelton 2012"></a></sup> 
+</p><p>It's recommended that you log entry and exit of functions. Log enough to set the context, including name of function, user, or even <abbr data-title="» Internet Protocol">IP</abbr> address.<sup class="inline-citation"><a href="#Holtermann-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Holtermann 2019"></a></sup> Logs should be complete in the sense that the information should help troubleshoot a problem. Past incident reports can help you decide what, where and how much to log. In time, you can even develop logging patterns. Your development pipeline should catch code where logs are missing. Deployment may flag functions that are not logging.<sup class="inline-citation"><a href="#Swersky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swersky 2018"></a></sup> 
+</p><p>In general, for microservices logging, centralize the logging from different hosts. Log structured data,<sup class="inline-citation"><a href="#Holtermann-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Holtermann 2019"></a></sup> such as in <abbr data-title="» JavaScript Object Notation">JSON</abbr> format. Log asynchronously. Make logs searchable, for instance, by using <abbr data-title="» Elasticsearch, Logstash, and Kibana">ELK</abbr> Stack.<sup class="inline-citation"><a href="#Janapati-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Janapati 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are some possible techniques for implementing log level per request?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="981" height="680" src="/images/article/223/5668.1570183473.s.png" data-fullsrc="/images/article/223/5668.1570183473.png" title="Use of correlation IDs in AWS. Source: Cui 2017." alt="Use of correlation IDs in AWS. Source: Cui 2017."><div class="uk-thumbnail-caption">Use of correlation <abbr data-title="» Intrusion Detection">ID</abbr>s in <abbr data-title="» Amazon Web Services">AWS</abbr>. Source: Cui 2017.<sup class="inline-citation"><a href="#Cui-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cui 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>One suggested approach is to use a <strong>Correlation <abbr data-title="» Intrusion Detection">ID</abbr></strong>, passed from service to service. This <abbr data-title="» Intrusion Detection">ID</abbr> is unique to a particular transaction or a high-level request. With this <abbr data-title="» Intrusion Detection">ID</abbr>, we can follow the execution journey of a transaction in the logs. Moreover, we can set the desired log level for this transaction.<sup class="inline-citation"><a href="#ThoughtWorks-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ThoughtWorks 2018"></a></sup> 
+</p><p>To change log levels without compiling code, we could have a definitive list of all events/requests and a configurable mapping between these and the log levels. Such a mapping could be in an <abbr data-title="» EXtensible Markup Language">XML</abbr> file.<sup class="inline-citation"><a href="#Skelton-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Skelton 2012"></a></sup> 
+</p><p>A correlation <abbr data-title="» Intrusion Detection">ID</abbr> can be used whenever we wish to group together errors due to a request. Some examples of grouping are scheduled or background tasks; synchronized operations; all activities pertaining to a single request.<sup class="inline-citation"><a href="#Progress-Sitefinity-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Progress Sitefinity Docs 2019"></a></sup> 
+</p><p>A correlation <abbr data-title="» Intrusion Detection">ID</abbr> can be generated by an "edge" microservice that then triggers internal microservices. In addition, any microservice that doesn't see an <abbr data-title="» Intrusion Detection">ID</abbr> can generate one for subsequent tracing.<sup class="inline-citation"><a href="#Swersky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swersky 2018"></a></sup> In fact, an <abbr data-title="» Application Programming Interface">API</abbr> Gateway in <abbr data-title="» Amazon Web Services">AWS</abbr> generates these <abbr data-title="» Intrusion Detection">ID</abbr>s that are passed along in <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> headers.<sup class="inline-citation"><a href="#Cui-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cui 2017"></a></sup> Preferably, the <abbr data-title="» Intrusion Detection">ID</abbr> is assigned as early as possible.<sup class="inline-citation"><a href="#Rapid7-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rapid7 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Isn't log level per request same as event tracing?</article-question>
+          <article-answer><p>They are related but not the same. Event tracing is about tracing an event and its effect across systems and services. It's supported by tools such as Sentry. Not just events or requests, even messages in a queue can carry the <strong>trace <abbr data-title="» Intrusion Detection">ID</abbr></strong>. However, traditionally event tracing was not really about dynamically setting the log level on a per request basis. It was about correlating log entries based on a trace <abbr data-title="» Intrusion Detection">ID</abbr>.<sup class="inline-citation"><a href="#Holtermann-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Holtermann 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you name some tools that support log level per request?</article-question>
+          <article-answer><p>Tracing frameworks might support this feature. Some of them may be based on the <em>OpenTracing</em> standard.<sup class="inline-citation"><a href="#ThoughtWorks-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ThoughtWorks 2018"></a></sup> Zipkin, Datadog, and Dynatrace are tools that accept OpenTracing format.<sup class="inline-citation"><a href="#Gómez-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gómez 2019"></a></sup> 
+</p><p>Logging frameworks are tied to languages: Log4j (Java), NLog (.NET), Node-Loggly (Node), etc. Select a framework based on code cleanliness, performance and familiarity.<sup class="inline-citation"><a href="#Swersky-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swersky 2018"></a></sup> 
+</p><p>If using Spring Cloud for implementing microservices, use Spring Sleuth along with Zipkin for using correlation <abbr data-title="» Intrusion Detection">ID</abbr>s. You can use Spring Boot admin to change log levels dynamically.<sup class="inline-citation"><a href="#Janapati-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Janapati 2017"></a></sup> 
+</p><p>In .NET framework, namespace <code>System.Diagnostics</code> has the property <code>CorrelationManager.ActivityId</code>. This is set per request. Thus, all errors thrown during one request will have the same <abbr data-title="» Intrusion Detection">ID</abbr>.<sup class="inline-citation"><a href="#Progress-Sitefinity-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Progress Sitefinity Docs 2019"></a></sup> 
+</p><p>ModSecurity, a web application firewall, supports log level per request and also allows us to change the level at runtime.</p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1104" height="680" src="/images/article/223/4981.1570183505.s.png" data-fullsrc="/images/article/223/4981.1570183505.png" title="Debug and trace levels incur exponentially more processing time. Source: Pardal 2010, fig. 16." alt="Debug and trace levels incur exponentially more processing time. Source: Pardal 2010, fig. 16."><div class="uk-thumbnail-caption milestone-img-caption">Debug and trace levels incur exponentially more processing time. Source: Pardal 2010, fig. 16.<sup class="inline-citation"><a href="#Pardal-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pardal 2010, fig. 16"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>At the University of Lisbon, researchers extend a framework called STEP for monitoring and performance analysis. STEP is a Java-based enterprise application framework created for educational purpose. They use Apache Log4j for logging and note that debug and trace levels are impractical for production environments. They propose activating such logging for a subset of request such as requests from a specific user.<sup class="inline-citation"><a href="#Pardal-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pardal 2010"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Matthew Skelton writes about tuning logging levels in production without recompiling code. He notes that often logging <abbr data-title="» Application Programming Interface">API</abbr> suffer from <strong>leaky abstraction</strong> because application selects the log level at the point of calling. Thus, we would need to recompile to effect new logging levels. Apache log4net allows change of log levels without recompiling but it can't do this for specific event types.<sup class="inline-citation"><a href="#Skelton-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Skelton 2012"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>Apache Log4j 2</strong> (version 2.0) is released.<sup class="inline-citation"><a href="#Apache-Logging-Services-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Apache Logging Services 2019"></a></sup> Using <code>ThreadContext</code> and <code>DynamicThresholdFilter</code>, we can control logging level on a per-request basis. Therefore, we can "debug batch jobs which have a certain flag, WebSocket connections or any other thread-based processing". This is in addition to debugging <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> requests by setting a flag such as <code>x-debug-enabled: true</code> in the <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> header.<sup class="inline-citation"><a href="#Heusingfeld-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heusingfeld 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="748" height="680" src="/images/article/223/7693.1570183639.s.jpg" data-fullsrc="/images/article/223/7693.1570183639.jpg" title="Correlation ID is passed across multiple services. Source: Rapid7 2016." alt="Correlation ID is passed across multiple services. Source: Rapid7 2016."><div class="uk-thumbnail-caption milestone-img-caption">Correlation <abbr data-title="» Intrusion Detection">ID</abbr> is passed across multiple services. Source: Rapid7 2016.<sup class="inline-citation"><a href="#Rapid7-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rapid7 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A Rapid7 blog post notes that the use of correlation <abbr data-title="» Intrusion Detection">ID</abbr>s is a well-known enterprise integration pattern called <strong>Correlation Pattern</strong>. Such an <abbr data-title="» Intrusion Detection">ID</abbr> is a non-standard <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> header and it's part of Java Messaging Service (<abbr data-title="» Java Messaging Service">JMS</abbr>). An example is a travel reservation system. Once an <abbr data-title="» Intrusion Detection">ID</abbr> is assigned to a reservation request, the same <abbr data-title="» Intrusion Detection">ID</abbr> is passed to hotel, car rental and airline systems/services. Timestamps are not enough in logs and a correlation <abbr data-title="» Intrusion Detection">ID</abbr> "provides the glue that is needed to create a coherent, understandable audit of events".<sup class="inline-citation"><a href="#Rapid7-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rapid7 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>One developer named Reik shows how to use Twitter's <strong>Finagle</strong> framework to dynamically set per-request log level. The idea is to use Finagle's "broadcast context to transport a log level override through an <abbr data-title="» Remote Procedure Call">RPC</abbr> graph". <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> headers are used and Finagle filters can read them.<sup class="inline-citation"><a href="#Reik-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reik 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">May<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>ThoughtWords includes log level per request in its quarterly Technology Radar. It notes its relevance towards debugging microservices.<sup class="inline-citation"><a href="#ThoughtWorks-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ThoughtWorks 2018"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Apache-Logging-Services-2019">
+                  <a rel="nofollow" href="https://logging.apache.org/log4j/2.0/changes-report.html" data-archivedts="20200620164501">
+            Apache Logging Services. 2019. "Changes." Apache Log4j 2. Accessed 2019-10-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164501/https://logging.apache.org/log4j/2.0/changes-report.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:45:01 UTC"></i></a></li>
+              <li id="Arsov-2017">
+                  <a rel="nofollow" href="https://dzone.com/articles/what-are-microservices-actually" data-archivedts="20200620164621">
+            Arsov, Kristijan. 2017. "What Are Microservices, Actually?" DZone, May 17. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164621/https://dzone.com/articles/what-are-microservices-actually"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:46:21 UTC"></i></a></li>
+              <li id="Cui-2017">
+                  <a rel="nofollow" href="https://theburningmonk.com/2017/09/capture-and-forward-correlation-ids-through-different-lambda-event-sources/" data-archivedts="20200620164629">
+            Cui, Yan. 2017. "Capture and forward correlation IDs through different Lambda event sources." The Burning Monk, September 04. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164629/https://theburningmonk.com/2017/09/capture-and-forward-correlation-ids-through-different-lambda-event-sources/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:46:29 UTC"></i></a></li>
+              <li id="Gómez-2019">
+                  <a rel="nofollow" href="https://www.infoq.com/presentations/monolith-observable-microservices-ddd/" data-archivedts="20200620164645">
+            Gómez, Maria. 2019. "From Monolith to Observable Microservices Using DDD." QCon, Sao Paulo, August 15. Accessed 2019-10-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164645/https://www.infoq.com/presentations/monolith-observable-microservices-ddd/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:46:45 UTC"></i></a></li>
+              <li id="Heusingfeld-2015">
+                  <a rel="nofollow" href="https://www.innoq.com/en/blog/per-request-debugging-with-log4j2/" data-archivedts="20200620164543">
+            Heusingfeld, Alexander. 2015. "Per request debugging with Log4j 2 filters." INNOQ, May 08. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164543/https://www.innoq.com/en/blog/per-request-debugging-with-log4j2/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:45:43 UTC"></i></a></li>
+              <li id="Holtermann-2019">
+                  <a rel="nofollow" href="https://markusholtermann.eu/2019/04/logging-rethought/" data-archivedts="20200620164512">
+            Holtermann, Markus. 2019. "Logging Rethought." April 12. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164512/https://markusholtermann.eu/2019/04/logging-rethought/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:45:12 UTC"></i></a></li>
+              <li id="Janapati-2017">
+                  <a rel="nofollow" href="https://dzone.com/articles/distributed-logging-architecture-for-microservices" data-archivedts="20200620164558">
+            Janapati, Siva Prasad Rao. 2017. "Distributed Logging Architecture for Microservices." DZone, August 01. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164558/https://dzone.com/articles/distributed-logging-architecture-for-microservices"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:45:58 UTC"></i></a></li>
+              <li id="Pardal-2010">
+                  <a rel="nofollow" href="https://www.semanticscholar.org/paper/Performance-assessment-of-the-STEP-Framework-Pardal/0656935328900b5c750e8ef050f8e58c3b78176e" data-archivedts="20200620164637">
+            Pardal, Miguel L. 2010. "Performance assessment of the STEP Framework." Technical University of Lisbon, via SemanticScholar. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164637/https://www.semanticscholar.org/paper/Performance-assessment-of-the-STEP-Framework-Pardal/0656935328900b5c750e8ef050f8e58c3b78176e"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:46:37 UTC"></i></a></li>
+              <li id="Progress-Sitefinity-Docs-2019">
+                  <a rel="nofollow" href="https://www.progress.com/documentation/sitefinity-cms/enable-debugging-and-tracing-of-applications#use-activity-id-to-group-error-in-a-request" data-archivedts="20200620164607">
+            Progress Sitefinity Docs. 2019. "Enable debugging and tracing of applications." Sitefinity CMS Documentation, Version 12.1. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164607/https://www.progress.com/documentation/sitefinity-cms/enable-debugging-and-tracing-of-applications#use-activity-id-to-group-error-in-a-request"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:46:07 UTC"></i></a></li>
+              <li id="Rapid7-2016">
+                  <a rel="nofollow" href="https://blog.rapid7.com/2016/12/23/the-value-of-correlation-ids/" data-archivedts="20200620164536">
+            Rapid7. 2016. "The Value of Correlation IDs." Blog, Rapid7, December 23. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164536/https://blog.rapid7.com/2016/12/23/the-value-of-correlation-ids/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:45:36 UTC"></i></a></li>
+              <li id="Reik-2017">
+                  <a rel="nofollow" href="http://javasplitter.blogspot.com/2017/01/dynamic-per-request-log-level.html" data-archivedts="20200620164551">
+            Reik. 2017. "Dynamic Per-Request Log Level." Java Code Splitter, January. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164551/http://javasplitter.blogspot.com/2017/01/dynamic-per-request-log-level.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:45:51 UTC"></i></a></li>
+              <li id="Ristić-2018">
+                  <a rel="nofollow" href="https://www.feistyduck.com/library/modsecurity-handbook-free/online/ch04-logging.html" data-archivedts="20200620164614">
+            Ristić, Ivan. 2018. "Chapter 4: Logging." ModSecurity Handbook: Getting Started, May 07. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164614/https://www.feistyduck.com/library/modsecurity-handbook-free/online/ch04-logging.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:46:14 UTC"></i></a></li>
+              <li id="Skelton-2012">
+                  <a rel="nofollow" href="https://blog.matthewskelton.net/2012/12/05/tune-logging-levels-in-production-without-recompiling-code/" data-archivedts="20200620164519">
+            Skelton, Matthew. 2012. "Tune logging levels in Production without recompiling code." Blog, December 05. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164519/https://blog.matthewskelton.net/2012/12/05/tune-logging-levels-in-production-without-recompiling-code/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:45:19 UTC"></i></a></li>
+              <li id="Swersky-2018">
+                  <a rel="nofollow" href="https://raygun.com/blog/best-practices-microservices/">
+            Swersky, David. 2018. "Best practices for tracing and debugging microservices [2019]." Blog, Raygun, October 11. Updated 2019-01-01. Accessed 2019-10-02.
+          </a>
+                </li>
+              <li id="ThoughtWorks-2018">
+                  <a rel="nofollow" href="https://www.thoughtworks.com/radar/techniques/log-level-per-request" data-archivedts="20200620164527">
+            ThoughtWorks. 2018. "Log level per request." Techniques, Technology Radar, ThoughtWorks, May. Accessed 2019-10-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620164527/https://www.thoughtworks.com/radar/techniques/log-level-per-request"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 16:45:27 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://raygun.com/blog/best-practices-microservices/">Swersky, David. 2018. "Best practices for tracing and debugging microservices [2019]." Blog, Raygun, October 11. Updated 2019-01-01. Accessed 2019-10-02.</a></li>
+                                      <li><a rel="nofollow" href="https://theburningmonk.com/2017/09/capture-and-forward-correlation-ids-through-different-lambda-event-sources/">Cui, Yan. 2017. "Capture and forward correlation IDs through different Lambda event sources." The Burning Monk, September 04. Accessed 2019-10-02.</a></li>
+                                      <li><a rel="nofollow" href="http://javasplitter.blogspot.com/2017/01/dynamic-per-request-log-level.html">Reik. 2017. "Dynamic Per-Request Log Level." Java Code Splitter, January. Accessed 2019-10-02.</a></li>
+                                      <li><a rel="nofollow" href="https://www.tegud.net/dynamic-logging-log-level-per-request/">Elliot, Steve. 2018. "Dynamic Logging - Log Level Per Request." Tegud.net, May 16. Accessed 2019-10-02.</a></li>
+                                      <li><a rel="nofollow" href="https://www.codeproject.com/Articles/1273941/Log-Level-Per-Request">Yakimov, Ivan. 2019. "Log Level Per Request." CodeProject, February 01. Accessed 2019-10-02.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="dprasad" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/dprasad" rel="nofollow noindex">dprasad</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1417
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 26
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1270
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                4
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              8748
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2019. "Log Level Per Request." Version 4, October 24. Accessed 2026-11-29. https://devopediaorg.github.io/log-level-per-request</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    24 Oct 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 298px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/microservices">microservices</a>
+        <a href="/site-map/browse-articles/debugging">debugging</a>
+        <a href="/site-map/browse-articles/logging">logging</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/log-level-per-request" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Distributed Tracing
+    <a href="/site-map/add-article?title=Distributed%20Tracing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      OpenTracing
+    <a href="/site-map/add-article?title=OpenTracing" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Event Correlation
+    <a href="/site-map/add-article?title=Event%20Correlation" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Event Streaming
+    <a href="/site-map/add-article?title=Event%20Streaming" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/microservices">Microservices</a>
+      </li>
+<li>
+      Log Analytics
+    <a href="/site-map/add-article?title=Log%20Analytics" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164984912d.cc795e4963eec9b1cfa84981b68e9b5b">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164984912d.cc795e4963eec9b1cfa84981b68e9b5b">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

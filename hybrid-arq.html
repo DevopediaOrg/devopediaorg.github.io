@@ -1,0 +1,1188 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="A typical communication channel has imperfections. Packets get lost or corrupted. When the receiver detects errors, it discards the erroneous packet and requests the sender to retransmit it. This is called Automatic Repeat Request (ARQ). Error detection is usually done using Cyclic Redundancy Check (CRC) bits.">
+    <title>Hybrid ARQ</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/hybrid-arq" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Hybrid ARQ">
+          <meta property="og:description" content="A typical communication channel has imperfections. Packets get lost or corrupted. When the receiver detects errors, it discards the erroneous packet and requests the sender to retransmit it. This is called Automatic Repeat Request (ARQ). Error detection is usually done using Cyclic Redundancy Check (CRC) bits.">
+          <meta property="og:url" content="https://devopediaorg.github.io/hybrid-arq">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2021-12-18T18:12:11Z">
+          <meta property="article:modified_time" content="2021-12-20T09:55:00Z">
+          <meta property="og:updated_time" content="2021-12-20T09:55:00Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/346/1011.1639833391.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/346/1011.1639833391.jpg">
+          <meta property="og:image:alt" content="Illustrating Chase Combining and Incremental Redundancy.  Source: https://www.oreilly.com/library/view/5g-nr/9780128134023/xhtml/chp004_d.xhtml">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="A typical communication channel has imperfections. Packets get lost or corrupted. When the receiver detects errors, it discards the erroneous packet and requests the sender to retransmit it. This is called Automatic Repeat Request (ARQ). Error detection is usually done using Cyclic Redundancy Check (CRC) bits.">
+          <meta name="twitter:title" content="Hybrid ARQ">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/346/1011.1639833391.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/hybrid-arq"
+    },
+    "headline": "Hybrid ARQ",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/346/1011.1639833391.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "networking, protocol, reliability",
+    "wordcount": "2163",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/hybrid-arq",
+    "datePublished": "2021-12-18T18:12:11Z",
+    "dateCreated": "2021-07-02T04:22:47Z",
+    "dateModified": "2021-12-20T09:55:00Z",
+    "description": "A typical communication channel has imperfections. Packets get lost or corrupted. When the receiver detects errors, it discards the erroneous packet and requests the sender to retransmit it. This is called Automatic Repeat Request (ARQ). Error detection is usually done using Cyclic Redundancy Check (CRC) bits."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116702e4c22.a42a37d096d8d0e8a34495cc02fce92c">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116702e4c22.a42a37d096d8d0e8a34495cc02fce92c">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Hybrid ARQ</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="346" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the typical HARQ processing pipeline?</a></li>
+            <li><a href="#qst-ans-1">How is Chase Combining different from Incremental Redundancy?</a></li>
+            <li><a href="#qst-ans-2">What are the different types of HARQ?</a></li>
+            <li><a href="#qst-ans-3">What's the difference between truncated and persistent HARQ?</a></li>
+            <li><a href="#qst-ans-4">What's the difference between synchronous and asynchronous HARQ?</a></li>
+            <li><a href="#qst-ans-5">What's the difference between non-adaptive and adaptive HARQ?</a></li>
+            <li><a href="#qst-ans-6">What codes are suitable for detecting or correcting errors in HARQ?</a></li>
+            <li><a href="#qst-ans-7">How have different wireless communication protocol standards adopted HARQ?</a></li>
+            <li><a href="#qst-ans-8">What are some research initiatives on HARQ?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    20 Dec 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/protocol">protocol</a>
+        <a href="/site-map/browse-articles/reliability">reliability</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/hybrid-arq" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Automatic Repeat Request
+    <a href="/site-map/add-article?title=Automatic%20Repeat%20Request" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Forward Error Correction
+    <a href="/site-map/add-article?title=Forward%20Error%20Correction" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Soft-Decision Decoding
+    <a href="/site-map/add-article?title=Soft-Decision%20Decoding" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/5g-nr-hybrid-arq">5G NR Hybrid ARQ</a>
+      </li>
+<li>
+      Cyclic Redundancy Check
+    <a href="/site-map/add-article?title=Cyclic%20Redundancy%20Check" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Coding Theory
+    <a href="/site-map/add-article?title=Coding%20Theory" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-12-20 09:55:00</span>
+    <div class="pull-right" data-id="346" data-vid="2751"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2751,2730</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2751</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing milestones. Completing a question in Discussion.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-12-18 18:12:11</span>
+    <div class="pull-right" data-id="346" data-vid="2730"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2730,2729</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2730</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      More content added. Two questions to be answered. Milestones pending.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-12-18 13:18:26</span>
+    <div class="pull-right" data-id="346" data-vid="2729"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2729,2617</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2729</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding main content. Work in progress.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-07-02 04:22:47</span>
+    <div class="pull-right" data-id="346" data-vid="2617"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2617</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Some questions and See Also section.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2751" class="">2021-12-20 09:55:00 by arvindpdmn</option>
+                                <option value="2730" class="">2021-12-18 18:12:11 by arvindpdmn</option>
+                                <option value="2729" class="">2021-12-18 13:18:26 by arvindpdmn</option>
+                                <option value="2617" class="">2021-07-02 04:22:47 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the typical HARQ processing pipeline?</a></li>
+            <li><a href="#qst-ans-1">How is Chase Combining different from Incremental Redundancy?</a></li>
+            <li><a href="#qst-ans-2">What are the different types of HARQ?</a></li>
+            <li><a href="#qst-ans-3">What's the difference between truncated and persistent HARQ?</a></li>
+            <li><a href="#qst-ans-4">What's the difference between synchronous and asynchronous HARQ?</a></li>
+            <li><a href="#qst-ans-5">What's the difference between non-adaptive and adaptive HARQ?</a></li>
+            <li><a href="#qst-ans-6">What codes are suitable for detecting or correcting errors in HARQ?</a></li>
+            <li><a href="#qst-ans-7">How have different wireless communication protocol standards adopted HARQ?</a></li>
+            <li><a href="#qst-ans-8">What are some research initiatives on HARQ?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/346/3618.1639833342.svg" data-fullsrc="/images/article/346/3618.1639833342.svg" title="Introduction to HARQ. Source: Devopedia 2021." alt="Introduction to HARQ. Source: Devopedia 2021."><div class="uk-thumbnail-caption">Introduction to <abbr data-title="» Hybrid ARQ">HARQ</abbr>. Source: Devopedia 2021.<i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A typical communication channel has imperfections. Packets get lost or corrupted. When the receiver detects errors, it discards the erroneous packet and requests the sender to retransmit it. This is called <strong>Automatic Repeat Request (ARQ)</strong>. Error detection is usually done using Cyclic Redundancy Check (<abbr data-title="» Cyclic Redundancy Check">CRC</abbr>) bits.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021"></a></sup> 
+</p><p>However, if errors are within certain limits, the receiver can not only detect but also correct errors. This is possible if the sender employs Error-Correcting Codes (<abbr data-title="» Elliptic-curve Cryptography
+» Error-Correcting Code">ECC</abbr>s). These include parity bits that help in correcting errors in information bits. The technique is called <strong>Forward Error Correction (<abbr data-title="» Forward Error Correction">FEC</abbr>)</strong>. <abbr data-title="» Forward Error Correction">FEC</abbr> avoids ARQ retransmissions but parity bits are an overhead.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021"></a></sup> 
+</p><p>Hybrid ARQ is a technique the combines both ARQ and <abbr data-title="» Forward Error Correction">FEC</abbr>.<sup class="inline-citation"><a href="#Kundaeli-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kundaeli 2020, sec. 1"></a></sup> Packet errors are corrected where possible. Where not possible, retransmission is requested. First and subsequent packet transmissions are combined to increase the chance of correct decoding.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the typical <abbr data-title="» Hybrid ARQ">HARQ</abbr> processing pipeline?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="596" height="680" src="/images/article/346/4929.1639833369.s.png" data-fullsrc="/images/article/346/4929.1639833369.png" title="Overview of HARQ processing pipeline. Source: Ahmed et al. 2021, fig. 1." alt="Overview of HARQ processing pipeline. Source: Ahmed et al. 2021, fig. 1."><div class="uk-thumbnail-caption">Overview of <abbr data-title="» Hybrid ARQ">HARQ</abbr> processing pipeline. Source: Ahmed et al. 2021, fig. 1.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The pipeline starts with a packet of information bits coming into the sender's <abbr data-title="» Hybrid ARQ">HARQ</abbr> entity. <abbr data-title="» Cyclic Redundancy Check">CRC</abbr> bits are added to the information bits. Then an <abbr data-title="» Forward Error Correction">FEC</abbr> encoder uses an <abbr data-title="» Elliptic-curve Cryptography
+» Error-Correcting Code">ECC</abbr> and maps its input to a codeword. Multiple such codewords are buffered and interleaved to protect against channel burst errors. Interleaving distributes such errors across codewords so that there's greater chance of recovering all packets. Interleaved bits are finally modulated for transmission on the channel. Modulation type and order are selected according to recent channel conditions.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. II"></a></sup> 
+</p><p>At the receiver, the demodulation and deinterleaving are followed by <abbr data-title="» Hybrid ARQ">HARQ</abbr> operation. <abbr data-title="» Forward Error Correction">FEC</abbr> decoder uses either soft or hard decision decoding. It maps its input to closest valid codewords. A <abbr data-title="» Cyclic Redundancy Check">CRC</abbr> check determines if the <abbr data-title="» Forward Error Correction">FEC</abbr> decoder has got it right. If <abbr data-title="» Cyclic Redundancy Check">CRC</abbr> check fails, a retransmission is requested.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. II"></a></sup> 
+</p><p>Combiner at the receiver combines all transmissions of the packet so that <abbr data-title="» Forward Error Correction">FEC</abbr> has a better chance of decoding the packet correctly. Sender and receiver buffers are for retransmission and combining respectively.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. II"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>How is Chase Combining different from Incremental Redundancy?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="779" height="680" src="/images/article/346/1011.1639833391.s.jpg" data-fullsrc="/images/article/346/1011.1639833391.jpg" title="Illustrating Chase Combining and Incremental Redundancy. Source: Ahmadi 2019, fig. 4.54." alt="Illustrating Chase Combining and Incremental Redundancy. Source: Ahmadi 2019, fig. 4.54."><div class="uk-thumbnail-caption">Illustrating Chase Combining and Incremental Redundancy. Source: Ahmadi 2019, fig. 4.54.<sup class="inline-citation"><a href="#Ahmadi-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmadi 2019, fig. 4.54"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>There are two basic ways in which multiple transmissions of a packet can be combined at the receiver. The simpler method is Chase Combining (<abbr data-title="» Chase Combining
+» Component Carrier
+» Country Code">CC</abbr>) in which all transmissions contain the same information and parity bits. Each transmission therefore adds to the overall packet energy.
+</p><p>Incremental Redundancy (<abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>) is a method in which each retransmission pertains to the same information bits but contains a different subset of information and parity bits. Parity bits are also called redundancy bits. <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> is therefore about progressively sending more of these bits to help the <abbr data-title="» Forward Error Correction">FEC</abbr> decoder. Like <abbr data-title="» Chase Combining
+» Component Carrier
+» Country Code">CC</abbr>, <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> retransmissions add to the overall packet energy. More importantly, <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> retransmissions decreases the code rate since each retransmission increases the redundancy. Implementing <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> is more complex than implementing <abbr data-title="» Chase Combining
+» Component Carrier
+» Country Code">CC</abbr>.
+</p><p>In poor channel conditions (low SNR), <abbr data-title="» Chase Combining
+» Component Carrier
+» Country Code">CC</abbr> does well but when the channel is good, parity bits take up bandwidth unnecessarily. <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> is a better method since more parity bits are sent only when needed. <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>'s first transmission can even include only information bits.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. III.B"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the different types of <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><p>Researchers refer to three types of <abbr data-title="» Hybrid ARQ">HARQ</abbr>:<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. III"></a></sup> <sup class="inline-citation"><a href="#MathWorks-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MathWorks 2021"></a></sup> <sup class="inline-citation"><a href="#Larsson-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larsson 2018, sec. 2.2.2"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Type-I</strong>: In the simplest case, errors are corrected if possible. Otherwise, erroneous packets are discarded and retransmission is requested. In an alternative case, all packet transmissions are buffered and combined using Maximal Ratio Combining (<abbr data-title="» Maximal Ratio Combining">MRC</abbr>). The latter case is basically <abbr data-title="» Chase Combining
+» Component Carrier
+» Country Code">CC</abbr>.</li>
+<li><strong>Type-II</strong>: This is basically <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> in which different redundancy bits are sent with each retransmission. This can be realized via bit puncturing that effectively changes the code rate over all transmissions.</li>
+<li><strong>Type-III</strong>: In Type-II, apart from first transmission, more than one buffered version of the packet is required for decoding. In Type-III, each transmission is <em>self-decodable</em>. Bits common to transmissions can be chase combined. This is also called <em>partial <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr></em> since each retransmission includes more redundancy bits.</li></ul><p>Some use the term Repetition Redundancy (<abbr data-title="» Repetition Redundancy">RR</abbr>) instead of Chase Combining.<sup class="inline-citation"><a href="#Larsson-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larsson 2018, sec. 1.5.4"></a></sup> Chase Combining has also been called Packet Combining while Incremental Redundancy has been called Code Combining in literature.<sup class="inline-citation"><a href="#El-Bahri-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="El Bahri et al. 2005, sec. 1"></a></sup> 
+</p><p>ARQ protocols called Stop-and-Wait, Go-Back-N and Selective Repeat are applicable to <abbr data-title="» Hybrid ARQ">HARQ</abbr>.<sup class="inline-citation"><a href="#Larsson-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larsson 2018, sec. 2.2.2"></a></sup> <sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. II.C"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What's the difference between truncated and persistent <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><p>In really bad channel conditions, many <abbr data-title="» Hybrid ARQ">HARQ</abbr> retransmissions may be needed. If there's no limit on the number of retransmissions, we call it <strong>persistent <abbr data-title="» Hybrid ARQ">HARQ</abbr></strong>. Otherwise we call is <strong>truncated <abbr data-title="» Hybrid ARQ">HARQ</abbr></strong>.<sup class="inline-citation"><a href="#Larsson-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larsson 2018, sec. 2.2.2"></a></sup> <sup class="inline-citation"><a href="#Jabi-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jabi et al. 2017, sec. I.A"></a></sup> Truncated <abbr data-title="» Hybrid ARQ">HARQ</abbr> is preferred for real-time applications. The maximum can be selected based on throughput efficiency, packet delay, packet drop rate and buffer space requirements.<sup class="inline-citation"><a href="#Kundaeli-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kundaeli 2020, pp. 49-50"></a></sup> 
+</p><p>Some systems may specify a deadline or maximum time limit for the retransmissions. Past this deadline, the packet is dropped and retransmissions are stopped. This is called <strong>time-truncated <abbr data-title="» Hybrid ARQ">HARQ</abbr></strong>.<sup class="inline-citation"><a href="#Larsson-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larsson 2018, sec. 2.2.2"></a></sup> 
+</p><p>5G New Radio doesn't specify a limit on the number of retransmissions.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a"></a></sup> <sup class="inline-citation"><a href="#ETSI-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021b"></a></sup> However, such a limit may be provided by the network equipment vendor and operator configurable.<sup class="inline-citation"><a href="#RFSpecialist-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="RFSpecialist 2020"></a></sup> Kawser et al. have proposed truncated <abbr data-title="» Hybrid ARQ">HARQ</abbr> for 4G/LTE for <abbr data-title="» User Equipment">UE</abbr>s with poor downlink reception.<sup class="inline-citation"><a href="#Kawser-et-al.-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kawser et al. 2012"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What's the difference between synchronous and asynchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="823" height="583" src="/images/article/346/6282.1639833415.s.png" data-fullsrc="/images/article/346/6282.1639833415.png" title="Illustrating synchronous versus asynchronous HARQ. Source: Khan 2006, slide 39." alt="Illustrating synchronous versus asynchronous HARQ. Source: Khan 2006, slide 39."><div class="uk-thumbnail-caption">Illustrating synchronous versus asynchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr>. Source: Khan 2006, slide 39.<sup class="inline-citation"><a href="#Khan-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khan 2006, slide 39"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>With synchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr>, the timing is regular and known in advance. For example, the time between a packet transmission and its ACK/NACK could be fixed. The time between a NACK and the next retransmission could be fixed.<sup class="inline-citation"><a href="#Khan-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khan 2006, slide 39"></a></sup> 
+</p><p>With asynchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr>, timing is configurable and highly dynamic. Scheduling can be based on current channel conditions and resource requirements. Asynchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr> requires additional signalling compared to synchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr>.<sup class="inline-citation"><a href="#Khan-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khan 2006, slide 39"></a></sup> 
+</p><p>5G <abbr data-title="» New Radio">NR</abbr> uses asynchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr> since 5G already has a highly dynamic <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr> frame structure. Moreover, 5G can operate in unlicensed spectra where resources can't be assigned in advance to support synchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr>.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, pp. 254"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What's the difference between non-adaptive and adaptive <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="841" height="493" src="/images/article/346/7806.1639833443.s.png" data-fullsrc="/images/article/346/7806.1639833443.png" title="Illustrating non-adaptive versus adaptive HARQ. Source: Khan 2006, slide 41." alt="Illustrating non-adaptive versus adaptive HARQ. Source: Khan 2006, slide 41."><div class="uk-thumbnail-caption">Illustrating non-adaptive versus adaptive <abbr data-title="» Hybrid ARQ">HARQ</abbr>. Source: Khan 2006, slide 41.<sup class="inline-citation"><a href="#Khan-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khan 2006, slide 41"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>With <strong>non-adaptive <abbr data-title="» Hybrid ARQ">HARQ</abbr></strong>, the modulation and coding remains the same across all transmissions of a packet. With <strong>adaptive <abbr data-title="» Hybrid ARQ">HARQ</abbr></strong>, these can change. For example, the first transmission might have used 16-<abbr data-title="» Quadrature Amplitude Modulation">QAM</abbr> but if channel quality is seen to have worsened, subsequent retransmissions could you QPSK with more radio resources allocated to accommodate the packet in the lower modulation.<sup class="inline-citation"><a href="#Khan-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khan 2006, slide 41"></a></sup> 
+</p><p>Adaptive <abbr data-title="» Hybrid ARQ">HARQ</abbr> is more common in wireless systems due to the time-varying nature of wireless channels. Adaptation depends on channel feedback from the receiver. Transmission power, modulation, code rate, bandwidth, packet length, maximum number of retransmissions, and allocated resources are some aspects that can be adapted. There are many techniques in adaptive <abbr data-title="» Hybrid ARQ">HARQ</abbr> but their objectives may differ: throughput, delay, spectral efficiency, power or reliability.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. V.A"></a></sup> 
+</p><p>It's been shown that adaptive truncated <abbr data-title="» Hybrid ARQ">HARQ</abbr> is a robust approach for real-time applications.<sup class="inline-citation"><a href="#Kundaeli-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kundaeli 2020, pp. 50"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What codes are suitable for detecting or correcting errors in <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><p>Error detection is commonly done using using Cyclic Redundancy Check (<abbr data-title="» Cyclic Redundancy Check">CRC</abbr>) bits. These are computed based on and appended to the information bits. <abbr data-title="» Cyclic Redundancy Check">CRC</abbr> is often implemented in hardware using Linear Feedback Shift Registers (<abbr data-title="» Linear Feedback Shift Register">LFSR</abbr>s). <abbr data-title="» Cyclic Redundancy Check">CRC</abbr> field is typically 8-64 bits long. Since this overhead reduces overall system capacity, <abbr data-title="» Cyclic Redundancy Check">CRC</abbr>-free alternatives to error detection have been researched. However, 4G, 5G and Wi-Fi standards have adopted <abbr data-title="» Cyclic Redundancy Check">CRC</abbr>.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. II.B"></a></sup> 
+</p><p>Error-Correcting Codes (<abbr data-title="» Elliptic-curve Cryptography
+» Error-Correcting Code">ECC</abbr>s) for <abbr data-title="» Hybrid ARQ">HARQ</abbr> are typically Turbo Codes, Turbo Product Codes (<abbr data-title="» Transmit Power Control
+» Turbo Product Code">TPC</abbr>s), Low Density Parity Check (<abbr data-title="» Low Density Parity Code
+» Low-Density Parity Check">LDPC</abbr>) Codes, and Polar Codes. At least for <abbr data-title="» Hybrid ARQ">HARQ</abbr>, these have replaced an older generation of <abbr data-title="» Elliptic-curve Cryptography
+» Error-Correcting Code">ECC</abbr>s such as convolutional, Bose–Chaudhuri–Hocquenghem (BCH) and Reed-Solomon (<abbr data-title="» Reed-Solomon
+» Reference Signal">RS</abbr>) codes.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. II.B"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>How have different wireless communication protocol standards adopted <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><p><abbr data-title="» Hybrid ARQ">HARQ</abbr> is widely adopted in major wireless systems:<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. VI"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>3G/UMTS</strong>: Asynchronous downlink <abbr data-title="» Hybrid ARQ">HARQ</abbr>. Synchronous uplink <abbr data-title="» Hybrid ARQ">HARQ</abbr>. Stop-and-Wait <abbr data-title="» Hybrid ARQ">HARQ</abbr> with up to 8 parallel processes. Supports both <abbr data-title="» Chase Combining
+» Component Carrier
+» Country Code">CC</abbr> and <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>.</li>
+<li><strong>CDMA2000</strong>: Similar to 3G/UMTS but up to 4 processes and maximum of 3 retransmissions.</li>
+<li><strong>4G/LTE</strong>: Similar to 3G/UMTS with 8 processes in FDD and 1-15 processed in <abbr data-title="» Test-Driven Development
+» Thing Description Directory">TDD</abbr>. Maximum number of retransmissions can be configured. Uplink <abbr data-title="» Hybrid ARQ">HARQ</abbr> is typically non-adaptive but can be made adaptive. <abbr data-title="» Transmission Time Interval">TTI</abbr> bundling of up to 4 <abbr data-title="» Transmission Time Interval">TTI</abbr>s allows <abbr data-title="» User Equipment">UE</abbr>s to transmit all redundancy versions without waiting for feedback. <abbr data-title="» Hybrid ARQ">HARQ</abbr> operates at <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> and PHY layers.</li>
+<li><strong>5G</strong>: Asynchronous and adaptive in both downlink and uplink. Up to 16 parallel processes, each using Stop-and-Wait.</li>
+<li><strong>WiMAX</strong>: Supports both <abbr data-title="» Chase Combining
+» Component Carrier
+» Country Code">CC</abbr> and <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. Up to 16 parallel processes each in uplink and downlink, each using Stop-and-Wait. Maximum of 4 retransmissions. Asynchronous adaptive downlink <abbr data-title="» Hybrid ARQ">HARQ</abbr>. Synchronous adaptive downlink <abbr data-title="» Hybrid ARQ">HARQ</abbr> but default operation is non-adaptive <abbr data-title="» Hybrid ARQ">HARQ</abbr>.</li>
+<li><strong><abbr data-title="» Institute of Electrical and Electronics Engineers">IEEE</abbr> 802.15.4</strong>: <abbr data-title="» Hybrid ARQ">HARQ</abbr> Type-I. Maximum of 0-7 retransmissions with 3 as default. Retransmissions also have a timing constraint.</li>
+<li><strong>Bluetooth</strong>: Synchronous <abbr data-title="» Hybrid ARQ">HARQ</abbr> Type-I.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What are some research initiatives on <abbr data-title="» Hybrid ARQ">HARQ</abbr>?</article-question>
+          <article-answer><p>Adaptive Cross-Packet <abbr data-title="» Hybrid ARQ">HARQ</abbr> (<abbr data-title="» EXtreme Programming">XP</abbr>-<abbr data-title="» Hybrid ARQ">HARQ</abbr>) is a technique that varies the number of bits with each retransmission. A retransmission can contain bits from two packets and joint decoding happens at the receiver. Sender selects codebooks based on current channel conditions.<sup class="inline-citation"><a href="#Jabi-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jabi et al. 2017"></a></sup> 
+</p><p>Cooperative <abbr data-title="» Hybrid ARQ">HARQ</abbr> is where retransmissions can happen from a neighbouring node that managed to receive the first transmission correctly. This gives spatial diversity gain at the intended receiving node.<sup class="inline-citation"><a href="#Ozkan-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ozkan 2019"></a></sup> A similar but more sophisticated idea encodes packets meant for different receiving nodes into each retransmission. This is called Network Coded <abbr data-title="» Hybrid ARQ">HARQ</abbr> (<abbr data-title="» Network Coded HARQ">NC-HARQ</abbr>).<sup class="inline-citation"><a href="#Larsson-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larsson et al. 2013"></a></sup> 
+</p><p>Designing <abbr data-title="» Hybrid ARQ">HARQ</abbr> for <abbr data-title="» Internet of Things">IoT</abbr> presents new challenges. <abbr data-title="» Internet of Things">IoT</abbr> devices send short packets and are often battery powered. Some <abbr data-title="» Internet of Things">IoT</abbr> applications require high reliability and low delay. Type-II <abbr data-title="» Hybrid ARQ">HARQ</abbr> outperforms Type-I <abbr data-title="» Hybrid ARQ">HARQ</abbr> though the latter is simpler to implement.<sup class="inline-citation"><a href="#Vangelista-and-Centenaro-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vangelista and Centenaro 2018"></a></sup> 
+</p><p>Wi-Fi uses only ARQ though there have been proposals to introduce <abbr data-title="» Hybrid ARQ">HARQ</abbr>.<sup class="inline-citation"><a href="#Shishir-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shishir et al. 2021"></a></sup> <abbr data-title="» Hybrid ARQ">HARQ</abbr> is being researched in many other areas as well: 5G's <abbr data-title="» Ultra-Reliable Low Latency Communications">URLLC</abbr> and <abbr data-title="» Massive Machine Type Communications">mMTC</abbr> use cases, Cloud <abbr data-title="» Radio Access Network">RAN</abbr>, NOMA and Cognitive Radio.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. VII"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1940</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Van Dureen introduces the <strong>first electronic retransmission</strong> scheme to telegraphy. His method incorporates error detection via even parity. The term "automatic repeat request" itself appears in 1957. In 1961, Van Dureen publishes one of the earliest performance analysis of ARQ. By early 1960s, the term ARQ is widely accepted.<sup class="inline-citation"><a href="#Larsson-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Larsson 2018, sec. 2.2.2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1960</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At the Fourth London Symposium on Information Theory, Wozencraft and Horstein propose <abbr data-title="» Hybrid ARQ">HARQ</abbr>, although they don't use the term "<abbr data-title="» Hybrid ARQ">HARQ</abbr>".<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 13"></a></sup> In a subsequent MIT Technical Report, they state, "The system is somewhat similar to human communication, in that typical errors are corrected, while grievous ones initiate a request for retransmission."<sup class="inline-citation"><a href="#Wozencraft-and-Horstein-1961" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wozencraft and Horstein 1961, Abstract"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1974</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Mandelbaum proposes <strong>Incremental Redundancy</strong> in which the first transmission contains a punctured codeword. If in error, each subsequent retransmission brings another increment of redundant bits until the receiver can successfully decode the packet.<sup class="inline-citation"><a href="#Mandelbaum-1974" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mandelbaum 1974"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1977</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1227" height="473" src="/images/article/346/1132.1639993467.s.png" data-fullsrc="/images/article/346/1132.1639993467.png" title="ARQ-with-Memory (MRQ) system. Source: Sindhu 1977, fig. 1." alt="ARQ-with-Memory (MRQ) system. Source: Sindhu 1977, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">ARQ-with-Memory (MRQ) system. Source: Sindhu 1977, fig. 1.<sup class="inline-citation"><a href="#Sindhu-1977" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sindhu 1977, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Sindhu proposes a a modification of ARQ in which erroneous packets are buffered at the receiver and later combined with retransmissions to improve the decoding. He calls this <strong>ARQ-with-Memory (MRQ)</strong> and the decoding procedure as Redundancy Repetition Error Correction (<abbr data-title="» Radio Resource Control">RRC</abbr>).<sup class="inline-citation"><a href="#Sindhu-1977" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sindhu 1977"></a></sup> Essentially, this is packet combining or Type-I <abbr data-title="» Hybrid ARQ">HARQ</abbr> with hard-decision decoding.<sup class="inline-citation"><a href="#El-Bahri-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="El Bahri et al. 2005, sec. 1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1981</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Lin and Yu propose the use of two block codes, \(C_0\) for only error detection and \(C_1\) for both error correction and detection. In their method, transmissions alternate between message bits and \(C_0\) parity bits, and \(C_1\) and \(C_0\) parity bits. Wang and Lin improve this in 1983.<sup class="inline-citation"><a href="#Wang-and-Lin-1983" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang and Lin 1983, sec. I"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1984</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In a survey paper on ARQ, Lin et al. name the main <strong>types of <abbr data-title="» Hybrid ARQ">HARQ</abbr></strong>: Type-I and Type-II. This example shows that this sort of naming was current by the mid-1980s if not earlier.<sup class="inline-citation"><a href="#Lin-et-al.-1984" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lin et al. 1984, pp. 23-25"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1985</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="652" height="680" src="/images/article/346/7073.1639993481.s.png" data-fullsrc="/images/article/346/7073.1639993481.png" title="Code combining as proposed by David Chase. Source: Chase 1985, fig. 1." alt="Code combining as proposed by David Chase. Source: Chase 1985, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Code combining as proposed by David Chase. Source: Chase 1985, fig. 1.<sup class="inline-citation"><a href="#Chase-1985" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chase 1985, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Chase proposes <strong>code combining</strong> in which multiple receptions are weighted and combined to offer better error correcting capability. The method does maximum-likelihood decoding and soft-decision packet decoding. The original packet uses a half-rate convolutional code but with every retransmission, the effective code rate drops.<sup class="inline-citation"><a href="#Chase-1985" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chase 1985"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Cheng et al. propose <strong>adaptive incremental redundancy</strong> in which channel state information can be used to adapt the modulation and coding for each retransmission. They analyze this for a Release 5 3G/UMTS system and find that up to 25% improvement in system throughput can be obtained under certain conditions.<sup class="inline-citation"><a href="#Cheng-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2003"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2005</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP publishes Release 6 of 3G/UMTS specification.<sup class="inline-citation"><a href="#3GPP-Portal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP Portal 2021"></a></sup> In poor channels where ACK/NACK feedbacks are not coming through (such as for <abbr data-title="» User Equipment">UE</abbr>s at the cell edge), a variation called <strong>autonomous or blind <abbr data-title="» Hybrid ARQ">HARQ</abbr></strong> is employed. The sender transmits multiple versions of the packet without waiting for ACK/NACK.<sup class="inline-citation"><a href="#Ahmed-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ahmed et al. 2021, sec. V.D"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Kuhn et al. consider many variants of <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> over 4G satellite links in their simulations. They find that in poor channel conditions, <abbr data-title="» Hybrid ARQ">HARQ</abbr> provides up to 22% higher throughput compared to other reliability schemes regardless of the <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> variant used.<sup class="inline-citation"><a href="#Kuhn-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kuhn et al. 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="777" height="680" src="/images/article/346/8615.1639993710.s.png" data-fullsrc="/images/article/346/8615.1639993710.png" title="ARQ at LLC and HARQ+AMC at PHY. Source: Sassioui et al. 2016, fig. 1." alt="ARQ at LLC and HARQ+AMC at PHY. Source: Sassioui et al. 2016, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">ARQ at <abbr data-title="» Logical Link Control">LLC</abbr> and <abbr data-title="» Hybrid ARQ">HARQ</abbr>+AMC at PHY. Source: Sassioui et al. 2016, fig. 1.<sup class="inline-citation"><a href="#Sassioui-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sassioui et al. 2016, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Sassioui et al. analyze the interplay between AMC and <abbr data-title="» Hybrid ARQ">HARQ</abbr>. They note that in fast-fading channels <abbr data-title="» Hybrid ARQ">HARQ</abbr> is beneficial only at low SNR and counterproductive at high SNR. In such cases, ARQ at a higher layer is sufficient. In slow-fading channels, throughput gains due to <abbr data-title="» Hybrid ARQ">HARQ</abbr> are moderate particularly when AMC ignores the presence of <abbr data-title="» Hybrid ARQ">HARQ</abbr>.<sup class="inline-citation"><a href="#Sassioui-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sassioui et al. 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Nadeem et al. study the effectiveness of <abbr data-title="» Hybrid ARQ">HARQ</abbr> for 5G's <abbr data-title="» Ultra-Reliable Low Latency Communications">URLLC</abbr> use case. Whereas we have large packets in eMBB use case, <abbr data-title="» Hybrid ARQ">HARQ</abbr> for <abbr data-title="» Ultra-Reliable Low Latency Communications">URLLC</abbr> has to be analyzed in the Finite Blocklength (FBL) regime. They present results for AWGN and Rayleigh fading channels.<sup class="inline-citation"><a href="#Nadeem-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nadeem et al. 2021"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="3GPP-Portal-2021">
+                  <a rel="nofollow" href="https://portal.3gpp.org/#/55934-releases">
+            3GPP Portal. 2021. "Releases." 3GPP, October 6. Accessed 2021-12-16.
+          </a>
+                </li>
+              <li id="Ahmadi-2019">
+                  <a rel="nofollow" href="https://www.oreilly.com/library/view/5g-nr/9780128134023/xhtml/chp004_d.xhtml" data-archivedts="20211218131847">
+            Ahmadi, Sassan. 2019. "Chapter 4: New Radio Access Physical Layer Aspects (Part 2)". In: 5G NR, Academic Press. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211218131847/https://www.oreilly.com/library/view/5g-nr/9780128134023/xhtml/chp004_d.xhtml"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-18 13:18:47 UTC"></i></a></li>
+              <li id="Ahmed-et-al.-2021">
+                  <a rel="nofollow" href="https://www.researchgate.net/profile/Arafat-Al-Dweik/publication/349147060_Hybrid_Automatic_Repeat_Request_HARQ_in_Wireless_Communications_Systems_and_Standards_A_Contemporary_Survey/links/602a557f92851c4ed571fed8/Hybrid-Automatic-Repeat-Request-HARQ-in-Wireless-Communications-Systems-and-Standards-A-Contemporary-Survey.pdf">
+            Ahmed, A., A. Al-Dweik, Y. Iraqi, H. Mukhtar, M. Naeem and E. Hossain. 2021. "Hybrid Automatic Repeat Request (HARQ) in Wireless Communications Systems and Standards: A Contemporary Survey." IEEE Communications Surveys &amp; Tutorials, vol. 23, no. 4, pp. 2711-2752. doi: 10.1109/COMST.2021.3094401. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Chase-1985">
+                  <a rel="nofollow" href="https://sci.bban.top/pdf/10.1109/tcom.1985.1096314.pdf">
+            Chase, D. 1985. "Code combining—A Maximum-Likelihood Decoding Approach for Combining an Arbitrary Number of Noisy Packets." IEEE Trans. Communications, vol. 33, no. 5, pp. 385-393, May. doi: 10.1109/TCOM.1985.1096314. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Cheng-et-al.-2003">
+                  <a rel="nofollow" href="https://sci-hub.hkvisa.net/10.1109/vetecf.2003.1285118">
+            Cheng, J.F., Y.P.E. Wang, and S. Parkvall. 2003. "Adaptive incremental redundancy." IEEE 58th Vehicular Technology Conference (VTC 2003-Fall), vol. 2, pp. 737-741. doi: 10.1109/VETECF.2003.1285118. Accessed 2021-12-18.
+          </a>
+                </li>
+              <li id="Dahlman-et-al.-2018">
+                  <a rel="nofollow" href="http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf">
+            Dahlman, Erik, Stefan Parkvall, and Johan Skold. 2018. "5G NR: The Next Generation Wireless Access Technology." Academic Press. Accessed 2021-02-23.
+          </a>
+                </li>
+              <li id="ETSI-2021a">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/16.04.00_60/ts_138321v160400p.pdf" data-archivedts="20210802145553">
+            ETSI. 2021a. "TS 138 321: 5G; NR; Medium Access Control (MAC) protocol specification." V16.4.0, April. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210802145553/https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/16.04.00_60/ts_138321v160400p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-08-02 14:55:53 UTC"></i></a></li>
+              <li id="ETSI-2021b">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/16.04.01_60/ts_138331v160401p.pdf" data-archivedts="20210516131458">
+            ETSI. 2021b. "TS 138 331: 5G; NR; Radio Resource Control (RRC); Protocol specification." V16.4.1, April. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210516131458/https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/16.04.01_60/ts_138331v160401p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-05-16 13:14:58 UTC"></i></a></li>
+              <li id="El-Bahri-et-al.-2005">
+                  <a rel="nofollow" href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.657.2199&amp;rep=rep1&amp;type=pdf">
+            El Bahri, M. W., Hatem Boujemaa, and Mohamed Siala. 2005. "Throughput evaluation of HARQ Schemes with Packet and Code Combining over multipath fading channels for DS-SSS." 20° Colloque sur le traitement du signal et des images, pp. 1208-1211. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Jabi-et-al.-2017">
+                  <a rel="nofollow" href="https://hal.archives-ouvertes.fr/hal-01633786/document">
+            Jabi, Mohammed, Abdellatif Benyouss, Mael Le Treust, Etienne Pierre-Doray, and Leszek Szczecinski. 2017. "Adaptive Cross-Packet HARQ." IEEE Transactions on Communications, Institute of Electrical and Electronics Engineers, hal-01633786. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Kawser-et-al.-2012">
+                  <a rel="nofollow" href="http://www.ijiee.org/papers/192-X194.pdf">
+            Kawser, Mohammad T., Nafiz Imtiaz Bin Hamid, Md. Nayeemul Hasan, M. Shah Alam, and M. Musfiqur Rahman. 2012. "Limiting HARQ Retransmissions in Downlink for Poor Radio Link in LTE." International Journal of Information and Electronics Engineering, vol. 2, no. 5, September. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Khan-2006">
+                  <a rel="nofollow" href="https://www.slideshare.net/FarooqKhan48/lte-tutorial-50167430" data-archivedts="20211218131858">
+            Khan, Farooq. 2006. "3G Long-Term Evolution (LTE)." Slides, Samsung Telecom R&amp;D Center, September 25. Accessed 2021-07-02.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211218131858/https://www.slideshare.net/FarooqKhan48/lte-tutorial-50167430"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-18 13:18:58 UTC"></i></a></li>
+              <li id="Kuhn-et-al.-2015">
+                  <a rel="nofollow" href="https://hal.archives-ouvertes.fr/hal-02543531/document">
+            Kuhn, Nicolas, Emmanuel Lochin, J. Lacan, R. Boreli, and L. Clarac. 2015. "On the impact of link layer retransmission schemes on TCP over 4G satellite links." International Journal of Satellite Communications and Networking, hal-02543531, vol. 33, no. 1, pp.19-42. doi: 10.1002/sat.1064. Wiley. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Kundaeli-2020">
+                  <a rel="nofollow" href="https://www.ajol.info/index.php/ijest/article/download/196447/185420">
+            Kundaeli, Herald N. 2020. "The analysis of truncated ARQ and HARQ schemes using transition diagrams." International Journal of Engineering, Science and Technology, vol. 12, no. 2, pp. 35-51. MultiCraft Limited. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Larsson-2018">
+                  <a rel="nofollow" href="https://www.diva-portal.org/smash/get/diva2:1251217/FULLTEXT01.pdf" data-archivedts="20211218131929">
+            Larsson, Peter. 2018. "On Performance Analysis of Retransmission Schemes with Fading Channels." Doctoral Thesis, KTH Royal Institute of Technology, Sweden, September. Accessed 2021-12-17.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211218131929/https://www.diva-portal.org/smash/get/diva2:1251217/FULLTEXT01.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-18 13:19:29 UTC"></i></a></li>
+              <li id="Larsson-et-al.-2013">
+                  <a rel="nofollow" href="http://www.diva-portal.org/smash/get/diva2:484672/FULLTEXT01.pdf">
+            Larsson, P., B. Smida, T. Koike-Akino, and V. Tarokh. 2013. "Analysis of Network Coded HARQ for Multiple Unicast Flows." IEEE Transactions on Communications, vol. 61, no. 2, pp. 722-732, February. doi: 10.1109/TCOMM.2012.121112.110202. Accessed 2021-12-19.
+          </a>
+                </li>
+              <li id="Lin-et-al.-1984">
+                  <a rel="nofollow" href="https://ntrs.nasa.gov/api/citations/19840003285/downloads/19840003285.pdf">
+            Lin, Shu, D. J. Costello, and M. J. Miller. 1984. "Automatic-repeat-request error-control schemes." IEEE Communications Magazine, vol. 22, no. 12, pp. 5-17, December. doi: 10.1109/MCOM.1984.1091865. Accessed 2021-12-18.
+          </a>
+                </li>
+              <li id="Mandelbaum-1974">
+                  <a rel="nofollow" href="https://sci-hub.hkvisa.net/10.1109/tit.1974.1055215">
+            Mandelbaum, D. 1974. "An adaptive-feedback coding scheme using incremental redundancy (Corresp.)." IEEE Transactions on Information Theory, vol. 20, no. 3, pp. 388-389, May. doi: 10.1109/TIT.1974.1055215. Accessed 2021-12-18.
+          </a>
+                </li>
+              <li id="MathWorks-2021">
+                  <a rel="nofollow" href="https://www.mathworks.com/help//lte/ug/dl-sch-harq-modeling.html" data-archivedts="20211218131912">
+            MathWorks. 2021. "DL-SCH HARQ Modeling." Help Center, LTE Toolbox, R2021b. Accessed 2021-12-17.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211218131912/https://www.mathworks.com/help//lte/ug/dl-sch-harq-modeling.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-18 13:19:12 UTC"></i></a></li>
+              <li id="Nadeem-et-al.-2021">
+                  <a rel="nofollow" href="https://arxiv.org/abs/2110.02163">
+            Nadeem, Faisal, Yonghui Li, Branka Vucetic, and Mahyar Shirvanimoghaddam. 2021. "Analysis and Optimization of HARQ for URLLC." arXiv, v1, October 5. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Ozkan-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1910.07959">
+            Ozkan, Ibrahim. 2019. "Analysis of Cooperative Hybrid ARQ with Adaptive Modulation and Coding on a Correlated Fading Channel." arXiv, v2, November 12. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="RFSpecialist-2020">
+                  <a rel="nofollow" href="https://www.telecomhall.net/t/5g-harq-retransmissions/10980" data-archivedts="20211218132036">
+            RFSpecialist. 2020. "5G Harq Retransmissions." Forum, Telecom Hall, November 23. Accessed 2021-12-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211218132036/https://www.telecomhall.net/t/5g-harq-retransmissions/10980"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-18 13:20:36 UTC"></i></a></li>
+              <li id="Sassioui-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1606.05177">
+            Sassioui, Redouane, Mohammed Jabi, Leszek Szczecinski, Long Bao Le, Mustapha Benjillali, and Benoit Pelletier. 2016. "HARQ and AMC: Friends or Foes?" arXiv, v1, June 16. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Shishir-et-al.-2021">
+                  <a rel="nofollow" href="https://ieeexplore.ieee.org/document/9352833">
+            Shishir, G., R. Sonigra, N. Seshadri, and R. D. Koilpillai. 2021. "Hybrid-ARQ Protocol for Next Generation Wi-Fi Systems." International Conference on Communication Systems &amp; Networks (COMSNETS), pp. 342-350. doi: 10.1109/COMSNETS51098.2021.9352833. Accessed 2021-12-18.
+          </a>
+                </li>
+              <li id="Sindhu-1977">
+                  <a rel="nofollow" href="https://sci.bban.top/pdf/10.1109/tcom.1977.1093857.pdf">
+            Sindhu, Pradeep S. 1977. "Retransmission Error Control with Memory." IEEE Transactions on Communications, vol. 25, no. 5, pp. 473-479, May. doi: 10.1109/TCOM.1977.1093857. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Vangelista-and-Centenaro-2018">
+                  <a rel="nofollow" href="https://www.mdpi.com/2073-431X/7/4/48/pdf">
+            Vangelista, Lorenzo, and Marco Centenaro. 2018. "Performance Evaluation of HARQ Schemes for the Internet of Things." Computers, MDPI, vol. 7, no. 4:48. Accessed 2021-07-02.
+          </a>
+                </li>
+              <li id="Wang-and-Lin-1983">
+                  <a rel="nofollow" href="https://sci.bban.top/pdf/10.1109/tcom.1983.1095873.pdf">
+            Wang, Yu-Ming, and Shu Lin. 1983. "A Modified Selective-Repeat Type-II Hybrid ARQ System and Its Performance Analysis." IEEE Transactions on Communications, vol. 31, no. 5, pp. 593-608, May. doi: 10.1109/TCOM.1983.1095873. Accessed 2021-12-17.
+          </a>
+                </li>
+              <li id="Wozencraft-and-Horstein-1961">
+                  <a rel="nofollow" href="https://dspace.mit.edu/bitstream/handle/1721.1/4439/RLE-TR-383-04741026.pdf">
+            Wozencraft, J. M., and M. Horstein. 1961. "Coding for Two-way Channels." Technical Report 383, MIT, January 3. Accessed 2021-07-04.
+          </a>
+                </li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.researchgate.net/profile/Arafat-Al-Dweik/publication/349147060_Hybrid_Automatic_Repeat_Request_HARQ_in_Wireless_Communications_Systems_and_Standards_A_Contemporary_Survey/links/602a557f92851c4ed571fed8/Hybrid-Automatic-Repeat-Request-HARQ-in-Wireless-Communications-Systems-and-Standards-A-Contemporary-Survey.pdf">Ahmed, A., A. Al-Dweik, Y. Iraqi, H. Mukhtar, M. Naeem and E. Hossain. 2021. "Hybrid Automatic Repeat Request (HARQ) in Wireless Communications Systems and Standards: A Contemporary Survey." IEEE Communications Surveys &amp; Tutorials, vol. 23, no. 4, pp. 2711-2752. doi: 10.1109/COMST.2021.3094401. Accessed 2021-12-17.</a></li>
+                                      <li><a rel="nofollow" href="https://index.ggws.net/downloads/2020-05-25/1b/10.1002@9781119471509.w5GRef015.pdf">Mukherjee, Amitav. 2020. "Hybrid ARQ Schemes." In: Wiley 5G Ref: The Essential 5G Reference Online, John Wiley &amp; Sons, May 16. doi: 10.1002/9781119471509.w5GRef015. Accessed 2021-12-18.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1606.05177">Sassioui, Redouane, Mohammed Jabi, Leszek Szczecinski, Long Bao Le, Mustapha Benjillali, and Benoit Pelletier. 2016. "HARQ and AMC: Friends or Foes?" arXiv, v1, June 16. Accessed 2021-12-17.</a></li>
+                                      <li><a rel="nofollow" href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.456.5300&amp;rep=rep1&amp;type=pdf">Cipriano, A. M., P. Gagneur, G. Vivier, and S. Sezginer. 2010. "Overview of ARQ and HARQ in Beyond 3G Systems." IEEE 21st International Symposium on Personal, Indoor and Mobile Radio Communications Workshops, pp. 424-429. doi: 10.1109/PIMRCW.2010.5671369. Accessed 2021-12-17.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3366
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2163
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                4
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              21K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2021. "Hybrid ARQ." Version 4, December 20. Accessed 2026-11-29. https://devopediaorg.github.io/hybrid-arq</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    20 Dec 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 298px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/protocol">protocol</a>
+        <a href="/site-map/browse-articles/reliability">reliability</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/hybrid-arq" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Automatic Repeat Request
+    <a href="/site-map/add-article?title=Automatic%20Repeat%20Request" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Forward Error Correction
+    <a href="/site-map/add-article?title=Forward%20Error%20Correction" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Soft-Decision Decoding
+    <a href="/site-map/add-article?title=Soft-Decision%20Decoding" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/5g-nr-hybrid-arq">5G NR Hybrid ARQ</a>
+      </li>
+<li>
+      Cyclic Redundancy Check
+    <a href="/site-map/add-article?title=Cyclic%20Redundancy%20Check" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Coding Theory
+    <a href="/site-map/add-article?title=Coding%20Theory" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116702e4c22.a42a37d096d8d0e8a34495cc02fce92c">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116702e4c22.a42a37d096d8d0e8a34495cc02fce92c">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

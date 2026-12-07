@@ -1,0 +1,1195 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, devbot5S">
+    <meta name="description" content="Python objects have attributes that can be accessed, modified or deleted. Python provides a default manner in which these operations are performed but what if we wish to customize these operations? This is where descriptors are helpful.">
+    <title>Python Descriptor</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/python-descriptor" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Python Descriptor">
+          <meta property="og:description" content="Python objects have attributes that can be accessed, modified or deleted. Python provides a default manner in which these operations are performed but what if we wish to customize these operations? This is where descriptors are helpful.">
+          <meta property="og:url" content="https://devopediaorg.github.io/python-descriptor">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, devbot5S">
+          <meta property="article:published_time" content="2021-12-25T13:35:09Z">
+          <meta property="article:modified_time" content="2022-02-15T11:57:03Z">
+          <meta property="og:updated_time" content="2022-02-15T11:57:03Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/363/2281.1640438204.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/363/2281.1640438204.png">
+          <meta property="og:image:alt" content="Python internals of attribute get/set/delete.  Source: https://medium.com/@chnlior/trespassing-the-python-property-and-staying-alive-part-ii-dbd97dc9b056">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Python objects have attributes that can be accessed, modified or deleted. Python provides a default manner in which these operations are performed but what if we wish to customize these operations? This is where descriptors are helpful.">
+          <meta name="twitter:title" content="Python Descriptor">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/363/2281.1640438204.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/python-descriptor"
+    },
+    "headline": "Python Descriptor",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/363/2281.1640438204.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, devbot5S"
+    },
+    "keywords": "languages, python, object-oriented",
+    "wordcount": "1532",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/python-descriptor",
+    "datePublished": "2021-12-25T13:35:09Z",
+    "dateCreated": "2021-12-09T03:25:26Z",
+    "dateModified": "2022-02-15T11:57:03Z",
+    "description": "Python objects have attributes that can be accessed, modified or deleted. Python provides a default manner in which these operations are performed but what if we wish to customize these operations? This is where descriptors are helpful."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11675b66e6f.842c307126ffed56c7f3c6ba28bed272">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11675b66e6f.842c307126ffed56c7f3c6ba28bed272">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Python Descriptor</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="363" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">What are some use cases of Python descriptors?</a></li>
+            <li><a href="#qst-ans-1">How can I implement Python's descriptor protocol?</a></li>
+            <li><a href="#qst-ans-2">What's the difference between data and non-data descriptors?</a></li>
+            <li><a href="#qst-ans-3">Why do we need the descriptor protocol when we have __getattr__, __setattr__ and __delattr__?</a></li>
+            <li><a href="#qst-ans-4">How do Python descriptors work under the hood?</a></li>
+            <li><a href="#qst-ans-5">What other features of Python are implemented by descriptors?</a></li>
+            <li><a href="#qst-ans-6">Could you share some tips for working with Python descriptors?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/python">python</a>
+        <a href="/site-map/browse-articles/object-oriented">object-oriented</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/python-descriptor" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Getters and Setters
+    <a href="/site-map/add-article?title=Getters%20and%20Setters" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/magic-methods-in-python">Magic Methods in Python</a>
+      </li>
+<li>
+          <a href="/introspection-in-python">Introspection in Python</a>
+      </li>
+<li>
+      Abstraction in Python
+    <a href="/site-map/add-article?title=Abstraction%20in%20Python" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/python-oop">Python OOP</a>
+      </li>
+<li>
+          <a href="/object-oriented-programming-concepts">Object-Oriented Programming Concepts</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2022-02-15 11:57:03</span>
+    <div class="pull-right" data-id="363" data-vid="3398"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3398,3025</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,3398</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2022-01-08 12:35:25</span>
+    <div class="pull-right" data-id="363" data-vid="3025"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3025,2829</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,3025</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor fix in milestone.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-12-25 13:35:09</span>
+    <div class="pull-right" data-id="363" data-vid="2829"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2829,2787</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2829</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing main content. Two more milestone added. Sample Code added.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-12-22 04:37:30</span>
+    <div class="pull-right" data-id="363" data-vid="2787"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2787,2684</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2787</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added Milestones and See Also.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-12-09 03:25:26</span>
+    <div class="pull-right" data-id="363" data-vid="2684"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2684</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Questions identified.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3398" class="">2022-02-15 11:57:03 by devbot5S</option>
+                                <option value="3025" class="">2022-01-08 12:35:25 by arvindpdmn</option>
+                                <option value="2829" class="">2021-12-25 13:35:09 by arvindpdmn</option>
+                                <option value="2787" class="">2021-12-22 04:37:30 by arvindpdmn</option>
+                                <option value="2684" class="">2021-12-09 03:25:26 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">What are some use cases of Python descriptors?</a></li>
+            <li><a href="#qst-ans-1">How can I implement Python's descriptor protocol?</a></li>
+            <li><a href="#qst-ans-2">What's the difference between data and non-data descriptors?</a></li>
+            <li><a href="#qst-ans-3">Why do we need the descriptor protocol when we have __getattr__, __setattr__ and __delattr__?</a></li>
+            <li><a href="#qst-ans-4">How do Python descriptors work under the hood?</a></li>
+            <li><a href="#qst-ans-5">What other features of Python are implemented by descriptors?</a></li>
+            <li><a href="#qst-ans-6">Could you share some tips for working with Python descriptors?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>Python objects have attributes that can be accessed, modified or deleted. Python provides a default manner in which these operations are performed but what if we wish to customize these operations? This is where descriptors are helpful.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021"></a></sup> 
+</p><p>Descriptors can be used to manage access to an attribute, validate attribute values, customize error messages,<sup class="inline-citation"><a href="#Egan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Egan 2018, 19:27"></a></sup> track data corruption bugs, or perform dynamic computations on attribute lookup.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021"></a></sup> Descriptors are commonly defined at class level but when defined at module level they can be used to display deprecation warnings or implement lazy loading.<sup class="inline-citation"><a href="#Levkivskyi-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Levkivskyi 2017"></a></sup> 
+</p><p>It's been said that a good understanding of descriptors can improve a developer's coding skills.<sup class="inline-citation"><a href="#Starostin-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Starostin 2012"></a></sup> Descriptors are commonly used by library developers.<sup class="inline-citation"><a href="#Egan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Egan 2018, 1:25"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are some use cases of Python descriptors?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1066" height="680" src="/images/article/363/1714.1640438123.s.jpg" data-fullsrc="/images/article/363/1714.1640438123.jpg" title="An example descriptor that computes size on demand. Source: Hettinger 2021." alt="An example descriptor that computes size on demand. Source: Hettinger 2021."><div class="uk-thumbnail-caption">An example descriptor that computes size on demand. Source: Hettinger 2021.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Suppose there's a <code>Directory</code> class that has a <code>size</code> attribute to reflect the number of files in that directory. Naturally, its value can change dynamically as files are added or removed. Without descriptors, we might implement this as a method <code>get_size()</code>. The method will query the file system and obtain the current size.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021"></a></sup> 
+</p><p>Descriptors allow us to get the size dynamically while also accessing the size as a data attribute. Thus, we can say <code>d.size</code> rather than <code>d.get_size()</code>. Moreover, the behaviour of querying the file system was previously within <code>Directory.get_size()</code>. With descriptors, the behaviour is nicely encapsulated within the descriptor class <code>DirectorySize</code>.
+</p><p>Another use case of descriptors is to manage data access. For example, public attribute <code>age</code> is exposed in a <code>Person</code> class but managed privately as <code>_age</code> within a descriptor class. The descriptor class could also perform validations. For example, when assigning a value to <code>age</code> it can check if the value is a non-negative integer.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021"></a></sup> <sup class="inline-citation"><a href="#Egan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Egan 2018, 18:35"></a></sup> 
+</p><p>A real-world example of a descriptor is <code>GenericForeignKey</code> in Django.<sup class="inline-citation"><a href="#Egan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Egan 2018, 18:05"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>How can I implement Python's descriptor protocol?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1032" height="606" src="/images/article/363/9925.1640438149.s.gif" data-fullsrc="/images/article/363/9925.1640438149.gif" title="Illustrating __get__ and __set__ methods. Source: Adapted from Beaumont 2013, slides 16-17." alt="Illustrating __get__ and __set__ methods. Source: Adapted from Beaumont 2013, slides 16-17."><div class="uk-thumbnail-caption">Illustrating __get__ and __set__ methods. Source: Adapted from Beaumont 2013, slides 16-17.<sup class="inline-citation"><a href="#Beaumont-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Beaumont 2013, slides 16-17"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Assume one or more instances of TextWrapper class are instantiated as members of Email class. TextWrapper is the <strong>descriptor class</strong> and Email is the <strong>owner class</strong>. To support the descriptor protocol, TextWrapper implements the following methods (but not necessarily all):<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.2.2"></a></sup> 
+</p><ul class="list-in-ans">
+<li><code>__get__(self, instance, owner=None)</code>: Called when the attribute of the owner class or its instance is accessed. Eg. <code>print(e.sender)</code>.</li>
+<li><code>__set__(self, instance, value)</code>: Called to set the attribute on an instance of the owner class. Eg. <code>e.sender = 'foo'</code>.</li>
+<li><code>__delete__(self, instance)</code>: Called to delete the attribute on an instance of the owner class. Eg. <code>del(e.sender)</code>.</li>
+<li><code>__set_name__(self, owner, name)</code>: Called when the owner class is created. This allows descriptor instances to access their own name as defined in the owner class.<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.3"></a></sup> </li></ul><p>An object that has defined one or more of <code>__get__</code>, <code>__set__</code> or <code>__delete__</code> is a descriptor.<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.2.3"></a></sup> Descriptors work only as class variables of the owner class.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021, Closing thoughts"></a></sup> 
+</p><p>The statement <code>e.sender += 'bar'</code> will automatically call both <code>__get__</code> and <code>__set__</code>.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021, Managed attributes"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What's the difference between data and non-data descriptors?</article-question>
+          <article-answer><p>A descriptor that defines <code>__set__</code> and/or <code>__delete</code> is a <strong>data descriptor</strong>. A descriptor that defines only <code>__get__</code> is a <strong>non-data descriptor</strong>.<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.2.3"></a></sup> 
+</p><p>Data descriptors override redefinitions in instance dictionary whereas instances can override non-data descriptors.<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.2.3"></a></sup> 
+</p><p>For a descriptor that doesn't define <code>__get__</code>, attribute access will return the value from the instance dictionary. If this doesn't exist, the descriptor object is returned.<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.2.3"></a></sup> 
+</p><p>Non-data descriptors are typically used for methods.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021, Descriptor protocol"></a></sup> In fact, Python methods are implemented as non-data descriptors, including those decorated with <code>@staticmethod</code> and <code>@classmethod</code>. Instances can override these methods. On the other hand, <code>property()</code> function is implemented as a data descriptor, meaning that instances can't override its behaviour.<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.2.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Why do we need the descriptor protocol when we have <code>__getattr__</code>, <code>__setattr__</code> and <code>__delattr__</code>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="610" height="680" src="/images/article/363/3044.1640438185.s.jpg" data-fullsrc="/images/article/363/3044.1640438185.jpg" title="The descriptor method __set__ is better than __setattr__. Source: Adapted from Egan 2018, 4:50, 16:17." alt="The descriptor method __set__ is better than __setattr__. Source: Adapted from Egan 2018, 4:50, 16:17."><div class="uk-thumbnail-caption">The descriptor method __set__ is better than __setattr__. Source: Adapted from Egan 2018, 4:50, 16:17.<sup class="inline-citation"><a href="#Egan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Egan 2018, 4:50, 16:17"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Methods <code>__getattr__</code>, <code>__setattr__</code> and <code>__delattr__</code> allow us to customize the behaviour of attribute access. These methods are defined on the owner class. If the owner class has many attributes to manage, these methods could become complex to maintain. Method implementations may have ugly <code>if-else</code> constructs to manage the different attributes.
+</p><p>Descriptors offer a more modular, maintainable and extensible approach. Instead of the owner class controlling how attributes should be managed, the control is now with the class of the attribute being managed. In other words, descriptors have a say on how their instances should be managed.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021, Closing thoughts"></a></sup> 
+</p><p>In the figure, we see how any value assigned to a name attribute is capitalized. Method <code>__setattr__</code> of Person class can be used for this but requires the attribute be named "name". The descriptor protocol offers a better way. Class CapitalizedValue is a data descriptor that does the capitalization. Person class defines an attribute of name "name" but any other name could have been given.<sup class="inline-citation"><a href="#Egan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Egan 2018, 4:50, 16:17"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>How do Python descriptors work under the hood?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="845" height="680" src="/images/article/363/2281.1640438204.s.png" data-fullsrc="/images/article/363/2281.1640438204.png" title="Python internals of attribute get/set/delete. Source: Adapted from Cohen 2017b." alt="Python internals of attribute get/set/delete. Source: Adapted from Cohen 2017b."><div class="uk-thumbnail-caption">Python internals of attribute get/set/delete. Source: Adapted from Cohen 2017b.<sup class="inline-citation"><a href="#Cohen-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 2017b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>How Python descriptors work under the hood is basically about how the language does attribute access. Python applies a bunch of rules in a well-defined order of precedence. This is shown in the figure for both get and set/delete operations. These rules check whether class overrides the access methods <code>__getattribute__</code> and <code>__getattr__</code>, whether class or instance access is performed, and whether attribute is a descriptor object and what parts of the descriptor protocol are implemented.<sup class="inline-citation"><a href="#Cohen-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 2017b"></a></sup> 
+</p><p>We can see that for a get operation, data descriptor has higher precedence than instance attribute, which in turn has higher precedence than non-data descriptor.<sup class="inline-citation"><a href="#Cohen-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 2017b"></a></sup> 
+</p><p>We can summarize the lookups for instance and class attribute accesses:<sup class="inline-citation"><a href="#Cohen-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 2017b"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Get</strong>: <code>obj.x</code> ⇒ <code>Cls.__dict__['x'].__get__(obj, Cls)</code>and <code>Cls.x</code> ⇒ <code>Cls.__dict__['x'].__get__(None, Cls)</code></li>
+<li><strong>Set</strong>: <code>obj.x = v</code> ⇒ <code>Cls.__dict__['x'].__set__(obj, val)</code> and <code>Cls.x = v</code> ⇒ Regular override</li>
+<li><strong>Delete</strong>: <code>del obj.x</code> ⇒ <code>Cls.__dict__['x'].__delete__(obj)</code> and <code>del Cls.x</code> ⇒ Regular deletion</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What other features of Python are implemented by descriptors?</article-question>
+          <article-answer><p>Built-in functions <code>classmethod()</code>, <code>staticmethod()</code>, <code>property()</code>, and <code>functools.cached_property()</code> are all implemented as descriptors.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021, Closing thoughts"></a></sup> 
+</p><p>A <strong>property attribute</strong> is one that triggers method calls when accessed. Property is implemented as a data descriptor.<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.2.3"></a></sup> <sup class="inline-citation"><a href="#Arias-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Arias 2018"></a></sup> It has an easier interface than a descriptor and a different abstraction. The methods are typically defined in the same class in which the attribute resides. There are two ways to link methods to a property: (i) using the <code>property(fget=None, fset=None, fdel=None, doc=None)</code> built-in function; (ii) using decorators <code>@property</code>, <code>@x.setter</code> and <code>@x.deleter</code> where <code>x</code> is the name of the property and also the name of the methods so decorated.<sup class="inline-citation"><a href="#Python-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021b, class property"></a></sup> <sup class="inline-citation"><a href="#Cohen-2017a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 2017a"></a></sup> 
+</p><p>Another Python feature is <strong>slots</strong>, available as a class variable <code>__slots__</code>. This variable can be assigned all allowed attributes of the class and its instances. Thus, instances can't add new attributes. Instances also don't contain <code>__dict__</code> and <code>__weakref__</code> unless explicitly included in <code>__slots__</code>. Every item in <code>__slots__</code> is implemented as a descriptor.<sup class="inline-citation"><a href="#Python-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python Docs 2021a, sec. 3.3.2.4"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Could you share some tips for working with Python descriptors?</article-question>
+          <article-answer><p>For most use cases, or at least for beginners, property is a simpler interface than defining a descriptor from scratch. In fact, property has been called a "high-level descriptor builder" or a "descriptor factory".<sup class="inline-citation"><a href="#Cohen-2017b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 2017b"></a></sup> 
+</p><p>A read-only data descriptor can be constructed by defining both <code>__get__</code> and <code>__set__</code> but the latter is coded to raise an <code>AttributeError</code> exception.<sup class="inline-citation"><a href="#Hettinger-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2021, Descriptor protocol"></a></sup> 
+</p><p>We can use a descriptor to implement a one-time initialization. This is done by setting an internal flag in <code>__set__</code>.<sup class="inline-citation"><a href="#Cohen-2017a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 2017a"></a></sup> 
+</p><p>Descriptors enable many other use cases elegantly. Logging all accesses of an attribute can be implemented by a descriptor. When an attribute changes, we can update all dependent attributes, such as, updating area when circle radius changes. Lazy evaluation is another use case in which behaviour is invoked only when necessary.<sup class="inline-citation"><a href="#Cohen-2017a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cohen 2017a"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>1994</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Python 1.0 is released.<sup class="inline-citation"><a href="#van-Rossum-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van Rossum 2009"></a></sup> Descriptors don't exist in this initial release.<sup class="inline-citation"><a href="#Kuchling-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kuchling 2002"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2001</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Python 2.2 is released. This introduces <strong>descriptors</strong> into the language via <abbr data-title="» Python Enhancement Proposal">PEP</abbr> 252.<sup class="inline-citation"><a href="#van-Rossum-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van Rossum 2001"></a></sup> Descriptors themselves have the following attributes: <code>__name__</code>, <code>__doc__</code>, <code>__get__()</code>, <code>__set__()</code> and <code>__delete__()</code>. Descriptors are now used to support static methods and class methods. New features slots and properties are also new kinds of descriptors.<sup class="inline-citation"><a href="#Kuchling-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kuchling 2002"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Python 2.7.2 is released.<sup class="inline-citation"><a href="#Python-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Python 2011"></a></sup> In the accompanying documentation, Hettinger states in the <em>Descriptor HowTo Guide</em> that,<sup class="inline-citation"><a href="#Hettinger-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hettinger 2011"></a></sup></p><blockquote>Learning about descriptors not only provides access to a larger toolset, it creates a deeper understanding of how Python works and an appreciation for the elegance of its design.</blockquote></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In <abbr data-title="» Python Enhancement Proposal">PEP</abbr> 487, Teichmann proposes the use of <code>__set_name__()</code> initializer for descriptors. While a descriptor knows its owner when <code>__get__()</code> is called, it doesn't know its own name, that is, the instance name that the owner has defined. Method <code>__set_name__()</code> solves this problem.<sup class="inline-citation"><a href="#Teichmann-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Teichmann 2015"></a></sup> This feature is accepted for Python 3.6 (December 2016).<sup class="inline-citation"><a href="#Pranskevichus-and-Selivanov-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pranskevichus and Selivanov 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In <abbr data-title="» Python Enhancement Proposal">PEP</abbr> 549, Hastings proposes <strong>instance descriptors</strong>, since currently Python supports descriptors only as members of the type of an object.<sup class="inline-citation"><a href="#Hastings-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hastings 2017"></a></sup> This proposal is rejected in preference to a simpler proposal by Levkivskyi in <abbr data-title="» Python Enhancement Proposal">PEP</abbr> 562. The idea is to support <code>__getattr__()</code> and <code>__dir__()</code> at module level. These allow customization of module attribute access. Two use cases for this are deprecation warnings and lazy loading.<sup class="inline-citation"><a href="#Levkivskyi-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Levkivskyi 2017"></a></sup> This feature is accepted for Python 3.7 (June 2018).<sup class="inline-citation"><a href="#Pranskevichus-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pranskevichus 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="727" height="417" src="/images/article/363/9488.1640438228.s.png" data-fullsrc="/images/article/363/9488.1640438228.png" title="Use of the descriptor protocol in public repositories at GitHub. Source: Egan 2018, 8:08." alt="Use of the descriptor protocol in public repositories at GitHub. Source: Egan 2018, 8:08."><div class="uk-thumbnail-caption milestone-img-caption">Use of the descriptor protocol in public repositories at GitHub. Source: Egan 2018, 8:08.<sup class="inline-citation"><a href="#Egan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Egan 2018, 8:08"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>At PyCon Australia, Egan reveals his analysis of the use of the descriptor protocol in public GitHub repositories. Method <code>__get__()</code> is implemented 1.2 million times. Method <code>_set_name__()</code> is implemented the least since it's been around only since Python 3.6.<sup class="inline-citation"><a href="#Egan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Egan 2018, 8:08-8:40"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">Managed-Attribute</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">Set-Name</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">Module-Attribute</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>Managed-Attribute</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://docs.python.org/3/howto/descriptor.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2021-12-25</span>
+<span style="color: #808080; font-style: italic;"># An example of managed access in which obj._age is not exposed publicly</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> <span style="color: #dc143c;">logging</span>
+&nbsp;
+<span style="color: #dc143c;">logging</span>.<span style="color: black;">basicConfig</span><span style="color: black;">(</span>level<span style="color: #66cc66;">=</span><span style="color: #dc143c;">logging</span>.<span style="color: black;">INFO</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">class</span> LoggedAgeAccess:
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__get__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> obj<span style="color: #66cc66;">,</span> objtype<span style="color: #66cc66;">=</span><span style="color: #008000;">None</span><span style="color: black;">)</span>:
+        value <span style="color: #66cc66;">=</span> obj._age
+        <span style="color: #dc143c;">logging</span>.<span style="color: black;">info</span><span style="color: black;">(</span><span style="color: #483d8b;">'Accessing %r giving %r'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'age'</span><span style="color: #66cc66;">,</span> value<span style="color: black;">)</span>
+        <span style="color: #ff7700;font-weight:bold;">return</span> value
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__set__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> obj<span style="color: #66cc66;">,</span> value<span style="color: black;">)</span>:
+        <span style="color: #dc143c;">logging</span>.<span style="color: black;">info</span><span style="color: black;">(</span><span style="color: #483d8b;">'Updating %r to %r'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'age'</span><span style="color: #66cc66;">,</span> value<span style="color: black;">)</span>
+        obj._age <span style="color: #66cc66;">=</span> value
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">class</span> Person:
+&nbsp;
+    age <span style="color: #66cc66;">=</span> LoggedAgeAccess<span style="color: black;">(</span><span style="color: black;">)</span>             <span style="color: #808080; font-style: italic;"># Descriptor instance</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__init__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> name<span style="color: #66cc66;">,</span> age<span style="color: black;">)</span>:
+        <span style="color: #008000;">self</span>.<span style="color: black;">name</span> <span style="color: #66cc66;">=</span> name                <span style="color: #808080; font-style: italic;"># Regular instance attribute</span>
+        <span style="color: #008000;">self</span>.<span style="color: black;">age</span> <span style="color: #66cc66;">=</span> age                  <span style="color: #808080; font-style: italic;"># Calls __set__()</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> birthday<span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: black;">)</span>:
+        <span style="color: #008000;">self</span>.<span style="color: black;">age</span> +<span style="color: #66cc66;">=</span> <span style="color: #ff4500;">1</span>                   <span style="color: #808080; font-style: italic;"># Calls both __get__() and __set__()</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> mary <span style="color: #66cc66;">=</span> Person<span style="color: black;">(</span><span style="color: #483d8b;">'Mary M'</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">30</span><span style="color: black;">)</span>         <span style="color: #808080; font-style: italic;"># The initial age update is logged</span>
+INFO:root:Updating <span style="color: #483d8b;">'age'</span> to <span style="color: #ff4500;">30</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> dave <span style="color: #66cc66;">=</span> Person<span style="color: black;">(</span><span style="color: #483d8b;">'David D'</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">40</span><span style="color: black;">)</span>
+INFO:root:Updating <span style="color: #483d8b;">'age'</span> to <span style="color: #ff4500;">40</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #008000;">vars</span><span style="color: black;">(</span>mary<span style="color: black;">)</span>                          <span style="color: #808080; font-style: italic;"># The actual data is in a private attribute</span>
+<span style="color: black;">{</span><span style="color: #483d8b;">'name'</span>: <span style="color: #483d8b;">'Mary M'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'_age'</span>: <span style="color: #ff4500;">30</span><span style="color: black;">}</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> <span style="color: #008000;">vars</span><span style="color: black;">(</span>dave<span style="color: black;">)</span>
+<span style="color: black;">{</span><span style="color: #483d8b;">'name'</span>: <span style="color: #483d8b;">'David D'</span><span style="color: #66cc66;">,</span> <span style="color: #483d8b;">'_age'</span>: <span style="color: #ff4500;">40</span><span style="color: black;">}</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> mary.<span style="color: black;">age</span>                            <span style="color: #808080; font-style: italic;"># Access the data and log the lookup</span>
+INFO:root:Accessing <span style="color: #483d8b;">'age'</span> giving <span style="color: #ff4500;">30</span>
+<span style="color: #ff4500;">30</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> mary.<span style="color: black;">birthday</span><span style="color: black;">(</span><span style="color: black;">)</span>                     <span style="color: #808080; font-style: italic;"># Updates are logged as well</span>
+INFO:root:Accessing <span style="color: #483d8b;">'age'</span> giving <span style="color: #ff4500;">30</span>
+INFO:root:Updating <span style="color: #483d8b;">'age'</span> to <span style="color: #ff4500;">31</span>
+&nbsp;
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> dave.<span style="color: black;">name</span>                           <span style="color: #808080; font-style: italic;"># Regular attribute lookup isn't logged</span>
+<span style="color: #483d8b;">'David D'</span>
+<span style="color: #66cc66;">&gt;&gt;&gt;</span> dave.<span style="color: black;">age</span>                            <span style="color: #808080; font-style: italic;"># Only the managed attribute is logged</span>
+INFO:root:Accessing <span style="color: #483d8b;">'age'</span> giving <span style="color: #ff4500;">40</span>
+<span style="color: #ff4500;">40</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://docs.python.org/3/whatsnew/3.6.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2021-12-21</span>
+<span style="color: #808080; font-style: italic;"># Example showing how to use __set_name__()</span>
+<span style="color: #808080; font-style: italic;"># that allows access to the instance's name</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">class</span> IntField:
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__get__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> instance<span style="color: #66cc66;">,</span> owner<span style="color: black;">)</span>:
+        <span style="color: #ff7700;font-weight:bold;">return</span> instance.<span style="color: #0000cd;">__dict__</span><span style="color: black;">[</span><span style="color: #008000;">self</span>.<span style="color: black;">name</span><span style="color: black;">]</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__set__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> instance<span style="color: #66cc66;">,</span> value<span style="color: black;">)</span>:
+        <span style="color: #ff7700;font-weight:bold;">if</span> <span style="color: #ff7700;font-weight:bold;">not</span> <span style="color: #008000;">isinstance</span><span style="color: black;">(</span>value<span style="color: #66cc66;">,</span> <span style="color: #008000;">int</span><span style="color: black;">)</span>:
+            <span style="color: #ff7700;font-weight:bold;">raise</span> <span style="color: #008000;">ValueError</span><span style="color: black;">(</span>f<span style="color: #483d8b;">'expecting integer in {self.name}'</span><span style="color: black;">)</span>
+        instance.<span style="color: #0000cd;">__dict__</span><span style="color: black;">[</span><span style="color: #008000;">self</span>.<span style="color: black;">name</span><span style="color: black;">]</span> <span style="color: #66cc66;">=</span> value
+&nbsp;
+    <span style="color: #808080; font-style: italic;"># this is the new initializer:</span>
+    <span style="color: #ff7700;font-weight:bold;">def</span> __set_name__<span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> owner<span style="color: #66cc66;">,</span> name<span style="color: black;">)</span>:
+        <span style="color: #008000;">self</span>.<span style="color: black;">name</span> <span style="color: #66cc66;">=</span> name
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">class</span> Model:
+    int_field <span style="color: #66cc66;">=</span> IntField<span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">try</span>:
+    m <span style="color: #66cc66;">=</span> Model<span style="color: black;">(</span><span style="color: black;">)</span>
+    m.<span style="color: black;">int_field</span> <span style="color: #66cc66;">=</span> <span style="color: #483d8b;">'hello'</span>
+<span style="color: #ff7700;font-weight:bold;">except</span> <span style="color: #008000;">ValueError</span> <span style="color: #ff7700;font-weight:bold;">as</span> e:
+    <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span>e<span style="color: black;">)</span> <span style="color: #808080; font-style: italic;"># print would include the name "int_field"</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://www.python.org/dev/peps/pep-0562/</span>
+<span style="color: #808080; font-style: italic;"># Accessed: 2021-12-21</span>
+<span style="color: #808080; font-style: italic;"># Example showing how to show deprecation warnings</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># lib.py</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">from</span> <span style="color: #dc143c;">warnings</span> <span style="color: #ff7700;font-weight:bold;">import</span> warn
+&nbsp;
+deprecated_names <span style="color: #66cc66;">=</span> <span style="color: black;">[</span><span style="color: #483d8b;">"old_function"</span><span style="color: #66cc66;">,</span> ...<span style="color: black;">]</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> _deprecated_old_function<span style="color: black;">(</span>arg<span style="color: #66cc66;">,</span> other<span style="color: black;">)</span>:
+    ...
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__getattr__</span><span style="color: black;">(</span>name<span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">if</span> name <span style="color: #ff7700;font-weight:bold;">in</span> deprecated_names:
+        warn<span style="color: black;">(</span>f<span style="color: #483d8b;">"{name} is deprecated"</span><span style="color: #66cc66;">,</span> <span style="color: #008000;">DeprecationWarning</span><span style="color: black;">)</span>
+        <span style="color: #ff7700;font-weight:bold;">return</span> <span style="color: #008000;">globals</span><span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">[</span>f<span style="color: #483d8b;">"_deprecated_{name}"</span><span style="color: black;">]</span>
+    <span style="color: #ff7700;font-weight:bold;">raise</span> <span style="color: #008000;">AttributeError</span><span style="color: black;">(</span>f<span style="color: #483d8b;">"module {__name__} has no attribute {name}"</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># main.py</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">from</span> lib <span style="color: #ff7700;font-weight:bold;">import</span> old_function  <span style="color: #808080; font-style: italic;"># Works, but emits the warning</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Arias-2018">
+                  <a rel="nofollow" href="https://pabloariasal.github.io/2018/11/25/python-descriptors/" data-archivedts="20211225133822">
+            Arias, Pablo. 2018. "Python Descriptors Are Magical Creatures." Blog, November 25. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133822/https://pabloariasal.github.io/2018/11/25/python-descriptors/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:38:22 UTC"></i></a></li>
+              <li id="Beaumont-2013">
+                  <a rel="nofollow" href="https://www.slideshare.net/chrisbeaumont792/python-descriptors-demystified" data-archivedts="20211225133740">
+            Beaumont, Chris. 2013. "Python Descriptors Demystified." Via SlideShare, April 24. Accessed 2021-12-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133740/https://www.slideshare.net/chrisbeaumont792/python-descriptors-demystified"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:37:40 UTC"></i></a></li>
+              <li id="Cohen-2017a">
+                  <a rel="nofollow" href="https://medium.com/@chnlior/trespassing-the-python-property-and-staying-alive-part-1-dfe2a10178a4" data-archivedts="20220108123552">
+            Cohen, Lior. 2017a. "Trespassing the Python Property and Staying Alive — Part I." On Medium, November 30. Accessed 2021-12-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220108123552/https://medium.com/@chnlior/trespassing-the-python-property-and-staying-alive-part-1-dfe2a10178a4"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-08 12:35:52 UTC"></i></a></li>
+              <li id="Cohen-2017b">
+                  <a rel="nofollow" href="https://medium.com/@chnlior/trespassing-the-python-property-and-staying-alive-part-ii-dbd97dc9b056" data-archivedts="20211225133810">
+            Cohen, Lior. 2017b. "Trespassing the Python Property and Staying Alive — Part II." On Medium, December 17. Accessed 2021-12-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133810/https://medium.com/@chnlior/trespassing-the-python-property-and-staying-alive-part-ii-dbd97dc9b056"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:38:10 UTC"></i></a></li>
+              <li id="Egan-2018">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=lmcgtUw5djw" data-archivedts="20211225133757">
+            Egan, Matthew. 2018. "Describing Descriptors." PyCon AU, on YouTube, August 25. Accessed 2021-12-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133757/https://www.youtube.com/watch?v=lmcgtUw5djw"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:37:57 UTC"></i></a></li>
+              <li id="Hastings-2017">
+                  <a rel="nofollow" href="https://www.python.org/dev/peps/pep-0549/" data-archivedts="20211130123206">
+            Hastings, Larry. 2017. "PEP 549 -- Instance Descriptors." Python.org, September 4. Updated 2021-02-09. Accessed 2021-11-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211130123206/https://www.python.org/dev/peps/pep-0549/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-11-30 12:32:06 UTC"></i></a></li>
+              <li id="Hettinger-2011">
+                  <a rel="nofollow" href="https://python.readthedocs.io/en/v2.7.2/howto/descriptor.html" data-archivedts="20211225133646">
+            Hettinger, Raymond. 2011. "Descriptor HowTo Guide." Documentation, Python HOWTOs, v2.7.2, June 11. Updated 2013-09-08. Accessed 2021-12-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133646/https://python.readthedocs.io/en/v2.7.2/howto/descriptor.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:36:46 UTC"></i></a></li>
+              <li id="Hettinger-2021">
+                  <a rel="nofollow" href="https://docs.python.org/3/howto/descriptor.html" data-archivedts="20211225133708">
+            Hettinger, Raymond. 2021. "Descriptor HowTo Guide." Documentation, Python HOWTOs, v3.10.1, December 21. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133708/https://docs.python.org/3/howto/descriptor.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:37:08 UTC"></i></a></li>
+              <li id="Kuchling-2002">
+                  <a rel="nofollow" href="https://docs.python.org/3/whatsnew/2.2.html" data-archivedts="20211222043829">
+            Kuchling, A.M. 2002. "What’s New in Python 2.2." Release 2.2.2, October 14. Updated 2021-12-21. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211222043829/https://docs.python.org/3/whatsnew/2.2.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-22 04:38:29 UTC"></i></a></li>
+              <li id="Levkivskyi-2017">
+                  <a rel="nofollow" href="https://www.python.org/dev/peps/pep-0562/" data-archivedts="20211206232146">
+            Levkivskyi, Ivan. 2017. "PEP 562 -- Module __getattr__ and __dir__." Python.org, September 9. Updated 2018-07-08. Accessed 2021-11-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211206232146/https://www.python.org/dev/peps/pep-0562/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-06 23:21:46 UTC"></i></a></li>
+              <li id="Pranskevichus-2018">
+                  <a rel="nofollow" href="https://docs.python.org/3/whatsnew/3.7.html" data-archivedts="20211222043817">
+            Pranskevichus, Elvis, (ed). 2018. "What’s New in Python 3.7." Release 3.7, June 27. Updated 2021-12-21. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211222043817/https://docs.python.org/3/whatsnew/3.7.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-22 04:38:17 UTC"></i></a></li>
+              <li id="Pranskevichus-and-Selivanov-2016">
+                  <a rel="nofollow" href="https://docs.python.org/3/whatsnew/3.6.html" data-archivedts="20211222043803">
+            Pranskevichus, Elvis and Yury Selivanov, (eds). 2016. "What’s New in Python 3.6." Release 3.6, December 23. Updated 2021-12-21. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211222043803/https://docs.python.org/3/whatsnew/3.6.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-22 04:38:03 UTC"></i></a></li>
+              <li id="Python-2011">
+                  <a rel="nofollow" href="https://www.python.org/downloads/release/python-272/" data-archivedts="20211225133607">
+            Python. 2011. "Python 2.7.2." Downloads, Python, June 11. Accessed 2021-12-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133607/https://www.python.org/downloads/release/python-272/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:36:07 UTC"></i></a></li>
+              <li id="Python-Docs-2021a">
+                  <a rel="nofollow" href="https://docs.python.org/3/reference/datamodel.html" data-archivedts="20211225133618">
+            Python Docs. 2021a. "Data Model." Section 3, The Python Language Reference, v3.10.1, December 21. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133618/https://docs.python.org/3/reference/datamodel.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:36:18 UTC"></i></a></li>
+              <li id="Python-Docs-2021b">
+                  <a rel="nofollow" href="https://docs.python.org/3/library/functions.html" data-archivedts="20211225133707">
+            Python Docs. 2021b. "Built-in Functions." The Python Standard Library, v3.10.1, December 21. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133707/https://docs.python.org/3/library/functions.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:37:07 UTC"></i></a></li>
+              <li id="Starostin-2012">
+                  <a rel="nofollow" href="https://developer.ibm.com/tutorials/os-pythondescriptors/" data-archivedts="20211225133715">
+            Starostin, Alex. 2012. "Introduction to Python descriptors." Tutorial, IBM Developer, IBM, June 27. Updated 2012-06-26. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211225133715/https://developer.ibm.com/tutorials/os-pythondescriptors/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-25 13:37:15 UTC"></i></a></li>
+              <li id="Teichmann-2015">
+                  <a rel="nofollow" href="https://www.python.org/dev/peps/pep-0487/" data-archivedts="20211222043913">
+            Teichmann, Martin. 2015. "PEP 487 -- Simpler customisation of class creation." Python.org, February 27. Updated 2020-03-30. Accessed 2021-11-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211222043913/https://www.python.org/dev/peps/pep-0487/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-22 04:39:13 UTC"></i></a></li>
+              <li id="van-Rossum-2001">
+                  <a rel="nofollow" href="https://www.python.org/dev/peps/pep-0252/" data-archivedts="20211217152343">
+            van Rossum, Guido. 2001. "PEP 252 -- Making Types Look More Like Classes." Python.org, April 19. Updated 2021-12-21. Accessed 2021-11-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211217152343/https://www.python.org/dev/peps/pep-0252/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-12-17 15:23:43 UTC"></i></a></li>
+              <li id="van-Rossum-2009">
+                  <a rel="nofollow" href="https://python-history.blogspot.com/2009/01/brief-timeline-of-python.html" data-archivedts="20220108123531">
+            van Rossum, Guido. 2009. "A Brief Timeline of Python." Blog, The History of Python, January 20. Accessed 2021-12-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220108123531/https://python-history.blogspot.com/2009/01/brief-timeline-of-python.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-08 12:35:31 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://python.readthedocs.io/en/v2.7.2/howto/descriptor.html">Hettinger, Raymond. 2011. "Descriptor HowTo Guide." Documentation, Python HOWTOs, v2.7.2, June 11. Updated 2013-09-08. Accessed 2021-12-22.</a></li>
+                                      <li><a rel="nofollow" href="https://medium.com/@chnlior/trespassing-the-python-property-and-staying-alive-part-ii-dbd97dc9b056">Cohen, Lior. 2017b. "Trespassing the Python Property and Staying Alive — Part II." On Medium, December 17. Accessed 2021-12-22.</a></li>
+                                      <li><a rel="nofollow" href="https://www.youtube.com/watch?v=lmcgtUw5djw">Egan, Matthew. 2018. "Describing Descriptors." PyCon AU, on YouTube, August 25. Accessed 2021-12-22.</a></li>
+                                      <li><a rel="nofollow" href="https://www.youtube.com/watch?v=bKR8CmfJdlI">Gardner, Jonathan. 2019. "Managing Attribute Access and Descriptors." In: Theory of Python, Real Physics, on YouTube, November 30. Accessed 2021-12-22.</a></li>
+                                      <li><a rel="nofollow" href="https://deepsource.io/blog/demystifying-python-descriptor-protocol/">Karan. 2020. "Demystifying Python’s Descriptor Protocol." Blog, DeepSource, April 16. Accessed 2021-12-21.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.ionelmc.ro/2015/02/09/understanding-python-metaclasses/">Mărieș, Ionel Cristian. 2015. "Understanding Python metaclasses." Blog, ionel's codelog, February 9. Updated 2020-11-19. Accessed 2021-12-22.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1836
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 14
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1532
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                5
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              9754
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Python Descriptor." Version 5, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/python-descriptor</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 320.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/languages">languages</a>
+        <a href="/site-map/browse-articles/python">python</a>
+        <a href="/site-map/browse-articles/object-oriented">object-oriented</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/python-descriptor" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Getters and Setters
+    <a href="/site-map/add-article?title=Getters%20and%20Setters" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/magic-methods-in-python">Magic Methods in Python</a>
+      </li>
+<li>
+          <a href="/introspection-in-python">Introspection in Python</a>
+      </li>
+<li>
+      Abstraction in Python
+    <a href="/site-map/add-article?title=Abstraction%20in%20Python" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/python-oop">Python OOP</a>
+      </li>
+<li>
+          <a href="/object-oriented-programming-concepts">Object-Oriented Programming Concepts</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11675b66e6f.842c307126ffed56c7f3c6ba28bed272">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11675b66e6f.842c307126ffed56c7f3c6ba28bed272">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

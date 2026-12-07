@@ -1,0 +1,1436 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, LavaJ">
+    <meta name="description" content="SQL (Structured Query Language) is a language used to create, update and access data in a database. By carefully crafting SQL commands, a hacker can intentionally cause the application to fail, delete data, steal data or gain unauthorized access. This is what we call SQL injection or SQL Injection Attack (SQLIA). SQL itself is a highly flexible language, which creates opportunities for hackers to acquire sensitive information such as credit card details, user passwords or user IDs. .">
+    <title>SQL Injection</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/sql-injection" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://www.youtube.com">
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.doubleclick.net">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link rel="preconnect" href="https://www.google.com">
+        <link rel="preconnect" href="https://i.ytimg.com">
+        <link rel="preconnect" href="https://yt3.ggpht.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="SQL Injection">
+          <meta property="og:description" content="SQL (Structured Query Language) is a language used to create, update and access data in a database. By carefully crafting SQL commands, a hacker can intentionally cause the application to fail, delete data, steal data or gain unauthorized access. This is what we call SQL injection or SQL Injection Attack (SQLIA). SQL itself is a highly flexible language, which creates opportunities for hackers to acquire sensitive information such as credit card details, user passwords or user IDs. .">
+          <meta property="og:url" content="https://devopediaorg.github.io/sql-injection">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, LavaJ">
+          <meta property="article:published_time" content="2022-04-29T16:42:11Z">
+          <meta property="article:modified_time" content="2022-04-30T04:20:51Z">
+          <meta property="og:updated_time" content="2022-04-30T04:20:51Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/411/9195.1651292361.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/411/9195.1651292361.png">
+          <meta property="og:image:alt" content="Tools to detect and prevent SQLIA.  Source: https://www.cc.gatech.edu/fac/Alex.Orso/papers/halfond.viegas.orso.ISSSE06.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="SQL (Structured Query Language) is a language used to create, update and access data in a database. By carefully crafting SQL commands, a hacker can intentionally cause the application to fail, delete data, steal data or gain unauthorized access. This is what we call SQL injection or SQL Injection Attack (SQLIA). SQL itself is a highly flexible language, which creates opportunities for hackers to acquire sensitive information such as credit card details, user passwords or user IDs. .">
+          <meta name="twitter:title" content="SQL Injection">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/411/9195.1651292361.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/sql-injection"
+    },
+    "headline": "SQL Injection",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/411/9195.1651292361.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, LavaJ"
+    },
+    "keywords": "security, database, websecurity, privacy",
+    "wordcount": "2229",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/sql-injection",
+    "datePublished": "2022-04-29T16:42:11Z",
+    "dateCreated": "2022-03-16T04:10:59Z",
+    "dateModified": "2022-04-30T04:20:51Z",
+    "description": "SQL (Structured Query Language) is a language used to create, update and access data in a database. By carefully crafting SQL commands, a hacker can intentionally cause the application to fail, delete data, steal data or gain unauthorized access. This is what we call SQL injection or SQL Injection Attack (SQLIA). SQL itself is a highly flexible language, which creates opportunities for hackers to acquire sensitive information such as credit card details, user passwords or user IDs. ."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116835e36a6.c1db8316d29fedb1a20ccad64bd0f274">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116835e36a6.c1db8316d29fedb1a20ccad64bd0f274">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">SQL Injection</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="411" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need to worry about SQL injection?</a></li>
+            <li><a href="#qst-ans-1">Could you introduce SQL injection with a few examples?</a></li>
+            <li><a href="#qst-ans-2">What's the nature of SQL injection attacks?</a></li>
+            <li><a href="#qst-ans-3">What are the different types of SQL injection attacks?</a></li>
+            <li><a href="#qst-ans-4">What's a blind SQL injection?</a></li>
+            <li><a href="#qst-ans-5">What's a second-order SQL injection?</a></li>
+            <li><a href="#qst-ans-6">What evasion techniques do hackers use for advanced SQLIA?</a></li>
+            <li><a href="#qst-ans-7">Which tools help in detection and prevention of SQLIA?</a></li>
+            <li><a href="#qst-ans-8">What should developers do to protect against SQLIA?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    30 Apr 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/database">database</a>
+        <a href="/site-map/browse-articles/websecurity">websecurity</a>
+        <a href="/site-map/browse-articles/privacy">privacy</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/sql-injection" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Blind SQL Injection
+    <a href="/site-map/add-article?title=Blind%20SQL%20Injection" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Second-Order SQL Injection
+    <a href="/site-map/add-article?title=Second-Order%20SQL%20Injection" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/web-exploitation">Web Exploitation</a>
+      </li>
+<li>
+      Injection Attacks
+    <a href="/site-map/add-article?title=Injection%20Attacks" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Database Management System
+    <a href="/site-map/add-article?title=Database%20Management%20System" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Structured Query Language
+    <a href="/site-map/add-article?title=Structured%20Query%20Language" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">11</span>
+    <span class="">2022-04-30 04:20:51</span>
+    <div class="pull-right" data-id="411" data-vid="3652"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3652,3651</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">11,3652</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor update to tools image.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2022-04-29 16:42:11</span>
+    <div class="pull-right" data-id="411" data-vid="3651"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3651,3649</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,3651</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Merged some answers in Discussion. Added new developer question. Improved formatting and writing style. Improved milestones. Uploaded tools image as seen in cited source.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2022-04-29 04:49:36</span>
+    <div class="pull-right" data-id="411" data-vid="3649"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3649,3648</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,3649</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added or corrected details in references. Some formatting improvements.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2022-04-28 15:33:33</span>
+    <div class="pull-right" data-id="411" data-vid="3648"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3648,3647</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,3648</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Two more questions with answers added. Updated an image since earlier source could not be traced.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2022-04-28 04:58:51</span>
+    <div class="pull-right" data-id="411" data-vid="3647"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3647,3639</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,3647</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updating only See Also items.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2022-04-23 03:01:26</span>
+    <div class="pull-right" data-id="411" data-vid="3639"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3639,3585</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,3639</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/LavaJ" rel="nofollow noindex">LavaJ</a><br>
+      </div>
+      Working with the errors
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2022-03-27 02:44:27</span>
+    <div class="pull-right" data-id="411" data-vid="3585"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3585,3584</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,3585</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/LavaJ" rel="nofollow noindex">LavaJ</a><br>
+      </div>
+      Adding reference to the 6th question answer
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2022-03-27 02:22:13</span>
+    <div class="pull-right" data-id="411" data-vid="3584"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3584,3574</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,3584</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/LavaJ" rel="nofollow noindex">LavaJ</a><br>
+      </div>
+      Adding more questions and milestones
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-03-24 06:15:54</span>
+    <div class="pull-right" data-id="411" data-vid="3574"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3574,3556</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3574</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/LavaJ" rel="nofollow noindex">LavaJ</a><br>
+      </div>
+      Adding more questions and changing image description
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2022-03-16 05:28:02</span>
+    <div class="pull-right" data-id="411" data-vid="3556"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3556,3555</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,3556</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/LavaJ" rel="nofollow noindex">LavaJ</a><br>
+      </div>
+      Adding a question and answer with images
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2022-03-16 04:10:59</span>
+    <div class="pull-right" data-id="411" data-vid="3555"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,3555</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/LavaJ" rel="nofollow noindex">LavaJ</a><br>
+      </div>
+      Adding Summary
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3652" class="">2022-04-30 04:20:51 by arvindpdmn</option>
+                                <option value="3651" class="">2022-04-29 16:42:11 by arvindpdmn</option>
+                                <option value="3649" class="">2022-04-29 04:49:36 by arvindpdmn</option>
+                                <option value="3648" class="">2022-04-28 15:33:33 by arvindpdmn</option>
+                                <option value="3647" class="">2022-04-28 04:58:51 by arvindpdmn</option>
+                                <option value="3639" class="">2022-04-23 03:01:26 by LavaJ</option>
+                                <option value="3585" class="">2022-03-27 02:44:27 by LavaJ</option>
+                                <option value="3584" class="">2022-03-27 02:22:13 by LavaJ</option>
+                                <option value="3574" class="">2022-03-24 06:15:54 by LavaJ</option>
+                                <option value="3556" class="">2022-03-16 05:28:02 by LavaJ</option>
+                                <option value="3555" class="">2022-03-16 04:10:59 by LavaJ</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="1362.0" class=" " data-edittext="0. Hope to publish the article today. Noticed that most comments from previous review have been implemented. Good work. Pending work for reviewer noted below.
+1. Similar to the video, article can benefit from concrete examples of SQL injection and an explanation of the same.
+2. New question to add: talk about second-order SQL injection. Not covered anywhere.
+3. Nature and types questions: improve or confirm with other sources. 
+4. Tools: Any recent source that can be cited to confirm current answer?
+5. Milestones: how techniques have evolved, such as when evasions, blind attacks and second-order injections came about.">
+  <div class="item-head">
+        <span class="">2022-04-28 04:56:45</span>
+    <div class="pull-right" data-id="1362" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  0. Hope to publish the article today. Noticed that most comments from previous review have been implemented. Good work. Pending work for reviewer noted below.<br>1. Similar to the video, article can benefit from concrete examples of SQL injection and an explanation of the same.<br>2. New question to add: talk about second-order SQL injection. Not covered anywhere.<br>3. Nature and types questions: improve or confirm with other sources. <br>4. Tools: Any recent source that can be cited to confirm current answer?<br>5. Milestones: how techniques have evolved, such as when evasions, blind attacks and second-order injections came about.<br>
+</li>
+<li id="1353.3639" class=" " data-edittext="[Draft Approval Comment]
+Approving. Will review later.">
+  <div class="item-head">
+        <span class="">2022-04-23 03:01:26</span>
+    <div class="pull-right" data-id="1353" data-vid="3639">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Approving. Will review later.<br>
+</li>
+<li id="1313.0" class=" " data-edittext="0. Decent content for first review. Overall, article can benefit from concrete examples of SQL injection and an explanation of the same. Don&amp;#039;t rely only on the embedded video.
+1. Summary: content is fine but doesn&amp;#039;t read well. Writing style can be improved.
+2. Why question:
+- No need to list other types of attacks.
+- Introduce CWE and then describe CWE-89. It&amp;#039;s hard to interpret the table. Some explanation is needed, such as incidence rate.
+- Add quantitative information about the prevalence of SQL systems (MySQL, MariaDB, SQL Server, PostgreSQL, Oracle, etc.). This sets the scene why SQL injection is a real threat.
+3. Nature:
+- &amp;quot;such as appending a SQL server&amp;quot; and &amp;quot;and Buffer Overflows&amp;quot;: something wrong here. Idea is not clear.
+- Four main categories claimed but only three listed
+- The main categories must be explained deeper. The video is good but text must be expanded.
+- Evasion techniques can be moved to a separate question with further details. For evasion techniques see a useful summary table in the paper: https://www.f5.com/pdf/white-papers/sql-injection-detection-wp.pdf
+4. Ways:
+- Why is this in quotes: All attackers always have...
+- This answer must be improved vastly. Suggestions: Whole list can be compressed to a paragraph. Give specific examples in an image and explain that image.
+5. Types:
+- Just check if terminology of &amp;quot;types&amp;quot; and &amp;quot;nature&amp;quot; (earlier question) is common in industry. Because for both questions, answers mention &amp;quot;categories&amp;quot;.
+- &amp;quot;data is not send back&amp;quot;: grammar error: overall, do a self-review for grammar, spelling and sentence construction.
+- Answer will only confuse beginners: instead, if examples are included it will be a lot easier. Due to word limit, could create an image with examples.
+6. &amp;quot;Why do some papers&amp;quot;:
+- Not a likely question from a beginner
+- This question itself is not very useful but parts of the answer can be integrated into earlier questions (eg. nature or types )
+7. Victim: answer is not useful. If detection is not possible only via tools, then just mention it in a single line in the tools answer. I suggest removing this question.
+8. Tools:
+- Good work on the tools. However, all the cited sources are at least 15 years old. See if you can find more recent tools.
+- Perhaps, a new question or generalize this question to cover tools (including those used by testers) to discover SQL injection vulnerabilities. For example, see page 81 of http://http://index-of.es/EBooks/SQL%20Injection%20Attacks%20and%20Defense.pdf
+9. New question to add: talk about second-order SQL injection. Not covered anywhere.
+10. Milestones:
+- Change to present tense.
+- Most milestones are about breaches. It would nice to also include milestones about how techniques have evolved, such as when evasions, blind attacks and second-order injections came about.
+11. Media:
+- Phrack logo is not relevant. Relevant on an article dedicated to Phrack.
+- 2013 milestone table: not relevant info, table is okay for an article on OWASP. Remove image and let the text more describe the fact.
+- Video: 17 mins is long but allowing it since it&amp;#039;s a good video.
+- Cartoon: famous one: ref and cite from original source: https://xkcd.com/327/
+- Tools: good image although outdated (from 2006). Keep this image unless we can find a more recent image.
+12. References:
+- Happy with the sources selected: research papers have been selected over blogs. Inclusion of OWASP is also good.
+- Formatting of refs to be improved. Here&amp;#039;s an example: * [Kindy, Diallo Abdoulaye, and Al-Sakib Khan Pathan. 2011. &amp;quot;A survey on SQL injection: Vulnerabilities, attacks, and prevention techniques.&amp;quot; IEEE 15th International Symposium on Consumer Electronics (ISCE), pp. 468-471, June 14-17. doi: 10.1109/ISCE.2011.5973873. Accessed 2022-03-18.](https://sci-hub.hkvisa.net/10.1109/ISCE.2011.5973873)
+- When citing the above, include page or section number where relevant. Example, [(Kindy and Pathan 2011, pp. 34)] or [(Kindy and Pathan 2011, sec. 2.3)] . This helps readers to easily verify the information from source.
+- In the above example, notice how actual URL for download is given since the IEEE URL is behind a paywall. Based on this example, do check and correct other refs as well.
+13. Other observations:
+- We don&amp;#039;t support nested lists since answers are supposed to be short anyway. Avoid &amp;quot;-&amp;gt;&amp;quot; in types of SQL answer.
+- SQLIA used without expansion
+- Add in Further Reading two excellent sources that give high-level summary. Okay to duplicate items already in References.">
+  <div class="item-head">
+        <span class="">2022-03-29 12:00:32</span>
+    <div class="pull-right" data-id="1313" data-vid="0">-<br><span class="num-likes">2</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  0. Decent content for first review. Overall, article can benefit from concrete examples of SQL injection and an explanation of the same. Don't rely only on the embedded video.<br>1. Summary: content is fine but doesn't read well. Writing style can be improved.<br>2. Why question:<br>- No need to list other types of attacks.<br>- Introduce CWE and then describe CWE-89. It's hard to interpret the table. Some explanation is needed, such as incidence rate.<br>- Add quantitative information about the prevalence of SQL systems (MySQL, MariaDB, SQL Server, PostgreSQL, Oracle, etc.). This sets the scene why SQL injection is a real threat.<br>3. Nature:<br>- "such as appending a SQL server" and "and Buffer Overflows": something wrong here. Idea is not clear.<br>- Four main categories claimed but only three listed<br>- The main categories must be explained deeper. The video is good but text must be expanded.<br>- Evasion techniques can be moved to a separate question with further details. For evasion techniques see a useful summary table in the paper: <a rel="nofollow noopener" href="https://www.f5.com/pdf/white-papers/sql-injection-detection-wp.pdf" target="_blank">https://www.f5.com/pdf/white-papers/sql-injection-detection-wp.pdf</a><br>4. Ways:<br>- Why is this in quotes: All attackers always have...<br>- This answer must be improved vastly. Suggestions: Whole list can be compressed to a paragraph. Give specific examples in an image and explain that image.<br>5. Types:<br>- Just check if terminology of "types" and "nature" (earlier question) is common in industry. Because for both questions, answers mention "categories".<br>- "data is not send back": grammar error: overall, do a self-review for grammar, spelling and sentence construction.<br>- Answer will only confuse beginners: instead, if examples are included it will be a lot easier. Due to word limit, could create an image with examples.<br>6. "Why do some papers":<br>- Not a likely question from a beginner<br>- This question itself is not very useful but parts of the answer can be integrated into earlier questions (eg. nature or types )<br>7. Victim: answer is not useful. If detection is not possible only via tools, then just mention it in a single line in the tools answer. I suggest removing this question.<br>8. Tools:<br>- Good work on the tools. However, all the cited sources are at least 15 years old. See if you can find more recent tools.<br>- Perhaps, a new question or generalize this question to cover tools (including those used by testers) to discover SQL injection vulnerabilities. For example, see page 81 of <a rel="nofollow noopener" href="http://http://index-of.es/EBooks/SQL%20Injection%20Attacks%20and%20Defense.pdf" target="_blank">http://http://index-of.es/EBooks/SQL%20Injection%20Attacks%20and%20Defense.pdf</a><br>9. New question to add: talk about second-order SQL injection. Not covered anywhere.<br>10. Milestones:<br>- Change to present tense.<br>- Most milestones are about breaches. It would nice to also include milestones about how techniques have evolved, such as when evasions, blind attacks and second-order injections came about.<br>11. Media:<br>- Phrack logo is not relevant. Relevant on an article dedicated to Phrack.<br>- 2013 milestone table: not relevant info, table is okay for an article on OWASP. Remove image and let the text more describe the fact.<br>- Video: 17 mins is long but allowing it since it's a good video.<br>- Cartoon: famous one: ref and cite from original source: <a rel="nofollow noopener" href="https://xkcd.com/327/" target="_blank">https://xkcd.com/327/</a><br>- Tools: good image although outdated (from 2006). Keep this image unless we can find a more recent image.<br>12. References:<br>- Happy with the sources selected: research papers have been selected over blogs. Inclusion of OWASP is also good.<br>- Formatting of refs to be improved. Here's an example: * [Kindy, Diallo Abdoulaye, and Al-Sakib Khan Pathan. 2011. "A survey on SQL injection: Vulnerabilities, attacks, and prevention techniques." IEEE 15th International Symposium on Consumer Electronics (ISCE), pp. 468-471, June 14-17. doi: 10.1109/ISCE.2011.5973873. Accessed 2022-03-18.](<a rel="nofollow noopener" href="https://sci-hub.hkvisa.net/10.1109/ISCE.2011.5973873" target="_blank">https://sci-hub.hkvisa.net/10.1109/ISCE.2011.5973873</a>)<br>- When citing the above, include page or section number where relevant. Example, [(Kindy and Pathan 2011, pp. 34)] or [(Kindy and Pathan 2011, sec. 2.3)] . This helps readers to easily verify the information from source.<br>- In the above example, notice how actual URL for download is given since the IEEE URL is behind a paywall. Based on this example, do check and correct other refs as well.<br>13. Other observations:<br>- We don't support nested lists since answers are supposed to be short anyway. Avoid "-&gt;" in types of SQL answer.<br>- SQLIA used without expansion<br>- Add in Further Reading two excellent sources that give high-level summary. Okay to duplicate items already in References.<br>
+</li>
+<li id="1306.0" class=" " data-edittext="Four more questions identified in proposal stage:
+- What can be the intent of the attacker by using SQL Injection?
+- How to identify that we have become the victim of SQL Injection?
+- How to mitigate the risk of SQL Injection attacks?
+- Are there any tools to protect us from SQL Injection attacks?
+
+At least the last two must be answered before a review can happen. Article is too short at the moment.">
+  <div class="item-head">
+        <span class="">2022-03-26 09:31:22</span>
+    <div class="pull-right" data-id="1306" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Four more questions identified in proposal stage:<br>- What can be the intent of the attacker by using SQL Injection?<br>- How to identify that we have become the victim of SQL Injection?<br>- How to mitigate the risk of SQL Injection attacks?<br>- Are there any tools to protect us from SQL Injection attacks?<br><br>At least the last two must be answered before a review can happen. Article is too short at the moment.<br>
+</li>
+<li id="1304.0" class="last-one " data-edittext="Once you add the milestones, we can start the review.">
+  <div class="item-head">
+        <span class="">2022-03-26 06:48:16</span>
+    <div class="pull-right" data-id="1304" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Once you add the milestones, we can start the review.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we need to worry about SQL injection?</a></li>
+            <li><a href="#qst-ans-1">Could you introduce SQL injection with a few examples?</a></li>
+            <li><a href="#qst-ans-2">What's the nature of SQL injection attacks?</a></li>
+            <li><a href="#qst-ans-3">What are the different types of SQL injection attacks?</a></li>
+            <li><a href="#qst-ans-4">What's a blind SQL injection?</a></li>
+            <li><a href="#qst-ans-5">What's a second-order SQL injection?</a></li>
+            <li><a href="#qst-ans-6">What evasion techniques do hackers use for advanced SQLIA?</a></li>
+            <li><a href="#qst-ans-7">Which tools help in detection and prevention of SQLIA?</a></li>
+            <li><a href="#qst-ans-8">What should developers do to protect against SQLIA?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="674" height="217" src="/images/article/411/2954.1647408004.s.png" data-fullsrc="/images/article/411/2954.1647408004.png" title="A humohurous illustration of SQL injection via a student's name. Source: xkcd 2007." alt="A humohurous illustration of SQL injection via a student's name. Source: xkcd 2007."><div class="uk-thumbnail-caption">A humohurous illustration of <abbr data-title="» Structured Query Language">SQL</abbr> injection via a student's name. Source: xkcd 2007.<sup class="inline-citation"><a href="#xkcd-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="xkcd 2007"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Structured Query Language">SQL</abbr> (Structured Query Language) is a language used to create, update and access data in a database. By carefully crafting <abbr data-title="» Structured Query Language">SQL</abbr> commands, a hacker can intentionally cause the application to fail, delete data, steal data or gain unauthorized access. This is what we call <abbr data-title="» Structured Query Language">SQL</abbr> injection or <strong><abbr data-title="» Structured Query Language">SQL</abbr> Injection Attack (<abbr data-title="» SQL Injection Attack">SQLIA</abbr>)</strong>. <abbr data-title="» Structured Query Language">SQL</abbr> itself is a highly flexible language, which creates opportunities for hackers to acquire sensitive information such as credit card details, user passwords or user <abbr data-title="» Intrusion Detection">ID</abbr>s.<sup class="inline-citation"><a href="#Sadeghian-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sadeghian et al. 2013"></a></sup> .
+</p><p>There are various methods and tools to attack an <abbr data-title="» Structured Query Language">SQL</abbr> database. This article gives an overview of <abbr data-title="» Structured Query Language">SQL</abbr> injection attacks and what hackers aim to achieve. We also cover the types and techniques of <abbr data-title="» Structured Query Language">SQL</abbr> injection attacks. We note some possible preventive measures towards more secure database-driven websites.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Why do we need to worry about <abbr data-title="» Structured Query Language">SQL</abbr> injection?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1831" height="266" src="/images/article/411/4310.1651159730.s.png" data-fullsrc="/images/article/411/4310.1651159730.png" title="Summary of injection attacks in 2021. Source: OWASP 2022b." alt="Summary of injection attacks in 2021. Source: OWASP 2022b."><div class="uk-thumbnail-caption">Summary of injection attacks in 2021. Source: <abbr data-title="» Open Web Application Security Project">OWASP</abbr> 2022b.<sup class="inline-citation"><a href="#OWASP-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP 2022b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Common Weakness Enumeration">CWE</abbr> (Common Weakness Enumeration) is a system where all weaknesses and vulnerabilities are categorised concerning a particular system architecture, code, hardware or software. <strong><abbr data-title="» Common Weakness Enumeration">CWE</abbr>-89: <abbr data-title="» Structured Query Language">SQL</abbr> Injection</strong> notes that any data-rich software is vulnerable to attack when user information is stored in an <abbr data-title="» Structured Query Language">SQL</abbr>-based database. An attack can lead to loss of data confidentiality, access control and data integrity.<sup class="inline-citation"><a href="#MITRE-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MITRE 2021"></a></sup> 
+</p><p>Many widely adopted databases are based on <abbr data-title="» Structured Query Language">SQL</abbr> including Oracle, MySQL, Microsoft <abbr data-title="» Structured Query Language">SQL</abbr> Server, PostgreSQL and SQLite. In April 2022, these were in the first, second, third, fourth and tenth positions respectively.<sup class="inline-citation"><a href="#DB-Engines-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DB-Engines 2022"></a></sup> <abbr data-title="» SQL Injection Attack">SQLIA</abbr> techniques may slightly differ across databases but all are vulnerable if not properly secured.<sup class="inline-citation"><a href="#PortSwigger-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022b"></a></sup> 
+</p><p>In 2021, the Open Web Security Project (<abbr data-title="» Open Web Application Security Project">OWASP</abbr>) tested 94% of applications under study for injection attacks. They found that 19% had at least one of instance of a vulnerability type (called incidence rate). Injection category was the third-most serious risk and includes 33 <abbr data-title="» Common Weakness Enumeration">CWE</abbr>s. On a ten-point scale, 7+ values for both exploit and impact shows the threat of <abbr data-title="» SQL Injection Attack">SQLIA</abbr>. In the years 2004/2007/2010/2013/2017, injection attacks were in positions 6/2/1/1/1 respectively.<sup class="inline-citation"><a href="#OWASP-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP 2021b"></a></sup> <sup class="inline-citation"><a href="#J-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="J et al. 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Could you introduce <abbr data-title="» Structured Query Language">SQL</abbr> injection with a few examples?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/411/6009.1651159639.svg" data-fullsrc="/images/article/411/6009.1651159639.svg" title="SQL injection examples and their results. Source: Adapted from OWASP 2021." alt="SQL injection examples and their results. Source: Adapted from OWASP 2021."><div class="uk-thumbnail-caption"><abbr data-title="» Structured Query Language">SQL</abbr> injection examples and their results. Source: Adapted from <abbr data-title="» Open Web Application Security Project">OWASP</abbr> 2021.<sup class="inline-citation"><a href="#OWASP-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The figure illustrates a few examples, each affecting the application in a different way. In all cases, inputs submitted by hackers are directly used to form queries without proper validation.
+</p><p>The first example possibly represents a user sign-up form where the user is expected to enter first name and last name. Instead, a hacker enters first name that includes a single quote. Since single quote is normally used by developers to enclose values, the extra quote in input causes execution error. The application will not respond correctly to the user.<sup class="inline-citation"><a href="#OWASP-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP 2021"></a></sup> 
+</p><p>In the second example, the hacker submits the string <code>name' OR 'a'='a</code> for item name. In the resulting command, <code>'a'='a'</code> will match and return all records to the hacker. This is a serious data breach.<sup class="inline-citation"><a href="#OWASP-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP 2021"></a></sup> 
+</p><p>In the third example, using semi-colons, we execute multiple commands, called batched queries.<sup class="inline-citation"><a href="#PortSwigger-2022c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022c"></a></sup> Comment syntax <code>--</code> is used to ignore characters after the delete command. This attack results in a serious data loss.<sup class="inline-citation"><a href="#OWASP-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What's the nature of <abbr data-title="» Structured Query Language">SQL</abbr> injection attacks?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><div class="video-embed"><iframe class="uk-responsive-width" src="https://www.youtube.com/embed/ciNHn38EyRc" title="Embedded video" allowfullscreen=""></iframe></div><div class="uk-thumbnail-caption">A hands-on demo of <abbr data-title="» Structured Query Language">SQL</abbr> injection. Source: Computerphile 2016.<sup class="inline-citation"><a href="#Computerphile-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Computerphile 2016"></a></sup> </div></figure><p><abbr data-title="» SQL Injection Attack">SQLIA</abbr> can take many forms: identifying injectable parameters, performing database fingerprinting, determining database schema (table or column names, datatypes), adding/modifying/extracting data, performing denial of service (locking or dropping rows/tables/databases), evading detection, bypassing authentication, executing remote commands, performing privilege escalation, etc.<sup class="inline-citation"><a href="#Halfond-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Halfond et al. 2006, sec. 2.2"></a></sup> In general, a hacker tries to gather information about the database, uses that information to handcraft attacking commands, and finally execute those commands.<sup class="inline-citation"><a href="#Computerphile-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Computerphile 2016"></a></sup> 
+</p><p>These attacks can be placed into four categories:<sup class="inline-citation"><a href="#Kumar-and-Pateriya-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kumar and Pateriya 2012, sec. II"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong><abbr data-title="» Structured Query Language">SQL</abbr> Manipulation</strong>: Modify <abbr data-title="» Structured Query Language">SQL</abbr> statements possibly by changing the <code>WHERE</code> clause.</li>
+<li><strong>Code Injection</strong>: Insert extra <abbr data-title="» Structured Query Language">SQL</abbr> statements after the exploitable <abbr data-title="» Structured Query Language">SQL</abbr> statement. This is possible on databases that support multiple <abbr data-title="» Structured Query Language">SQL</abbr> requests. Semi-colons typically separate multiple queries.<sup class="inline-citation"><a href="#PortSwigger-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022b"></a></sup> <code>UNION</code> statements can be used provided the hacker knows the exact number columns and their data types returned by the exploited statement.<sup class="inline-citation"><a href="#PortSwigger-2022c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022c"></a></sup> </li>
+<li><strong>Function Call Injection</strong>: Insert function calls within the exploited <abbr data-title="» Structured Query Language">SQL</abbr> statement. This can not only manipulate data but also make operating system calls.</li>
+<li><strong>Buffer Overflows</strong>: A product of using a function call injection. Hacker exploits a weakness often found on unpatched servers.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are the different types of <abbr data-title="» Structured Query Language">SQL</abbr> injection attacks?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="919" height="259" src="/images/article/411/5981.1649415469.s.png" data-fullsrc="/images/article/411/5981.1649415469.png" title="SQLIA types and examples. Source: Adapted from Limpalair 2020." alt="SQLIA types and examples. Source: Adapted from Limpalair 2020."><div class="uk-thumbnail-caption"><abbr data-title="» SQL Injection Attack">SQLIA</abbr> types and examples. Source: Adapted from Limpalair 2020.<sup class="inline-citation"><a href="#Limpalair-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Limpalair 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Different types of <abbr data-title="» SQL Injection Attack">SQLIA</abbr> have been documented:<sup class="inline-citation"><a href="#Abikoye-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Abikoye et al. 2020, pp. 2-3"></a></sup> <sup class="inline-citation"><a href="#Halfond-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Halfond et al. 2006, sec. 4"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Boolean-based</strong>: Aka tautology attack. The use of <code>OR 2 = 2</code> within the <code>WHERE</code> clause makes other conditions in the clause redundant.</li>
+<li><strong>UNION-based</strong>: The <code>UNION</code> statements combines the results of separate queries. <code>' UNION SELECT username, password FROM users--</code> is an example injection. Where multiple columns have be retrieved within fewer columns, columns can be concatenated.<sup class="inline-citation"><a href="#PortSwigger-2022c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022c"></a></sup> </li>
+<li><strong>Error-based</strong>: Error messages can give information about database type. For example, a query that fails due to a <code>SUBSTRING</code> function call suggests that it's probably an Oracle database where the equivalent function is named <code>SUBSTR</code>.<sup class="inline-citation"><a href="#PortSwigger-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022b"></a></sup> </li>
+<li><strong>Batch Queries</strong>: Aka piggyback attack. For example on <abbr data-title="» Structured Query Language">SQL</abbr>-Server 2005, <code>; INSERT INTO users VALUES (‘Abubakar’, ‘1234’);#</code> ends the original statement, appends another statement and comments out any trailing characters with <code>#</code> character.</li>
+<li><strong>LIKE-based</strong>: Similar to tautology attack but based on pattern matching using <code>LIKE</code> and wildcard operator <code>%</code>. An example is <code>OR username LIKE 'S%'</code>.</li>
+<li><strong>Stored Procedure</strong>: Hacker executes built-in stored procedures using malicious <abbr data-title="» Structured Query Language">SQL</abbr> code injections.<sup class="inline-citation"><a href="#Kindy-and-Pathan-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kindy and Pathan 2011, pp. 468"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What's a blind <abbr data-title="» Structured Query Language">SQL</abbr> injection?</article-question>
+          <article-answer><p>A hacker typically submits an <abbr data-title="» Structured Query Language">SQL</abbr> query and gathers information from the response. Information can come back in the same channel (in-band) or in a separate channel such as email (out-of-band). But in blind <abbr data-title="» Structured Query Language">SQL</abbr> injection (aka inferential attack) the hacker obtains useful information even when no data or error message is returned to the hacker.<sup class="inline-citation"><a href="#Limpalair-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Limpalair 2020"></a></sup> The hacker does this by observing the behaviour. Blind injections can be Boolean-based or time-based.<sup class="inline-citation"><a href="#PortSwigger-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022b"></a></sup> <sup class="inline-citation"><a href="#Sadeghian-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sadeghian et al. 2013, pp. 266"></a></sup> 
+</p><p>With <strong>Boolean-based attacks</strong>, the hacker sees that true and false evaluations result in different behaviour. He then exploits this, perhaps over many queries, to eventually learn sensitive information such as the administrator's password.<sup class="inline-citation"><a href="#PortSwigger-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022b"></a></sup> 
+</p><p>With <strong>time-based attacks</strong>, the hacker can insert time delays into <abbr data-title="» Structured Query Language">SQL</abbr> command execution. These delays can be conditional or unconditional.<sup class="inline-citation"><a href="#PortSwigger-2022b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022b"></a></sup> Due to synchronous processing, these delays affect the <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> response to the client. Based on the query, the response time gives the hacker clues to what's going on.<sup class="inline-citation"><a href="#PortSwigger-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022a"></a></sup> For example, an observed delay can confirm that an injected condition was true; or adding <code>SLEEP(1)</code> to the <code>WHERE</code> clause can inform the number of matching records.<sup class="inline-citation"><a href="#Computerphile-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Computerphile 2016, 6:15"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What's a second-order <abbr data-title="» Structured Query Language">SQL</abbr> injection?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/411/1672.1651159706.svg" data-fullsrc="/images/article/411/1672.1651159706.svg" title="An example of second-order SQL injection. Source: PortSwigger 2022d." alt="An example of second-order SQL injection. Source: PortSwigger 2022d."><div class="uk-thumbnail-caption">An example of second-order <abbr data-title="» Structured Query Language">SQL</abbr> injection. Source: PortSwigger 2022d.<sup class="inline-citation"><a href="#PortSwigger-2022d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022d"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Second-order <abbr data-title="» Structured Query Language">SQL</abbr> injection occurs when the injected inputs don't do immediate damage. They're simply stored in the database as data. When later retrieved, they end up causing malicious executions. Second-order injections are in a way sophisticated because they bypass prevention techniques that're employed when inputs are validated. However, similar stringent validation may be lacking when data is retrieved from the database.<sup class="inline-citation"><a href="#PortSwigger-2022d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022d"></a></sup> <sup class="inline-citation"><a href="#Yan-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yan et al. 2014"></a></sup> 
+</p><p>The figure shows an example in which a hacker creates a user account with name that hides within it an update command. The system may at best check for length, valid characters and uniqueness of username. But at a later time, when the hacker logs in with this handcrafted username, it executes the update command and changes the administrator password. This effectively gives the hacker much more power to cause serious damage.<sup class="inline-citation"><a href="#PortSwigger-2022d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="PortSwigger 2022d"></a></sup> 
+</p><p>Second-order injections can be used to create tables or functions that can be exploited later when those constructs are triggered.<sup class="inline-citation"><a href="#Oracle-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oracle 2022"></a></sup> Shared search criteria, website statistics and customer services are some app features that may be exploited to achieve second-order injections.<sup class="inline-citation"><a href="#Ollmann-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ollmann 2014"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What evasion techniques do hackers use for advanced <abbr data-title="» SQL Injection Attack">SQLIA</abbr>?</article-question>
+          <article-answer><p>There are Intrusion Detection Systems (<abbr data-title="» Intrusion Detection Systems">IDS</abbr>s) and tools to detect and protect against common injections. Hackers have therefore evolved techniques to achieve more sophisticated attacks that basic systems may not detect:<sup class="inline-citation"><a href="#Sadeghian-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sadeghian et al. 2013, pp. 266-267"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Encoding</strong>: Instead of using plain ASCII characters, injections are <abbr data-title="» Uniform Resource Locator">URL</abbr>-encoded. Alternatively, UTF-8 or hexadecimal encoding may be used. For example, <code>5' OR '5'='5</code> is encoded as <code>%35%27%20%4F%52%20%27%35%27%3D%27%35</code>; or <code>admin</code> is encoded as <code>char(97,100,109,105,110)</code>.<sup class="inline-citation"><a href="#Abikoye-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Abikoye et al. 2020, pp. 3"></a></sup> </li>
+<li><strong>White-spacing</strong>: Whitespaces are not significant in <abbr data-title="» Structured Query Language">SQL</abbr>. Hackers therefore omit or insert extra whitespaces that may include line feeds, carriage returns and tabs. For example, <code>OR      '5'='5'</code>, <code>OR '5'='5'</code> and <code>OR'5'='5'</code> are equivalent.</li>
+<li><strong>Comment</strong>: Using multiline comments, attackers can subvert detection techniques that attempt to match signatures. For example, a <code>SELECT</code> query can be written as <code>SELE/**/CT</code> or <code>/**/ SELECT/**/</code>.</li>
+<li><strong>Capitalization</strong>: Where the database is configured to be case-insensitive, <code>AND</code> is same as <code>anD</code>.</li>
+<li><strong>Variation</strong>: Techniques in this group include concatenation, variables, and conversions. For example, <code>'UN'||'ION</code> is same as <code>UNION</code>. A statement is split into multiple variables and combined later for execution.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>Which tools help in detection and prevention of <abbr data-title="» SQL Injection Attack">SQLIA</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="839" height="680" src="/images/article/411/9195.1651292361.s.png" data-fullsrc="/images/article/411/9195.1651292361.png" title="Tools to detect and prevent SQLIA. Source: Adapted from Halfond et al. 2006, tables 1-2." alt="Tools to detect and prevent SQLIA. Source: Adapted from Halfond et al. 2006, tables 1-2."><div class="uk-thumbnail-caption">Tools to detect and prevent <abbr data-title="» SQL Injection Attack">SQLIA</abbr>. Source: Adapted from Halfond et al. 2006, tables 1-2.<sup class="inline-citation"><a href="#Halfond-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Halfond et al. 2006, tables 1-2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The figure show tools to either detect or prevent <abbr data-title="» SQL Injection Attack">SQLIA</abbr>, and their handling of different attack types.<sup class="inline-citation"><a href="#Halfond-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Halfond et al. 2006"></a></sup> A 2017 study noted that SQLCheck, SQLIPA, DB <abbr data-title="» Intrusion Detection Systems">IDS</abbr>, AMNESIA, SQLDOM and WebSSARI all achieve better than 90% protection.<sup class="inline-citation"><a href="#Zhu-and-Yan-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhu and Yan 2017, table 5"></a></sup> 
+</p><p>SQLrand is a proxy server between the web server and the database server. It receives randomized <abbr data-title="» Structured Query Language">SQL</abbr> from application and submits standard <abbr data-title="» Structured Query Language">SQL</abbr> to the database. All user inputs are treated as non-keywords.<sup class="inline-citation"><a href="#Boyd-and-Keromytis-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Boyd and Keromytis 2004, sec. 2"></a></sup> AMNESIA does static analysis of application code, constructs a model of valid queries and validates queries at runtime.<sup class="inline-citation"><a href="#Halfond-and-Orso-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Halfond and Orso 2006, sec. 1"></a></sup> WebSARRI is another tool that combines static analysis and runtime inspection.<sup class="inline-citation"><a href="#Huang-et-al.-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Huang et al. 2004"></a></sup> 
+</p><p>SQLDOM creates strongly-typed classes based on the database schema. These classes are used to generate <abbr data-title="» Structured Query Language">SQL</abbr> statements. It’s an object model as it's used with the help of object-oriented languages.<sup class="inline-citation"><a href="#McClure-and-Kruger-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="McClure and Kruger 2005"></a></sup> SQLCheck focuses on grammar and policy that are created and stored on the web server. User inputs are augmented with metacharacters and then passed to the checker for validation.<sup class="inline-citation"><a href="#Su-and-Wassermann-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Su and Wassermann 2006, sec. 2"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What should developers do to protect against <abbr data-title="» SQL Injection Attack">SQLIA</abbr>?</article-question>
+          <article-answer><p>While a production system may employ tools to detect and prevent <abbr data-title="» SQL Injection Attack">SQLIA</abbr>, there are some best practices that can developers can adopt to mitigate the possibility of <abbr data-title="» SQL Injection Attack">SQLIA</abbr> in the first place. Give users only limited database privileges. Application code probably never needs to drop or truncate tables.<sup class="inline-citation"><a href="#Vermeer-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vermeer 2021"></a></sup> Configure web server properly so that verbose error messages are not shown to users.<sup class="inline-citation"><a href="#UC-Berkeley-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="UC Berkeley 2022"></a></sup> 
+</p><p>Never trust user inputs. Don't rely only on client-side validation since they can be bypassed with curl, postman or similar tools. Do server-side validation.<sup class="inline-citation"><a href="#Vermeer-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vermeer 2021"></a></sup> Adopt safe coding practices. Put quotes around input strings. Replace single quote with two single quotes. Where numbers are expected, check that indeed only digits are present.<sup class="inline-citation"><a href="#Forristal-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Forristal 1998"></a></sup> 
+</p><p>Even better is to avoid using raw <abbr data-title="» Structured Query Language">SQL</abbr> statements formed from raw input strings. Use custom stored procedures and pass user inputs as parameters into these procedures.<sup class="inline-citation"><a href="#Forristal-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Forristal 1998"></a></sup> Many <abbr data-title="» Structured Query Language">SQL</abbr> databases support the <code>PREPARE</code> statement and pass in user inputs as parameters to such a statement. This avoids the unsafe practice of concatenating raw inputs to form queries.<sup class="inline-citation"><a href="#Vermeer-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vermeer 2021"></a></sup> 
+</p><p>Read <a rel="nofollow" class="article-link" href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"><abbr data-title="» Open Web Application Security Project">OWASP</abbr> <abbr data-title="» Structured Query Language">SQL</abbr> Injection Prevention Cheat Sheet</a><sup class="inline-citation"><a href="#OWASP-2022a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP 2022a"></a></sup> and <a rel="nofollow" class="article-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html"><abbr data-title="» Open Web Application Security Project">OWASP</abbr> Query Parameterization Cheat Sheet</a>.<sup class="inline-citation"><a href="#UC-Berkeley-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="UC Berkeley 2022"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Jeff Forristal (alias rain.forest.puppy) writes about <abbr data-title="» Structured Query Language">SQL</abbr> injection in the Phrack magazine. He notes that MS <abbr data-title="» Structured Query Language">SQL</abbr> Server 6.5 allows execution of <strong>batch commands</strong> and gives many examples to exploit this. He concludes,<sup class="inline-citation"><a href="#Forristal-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Forristal 1998"></a></sup></p><blockquote>Don't assume user's input is ok for <abbr data-title="» Structured Query Language">SQL</abbr> queries.</blockquote></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2003</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>As more and more web applications emerge, there's a need to find loopholes that may endanger the user's security. In this context, <em><abbr data-title="» Web Application Vulnerability and Error Scanner">WAVES</abbr> (Web Application Vulnerability and Error Scanner)</em> is first introduced. <abbr data-title="» Web Application Vulnerability and Error Scanner">WAVES</abbr> is a project developed by Hunag et al. to create a platform to assess web application security based on vulnerabilities such as <abbr data-title="» Structured Query Language">SQL</abbr> injection and cross-site scripting.<sup class="inline-citation"><a href="#Horner-and-Hyslip-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Horner and Hyslip 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2008</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>A hacker obtains access to 100 million debit and credit cards by hacking into the Heartland Payment System. As a result, Heartland pays around $140 million in fines and penalties.<sup class="inline-citation"><a href="#Lewis-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lewis 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Multiple attacks targeting Sony through Sony Pictures, Sony Music Japan and Sony Playstation Network occur. Personal information of 100 million users is leaked, causing a loss of $171 million. The attacks on Sony Pictures and Sony Music Japan used <abbr data-title="» Structured Query Language">SQL</abbr> injection.<sup class="inline-citation"><a href="#Horner-and-Hyslip-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Horner and Hyslip 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>As many as 47 MySQL databases on Apache web server get hacked. Hackers publicly post usernames, database schemas and passwords that they gathered using <strong>blind <abbr data-title="» Structured Query Language">SQL</abbr> injection</strong>. The breach includes hashed passwords of administrative accounts of webmaster, WordPress, root and forums.<sup class="inline-citation"><a href="#Rashid-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rashid 2011"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong><abbr data-title="» Open Web Application Security Project">OWASP</abbr> Top 10</strong> is published stating how injection attacks take top spot among all types of attacks. This top spot is maintained in a subsequent survey in 2017.<sup class="inline-citation"><a href="#J-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="J et al. 2015"></a></sup> The report notes that injection attacks are easy while the impact is severe.<sup class="inline-citation"><a href="#OWASP-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OWASP 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In a survey paper, Alwan and Younis mention two recent types of <abbr data-title="» SQL Injection Attack">SQLIA</abbr> called Fast Flux <abbr data-title="» SQL Injection Attack">SQLIA</abbr> and Compounded <abbr data-title="» SQL Injection Attack">SQLIA</abbr>. The latter is a combination of many attack techniques including <abbr data-title="» Distributed Denial of Service">DDoS</abbr> attack, <abbr data-title="» Domain Name System">DNS</abbr> hijacking, Cross-Site Scripting (XSS), and more.<sup class="inline-citation"><a href="#Alwan-and-Younis-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Alwan and Younis 2017, pp. 9-10"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Lewis of NCC Group shares a proof-of-concept of using <strong>Machine Learning to detect <abbr data-title="» SQL Injection Attack">SQLIA</abbr></strong> vulnerabilities. They use real-world vulnerability data (though limited in size) and limit their study to only MySQL.<sup class="inline-citation"><a href="#Lewis-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lewis 2019"></a></sup> They use <abbr data-title="» Support Vector Machines">SVM</abbr>-Multiclass. In 2021, Erdodi et al. propose using Reinforcement Learning instead with Markov decision process as the model for <abbr data-title="» SQL Injection Attack">SQLIA</abbr>.<sup class="inline-citation"><a href="#Erdodi-et-al.-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Erdodi et al. 2021"></a></sup> These are just two examples to illustrate the use of machine learning in <abbr data-title="» SQL Injection Attack">SQLIA</abbr>.</p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1208" height="657" src="/images/article/411/5897.1651249189.s.png" data-fullsrc="/images/article/411/5897.1651249189.png" title="Parse tree for Boolean-based SQLIA. Source: Abikoye et al. 2020, fig. 1." alt="Parse tree for Boolean-based SQLIA. Source: Abikoye et al. 2020, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Parse tree for Boolean-based <abbr data-title="» SQL Injection Attack">SQLIA</abbr>. Source: Abikoye et al. 2020, fig. 1.<sup class="inline-citation"><a href="#Abikoye-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Abikoye et al. 2020, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Abikoye et al. use the <strong>Knuth-Morris-Pratt (<abbr data-title="» Knuth-Morris-Pratt">KMP</abbr>) string matching algorithm</strong> to detect and prevent <abbr data-title="» SQL Injection Attack">SQLIA</abbr>. Based on syntactic analysis of various types of attacks, parse trees are designed. <abbr data-title="» Knuth-Morris-Pratt">KMP</abbr> algorithm is then used to compare user inputs against the known attack patterns.<sup class="inline-citation"><a href="#Abikoye-et-al.-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Abikoye et al. 2020"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Abikoye-et-al.-2020">
+                  <a rel="nofollow" href="https://jis-eurasipjournals.springeropen.com/articles/10.1186/s13635-020-00113-y" data-archivedts="20220327022417">
+            Abikoye, Oluwakemi Christiana, Abdullahi Abubakar, Ahmed Haruna Dokoro, Oluwatobi Noah Akande, and Aderonke Anthonia Kayode. 2020. "A novel technique to prevent SQL injection and cross-site scripting attacks using Knuth-Morris-Pratt string match algorithm." EURASIP Journal on Information Security, SpringerOpen, pp. 1-14, August 18. doi: 10.1186/s13635-020-00113-y. Accessed 2022-03-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220327022417/https://jis-eurasipjournals.springeropen.com/articles/10.1186/s13635-020-00113-y"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-27 02:24:17 UTC"></i></a></li>
+              <li id="Alwan-and-Younis-2017">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/320108029_Detection_and_Prevention_of_SQL_Injection_Attack_A_Survey" data-archivedts="20220327022353">
+            Alwan, Zainab S., and Manal F. Younis. 2017. "Detection and Prevention of SQL Injection Attack: A Survey." International Journal of Computer Science and Mobile Computing (IJCSMC), vol. 6, no.. 8, pp. 5-17, August. Accessed 2022-03-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220327022353/https://www.researchgate.net/publication/320108029_Detection_and_Prevention_of_SQL_Injection_Attack_A_Survey"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-27 02:23:53 UTC"></i></a></li>
+              <li id="Boyd-and-Keromytis-2004">
+                  <a rel="nofollow" href="https://link.springer.com/content/pdf/10.1007/978-3-540-24852-1_21.pdf" data-archivedts="20200326210250">
+            Boyd, Stephen W., and Angelos D. Keromytis. 2004. "SQLrand- Preventing SQL Injection Attacks." In: Jakobsson, M., Yung, M., Zhou, J. (eds), Applied Cryptography and Network Security, Lecture Notes in Computer Science, vol. 3089. Springer, Berlin, Heidelberg. doi: 10.1007/978-3-540-24852-1_21. Accessed 2022-03-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200326210250/https://link.springer.com/content/pdf/10.1007/978-3-540-24852-1_21.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-03-26 21:02:50 UTC"></i></a></li>
+              <li id="Computerphile-2016">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=ciNHn38EyRc" data-archivedts="20220327022332">
+            Computerphile. 2016. "Running an SQL Injection Attack." Computerphile, on YouTube, June 15. Accessed 2022-03-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220327022332/https://www.youtube.com/watch?v=ciNHn38EyRc"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-27 02:23:32 UTC"></i></a></li>
+              <li id="DB-Engines-2022">
+                  <a rel="nofollow" href="https://db-engines.com/en/ranking" data-archivedts="20220423030504">
+            DB-Engines. 2022. "DB-Engines Ranking." DB-Engines. Accessed 2022-04-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220423030504/https://db-engines.com/en/ranking"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-23 03:05:04 UTC"></i></a></li>
+              <li id="Erdodi-et-al.-2021">
+                  <a rel="nofollow" href="https://arxiv.org/abs/2101.03118v2" data-archivedts="20220429164403">
+            Erdodi, Laszlo, Åvald Åslaugson Sommervoll, and Fabio Massimo Zennaro. 2021. "Simulating SQL Injection Vulnerability Exploitation Using Q-Learning Reinforcement Learning Agents." arXiv, v2, May 22. Accessed 2022-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164403/https://arxiv.org/abs/2101.03118v2"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:44:03 UTC"></i></a></li>
+              <li id="Forristal-1998">
+                  <a rel="nofollow" href="http://phrack.org/issues/54/8.html" data-archivedts="20220429045203">
+            Forristal, Jeff. 1998. "NT Web Technology Vulnerabilities." Phrack Magazine, vol. 8, no. 54, December 25. Accessed 2022-03-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429045203/http://phrack.org/issues/54/8.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 04:52:03 UTC"></i></a></li>
+              <li id="Halfond-and-Orso-2006">
+                  <a rel="nofollow" href="https://www.cc.gatech.edu/home/orso/papers/halfond.orso.ICSEDEMO06.pdf" data-archivedts="20220429164536">
+            Halfond, William G.J., and Alessandro Orso. 2006. "Preventing SQL Injection Attacks Using AMNESIA." ICSE '06: Proceedings of the 28th international conference on Software engineering, pp 795–798, May 20-28. doi: 10.1145/1134285.1134416.Accessed 2022-03-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164536/https://www.cc.gatech.edu/home/orso/papers/halfond.orso.ICSEDEMO06.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:45:36 UTC"></i></a></li>
+              <li id="Halfond-et-al.-2006">
+                  <a rel="nofollow" href="https://www.cc.gatech.edu/fac/Alex.Orso/papers/halfond.viegas.orso.ISSSE06.pdf" data-archivedts="20220224213749">
+            Halfond, William G.J., Jeremy Viegas, and Alessandro Orso. 2006. "A Classification of SQL Injection Attacks and Countermeasures." Proceedings of the International Symposium on Secure Software Engineering, March. Accessed 2022-03-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220224213749/https://www.cc.gatech.edu/fac/Alex.Orso/papers/halfond.viegas.orso.ISSSE06.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-02-24 21:37:49 UTC"></i></a></li>
+              <li id="Horner-and-Hyslip-2017">
+                  <a rel="nofollow" href="https://commons.erau.edu/cgi/viewcontent.cgi?article=1475&amp;context=jdfsl" data-archivedts="20220423030613">
+            Horner, Matthew, and Thomas Hyslip. 2017. "SQL Injection: The Longest Running Sequel in Programming History." Journal of Digital Forensics, Security and Law, vol. 12, no. 2, article 10, pp. 97-108. doi: 10.15394/jdfsl.2017.1475.Accessed 2022-04-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220423030613/https://commons.erau.edu/cgi/viewcontent.cgi?article=1475&amp;context=jdfsl"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-23 03:06:13 UTC"></i></a></li>
+              <li id="Huang-et-al.-2004">
+                  <a rel="nofollow" href="https://www.iw3c2.org/WWW2004/docs/1p40.pdf">
+            Huang, Yao-Wen, Fang Yu, Christian Hang, Chung-Hung Tsai, D. T. Lee, and Sy-Yen Kuo. 2004. "Securing Web Application Code by Static Analysis and Runtime Protection." WWW '04: Proceedings of the 13th international conference on World Wide Web, pp. 40–52, May 17-20. doi: : 10.1145/988672.988679. Accessed 2022-03-24.
+          </a>
+                </li>
+              <li id="J-et-al.-2015">
+                  <a rel="nofollow" href="https://sci-hub.hkvisa.net/10.1109/ICoAC.2015.7562806" data-archivedts="20220423030224">
+            J, Abirami, Devakunchari R, and Valliyammai C. 2015. "A Top Web Security Vulnerability SQL Injection attack - Survey." IEEE Seventh International Conference on Advanced Computing (ICoAC), pp. 1-9, December 15-17. doi: 10.1109/ICoAC.2015.7562806. Accessed 2022-02-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220423030224/https://sci-hub.hkvisa.net/10.1109/ICoAC.2015.7562806"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-23 03:02:24 UTC"></i></a></li>
+              <li id="Kindy-and-Pathan-2011">
+                  <a rel="nofollow" href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.471.2308&amp;rep=rep1&amp;type=pdf" data-archivedts="20220423030307">
+            Kindy, Diallo Abdoulaye, and Al-Sakib Khan Pathan. 2011. "A survey on SQL injection: Vulnerabilities, attacks, and prevention techniques." IEEE 15th International Symposium on Consumer Electronics (ISCE), pp. 468-471, June 14-17. doi: 10.1109/ISCE.2011.5973873. Accessed 2022-03-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220423030307/https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.471.2308&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-23 03:03:07 UTC"></i></a></li>
+              <li id="Kumar-and-Pateriya-2012">
+                  <a rel="nofollow" href="https://sci-hub.hkvisa.net/10.1109/ICCCNT.2012.6396096" data-archivedts="20220429045106">
+            Kumar, Puspendra, and R.K. Pateriya. 2012. "A survey on SQL injection attacks, detection and prevention techniques." IEEE Third International Conference on Computing, Communication and Networking Technologies (ICCCNT'12), July 26-28. doi: 10.1109/ICCCNT.2012.6396096. Accessed 2022-03-03.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429045106/https://sci-hub.hkvisa.net/10.1109/ICCCNT.2012.6396096"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 04:51:06 UTC"></i></a></li>
+              <li id="Lewis-2015">
+                  <a rel="nofollow" href="https://www.forbes.com/sites/davelewis/2015/05/31/heartland-payment-systems-suffers-data-breach/?sh=576ab0f6744a" data-archivedts="20220327022701">
+            Lewis, Dave. 2015. "Heartland Payment Systems Suffers Data Breach." Forbes, May 31. Accessed 2022-03-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220327022701/https://www.forbes.com/sites/davelewis/2015/05/31/heartland-payment-systems-suffers-data-breach/?sh=576ab0f6744a"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-27 02:27:01 UTC"></i></a></li>
+              <li id="Lewis-2019">
+                  <a rel="nofollow" href="https://research.nccgroup.com/2019/06/18/project-ava-on-the-matter-of-using-machine-learning-for-web-application-security-testing-part-6-development-of-prototype-2-creating-a-sqli-poc/" data-archivedts="20220429164349">
+            Lewis, Matt. 2019. "Project Ava: On the Matter of Using Machine Learning for Web Application Security Testing – Part 6: Development of Prototype #2 – Creating a SQLi PoC." NCC Group, June 18. Accessed 2022-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164349/https://research.nccgroup.com/2019/06/18/project-ava-on-the-matter-of-using-machine-learning-for-web-application-security-testing-part-6-development-of-prototype-2-creating-a-sqli-poc/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:43:49 UTC"></i></a></li>
+              <li id="Limpalair-2020">
+                  <a rel="nofollow" href="https://cybr.com/beginner-archives/what-are-sql-injections-sqli-introduction-to-powerful-techniques/" data-archivedts="20220423030549">
+            Limpalair, Christophe. 2020. "What are SQL Injections (SQLi)? Introduction to powerful techniques." CYBR, August 17. Accessed 2022-04-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220423030549/https://cybr.com/beginner-archives/what-are-sql-injections-sqli-introduction-to-powerful-techniques/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-23 03:05:49 UTC"></i></a></li>
+              <li id="MITRE-2021">
+                  <a rel="nofollow" href="https://cwe.mitre.org/data/definitions/89.html" data-archivedts="20220316052825">
+            MITRE. 2021. "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')." CWE, The MITRE Corporation, October 26. Accessed 2022-02-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220316052825/https://cwe.mitre.org/data/definitions/89.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-16 05:28:25 UTC"></i></a></li>
+              <li id="McClure-and-Kruger-2005">
+                  <a rel="nofollow" href="http://www.sis.pitt.edu/jjoshi/courses/IS2620/Spring11/Paper3.pdf" data-archivedts="20220429164529">
+            McClure, Russell A., and Ingolf H. Kruger. 2005. "SQL DOM: Compile Time Checking of Dynamic SQL Statements." IEEE Proceedings 27th International Conference on Software Engineering, May 15-21, pp. 88-96. doi: 10.1109/ICSE.2005.1553551. Accessed 2022-03-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164529/http://www.sis.pitt.edu/jjoshi/courses/IS2620/Spring11/Paper3.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:45:29 UTC"></i></a></li>
+              <li id="OWASP-2013">
+                  <a rel="nofollow" href="https://owasp.org/www-pdf-archive/OWASP_Top_10_-_2013.pdf" data-archivedts="20220327022715">
+            OWASP. 2013. "OWASP TOP 10-2013." OWASP. Accessed 2022-03-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220327022715/https://owasp.org/www-pdf-archive/OWASP_Top_10_-_2013.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-03-27 02:27:15 UTC"></i></a></li>
+              <li id="OWASP-2021">
+                  <a rel="nofollow" href="https://owasp.org/www-community/attacks/SQL_Injection" data-archivedts="20220428153353">
+            OWASP. 2021. "SQL Injection." OWASP Community Pages, OWASP, May 26. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220428153353/https://owasp.org/www-community/attacks/SQL_Injection"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-28 15:33:53 UTC"></i></a></li>
+              <li id="OWASP-2021b">
+                  <a rel="nofollow" href="https://owasp.org/Top10/A00_2021_Introduction/" data-archivedts="20220429164430">
+            OWASP. 2021b. "Introduction - OWASP Top 10:2021." OWASP, November 16. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164430/https://owasp.org/Top10/A00_2021_Introduction/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:44:30 UTC"></i></a></li>
+              <li id="OWASP-2022a">
+                  <a rel="nofollow" href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">
+            OWASP. 2022a. "SQL Injection Prevention Cheat Sheet." Cheat Sheet Series, OWASP, April 12. Accessed 2022-04-28.
+          </a>
+                </li>
+              <li id="OWASP-2022b">
+                  <a rel="nofollow" href="https://owasp.org/Top10/A03_2021-Injection/" data-archivedts="20220429044956">
+            OWASP. 2022b. "A03:2021 – Injection." Top 10:2021 List, OWASP. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429044956/https://owasp.org/Top10/A03_2021-Injection/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 04:49:56 UTC"></i></a></li>
+              <li id="Ollmann-2014">
+                  <a rel="nofollow" href="https://research.nccgroup.com/wp-content/uploads/2020/07/second-order_code_injection_attacks._advanced_code_injection_techniques_and_testing_procedures.pdf" data-archivedts="20220429164414">
+            Ollmann, Gunter. 2014. "Second-order Code Injection Attacks: Advanced Code Injection Techniques and Testing Procedures." White paper, NGS Software. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164414/https://research.nccgroup.com/wp-content/uploads/2020/07/second-order_code_injection_attacks._advanced_code_injection_techniques_and_testing_procedures.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:44:14 UTC"></i></a></li>
+              <li id="Oracle-2022">
+                  <a rel="nofollow" href="https://download.oracle.com/oll/tutorials/SQLInjection/html/lesson1/les01_tm_attacks2.htm" data-archivedts="20220428153452">
+            Oracle. 2022. "Examples of Second Order SQL Injection Attack." Tutorial, Oracle. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220428153452/https://download.oracle.com/oll/tutorials/SQLInjection/html/lesson1/les01_tm_attacks2.htm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-28 15:34:52 UTC"></i></a></li>
+              <li id="PortSwigger-2022a">
+                  <a rel="nofollow" href="https://portswigger.net/web-security/sql-injection/blind" data-archivedts="20220429164236">
+            PortSwigger. 2022a. "Blind SQL injection." PortSwigger.Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164236/https://portswigger.net/web-security/sql-injection/blind"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:42:36 UTC"></i></a></li>
+              <li id="PortSwigger-2022b">
+                  <a rel="nofollow" href="https://portswigger.net/web-security/sql-injection/cheat-sheet" data-archivedts="20220428153448">
+            PortSwigger. 2022b. "SQL injection cheat sheet." PortSwigger. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220428153448/https://portswigger.net/web-security/sql-injection/cheat-sheet"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-28 15:34:48 UTC"></i></a></li>
+              <li id="PortSwigger-2022c">
+                  <a rel="nofollow" href="https://portswigger.net/web-security/sql-injection/union-attacks" data-archivedts="20220429164250">
+            PortSwigger. 2022c. "SQL injection UNION attacks." PortSwigger. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164250/https://portswigger.net/web-security/sql-injection/union-attacks"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:42:50 UTC"></i></a></li>
+              <li id="PortSwigger-2022d">
+                  <a rel="nofollow" href="https://portswigger.net/web-security/sql-injection" data-archivedts="20220429164305">
+            PortSwigger. 2022d. "SQL injection." PortSwigger. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164305/https://portswigger.net/web-security/sql-injection"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:43:05 UTC"></i></a></li>
+              <li id="Rashid-2011">
+                  <a rel="nofollow" href="https://www.eweek.com/blogs/security-watch/mysql.com-hacked-by-sql-injection-attack/">
+            Rashid, Fahmida Y. 2011. "MySQL.com Hacked by SQL Injection Attack." Blog, eWeek, TechnologyAdvice, March 28. Accessed 2022-03-24.
+          </a>
+                </li>
+              <li id="Sadeghian-et-al.-2013">
+                  <a rel="nofollow" href="https://sci-hub.hkvisa.net/10.1109/icicm.2013.52">
+            Sadeghian, Amirmohammad, Mazdak Zamani, and Suhaimi Ibrahim. 2013. "SQL Injection is Still Alive: A Study on SQL Injection Signature Evasion Techniques." IEEE International Conference on Informatics and Creative Multimedia, pp. 265-268, Sept 4-6. doi: 10.1109/ICICM.2013.52. Accessed 2022-01-18.
+          </a>
+                </li>
+              <li id="Su-and-Wassermann-2006">
+                  <a rel="nofollow" href="https://www.cs.ucdavis.edu/~su/publications/popl06.pdf" data-archivedts="20220124060642">
+            Su, Zhendong, and Gary Wassermann. 2006. "The Essence of Command Injection Attacks in Web Applications." Association for Computing Machinery (ACM) SIGPLAN Notices, vol. 41, no. 1, pp. 372–382, January 11. doi: 10.1145/1111037.1111070. Accessed 2022-03-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220124060642/https://www.cs.ucdavis.edu/~su/publications/popl06.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-24 06:06:42 UTC"></i></a></li>
+              <li id="UC-Berkeley-2022">
+                  <a rel="nofollow" href="https://security.berkeley.edu/education-awareness/how-protect-against-sql-injection-attacks">
+            UC Berkeley. 2022. "How to Protect Against SQL Injection Attacks." Berkeley Information Security Office, UC Berkeley. Accessed 2022-04-29.
+          </a>
+                </li>
+              <li id="Vermeer-2021">
+                  <a rel="nofollow" href="https://snyk.io/blog/sql-injection-cheat-sheet/" data-archivedts="20220429164319">
+            Vermeer, Brian. 2021. "SQL injection cheat sheet: 8 best practices to prevent SQL injection attacks." Blog, Synk, March 26. Accessed 2022-04-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429164319/https://snyk.io/blog/sql-injection-cheat-sheet/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 16:43:19 UTC"></i></a></li>
+              <li id="Yan-et-al.-2014">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/290768140_Detection_Method_of_the_Second-Order_SQL_Injection_in_Web_Applications" data-archivedts="20220428153441">
+            Yan, Lu, Xiaohong Li, Ruitao Feng, Zhiyong Feng, and Jing Hu. 2014. "Detection Method of the Second-Order SQL Injection in Web Applications." In: Liu, S., Duan, Z. (eds), Structured Object-Oriented Formal Language and Method, SOFL+MSVL 2013, Lecture Notes in Computer Science, vol. 8332. Springer, Cham. doi: 10.1007/978-3-319-04915-1_11. Accessed 2022-04-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220428153441/https://www.researchgate.net/publication/290768140_Detection_Method_of_the_Second-Order_SQL_Injection_in_Web_Applications"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-28 15:34:41 UTC"></i></a></li>
+              <li id="Zhu-and-Yan-2017">
+                  <a rel="nofollow" href="https://sci-hub.hkvisa.net/10.4018/IJDCF.2017100106" data-archivedts="20220429045215">
+            Zhu, Alex, and Wei Qi Yan. 2017. "Exploring Defense of SQL Injection Attack in Penetration Testing." International Journal of Digital Crime and Forensics, vol. 9, no. 4, pp. 62-71, October. doi: 10.4018/IJDCF.2017100106. Accessed 2022-04-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220429045215/https://sci-hub.hkvisa.net/10.4018/IJDCF.2017100106"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-29 04:52:15 UTC"></i></a></li>
+              <li id="xkcd-2007">
+                  <a rel="nofollow" href="https://xkcd.com/327/" data-archivedts="20220423030235">
+            xkcd. 2007. "Exploits of a Mom." xkcd, October 10. Accessed 2022-02-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220423030235/https://xkcd.com/327/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-04-23 03:02:35 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.researchgate.net/profile/Atefeh-Tajpour/publication/224172537_SQL_injection_detection_and_prevention_tools_assessment/links/53d90b070cf2a19eee83b096/SQL-injection-detection-and-prevention-tools-assessment.pdf">Tajpour, Atefeh, Mohammad Zaman Heydari, Maslin Masrom, and Suhaimi Ibrahim. 2010. "SQL injection detection and prevention tools assessment." IEEE 3rd International Conference on Computer Science and Information Technology, pp. 518-522, July 9-11. doi: 10.1109/ICCSIT.2010.5563777. Accessed 2022-03-16.</a></li>
+                                      <li><a rel="nofollow" href="https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.259.2515&amp;rep=rep1&amp;type=pdf">Rawat, Romil and Shailendra Kumar Shrivastav. 2012. "SQL injection attack Detection using SVM." International Journal of Computer Applications, vol. 42, no.13, pp. 1-4, March. doi: 10.5120/5749-7043. Accessed 2022-03-17.</a></li>
+                                      <li><a rel="nofollow" href="https://fastmotarjem.ir/statics/uploads/SQL_Injection_Detection_using_Machine_Learning.pdf">Joshi, Anamika, and Geetha V. 2014. "SQL Injection detection using machine learning." IEEE International Conference on Control, Instrumentation, Communication and Computational Technologies (ICCICCT), pp. 1111-1115, July 10-11. doi: 10.1109/ICCICCT.2014.6993127.Accessed 2022-03-19.</a></li>
+                                      <li><a rel="nofollow" href="https://sci-hub.hkvisa.net/10.1145/775152.775174">Huang, Yao-Wen, Shih-Kun Huang, Tsung-Po Lin, and Chung-Hung Tsai. 2003. "Web Application Security Assessment by Fault Injection and Behavior Monitoring." WWW '03: Proceedings of the 12th international conference on World Wide Web, pp. 148-159, May 20. doi: 10.1145/775152. Accessed 2022-04-06.</a></li>
+                                      <li><a rel="nofollow" href="https://sci-hub.hkvisa.net/10.1109/itnec.2017.8285104">Ping, Chen. 2017. "A second-order SQL injection detection method." IEEE 2nd Information Technology, Networking, Electronic and Automation Control Conference (ITNEC), pp., December 15-17. doi: 10.1109/ITNEC.2017.8285104. Accessed 2022-04-06.</a></li>
+                                      <li><a rel="nofollow" href="https://www.f5.com/pdf/white-papers/sql-injection-detection-wp.pdf">Vittie, Lori Mac. 2007. "SQL Injection Evasion Detection." White paper, F5 Networks, September. Accessed 2022-04-03.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2665
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="LavaJ" src="/images/avatar/google_102333475270263035785.jpg" alt="Avatar of user LavaJ">
+    <a href="/user/LavaJ" rel="nofollow noindex">LavaJ</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 6
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2602
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2229
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                11
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                5
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              15K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "SQL Injection." Version 11, April 30. Accessed 2026-11-29. https://devopediaorg.github.io/sql-injection</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    30 Apr 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 320.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/database">database</a>
+        <a href="/site-map/browse-articles/websecurity">websecurity</a>
+        <a href="/site-map/browse-articles/privacy">privacy</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/sql-injection" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Blind SQL Injection
+    <a href="/site-map/add-article?title=Blind%20SQL%20Injection" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Second-Order SQL Injection
+    <a href="/site-map/add-article?title=Second-Order%20SQL%20Injection" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/web-exploitation">Web Exploitation</a>
+      </li>
+<li>
+      Injection Attacks
+    <a href="/site-map/add-article?title=Injection%20Attacks" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Database Management System
+    <a href="/site-map/add-article?title=Database%20Management%20System" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Structured Query Language
+    <a href="/site-map/add-article?title=Structured%20Query%20Language" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116835e36a6.c1db8316d29fedb1a20ccad64bd0f274">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116835e36a6.c1db8316d29fedb1a20ccad64bd0f274">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

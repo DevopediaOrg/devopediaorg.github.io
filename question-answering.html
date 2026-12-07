@@ -1,0 +1,1529 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, abhip">
+    <meta name="description" content="Comparing different QA datasets. Source: Choi et al. 2018, table 1. Search engines, and information retrieval systems in general, help us obtain relevant documents to any search query. In reality, people want answers. Question Answering (QA) is about giving a direct answer in the form of a grammatically correct sentence.">
+    <title>Question Answering</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/question-answering" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Question Answering">
+          <meta property="og:description" content="Comparing different QA datasets. Source: Choi et al. 2018, table 1. Search engines, and information retrieval systems in general, help us obtain relevant documents to any search query. In reality, people want answers. Question Answering (QA) is about giving a direct answer in the form of a grammatically correct sentence.">
+          <meta property="og:url" content="https://devopediaorg.github.io/question-answering">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, abhip">
+          <meta property="article:published_time" content="2020-02-24T07:38:57Z">
+          <meta property="article:modified_time" content="2020-02-24T07:38:57Z">
+          <meta property="og:updated_time" content="2020-02-24T07:38:57Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/258/3370.1582528811.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/258/3370.1582528811.jpg">
+          <meta property="og:image:alt" content="Embeddings, BiLSTMs and attention used in DrQA.  Source: https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Comparing different QA datasets. Source: Choi et al. 2018, table 1. Search engines, and information retrieval systems in general, help us obtain relevant documents to any search query. In reality, people want answers. Question Answering (QA) is about giving a direct answer in the form of a grammatically correct sentence.">
+          <meta name="twitter:title" content="Question Answering">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/258/3370.1582528811.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/question-answering"
+    },
+    "headline": "Question Answering",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/258/3370.1582528811.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, abhip"
+    },
+    "keywords": "algorithms, artificial intelligence, natural language processing",
+    "wordcount": "2359",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/question-answering",
+    "datePublished": "2020-02-24T07:38:57Z",
+    "dateCreated": "2020-02-08T15:25:17Z",
+    "dateModified": "2020-02-24T07:38:57Z",
+    "description": "Comparing different QA datasets. Source: Choi et al. 2018, table 1. Search engines, and information retrieval systems in general, help us obtain relevant documents to any search query. In reality, people want answers. Question Answering (QA) is about giving a direct answer in the form of a grammatically correct sentence."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11654eda7f8.eb81b7f54fd97f5010c6ec865124b717">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11654eda7f8.eb81b7f54fd97f5010c6ec865124b717">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Question Answering</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="258" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the broad categories of questions answered by QA systems?</a></li>
+            <li><a href="#qst-ans-1">What are the main approaches or techniques used in question answering?</a></li>
+            <li><a href="#qst-ans-2">What are some variations of question answering systems?</a></li>
+            <li><a href="#qst-ans-3">What are the key challenges faced by question answering systems?</a></li>
+            <li><a href="#qst-ans-4">What are the steps in a typical question answering pipeline?</a></li>
+            <li><a href="#qst-ans-5">How are neural networks being used in question answering?</a></li>
+            <li><a href="#qst-ans-6">What are some useful datasets for training or evaluating question answering models?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    24 Feb 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/artificial%20intelligence">artificial intelligence</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/question-answering" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/text-summarization">Text Summarization</a>
+      </li>
+<li>
+          <a href="/information-retrieval">Information Retrieval</a>
+      </li>
+<li>
+      Visual Question Answering
+    <a href="/site-map/add-article?title=Visual%20Question%20Answering" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Dialogue System
+    <a href="/site-map/add-article?title=Dialogue%20System" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/semantic-role-labelling">Semantic Role Labelling</a>
+      </li>
+<li>
+          <a href="/named-entity-recognition">Named Entity Recognition</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">12</span>
+    <span class="">2020-02-24 07:38:57</span>
+    <div class="pull-right" data-id="258" data-vid="1980"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1980,1979</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">12,1980</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Content done. Images added. Publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">11</span>
+    <span class="">2020-02-22 03:21:05</span>
+    <div class="pull-right" data-id="258" data-vid="1979"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1979,1978</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">11,1979</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Uploaded some images. Work in progress.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2020-02-21 17:56:43</span>
+    <div class="pull-right" data-id="258" data-vid="1978"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1978,1973</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,1978</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Formatted refs/citations to standard form. Added some questions. One more milestone. Work in progress.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2020-02-19 19:52:49</span>
+    <div class="pull-right" data-id="258" data-vid="1973"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1973,1972</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,1973</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+      </div>
+      1963 Milestone
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2020-02-19 19:37:35</span>
+    <div class="pull-right" data-id="258" data-vid="1972"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1972,1971</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,1972</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+      </div>
+      Typo fixes
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2020-02-19 19:36:55</span>
+    <div class="pull-right" data-id="258" data-vid="1971"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1971,1967</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,1971</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+      </div>
+      Feb 19 abhip Update 1
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2020-02-15 16:47:31</span>
+    <div class="pull-right" data-id="258" data-vid="1967"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1967,1963</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,1967</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+      </div>
+      Corrected ref to SLP Jurafsky et al
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2020-02-12 18:46:31</span>
+    <div class="pull-right" data-id="258" data-vid="1963"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1963,1962</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1963</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+      </div>
+      Added Summary from Wiki and S&amp;LP by Jurafsky and Martin
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2020-02-11 17:23:40</span>
+    <div class="pull-right" data-id="258" data-vid="1962"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1962,1961</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1962</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+      </div>
+      corrected QA Dataset discussion question last line
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2020-02-11 17:22:35</span>
+    <div class="pull-right" data-id="258" data-vid="1961"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1961,1960</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1961</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+      </div>
+      Added draft for the QA Dataset question
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2020-02-11 16:46:33</span>
+    <div class="pull-right" data-id="258" data-vid="1960"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1960,1958</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1960</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+      </div>
+      Added Dataset papers and links in Further Reading, Added Question regarding datasets in Discussion
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2020-02-08 15:25:17</span>
+    <div class="pull-right" data-id="258" data-vid="1958"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1958</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version. Some questions, no answers yet. Added See Also items.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1980" class="">2020-02-24 07:38:57 by arvindpdmn</option>
+                                <option value="1979" class="">2020-02-22 03:21:05 by arvindpdmn</option>
+                                <option value="1978" class="">2020-02-21 17:56:43 by arvindpdmn</option>
+                                <option value="1973" class="">2020-02-19 19:52:49 by abhip</option>
+                                <option value="1972" class="">2020-02-19 19:37:35 by abhip</option>
+                                <option value="1971" class="">2020-02-19 19:36:55 by abhip</option>
+                                <option value="1967" class="">2020-02-15 16:47:31 by abhip</option>
+                                <option value="1963" class="">2020-02-12 18:46:31 by abhip</option>
+                                <option value="1962" class="">2020-02-11 17:23:40 by abhip</option>
+                                <option value="1961" class="">2020-02-11 17:22:35 by abhip</option>
+                                <option value="1960" class="">2020-02-11 16:46:33 by abhip</option>
+                                <option value="1958" class="">2020-02-08 15:25:17 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="339.0" class=" " data-edittext="@abhip, any citation for closed-domain QA?
+Plus, couldn&amp;#039;t find in reference what is claimed in the answer: &amp;quot;These datasets were first proposed in 1999.&amp;quot;">
+  <div class="item-head">
+        <span class="">2020-02-22 15:22:22</span>
+    <div class="pull-right" data-id="339" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  @abhip, any citation for closed-domain QA?<br>Plus, couldn't find in reference what is claimed in the answer: "These datasets were first proposed in 1999."<br>
+</li>
+<li id="338.0" class=" " data-edittext="Two things are pending
+1 - Resources to use
+2 - Closed Domain citation
+
+I think after the two it will be in an acceptable that. Plan to do that tonight. 
+
+Regardless of the state I would recommend editing and publishing tomorrow. I can update more info before the meetup">
+  <div class="item-head">
+        <span class="">2020-02-20 12:24:34</span>
+    <div class="pull-right" data-id="338" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+  </div>
+  Two things are pending<br>1 - Resources to use<br>2 - Closed Domain citation<br><br>I think after the two it will be in an acceptable that. Plan to do that tonight. <br><br>Regardless of the state I would recommend editing and publishing tomorrow. I can update more info before the meetup<br>
+</li>
+<li id="337.0" class=" " data-edittext="Let me know when you&amp;#039;re done. Then I can review and publish.">
+  <div class="item-head">
+        <span class="">2020-02-20 06:10:05</span>
+    <div class="pull-right" data-id="337" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Let me know when you're done. Then I can review and publish.<br>
+</li>
+<li id="336.0" class=" " data-edittext="thanks for the pointer Arvind. Corrected it :D">
+  <div class="item-head">
+        <span class="">2020-02-15 16:48:06</span>
+    <div class="pull-right" data-id="336" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+  </div>
+  thanks for the pointer Arvind. Corrected it :D<br>
+</li>
+<li id="334.0" class=" " data-edittext="For an example of Jurafsky and Martin reference, see https://devopediaorg.github.io/hidden-markov-model">
+  <div class="item-head">
+        <span class="">2020-02-13 12:57:16</span>
+    <div class="pull-right" data-id="334" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  For an example of Jurafsky and Martin reference, see <a rel="nofollow noopener" href="https://devopediaorg.github.io/hidden-markov-model" target="_blank">https://devopediaorg.github.io/hidden-markov-model</a><br>
+</li>
+<li id="333.0" class=" " data-edittext="@arvindpdmn
+Had some problem with the Jurafsky and Martin reference. Can you check and help.
+
+Thanks :D">
+  <div class="item-head">
+        <span class="">2020-02-12 18:47:13</span>
+    <div class="pull-right" data-id="333" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/abhip" rel="nofollow noindex">abhip</a><br>
+  </div>
+  @arvindpdmn<br>Had some problem with the Jurafsky and Martin reference. Can you check and help.<br><br>Thanks :D<br>
+</li>
+<li id="332.0" class="last-one " data-edittext="@abhip The question about datasets is valid. Thanks.">
+  <div class="item-head">
+        <span class="">2020-02-12 13:15:36</span>
+    <div class="pull-right" data-id="332" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  @abhip The question about datasets is valid. Thanks.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Which are the broad categories of questions answered by QA systems?</a></li>
+            <li><a href="#qst-ans-1">What are the main approaches or techniques used in question answering?</a></li>
+            <li><a href="#qst-ans-2">What are some variations of question answering systems?</a></li>
+            <li><a href="#qst-ans-3">What are the key challenges faced by question answering systems?</a></li>
+            <li><a href="#qst-ans-4">What are the steps in a typical question answering pipeline?</a></li>
+            <li><a href="#qst-ans-5">How are neural networks being used in question answering?</a></li>
+            <li><a href="#qst-ans-6">What are some useful datasets for training or evaluating question answering models?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1342" height="455" src="/images/article/258/7664.1582528691.s.png" data-fullsrc="/images/article/258/7664.1582528691.png" title="Comparing different QA datasets. Source: Choi et al. 2018, table 1." alt="Comparing different QA datasets. Source: Choi et al. 2018, table 1."><div class="uk-thumbnail-caption">Comparing different <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> datasets. Source: Choi et al. 2018, table 1.<sup class="inline-citation"><a href="#Choi-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Choi et al. 2018, table 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Search engines, and information retrieval systems in general, help us obtain relevant documents to any search query. In reality, people want answers.<sup class="inline-citation"><a href="#Klein-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Klein 2009"></a></sup> Question Answering (<abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>) is about giving a direct answer in the form of a grammatically correct sentence.<sup class="inline-citation"><a href="#Oh-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oh et al. 2011, sec. 1"></a></sup> 
+</p><p><abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> is a subfield of Computer Science. It's predominantly based on Information Retrieval and Natural Language Processing. Both questions and answers are in natural language.<sup class="inline-citation"><a href="#Wikipedia-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019"></a></sup> 
+</p><p><abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> is also related to an <abbr data-title="» Natural Language Processing">NLP</abbr> subfield called <em>text summarization</em>. Where answers are long and descriptive, they're probably summarized from different sources. In this case, <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> is also called <strong>focused summarization</strong> or <strong>query-based summarization</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.5"></a></sup> 
+</p><p>There are lots of datasets to train and evaluate <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> models. By late 2010s, neural network models have brought state-of-the-art results.<sup class="inline-citation"><a href="#Papers-With-Code-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Papers With Code 2020"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Which are the broad categories of questions answered by <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="704" height="641" src="/images/article/258/7979.1582528707.s.jpg" data-fullsrc="/images/article/258/7979.1582528707.jpg" title="Conceptually, a question type has three facets. Source: Oh et al. 2011, fig. 1." alt="Conceptually, a question type has three facets. Source: Oh et al. 2011, fig. 1."><div class="uk-thumbnail-caption">Conceptually, a question type has three facets. Source: Oh et al. 2011, fig. 1.<sup class="inline-citation"><a href="#Oh-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oh et al. 2011, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Factoid</strong> questions are the simplest. An example of this is "What is the population of the Bahamas?" Answers are short and factual, often identified by named entities.<sup class="inline-citation"><a href="#Oh-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oh et al. 2011, sec. 1"></a></sup> Variations of factoid questions include single answer, list of answers (such as "Which are the official languages of Singapore?"), or yes/no.<sup class="inline-citation"><a href="#Höffner-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Höffner et al. 2017, sec. 5.6"></a></sup> Questions typically ask what, where, when, which, who, or is.
+</p><p><abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> research started with factoid questions. Later, research progressed to questions that sought <strong>descriptive</strong> answers. "Why is the sky blue?" requires an explanation. "What is global warming?" requires a definition.<sup class="inline-citation"><a href="#Oh-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oh et al. 2011, sec. 1"></a></sup> Questions typically ask why, how or what.
+</p><p><strong>Closed-domain</strong> questions are about a specific domain such as medicine, environment, baseball, algebra, etc. <strong>Open-domain</strong> questions are regardless of the domain. Open-domain <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems use large collections of documents or knowledge bases covering diverse domains.<sup class="inline-citation"><a href="#Qi-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Qi 2019"></a></sup> 
+</p><p>When the system is given a single document to answer a question, we call it <strong>reading comprehension</strong>. If information has to be searched in multiple documents across domains, the term <strong>open-context open-domain <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr></strong> has been used.<sup class="inline-citation"><a href="#Qi-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Qi 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the main approaches or techniques used in question answering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1000" height="481" src="/images/article/258/8984.1582528726.s.png" data-fullsrc="/images/article/258/8984.1582528726.png" title="Architecture of a knowledge-based QA system with attention computed between question and candidate answers. Source: Zhang et al. 2016, fig. 1." alt="Architecture of a knowledge-based QA system with attention computed between question and candidate answers. Source: Zhang et al. 2016, fig. 1."><div class="uk-thumbnail-caption">Architecture of a knowledge-based <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> system with attention computed between question and candidate answers. Source: Zhang et al. 2016, fig. 1.<sup class="inline-citation"><a href="#Zhang-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2016, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems rely on external sources from where answers can be determined. Broad approaches are the following:<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 25"></a></sup> <sup class="inline-citation"><a href="#Satapathy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Satapathy 2018"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Information Retrieval-based</strong>: Extends traditional <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> pipeline. <em>Reading comprehension</em> is applied on each retrieved document to select a suitable named entity, sentence or paragraph. This has also been called <em>open domain <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr></em>.<sup class="inline-citation"><a href="#Yu-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yu et al. 2014, sec. 1"></a></sup> The web (or CommonCrawl), PubMed and Wikipedia are possible sources.</li>
+<li><strong>Knowledge-based</strong>: Facts are stored in knowledge bases. Questions are converted (by semantic parsers) into semantic representations, which are then used to query the knowledge bases. Knowledge could be stored in relational databases or as <abbr data-title="» Resource Description Framework">RDF</abbr> triples. This has also been called <em>semantic parsing-based <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr></em>.<sup class="inline-citation"><a href="#Zhang-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2016"></a></sup> DBpedia and Freebase are possible knowledge sources.</li>
+<li><strong>Hybrid</strong>: IBM's DeepQA is an example that combines both <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> and knowledge approaches.<sup class="inline-citation"><a href="#Satapathy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Satapathy 2018"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are some variations of question answering systems?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="492" height="680" src="/images/article/258/9756.1582528745.s.png" data-fullsrc="/images/article/258/9756.1582528745.png" title="Question answering in dialogue context. Source: Choi et al. 2018, fig. 1." alt="Question answering in dialogue context. Source: Choi et al. 2018, fig. 1."><div class="uk-thumbnail-caption">Question answering in dialogue context. Source: Choi et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Choi-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Choi et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>We note the following variations or specializations of <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems:
+</p><ul class="list-in-ans">
+<li><strong>Visual <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> (<abbr data-title="» Variational Quantum Algorithm
+» Visual QA
+» Visual Question Answering">VQA</abbr>)</strong>: Input is an image (or video) rather than text. <abbr data-title="» Variational Quantum Algorithm
+» Visual QA
+» Visual Question Answering">VQA</abbr> is at the intersection of computer vision and <abbr data-title="» Natural Language Processing">NLP</abbr>.<sup class="inline-citation"><a href="#Couto-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Couto 2018"></a></sup> <sup class="inline-citation"><a href="#Hudson-and-Manning-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hudson and Manning 2019"></a></sup> </li>
+<li><strong>Conversational <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr></strong>: In dialogue systems, there's a continuity of context. The current question may be incomplete or ambiguous but it can be resolved by looking at past interactions. <abbr data-title="» Conversational Question Answering">CoQA</abbr> and QuAC are two datasets for this purpose.<sup class="inline-citation"><a href="#Heidenreich-2018b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heidenreich 2018b"></a></sup> </li>
+<li><strong>Compositional <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr></strong>: Complex questions are decomposed into smaller parts, each answered individually, and then the final answers is composed.<sup class="inline-citation"><a href="#Oh-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oh et al. 2011"></a></sup> This technique is used in <abbr data-title="» Variational Quantum Algorithm
+» Visual QA
+» Visual Question Answering">VQA</abbr> as well.<sup class="inline-citation"><a href="#Hudson-and-Manning-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hudson and Manning 2019"></a></sup> </li>
+<li><strong>Domain-Specific <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr></strong>: Biomedical <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> is a specialized field where both domain patterns and knowledge can be exploited.<sup class="inline-citation"><a href="#Wasim-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wasim et al. 2017"></a></sup> AQuA is a dataset specific to algebra.<sup class="inline-citation"><a href="#DeepMind-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="DeepMind 2017"></a></sup> </li>
+<li><strong>Context-Specific <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr></strong>: Social media texts are informal. Models that do well on newswire <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> have been shown to do poorly on tweets.<sup class="inline-citation"><a href="#Xiong-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xiong et al. 2019"></a></sup> Community forums (Quora, StackOverflow) provide multi-sentence questions with often long answers that are upvoted or downvoted.<sup class="inline-citation"><a href="#Patra-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Patra 2017"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are the key challenges faced by question answering systems?</article-question>
+          <article-answer><p><abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems face two challenges: <strong>question complexity (depth)</strong> and <strong>domain size (breadth)</strong>. Systems are good at either of these but not both. An example of depth is "What's the cheapest bus to Chichen Itza leaving tomorrow?" A much simpler question is "Where is Chichen Itza?"<sup class="inline-citation"><a href="#Pasupat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pasupat 2016"></a></sup> 
+</p><p><strong>Common sense reasoning</strong> is challenging. For example, 'longest river' requires reverse sorting by length; 'by a margin of' involves some sort of comparison; 'at least' implies a lower cut-off.<sup class="inline-citation"><a href="#Pasupat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pasupat 2016"></a></sup> Temporal or spatial questions require reasoning about time or space relations.<sup class="inline-citation"><a href="#Höffner-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Höffner et al. 2017, sec. 5.6"></a></sup> 
+</p><p><strong>Lexical gap</strong> means that a concept can be expressed using different words. For example, we're looking for a 'city' but the question asks about a 'venue'.<sup class="inline-citation"><a href="#Pasupat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pasupat 2016"></a></sup> Approaches to solving this include string normalization, query expansion, and entailment.<sup class="inline-citation"><a href="#Höffner-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Höffner et al. 2017, sec. 5"></a></sup> 
+</p><p><strong>Ambiguity</strong> occurs when a word or phrase can have multiple meanings, only one of which is intended in a given context. The correct meaning can be obtained via corpus-based methods (distributional hypothesis) or resource-based methods.<sup class="inline-citation"><a href="#Höffner-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Höffner et al. 2017, sec. 5"></a></sup> 
+</p><p>Sometimes the answer is <strong>distributed</strong> across different sources. <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems need to align different knowledge ontologies. An alternative is to decompose the question into simpler queries and combine the answers later.<sup class="inline-citation"><a href="#Höffner-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Höffner et al. 2017, sec. 5"></a></sup> <sup class="inline-citation"><a href="#Oh-et-al.-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Oh et al. 2011, sec. 1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are the steps in a typical question answering pipeline?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1361" height="436" src="/images/article/258/8100.1582341365.s.png" data-fullsrc="/images/article/258/8100.1582341365.png" title="Pipeline of IR-based factoid QA systems. Source: Jurafsky and Martin 2019, fig. 25.2." alt="Pipeline of IR-based factoid QA systems. Source: Jurafsky and Martin 2019, fig. 25.2."><div class="uk-thumbnail-caption">Pipeline of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>-based factoid <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems. Source: Jurafsky and Martin 2019, fig. 25.2.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, fig. 25.2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>-based factoid <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>, tokens from the question or the question itself forms the query to the <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> system. Sometimes stopwords may be removed, the query rephrased or expanded. From the retrieved documents, relevant sentences or passages are extracted. Named entities, n-gram overlap, question keywords, and keyword proximity are some techniques at this stage. Finally, a suitable answer is picked. We can train classifiers to extract an answer. Features include answer type, matching pattern, number of matching keywords, keyword distance, punctuation location, etc. Neural network models are also common for answer selection.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 25.1"></a></sup> 
+</p><p>For knowledge-based <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>, the first step is to invoke a semantic parser to obtain a logical form for querying. Such a parser could be rule-based to extract common relations, or it could be learned via supervised machine learning. More commonly, semi-supervised or unsupervised methods are used based on web content. Such methods help us discover new knowledge relations in unstructured text. Relevant techniques include distant supervision, open information extraction and entity linking.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, sec. 25.2.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How are neural networks being used in question answering?</article-question>
+          <article-answer><p>Widespread use of neural networks for <abbr data-title="» Natural Language Processing">NLP</abbr> started with <strong>distributed representation</strong> for words. A feedforward model learned the representation as it was being trained on a language modelling task.<sup class="inline-citation"><a href="#Bengio-et-al.-2003" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bengio et al. 2003"></a></sup> In these representations, semantically similar words will be close to one another. The next development was towards <strong>compositional distributional semantics</strong>, where sentence-level representations are composed from word representations. These were more useful for question answering.<sup class="inline-citation"><a href="#Yu-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yu et al. 2014, sec. 2"></a></sup> 
+</p><p>Iyyer et al. reduced dependency parse trees to vector representations that were used to train an <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>.<sup class="inline-citation"><a href="#Iyyer-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Iyyer et al. 2014"></a></sup> Yu et al. used a <abbr data-title="» Convolutional Neural Network">CNN</abbr> for answer selection.<sup class="inline-citation"><a href="#Yu-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yu et al. 2014"></a></sup> A common approach to answer selection is to look at the similarity between question and answer in the semantic space.<sup class="inline-citation"><a href="#Bordes-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bordes et al. 2014"></a></sup> Later models added an attention layer between the question and its candidate answers.<sup class="inline-citation"><a href="#Zhang-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2016"></a></sup> Tan et al. evaluated BiLSTMs with attention and <abbr data-title="» Convolutional Neural Network">CNN</abbr>.<sup class="inline-citation"><a href="#Tan-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tan et al. 2016"></a></sup> Dynamic Coattention Network (<abbr data-title="» Dynamic Coattention Network">DCN</abbr>) is also based on attention.<sup class="inline-citation"><a href="#Xiong-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xiong et al. 2018"></a></sup> Facebook researchers combined a seq2seq model with multitasking.<sup class="inline-citation"><a href="#Fan-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fan et al. 2019"></a></sup> 
+</p><p>Transformer architecture has been applied for <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>. In fact, <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> was one of the tasks to which <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> was fine-tuned (on <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr>) and evaluated.<sup class="inline-citation"><a href="#Devlin-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin et al. 2019"></a></sup> BERTserini used fine-tuned <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> along with information retrieval from Wikipedia.<sup class="inline-citation"><a href="#Yang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang et al. 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are some useful datasets for training or evaluating question answering models?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1177" height="680" src="/images/article/258/7583.1582341504.s.jpg" data-fullsrc="/images/article/258/7583.1582341504.jpg" title="Distribution of trigram prefixes in questions of SQuAD and CoQA datasets. Source: Heidenreich 2018, fig. 3." alt="Distribution of trigram prefixes in questions of SQuAD and CoQA datasets. Source: Heidenreich 2018, fig. 3."><div class="uk-thumbnail-caption">Distribution of trigram prefixes in questions of <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> and <abbr data-title="» Conversational Question Answering">CoQA</abbr> datasets. Source: Heidenreich 2018, fig. 3.<sup class="inline-citation"><a href="#Heidenreich-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Heidenreich 2018, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Datasets are used for training and evaluating <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> systems. Based on the design and makeup, each dataset might evaluate different aspects of the system better.
+</p><p>Among the well-known datasets are Stanford Question Answering Dataset (<abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr>), Natural Question (<abbr data-title="» Natural Question">NQ</abbr>), Question Answering in Context (QuAC) and HotpotQA. All four are based on Wikipedia content.<sup class="inline-citation"><a href="#Choudhury-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Choudhury 2019"></a></sup> Conversational Question Answering (<abbr data-title="» Conversational Question Answering">CoQA</abbr>) is a dataset that's based on Wikipedia plus other sources.<sup class="inline-citation"><a href="#Reddy-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reddy et al. 2019"></a></sup> Wikipedia often presents data in tables. WikiTableQuestions is a dataset in which answers are in tables rather than freeform text.<sup class="inline-citation"><a href="#Pasupat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pasupat 2016"></a></sup> TyDi <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> is a multilingual dataset.<sup class="inline-citation"><a href="#Clark-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Clark 2020"></a></sup> TweetQA takes its data from Twitter.<sup class="inline-citation"><a href="#Xiong-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xiong et al. 2019"></a></sup> 
+</p><p><a rel="nofollow" class="article-link" href="http://qald.aksw.org/index.php">Question Answering over Linked Data (<abbr data-title="» Question Answering over Linked Data">QALD</abbr>)</a> is a series of datasets created from knowledge bases such as DBpedia, MusicBrainz, Drugbank and LinkedSpending.<sup class="inline-citation"><a href="#Diefenbach-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Diefenbach et al. 2017"></a></sup> 
+</p><p>Other datasets to note are ELI5, ShARC, MS MARCO, NewsQA,<sup class="inline-citation"><a href="#Choudhury-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Choudhury 2019"></a></sup> <abbr data-title="» Communications Management Unit">CMU</abbr> Wikipedia Factoid <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>, <abbr data-title="» Convolutional Neural Network">CNN</abbr>/DailyMail <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>, Microsoft WikiQA, Quora Question Pairs,<sup class="inline-citation"><a href="#Jacob-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jacob 2018"></a></sup> CuratedTREC, WebQuestions, WikiMovies,<sup class="inline-citation"><a href="#Chen-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2017, sec. 4"></a></sup> GeoQuery and ATIS.<sup class="inline-citation"><a href="#Pasupat-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pasupat 2016"></a></sup> 
+</p><p><a rel="nofollow" class="article-link" href="https://paperswithcode.com/task/question-answering">Papers With Code</a> lists dozens of datasets along with their respective state-of-the-art models.<sup class="inline-citation"><a href="#Papers-With-Code-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Papers With Code 2020"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1961</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="906" height="297" src="/images/article/258/1627.1582528767.s.png" data-fullsrc="/images/article/258/1627.1582528767.png" title="An example specification list for a question. Source: Green et al. 1961." alt="An example specification list for a question. Source: Green et al. 1961."><div class="uk-thumbnail-caption milestone-img-caption">An example specification list for a question. Source: Green et al. 1961.<sup class="inline-citation"><a href="#Green-et-al.-1961" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Green et al. 1961"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>MIT researchers implement a program named <em>Baseball</em>. It reads a question from a punched card. It references a dictionary of words and idioms to generate a "specification list", which is a canonical expression of what the question is asking. Content analysis involves syntactic phrase structures.<sup class="inline-citation"><a href="#Green-et-al.-1961" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Green et al. 1961"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1963</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Bertram Raphael at MIT publishes a memo titled <em>Operation of a Semantic Question-Answering System</em>. He describes a <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> model that accepts a restricted form of English. Factual information comes from a relational model. Program is written in LISP. Raphael credits LISP's list-processing capability for making the implementation a lot easier.<sup class="inline-citation"><a href="#Raphael-1963" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Raphael 1963"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>1993</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Developed at MIT, <em>START</em> goes online. This is probably the world's first web-based <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> system. It can answer questions on places, people, movies, dictionary definitions, etc.<sup class="inline-citation"><a href="#InfoLab-Group-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="InfoLab Group 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>1997</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>With the growth of web, <em>AskJeeves</em> is launched as an online <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> system. However, it basically does pattern matching against a knowledge base of questions and returns curated answers. If there's no match, it falls back to a web search.<sup class="inline-citation"><a href="#Klein-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Klein 2009"></a></sup> In February 2006, the system is rebranded as <em>Ask</em>.<sup class="inline-citation"><a href="#Wikipedia-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>1999</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At the 8th Text REtrieval Conference (TREC-8), a Question Answering track is introduced. This is to foster research in <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>. TREC-8 focuses on only open-domain closed-class questions (fact-based short answers).<sup class="inline-citation"><a href="#Voorhees-and-Tice-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Voorhees and Tice 2000"></a></sup> At future TREC events, the <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> track continues to produce <a rel="nofollow" class="article-link" href="https://trec.nist.gov/data/qamain.html">datasets for training and evaluation</a>.</p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2002</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="458" height="680" src="/images/article/258/1258.1582341525.s.png" data-fullsrc="/images/article/258/1258.1582341525.png" title="Coarse classes (bold) and fine classes from TREC-10 dataset. Source: Li and Roth 2002, table 1." alt="Coarse classes (bold) and fine classes from TREC-10 dataset. Source: Li and Roth 2002, table 1."><div class="uk-thumbnail-caption milestone-img-caption">Coarse classes (bold) and fine classes from TREC-10 dataset. Source: Li and Roth 2002, table 1.<sup class="inline-citation"><a href="#Li-and-Roth-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li and Roth 2002, table 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>It's helpful to identify the type of question being asked. Li and Roth propose a machine learning approach to <strong>question classification</strong>. Such a classification imposes constraints on potential answers. Due to ambiguity, their model allows for multiple classes for a single question. For example, "What do bats eat?" could belong to three class: food, plant, animal. The features used for learning include words, <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tags, chunks, head chunks, named entities, semantically related words, n-grams, and relations.<sup class="inline-citation"><a href="#Li-and-Roth-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li and Roth 2002"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1329" height="680" src="/images/article/258/2112.1582341544.s.jpg" data-fullsrc="/images/article/258/2112.1582341544.jpg" title="Architecture of IBM's DeepQA. Source: Ferrucci et al. 2010, fig. 6." alt="Architecture of IBM's DeepQA. Source: Ferrucci et al. 2010, fig. 6."><div class="uk-thumbnail-caption milestone-img-caption">Architecture of IBM's DeepQA. Source: Ferrucci et al. 2010, fig. 6.<sup class="inline-citation"><a href="#Ferrucci-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ferrucci et al. 2010, fig. 6"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>After about three years of effort, IBM Watson competes at human expert levels in terms precision, confidence and speed at the <em>Jeopardy!</em> quiz show. It's <em>DeepQA</em> architecture integrates many content sources and <abbr data-title="» Natural Language Processing">NLP</abbr> techniques. Answer candidates come with confidence measures. They're then scored using supporting evidence.<sup class="inline-citation"><a href="#Ferrucci-et-al.-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ferrucci et al. 2010"></a></sup> Watson wins <em>Jeopardy!</em> in February 2011.<sup class="inline-citation"><a href="#Markoff-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Markoff 2011"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="678" height="436" src="/images/article/258/4210.1582528789.s.png" data-fullsrc="/images/article/258/4210.1582528789.png" title="Use of CNN to obtain a sentence representation. Source: Yu et al. 2014, fig. 1." alt="Use of CNN to obtain a sentence representation. Source: Yu et al. 2014, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Use of <abbr data-title="» Convolutional Neural Network">CNN</abbr> to obtain a sentence representation. Source: Yu et al. 2014, fig. 1.<sup class="inline-citation"><a href="#Yu-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yu et al. 2014, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Yu et al. look at the specific task of answer selection. Using <strong>distributed representations</strong>, they look for answers that are semantically similar to the question. This is a departure from a classification approach that uses hand-crafted syntactic and semantic features. They use a bigram model with a convolutional layer and a average pooling layer. These capture syntactic structures and long-term dependencies without relying external parse trees.<sup class="inline-citation"><a href="#Yu-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yu et al. 2014"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1146" height="680" src="/images/article/258/3370.1582528811.s.jpg" data-fullsrc="/images/article/258/3370.1582528811.jpg" title="Embeddings, BiLSTMs and attention used in DrQA. Source: Jurafsky and Martin 2019, fig. 25.7." alt="Embeddings, BiLSTMs and attention used in DrQA. Source: Jurafsky and Martin 2019, fig. 25.7."><div class="uk-thumbnail-caption milestone-img-caption">Embeddings, BiLSTMs and attention used in DrQA. Source: Jurafsky and Martin 2019, fig. 25.7.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2019, fig. 25.7"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Chen et al. use Wikipedia as the knowledge source for open-domain <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr>. Answers are predicted as text spans. Earlier research typically consider a short piece of already identified text. Since the present approach searches over multiple large documents, they call it "machine reading at scale". Called <em>DrQA</em>, this system integrates document retrieval and document reading. Bigram features and bag-of-words weighted with <abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr> are used for retrieval. The reader uses BiLSTM each for the question and passages, with attention between the two.<sup class="inline-citation"><a href="#Chen-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2017"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="718" height="613" src="/images/article/258/5120.1582528830.s.png" data-fullsrc="/images/article/258/5120.1582528830.png" title="Fine-tuning of BERT for question answering. Source: Devlin et al. 2019, fig. 4c." alt="Fine-tuning of BERT for question answering. Source: Devlin et al. 2019, fig. 4c."><div class="uk-thumbnail-caption milestone-img-caption">Fine-tuning of <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> for question answering. Source: Devlin et al. 2019, fig. 4c.<sup class="inline-citation"><a href="#Devlin-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin et al. 2019, fig. 4c"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Researchers at Google release <strong><abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr></strong> that's trained on 3.3 billion words of unlabelled text. <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> is a pre-trained language model. As a sample task, they fine-tune <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> for question answering. <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> v1.1 and v2.0 datasets are used. Question and text containing the answer are concatenated to form the input sequence. Start and end tokens of the answer are predicted using softmax. For questions without answers, start/end tokens point to <code>[CLS]</code> token.<sup class="inline-citation"><a href="#Devlin-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Google release <em>Natural Questions (<abbr data-title="» Natural Question">NQ</abbr>)</em> dataset. It has 300K pairs plus 16K questions with answers from five different annotators. Answer comes from a Wikipedia page and the model is required to read the entire page. The questions themselves are based on real, anonymized, aggregated queries from Google Search.<sup class="inline-citation"><a href="#Kwiatkowski-and-Collins-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kwiatkowski and Collins 2019"></a></sup> Answers can be yes/no, long, long and short, or no answer.<sup class="inline-citation"><a href="#Kwiatkowski-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kwiatkowski et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1617" height="519" src="/images/article/258/8764.1582528851.s.png" data-fullsrc="/images/article/258/8764.1582528851.png" title="SQuAD 2.0 entry on Steam_engine with some question-answer pairs. Source: SQuAD 2020b." alt="SQuAD 2.0 entry on Steam_engine with some question-answer pairs. Source: SQuAD 2020b."><div class="uk-thumbnail-caption milestone-img-caption"><abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> 2.0 entry on Steam_engine with some question-answer pairs. Source: <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> 2020b.<sup class="inline-citation"><a href="#SQuAD-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SQuAD 2020b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>On <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> 2.0 dataset, many implementations start surpassing human performance. Many of these are based on the <strong>transformer neural network architecture</strong> including <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>, RoBERTa, XLNet, and ALBERT. Let's note that <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> 2.0 combines 100K questions from <abbr data-title="» Stanford Question Answering Dataset">SQuAD</abbr> 1.1 plus 50K unanswerable questions. When there's no answer, models are required to abstain from answering.<sup class="inline-citation"><a href="#SQuAD-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SQuAD 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="782" height="670" src="/images/article/258/4880.1582528867.s.png" data-fullsrc="/images/article/258/4880.1582528867.png" title="Unsupervised question generation to train a QA model. Source: Lewis et al. 2019, fig. 1." alt="Unsupervised question generation to train a QA model. Source: Lewis et al. 2019, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Unsupervised question generation to train a <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> model. Source: Lewis et al. 2019, fig. 1.<sup class="inline-citation"><a href="#Lewis-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lewis et al. 2019, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Since datasets are available only for some domains and languages, Lewis et al. propose a method to synthesize questions to train <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr> models. Passages are randomly selected from documents. Random noun phrases or named entities are picked as answers. "Fill-in-the-blanks" questions are generated. Using neural machine translation (<abbr data-title="» Neural Machine Translation
+» Neural Machine Translattion">NMT</abbr>), these are converted into natural questions.<sup class="inline-citation"><a href="#Lewis-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lewis et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="973" height="485" src="/images/article/258/1122.1582528901.s.png" data-fullsrc="/images/article/258/1122.1582528901.png" title="In Finnish, words 'day' and 'week' are represented differently in question and answer. Source: Clark 2020." alt="In Finnish, words 'day' and 'week' are represented differently in question and answer. Source: Clark 2020."><div class="uk-thumbnail-caption milestone-img-caption">In Finnish, words 'day' and 'week' are represented differently in question and answer. Source: Clark 2020.<sup class="inline-citation"><a href="#Clark-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Clark 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Google Research releases <em>TyDi <abbr data-title="» Quality Assurance
+» Question Answering">QA</abbr></em>, a typologically diverse multilingual dataset. It has 200K question-answer pairs from 11 languages. To avoid shared words in a pair, a human was asked to frame a question when they didn't know the answer. Google Search identified a suitable Wikipedia article to answer the question. The person then marked the answer. Researchers expect their model to generalize well to many languages.<sup class="inline-citation"><a href="#Clark-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Clark 2020"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Bengio-et-al.-2003">
+                  <a rel="nofollow" href="http://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf" data-archivedts="20200621022050">
+            Bengio, Yoshua, Réjean Ducharme, Pascal Vincent, and Christian Jauvin. 2003. "A Neural Probabilistic Language Model." Journal of Machine Learning Research, vol. 3, pp. 1137–1155. Accessed 2020-02-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022050/http://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:20:50 UTC"></i></a></li>
+              <li id="Bordes-et-al.-2014">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1404.4326" data-archivedts="20200621022237">
+            Bordes, Antoine, Jason Weston, and Nicolas Usunier. 2014. "Open Question Answering with Weakly Supervised Embedding Models." arXiv, v1, April 16. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022237/https://arxiv.org/abs/1404.4326"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:22:37 UTC"></i></a></li>
+              <li id="Chen-et-al.-2017">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P17-1171/" data-archivedts="20200621022111">
+            Chen, Danqi, Adam Fisch, Jason Weston, and Antoine Bordes. 2017. "Reading Wikipedia to Answer Open-Domain Questions." Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 1870-1879, July. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022111/https://www.aclweb.org/anthology/P17-1171/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:21:11 UTC"></i></a></li>
+              <li id="Choi-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D18-1241/" data-archivedts="20200621022322">
+            Choi, Eunsol, He He, Mohit Iyyer, Mark Yatskar, Wen-tau Yih, Yejin Choi, Percy Liang, and Luke Zettlemoyer. 2018. "QuAC: Question Answering in Context." Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, pp. 2174-2184, October-November. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022322/https://www.aclweb.org/anthology/D18-1241/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:23:22 UTC"></i></a></li>
+              <li id="Choudhury-2019">
+                  <a rel="nofollow" href="https://analyticsindiamag.com/10-question-answering-datasets-to-build-robust-chatbot-systems/" data-archivedts="20200621022356">
+            Choudhury, Ambika. 2019. "10 Question-Answering Datasets To Build Robust Chatbot Systems." Analytics India Magazine, September 27. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022356/https://analyticsindiamag.com/10-question-answering-datasets-to-build-robust-chatbot-systems/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:23:56 UTC"></i></a></li>
+              <li id="Clark-2020">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2020/02/tydi-qa-multilingual-question-answering.html" data-archivedts="20200621022024">
+            Clark, Jonathan. 2020. "TyDi QA: A Multilingual Question Answering Benchmark." Google AI Blog, February 6. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022024/https://ai.googleblog.com/2020/02/tydi-qa-multilingual-question-answering.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:20:24 UTC"></i></a></li>
+              <li id="Couto-2018">
+                  <a rel="nofollow" href="https://tryolabs.com/blog/2018/03/01/introduction-to-visual-question-answering/" data-archivedts="20200621022257">
+            Couto, Javier. 2018. "Introduction to Visual Question Answering: Datasets, Approaches and Evaluation." Blog, TryoLabs, March 1. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022257/https://tryolabs.com/blog/2018/03/01/introduction-to-visual-question-answering/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:22:57 UTC"></i></a></li>
+              <li id="DeepMind-2017">
+                  <a rel="nofollow" href="https://github.com/deepmind/AQuA" data-archivedts="20200621022244">
+            DeepMind. 2017. "deepmind / AQuA." GitHub, November 2. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022244/https://github.com/deepmind/AQuA"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:22:44 UTC"></i></a></li>
+              <li id="Devlin-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1810.04805" data-archivedts="20200621022104">
+            Devlin, Jacob, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding." arXiv, v2, May 24. Accessed 2020-02-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022104/https://arxiv.org/abs/1810.04805"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:21:04 UTC"></i></a></li>
+              <li id="Diefenbach-et-al.-2017">
+                  <a rel="nofollow" href="https://hal.archives-ouvertes.fr/hal-01637143/document" data-archivedts="20200621022341">
+            Diefenbach, Dennis, Vanessa Lopez, Kamal Singh, and Pierre Maret. 2017. "Core techniques of question answering systems over knowledge bases: a survey." Knowledge and Information Systems, vol. 55, no. 3, pp. 529-569. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022341/https://hal.archives-ouvertes.fr/hal-01637143/document"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:23:41 UTC"></i></a></li>
+              <li id="Fan-et-al.-2019">
+                  <a rel="nofollow" href="https://ai.facebook.com/blog/longform-qa/" data-archivedts="20200621022313">
+            Fan, Angela, Yacine Jernite, and Michael Auli. 2019. "Introducing long-form question answering." Blog, Facebook AI, July 25. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022313/https://ai.facebook.com/blog/longform-qa/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:23:13 UTC"></i></a></li>
+              <li id="Ferrucci-et-al.-2010">
+                  <a rel="nofollow" href="https://www.aaai.org/ojs/index.php/aimagazine/article/download/2303/2165" data-archivedts="20200621022120">
+            Ferrucci, David, Eric Brown, Jennifer Chu-Carroll, James Fan, David Gondek, Aditya A. Kalyanpur, Adam Lally, J. William Murdock, Eric Nyberg, John Prager, Nico Schlaefer, and Chris Welty. 2010. "Building Watson: An Overview of the DeepQA Project." AI Magazine, Association for the Advancement of Artificial Intelligence, pp. 60-79. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022120/https://www.aaai.org/ojs/index.php/aimagazine/article/download/2303/2165"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:21:20 UTC"></i></a></li>
+              <li id="Green-et-al.-1961">
+                  <a rel="nofollow" href="https://web.stanford.edu/class/linguist289/p219-green.pdf" data-archivedts="20200621021929">
+            Green, Bert F.,  Alice K. Wolf, Carol Chomsky, and Kenneth Laughery. 1961. "Baseball: an automatic question-answerer." Western Joint IRE-AIEE-ACM Computer Conference, pp. 219-224, May. doi:10.1145/1460690.1460714. Accessed 2020-02-24.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621021929/https://web.stanford.edu/class/linguist289/p219-green.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:19:29 UTC"></i></a></li>
+              <li id="Heidenreich-2018">
+                  <a rel="nofollow" href="http://hunterheidenreich.com/blog/coqa-conversation-question-answering/" data-archivedts="20200621022437">
+            Heidenreich, Hunter. 2018. "CoQA: A Conversational Question Answering Challenge." Blog, August 24. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022437/http://hunterheidenreich.com/blog/coqa-conversation-question-answering/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:24:37 UTC"></i></a></li>
+              <li id="Heidenreich-2018b">
+                  <a rel="nofollow" href="https://chatbotslife.com/quac-question-answering-in-context-f419db3954f6">
+            Heidenreich, Hunter. 2018b. "QuAC: Question Answering in Context." Chatbots Life, on Medium, August 24. Accessed 2020-02-08.
+          </a>
+                </li>
+              <li id="Hudson-and-Manning-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1902.09506" data-archivedts="20200621022211">
+            Hudson, Drew A. and Christopher D. Manning. 2019. "GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering." arXiv, v3, May 10. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022211/https://arxiv.org/abs/1902.09506"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:22:11 UTC"></i></a></li>
+              <li id="Höffner-et-al.-2017">
+                  <a rel="nofollow" href="http://www.semantic-web-journal.net/system/files/swj1375.pdf" data-archivedts="20200621022329">
+            Höffner, Konrad, Sebastian Walter, Edgard Marx, Ricardo Usbeck, Jens Lehmann, and Axel-Cyrille Ngonga Ngomo. 2017. "Survey on Challenges of Question Answering in the Semantic Web." Semantic Web, IOS Press, vol. 8, no. 6, pp. 895-920, August. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022329/http://www.semantic-web-journal.net/system/files/swj1375.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:23:29 UTC"></i></a></li>
+              <li id="InfoLab-Group-2019">
+                  <a rel="nofollow" href="http://start.csail.mit.edu/index.php" data-archivedts="20200621022058">
+            InfoLab Group. 2019. "START: Natural Language Question Answering System." InfoLab Group, CSAIL, MIT. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022058/http://start.csail.mit.edu/index.php"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:20:58 UTC"></i></a></li>
+              <li id="Iyyer-et-al.-2014">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D14-1070/" data-archivedts="20200621022445">
+            Iyyer, Mohit, Jordan Boyd-Graber, Leonardo Claudino, Richard Socher, and Hal Daumé III. 2014. "A Neural Network for Factoid Question Answering over Paragraphs." Proceedings of EMNLP, pp. 633-644, October. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022445/https://www.aclweb.org/anthology/D14-1070/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:24:45 UTC"></i></a></li>
+              <li id="Jacob-2018">
+                  <a rel="nofollow" href="https://streamhacker.com/2018/01/09/question-answering-datasets/" data-archivedts="20200621022204">
+            Jacob. 2018. "Question Answering Datasets." StreamHacker, January 9. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022204/https://streamhacker.com/2018/01/09/question-answering-datasets/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:22:04 UTC"></i></a></li>
+              <li id="Jurafsky-and-Martin-2009">
+                  <a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B23%5D%20Question%20Answering%20and%20Summarization.pdf">
+            Jurafsky, Daniel, and James H. Martin. 2009. "Question Answering and Summarization." Chapter 23 in: Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2020-02-20.
+          </a>
+                </li>
+              <li id="Jurafsky-and-Martin-2019">
+                  <a rel="nofollow" href="https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf">
+            Jurafsky, Daniel and James H. Martin. 2019. "Speech and Language Processing." Third Edition draft, October 16. Accessed 2020-02-21.
+          </a>
+                </li>
+              <li id="Klein-2009">
+                  <a rel="nofollow" href="https://people.eecs.berkeley.edu/~klein/cs288/sp09/SP09%20cs288%20lecture%2025%20--%20question%20answering%20(6PP).pdf">
+            Klein, Dan. 2009. "Lecture 25: Question Answering." Statistical NLP, UC Berkeley, Spring. Accessed 2020-02-08.
+          </a>
+                </li>
+              <li id="Kwiatkowski-and-Collins-2019">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2019/01/natural-questions-new-corpus-and.html" data-archivedts="20200621022404">
+            Kwiatkowski, Tom and Michael Collins. 2019. "Natural Questions: a New Corpus and Challenge for Question Answering Research." Google AI Blog, January 23. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022404/https://ai.googleblog.com/2019/01/natural-questions-new-corpus-and.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:24:04 UTC"></i></a></li>
+              <li id="Kwiatkowski-et-al.-2019">
+                  <a rel="nofollow" href="https://www.mitpressjournals.org/doi/full/10.1162/tacl_a_00276">
+            Kwiatkowski, Tom, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Matthew Kelcey, Jacob Devlin, Kenton Lee, Kristina N. Toutanova, Llion Jones, Ming-Wei Chang, Andrew Dai, Jakob Uszkoreit, Quoc Le, and Slav Petrov. 2019. "Natural Questions: a Benchmark for Question Answering Research." Transactions of the Association of Computational Linguistics, vol. 7, pp. 453-466. Accessed 2020-02-09.
+          </a>
+                </li>
+              <li id="Lewis-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1906.04980" data-archivedts="20200621022157">
+            Lewis, Patrick, Ludovic Denoyer, and Sebastian Riedel. 2019. "Unsupervised Question Answering by Cloze Translation." arXiv, v2, June 27. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022157/https://arxiv.org/abs/1906.04980"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:21:57 UTC"></i></a></li>
+              <li id="Li-and-Roth-2002">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/C02-1150/" data-archivedts="20200621022132">
+            Li, Xin and Dan Roth. 2002. "Learning Question Classifiers." COLING 2002: The 19th International Conference on Computational Linguistics, August 24 - September 1. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022132/https://www.aclweb.org/anthology/C02-1150/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:21:32 UTC"></i></a></li>
+              <li id="Markoff-2011">
+                  <a rel="nofollow" href="https://www.nytimes.com/2011/02/17/science/17jeopardy-watson.html" data-archivedts="20200621022147">
+            Markoff, John. 2011. "Computer Wins on ‘Jeopardy!’: Trivial, It’s Not." NY Times, February 16. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022147/https://www.nytimes.com/2011/02/17/science/17jeopardy-watson.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:21:47 UTC"></i></a></li>
+              <li id="Oh-et-al.-2011">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/229305136_Compositional_question_answering_A_divide_and_conquer_approach" data-archivedts="20200621022217">
+            Oh, Hyo-Jung, Ki-Youn Sung, Myung-Gil Jang, and Sung Hyon Myaeng. 2011. "Compositional question answering: A divide and conquer approach." Information Processing &amp; Management, Elsevier, vol. 47, no. 6, pp. 808-824, November. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022217/https://www.researchgate.net/publication/229305136_Compositional_question_answering_A_divide_and_conquer_approach"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:22:17 UTC"></i></a></li>
+              <li id="Papers-With-Code-2020">
+                  <a rel="nofollow" href="https://paperswithcode.com/task/question-answering" data-archivedts="20200621022227">
+            Papers With Code. 2020. "Question Answering." Papers With Code. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022227/https://paperswithcode.com/task/question-answering"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:22:27 UTC"></i></a></li>
+              <li id="Pasupat-2016">
+                  <a rel="nofollow" href="https://nlp.stanford.edu/blog/wikitablequestions-a-complex-real-world-question-understanding-dataset/" data-archivedts="20200621022430">
+            Pasupat, Ice. 2016. "WikiTableQuestions: a Complex Real-World Question Understanding Dataset." Research Blog, Stanford NLP Group, November 2. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022430/https://nlp.stanford.edu/blog/wikitablequestions-a-complex-real-world-question-understanding-dataset/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:24:30 UTC"></i></a></li>
+              <li id="Patra-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1705.04009" data-archivedts="20200621022454">
+            Patra, Barun. 2017. "A survey of Community Question Answering." arXiv, v1, May 11. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022454/https://arxiv.org/abs/1705.04009"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:24:54 UTC"></i></a></li>
+              <li id="Qi-2019">
+                  <a rel="nofollow" href="http://ai.stanford.edu/blog/answering-complex-questions/" data-archivedts="20200621022306">
+            Qi, Peng. 2019. "Answering Complex Open-domain Questions at Scale." The Stanford AI Lab Blog, October 21. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022306/http://ai.stanford.edu/blog/answering-complex-questions/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:23:06 UTC"></i></a></li>
+              <li id="Raphael-1963">
+                  <a rel="nofollow" href="https://dspace.mit.edu/handle/1721.1/6112" data-archivedts="20200621022032">
+            Raphael, Bertram. 1963. "Operation of a Semantic Question-Answering System." AIM-059, MIT, November 1. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022032/https://dspace.mit.edu/handle/1721.1/6112"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:20:32 UTC"></i></a></li>
+              <li id="Reddy-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1808.07042" data-archivedts="20200621022039">
+            Reddy, Siva, Danqi Chen, and Christopher D. Manning. 2019. "CoQA: A Conversational Question Answering Challenge." arXiv, v2, March 29. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022039/https://arxiv.org/abs/1808.07042"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:20:39 UTC"></i></a></li>
+              <li id="SQuAD-2020">
+                  <a rel="nofollow" href="https://rajpurkar.github.io/SQuAD-explorer/" data-archivedts="20200621022001">
+            SQuAD. 2020. "SQuAD 2.0: The Stanford Question Answering Dataset." Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022001/https://rajpurkar.github.io/SQuAD-explorer/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:20:01 UTC"></i></a></li>
+              <li id="SQuAD-2020b">
+                  <a rel="nofollow" href="https://rajpurkar.github.io/SQuAD-explorer/explore/v2.0/dev/Steam_engine.html" data-archivedts="20200621022016">
+            SQuAD. 2020b. "Steam_engine." SQuAD Explorer, SQuAD 2.0. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022016/https://rajpurkar.github.io/SQuAD-explorer/explore/v2.0/dev/Steam_engine.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:20:16 UTC"></i></a></li>
+              <li id="Satapathy-2018">
+                  <a rel="nofollow" href="https://medium.com/lingvo-masino/question-and-answering-in-natural-language-processing-part-i-168f00291856">
+            Satapathy, Ranjan. 2018. "Question Answering in Natural Language Processing [Part-I]." Medium, August 11. Accessed 2020-02-08.
+          </a>
+                </li>
+              <li id="Tan-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1511.04108" data-archivedts="20200621022251">
+            Tan, Ming, Cicero dos Santos, Bing Xiang, and Bowen Zhou. 2016. "LSTM-based Deep Learning Models for Non-factoid Answer Selection." arXiv, v4, March 28. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022251/https://arxiv.org/abs/1511.04108"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:22:51 UTC"></i></a></li>
+              <li id="Voorhees-and-Tice-2000">
+                  <a rel="nofollow" href="https://www.egr.msu.edu/~jchai/QAPapers/qa-testcollection.pdf" data-archivedts="20200621022138">
+            Voorhees, Ellen M., and Dawn M. Tice. 2000. "Building a Question Answering Test Collection." SIGIR '00: Proceedings of the 23rd annual international ACM SIGIR conference on Research and development in information retrieval, pp. 200-207, July. doi:10.1145/345508.345577. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022138/https://www.egr.msu.edu/~jchai/QAPapers/qa-testcollection.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:21:38 UTC"></i></a></li>
+              <li id="Wasim-et-al.-2017">
+                  <a rel="nofollow" href="https://thesai.org/Downloads/Volume8No7/Paper_67-A_Survey_of_Datasets_for_Biomedical_Question.pdf" data-archivedts="20200621022421">
+            Wasim, Muhammad, Waqar Mahmood, and Usman Ghani Khan. 2017. "A Survey of Datasets for Biomedical Question Answering Systems." International Journal of Advanced Computer Science and Applications, vol. 8, no. 7. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022421/https://thesai.org/Downloads/Volume8No7/Paper_67-A_Survey_of_Datasets_for_Biomedical_Question.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:24:21 UTC"></i></a></li>
+              <li id="Wikipedia-2019">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Question_answering" data-archivedts="20200621021922">
+            Wikipedia. 2019. "Question answering." Wikipedia, December 27. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621021922/https://en.wikipedia.org/wiki/Question_answering"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:19:22 UTC"></i></a></li>
+              <li id="Wikipedia-2020">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Ask.com" data-archivedts="20200621021915">
+            Wikipedia. 2020. "Ask.com." Wikipedia, January 31. Accessed 2020-02-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621021915/https://en.wikipedia.org/wiki/Ask.com"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:19:15 UTC"></i></a></li>
+              <li id="Xiong-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1611.01604" data-archivedts="20200621022507">
+            Xiong, Caiming, Victor Zhong, and Richard Socher. 2018. "Dynamic Coattention Networks For Question Answering." arXiv, v4, March 6. Accessed 2020-02-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022507/https://arxiv.org/abs/1611.01604"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:25:07 UTC"></i></a></li>
+              <li id="Xiong-et-al.-2019">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P19-1496/" data-archivedts="20200621022412">
+            Xiong, Wenhan, Jiawei Wu, Hong Wang, Vivek Kulkarni, Mo Yu, Shiyu Chang, Xiaoxiao Guo, and William Yang Wang. 2019. "TWEETQA: A Social Media Focused Question Answering Dataset." Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, pp. 5020-5031, July. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022412/https://www.aclweb.org/anthology/P19-1496/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:24:12 UTC"></i></a></li>
+              <li id="Yang-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1902.01718" data-archivedts="20200621021955">
+            Yang, Wei, Yuqing Xie, Aileen Lin, Xingyu Li, Luchen Tan, Kun Xiong, Ming Li, and Jimmy Lin. 2019. "End-to-End Open-Domain Question Answering with BERTserini." arXiv, v2, September 18. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621021955/https://arxiv.org/abs/1902.01718"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:19:55 UTC"></i></a></li>
+              <li id="Yu-et-al.-2014">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1412.1632" data-archivedts="20200621021948">
+            Yu, Lei, Karl Moritz Hermann, Phil Blunsom, and Stephen Pulman. 2014. "Deep Learning for Answer Sentence Selection." arXiv, v1, December 4. Accessed 2020-02-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621021948/https://arxiv.org/abs/1412.1632"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:19:48 UTC"></i></a></li>
+              <li id="Zhang-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1606.00979" data-archivedts="20200621022500">
+            Zhang, Yuanzhe, Kang Liu, Shizhu He, Guoliang Ji, Zhanyi Liu, Hua Wu, and Jun Zhao. 2016. "Question Answering over Knowledge Base with Neural Attention Combining Global Knowledge Information." arXiv, v1, June 3. Accessed 2020-02-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621022500/https://arxiv.org/abs/1606.00979"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 02:25:00 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf">Jurafsky, Daniel and James H. Martin. 2019. "Chapter 25: Question Answering." In: Speech and Language Processing, Third Edition draft, October 16. Accessed 2020-02-21.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1911.04879">Breja, Manvi, and Sanjay Kumar Jain. 2019. "A Survey on Why-Type Question Answering Systems." arXiv, v1, November 12. Accessed 2020-02-08.</a></li>
+                                      <li><a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S131915781830082X">Soares, Marco Antonio Calijorne, and Fernando Silva Parreiras. 2018. "A literature review on question answering techniques, paradigms and systems." Journal of King Saud University, August. Accessed 2020-02-08.</a></li>
+                                      <li><a rel="nofollow" href="https://www.riverpublishers.com/journal_read_html_article.php?j=JWE/17/8/5">Ojokoh, Bolanle, and Emmanuel Adebisi. 2018. "A Review of Question Answering System." Journal of Web Engineering, vol. 17, no. 8, pp. 717-758, December. Accessed 2020-02-08.</a></li>
+                                      <li><a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S1877050915034663">Bouziane, Abdelghani, Djelloul Bouchiha, Noureddine Doumi, and Mimoun Malki. 2015. "Question Answering Systems: Survey and Trends." Procedia Computer Science, vol. 73, pp. 366-375. Accessed 2020-02-08.</a></li>
+                                      <li><a rel="nofollow" href="https://www-cs.stanford.edu/people/mengqiu/publication/LSII-LitReview.pdf">Wang, Mengqui. 2006. "A Survey of Answer Extraction Techniques in Factoid Question Answering." Computational Linguistics, ACL, vol. 1, no. 1. Accessed 2020-02-08.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2182
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="abhip" src="/images/avatar/github_9880628.jpg" alt="Avatar of user abhip">
+    <a href="/user/abhip" rel="nofollow noindex">abhip</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 8
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 399
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2359
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                12
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                7
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              13K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2020. "Question Answering." Version 12, February 24. Accessed 2026-11-29. https://devopediaorg.github.io/question-answering</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    24 Feb 2020</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/artificial%20intelligence">artificial intelligence</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/question-answering" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/text-summarization">Text Summarization</a>
+      </li>
+<li>
+          <a href="/information-retrieval">Information Retrieval</a>
+      </li>
+<li>
+      Visual Question Answering
+    <a href="/site-map/add-article?title=Visual%20Question%20Answering" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Dialogue System
+    <a href="/site-map/add-article?title=Dialogue%20System" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/semantic-role-labelling">Semantic Role Labelling</a>
+      </li>
+<li>
+          <a href="/named-entity-recognition">Named Entity Recognition</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11654eda7f8.eb81b7f54fd97f5010c6ec865124b717">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11654eda7f8.eb81b7f54fd97f5010c6ec865124b717">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

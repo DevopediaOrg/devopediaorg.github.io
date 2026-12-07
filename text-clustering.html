@@ -1,0 +1,1727 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="Sudha-Nadchal, arvindpdmn">
+    <meta name="description" content="The amount of text data being generated in the recent years has exploded exponentially. It's essential for organizations to have a structure in place to mine actionable insights from the text being generated. From social media analytics to risk management and cybercrime protection, dealing with textual data has never been more important.">
+    <title>Text Clustering</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/text-clustering" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Text Clustering">
+          <meta property="og:description" content="The amount of text data being generated in the recent years has exploded exponentially. It's essential for organizations to have a structure in place to mine actionable insights from the text being generated. From social media analytics to risk management and cybercrime protection, dealing with textual data has never been more important.">
+          <meta property="og:url" content="https://devopediaorg.github.io/text-clustering">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="Sudha-Nadchal, arvindpdmn">
+          <meta property="article:published_time" content="2019-12-08T07:21:56Z">
+          <meta property="article:modified_time" content="2022-01-19T16:40:23Z">
+          <meta property="og:updated_time" content="2022-01-19T16:40:23Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/242/5756.1575789137.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/242/5756.1575789137.png">
+          <meta property="og:image:alt" content="Semantically similar sentences.  Source: https://ai.googleblog.com/2018/05/advances-in-semantic-textual-similarity.html">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="The amount of text data being generated in the recent years has exploded exponentially. It's essential for organizations to have a structure in place to mine actionable insights from the text being generated. From social media analytics to risk management and cybercrime protection, dealing with textual data has never been more important.">
+          <meta name="twitter:title" content="Text Clustering">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/242/5756.1575789137.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/text-clustering"
+    },
+    "headline": "Text Clustering",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/242/5756.1575789137.png",
+    "author": {
+        "@type": "Person",
+        "name": "Sudha-Nadchal, arvindpdmn"
+    },
+    "keywords": "algorithms, natural language processing, text analytics",
+    "wordcount": "1841",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/text-clustering",
+    "datePublished": "2019-12-08T07:21:56Z",
+    "dateCreated": "2019-12-01T07:51:25Z",
+    "dateModified": "2022-01-19T16:40:23Z",
+    "description": "The amount of text data being generated in the recent years has exploded exponentially. It's essential for organizations to have a structure in place to mine actionable insights from the text being generated. From social media analytics to risk management and cybercrime protection, dealing with textual data has never been more important."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164fc12fda.ad8b25d22aec9b07b92f27df8c39faf0">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164fc12fda.ad8b25d22aec9b07b92f27df8c39faf0">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Text Clustering</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="242" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the principle behind text clustering?</a></li>
+            <li><a href="#qst-ans-1">What are the use cases of text clustering?</a></li>
+            <li><a href="#qst-ans-2">How is text clustering different from text classification?</a></li>
+            <li><a href="#qst-ans-3">What are the types of clustering?</a></li>
+            <li><a href="#qst-ans-4">What are the steps involved in text clustering?</a></li>
+            <li><a href="#qst-ans-5">What are the steps involved in text pre-processing?</a></li>
+            <li><a href="#qst-ans-6">What are the levels of text clustering?</a></li>
+            <li><a href="#qst-ans-7">How do I define or extract textual features for clustering?</a></li>
+            <li><a href="#qst-ans-8">How can I measure similarity in text clustering?</a></li>
+            <li><a href="#qst-ans-9">Which are some common text clustering algorithms?</a></li>
+            <li><a href="#qst-ans-10">How can I evaluate the efficiency of a text clustering algorithm?</a></li>
+            <li><a href="#qst-ans-11">What are the common challenges involved in text clustering?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    19 Jan 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/text%20analytics">text analytics</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/text-clustering" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/text-classification">Text Classification</a>
+      </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+<li>
+          <a href="/information-retrieval">Information Retrieval</a>
+      </li>
+<li>
+          <a href="/topic-modelling">Topic Modelling</a>
+      </li>
+<li>
+          <a href="/lemmatization">Lemmatization</a>
+      </li>
+<li>
+      Clustering
+    <a href="/site-map/add-article?title=Clustering" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">35</span>
+    <span class="">2022-01-19 16:40:23</span>
+    <div class="pull-right" data-id="242" data-vid="3153"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3153,2016</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">35,3153</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Deleting a misplaced double quote in image caption.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">34</span>
+    <span class="">2020-04-07 04:46:30</span>
+    <div class="pull-right" data-id="242" data-vid="2016"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2016,1814</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">34,2016</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      No new content. Minor improvements to sentences.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">33</span>
+    <span class="">2019-12-08 07:21:56</span>
+    <div class="pull-right" data-id="242" data-vid="1814"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1814,1812</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">33,1814</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Corrected format of references: remove URLs in description, add missing author names, correct year of publication, etc. Added clarifications. Extra image. 
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">32</span>
+    <span class="">2019-12-07 04:28:59</span>
+    <div class="pull-right" data-id="242" data-vid="1812"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1812,1811</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">32,1812</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added metrics for similarity measures
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">31</span>
+    <span class="">2019-12-07 04:21:44</span>
+    <div class="pull-right" data-id="242" data-vid="1811"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1811,1810</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">31,1811</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Fixed formatting issues
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">30</span>
+    <span class="">2019-12-07 04:12:10</span>
+    <div class="pull-right" data-id="242" data-vid="1810"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1810,1809</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">30,1810</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Corrected the formatting. Removed visualization  from process involved in text clustering as it is more from implementation point of view
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">29</span>
+    <span class="">2019-12-07 04:06:19</span>
+    <div class="pull-right" data-id="242" data-vid="1809"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1809,1808</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">29,1809</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Updated evaluation of text clustering section
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">28</span>
+    <span class="">2019-12-07 03:02:47</span>
+    <div class="pull-right" data-id="242" data-vid="1808"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1808,1807</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">28,1808</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Formatting changes to make it easier for editors. A few spelling corrections. Corrected refs.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">27</span>
+    <span class="">2019-12-07 01:16:20</span>
+    <div class="pull-right" data-id="242" data-vid="1807"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1807,1806</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">27,1807</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Re-arranged the order of question.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">26</span>
+    <span class="">2019-12-07 00:53:25</span>
+    <div class="pull-right" data-id="242" data-vid="1806"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1806,1805</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">26,1806</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Fixed formatting
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">25</span>
+    <span class="">2019-12-06 18:25:51</span>
+    <div class="pull-right" data-id="242" data-vid="1805"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1805,1804</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">25,1805</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added a image reference to discussion
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">24</span>
+    <span class="">2019-12-06 18:15:52</span>
+    <div class="pull-right" data-id="242" data-vid="1804"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1804,1803</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">24,1804</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Corrected the fomatting
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">23</span>
+    <span class="">2019-12-06 18:14:57</span>
+    <div class="pull-right" data-id="242" data-vid="1803"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1803,1802</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">23,1803</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Corrected the fomatting
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">22</span>
+    <span class="">2019-12-06 18:09:31</span>
+    <div class="pull-right" data-id="242" data-vid="1802"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1802,1801</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">22,1802</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added citation to discussion
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">21</span>
+    <span class="">2019-12-06 18:02:58</span>
+    <div class="pull-right" data-id="242" data-vid="1801"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1801,1800</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">21,1801</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added citation to discussion
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">20</span>
+    <span class="">2019-12-06 17:43:37</span>
+    <div class="pull-right" data-id="242" data-vid="1800"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1800,1798</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">20,1800</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added additional question on feature extreaction
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">19</span>
+    <span class="">2019-12-06 10:15:53</span>
+    <div class="pull-right" data-id="242" data-vid="1798"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1798,1797</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">19,1798</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding answer on algorithms.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">18</span>
+    <span class="">2019-12-06 09:26:02</span>
+    <div class="pull-right" data-id="242" data-vid="1797"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1797,1796</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">18,1797</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added question on types of clustering
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">17</span>
+    <span class="">2019-12-06 09:13:39</span>
+    <div class="pull-right" data-id="242" data-vid="1796"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1796,1795</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">17,1796</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Answered the question on principle behind text clustering
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">16</span>
+    <span class="">2019-12-06 08:38:01</span>
+    <div class="pull-right" data-id="242" data-vid="1795"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1795,1794</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">16,1795</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added citation to question on similarity measures
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">15</span>
+    <span class="">2019-12-06 08:19:13</span>
+    <div class="pull-right" data-id="242" data-vid="1794"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1794,1793</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">15,1794</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Removed regression details from question "What are the differences between Clustering and Classification models?"
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">14</span>
+    <span class="">2019-12-06 08:10:48</span>
+    <div class="pull-right" data-id="242" data-vid="1793"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1793,1792</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">14,1793</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Updated citation in usecases of text clustering
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">13</span>
+    <span class="">2019-12-06 07:46:16</span>
+    <div class="pull-right" data-id="242" data-vid="1792"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1792,1791</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">13,1792</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Corrected the fomatting
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">12</span>
+    <span class="">2019-12-06 07:43:34</span>
+    <div class="pull-right" data-id="242" data-vid="1791"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1791,1790</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">12,1791</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Answered question on similarity measures
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">11</span>
+    <span class="">2019-12-06 07:12:23</span>
+    <div class="pull-right" data-id="242" data-vid="1790"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1790,1788</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">11,1790</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added a question on similarity measures
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2019-12-06 05:24:40</span>
+    <div class="pull-right" data-id="242" data-vid="1788"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1788,1781</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,1788</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added a question on levels in text clustering
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2019-12-01 18:40:51</span>
+    <div class="pull-right" data-id="242" data-vid="1781"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1781,1780</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,1781</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added a question on principle behinf text clustering
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2019-12-01 18:35:55</span>
+    <div class="pull-right" data-id="242" data-vid="1780"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1780,1779</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,1780</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Removed the inadvertently added link
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2019-12-01 18:31:00</span>
+    <div class="pull-right" data-id="242" data-vid="1779"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1779,1778</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,1779</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added question on evaluating the text clustering
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2019-12-01 17:54:58</span>
+    <div class="pull-right" data-id="242" data-vid="1778"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1778,1777</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,1778</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added a question on challenges involved in text clustering
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-12-01 17:04:12</span>
+    <div class="pull-right" data-id="242" data-vid="1777"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1777,1776</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1777</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added citation to discussion
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-12-01 16:15:48</span>
+    <div class="pull-right" data-id="242" data-vid="1776"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1776,1775</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1776</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added citation to summary
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-12-01 14:40:38</span>
+    <div class="pull-right" data-id="242" data-vid="1775"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1775,1774</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1775</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Showing how to add a ref and citation. Added a tag. Added See Also items.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-12-01 13:14:25</span>
+    <div class="pull-right" data-id="242" data-vid="1774"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1774,1773</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1774</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added an additional question
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-12-01 07:51:25</span>
+    <div class="pull-right" data-id="242" data-vid="1773"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1773</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a><br>
+      </div>
+      Added summary
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3153" class="">2022-01-19 16:40:23 by arvindpdmn</option>
+                                <option value="2016" class="">2020-04-07 04:46:30 by arvindpdmn</option>
+                                <option value="1814" class="">2019-12-08 07:21:56 by arvindpdmn</option>
+                                <option value="1812" class="">2019-12-07 04:28:59 by Sudha-Nadchal</option>
+                                <option value="1811" class="">2019-12-07 04:21:44 by Sudha-Nadchal</option>
+                                <option value="1810" class="">2019-12-07 04:12:10 by Sudha-Nadchal</option>
+                                <option value="1809" class="">2019-12-07 04:06:19 by Sudha-Nadchal</option>
+                                <option value="1808" class="">2019-12-07 03:02:47 by arvindpdmn</option>
+                                <option value="1807" class="">2019-12-07 01:16:20 by Sudha-Nadchal</option>
+                                <option value="1806" class="">2019-12-07 00:53:25 by Sudha-Nadchal</option>
+                                <option value="1805" class="">2019-12-06 18:25:51 by Sudha-Nadchal</option>
+                                <option value="1804" class="">2019-12-06 18:15:52 by Sudha-Nadchal</option>
+                                <option value="1803" class="">2019-12-06 18:14:57 by Sudha-Nadchal</option>
+                                <option value="1802" class="">2019-12-06 18:09:31 by Sudha-Nadchal</option>
+                                <option value="1801" class="">2019-12-06 18:02:58 by Sudha-Nadchal</option>
+                                <option value="1800" class="">2019-12-06 17:43:37 by Sudha-Nadchal</option>
+                                <option value="1798" class="">2019-12-06 10:15:53 by arvindpdmn</option>
+                                <option value="1797" class="">2019-12-06 09:26:02 by Sudha-Nadchal</option>
+                                <option value="1796" class="">2019-12-06 09:13:39 by Sudha-Nadchal</option>
+                                <option value="1795" class="">2019-12-06 08:38:01 by Sudha-Nadchal</option>
+                                <option value="1794" class="">2019-12-06 08:19:13 by Sudha-Nadchal</option>
+                                <option value="1793" class="">2019-12-06 08:10:48 by Sudha-Nadchal</option>
+                                <option value="1792" class="">2019-12-06 07:46:16 by Sudha-Nadchal</option>
+                                <option value="1791" class="">2019-12-06 07:43:34 by Sudha-Nadchal</option>
+                                <option value="1790" class="">2019-12-06 07:12:23 by Sudha-Nadchal</option>
+                                <option value="1788" class="">2019-12-06 05:24:40 by Sudha-Nadchal</option>
+                                <option value="1781" class="">2019-12-01 18:40:51 by Sudha-Nadchal</option>
+                                <option value="1780" class="">2019-12-01 18:35:55 by Sudha-Nadchal</option>
+                                <option value="1779" class="">2019-12-01 18:31:00 by Sudha-Nadchal</option>
+                                <option value="1778" class="">2019-12-01 17:54:58 by Sudha-Nadchal</option>
+                                <option value="1777" class="">2019-12-01 17:04:12 by Sudha-Nadchal</option>
+                                <option value="1776" class="">2019-12-01 16:15:48 by Sudha-Nadchal</option>
+                                <option value="1775" class="">2019-12-01 14:40:38 by arvindpdmn</option>
+                                <option value="1774" class="">2019-12-01 13:14:25 by Sudha-Nadchal</option>
+                                <option value="1773" class="">2019-12-01 07:51:25 by Sudha-Nadchal</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="986.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://www.researchgate.net/publication/333621242 &amp;amp;rarr; https://www.researchgate.net/publication/333621242_Machine_learning_in_resting-state_fMRI_analysis
+References: https://cai.tools.sap/blog/introduction-text-clustering/ &amp;amp;rarr; https://community.sap.com/topics/machine-learning
+References: https://dl.acm.org/citation.cfm?id=1102022 &amp;amp;rarr; https://dl.acm.org/doi/book/10.5555/1102022
+References: http://www.lumenai.fr/blog/quick-review-on-text-clustering-and-text-similarity-approaches &amp;amp;rarr; https://www.lumenai.fr/
+References: https://www.researchgate.net/publication/268050206 &amp;amp;rarr; https://www.researchgate.net/publication/268050206_SEQUENTIAL_PATTERNS_AND_TEMPORAL_PATTERNS_FOR_TEXT_MINING
+Further Reading: https://link.springer.com/article/10.1007%2FBF01890115 &amp;amp;rarr; https://link.springer.com/article/10.1007/BF01890115
+">
+  <div class="item-head">
+        <span class="">2022-01-19 16:41:28</span>
+    <div class="pull-right" data-id="986" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://www.researchgate.net/publication/333621242" target="_blank">https://www.researchgate.net/publication/333621242</a> → <a rel="nofollow noopener" href="https://www.researchgate.net/publication/333621242_Machine_learning_in_resting-state_fMRI_analysis" target="_blank">https://www.researchgate.net/publication/333621242_Machine_learning_in_resting-state_fMRI_analysis</a>
+<br>References: <a rel="nofollow noopener" href="https://cai.tools.sap/blog/introduction-text-clustering/" target="_blank">https://cai.tools.sap/blog/introduction-text-clustering/</a> → <a rel="nofollow noopener" href="https://community.sap.com/topics/machine-learning" target="_blank">https://community.sap.com/topics/machine-learning</a>
+<br>References: <a rel="nofollow noopener" href="https://dl.acm.org/citation.cfm?id=1102022" target="_blank">https://dl.acm.org/citation.cfm?id=1102022</a> → <a rel="nofollow noopener" href="https://dl.acm.org/doi/book/10.5555/1102022" target="_blank">https://dl.acm.org/doi/book/10.5555/1102022</a>
+<br>References: <a rel="nofollow noopener" href="http://www.lumenai.fr/blog/quick-review-on-text-clustering-and-text-similarity-approaches" target="_blank">http://www.lumenai.fr/blog/quick-review-on-text-clustering-and-text-similarity-approaches</a> → <a rel="nofollow noopener" href="https://www.lumenai.fr/" target="_blank">https://www.lumenai.fr/</a>
+<br>References: <a rel="nofollow noopener" href="https://www.researchgate.net/publication/268050206" target="_blank">https://www.researchgate.net/publication/268050206</a> → <a rel="nofollow noopener" href="https://www.researchgate.net/publication/268050206_SEQUENTIAL_PATTERNS_AND_TEMPORAL_PATTERNS_FOR_TEXT_MINING" target="_blank">https://www.researchgate.net/publication/268050206_SEQUENTIAL_PATTERNS_AND_TEMPORAL_PATTERNS_FOR_TEXT_MINING</a>
+<br>Further Reading: <a rel="nofollow noopener" href="https://link.springer.com/article/10.1007%2FBF01890115" target="_blank">https://link.springer.com/article/10.1007%2FBF01890115</a> → <a rel="nofollow noopener" href="https://link.springer.com/article/10.1007/BF01890115" target="_blank">https://link.springer.com/article/10.1007/BF01890115</a>
+<br><br>
+</li>
+<li id="312.0" class=" " data-edittext="Clustering approaches: https://cai.tools.sap/blog/introduction-text-clustering/
+Semantic similarity: https://ai.googleblog.com/2018/05/advances-in-semantic-textual-similarity.html
+Using word2vec: https://blog.eduonix.com/artificial-intelligence/clustering-similar-sentences-together-using-machine-learning/">
+  <div class="item-head">
+        <span class="">2019-12-05 03:54:04</span>
+    <div class="pull-right" data-id="312" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Clustering approaches: <a rel="nofollow noopener" href="https://cai.tools.sap/blog/introduction-text-clustering/" target="_blank">https://cai.tools.sap/blog/introduction-text-clustering/</a><br>Semantic similarity: <a rel="nofollow noopener" href="https://ai.googleblog.com/2018/05/advances-in-semantic-textual-similarity.html" target="_blank">https://ai.googleblog.com/2018/05/advances-in-semantic-textual-similarity.html</a><br>Using word2vec: <a rel="nofollow noopener" href="https://blog.eduonix.com/artificial-intelligence/clustering-similar-sentences-together-using-machine-learning/" target="_blank">https://blog.eduonix.com/artificial-intelligence/clustering-similar-sentences-together-using-machine-learning/</a><br>
+</li>
+<li id="311.0" class=" " data-edittext="1. Use cases: can give one line description of the last two points and reduce description of fake news.
+2. Clustering vs. classification: too much explanation on classification/regression. Question is relevant but it can be about when to choose clustering over classification. Is regression relevant in this discussion?
+3. Would like to see more info about features. Give specific examples of features for text clustering.
+4. Text pre-processing steps: we can move this to main NLP article. Nothing here is specific to text clustering. Leave it in this article for now.
+5. Challenges question and answer is very good. In fact, this article should provides some of the answers. Can have a question on similarity measures?
+6. In milestones, add one for doc2vec.
+7. Another question: about different levels of clustering: word, sentence, paragraph, document: different techniques exist for each.
+7. Figure in summary is good. If you can source suitable images for other answers, it will it easier for readers to understand.">
+  <div class="item-head">
+        <span class="">2019-12-05 03:36:34</span>
+    <div class="pull-right" data-id="311" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. Use cases: can give one line description of the last two points and reduce description of fake news.<br>2. Clustering vs. classification: too much explanation on classification/regression. Question is relevant but it can be about when to choose clustering over classification. Is regression relevant in this discussion?<br>3. Would like to see more info about features. Give specific examples of features for text clustering.<br>4. Text pre-processing steps: we can move this to main NLP article. Nothing here is specific to text clustering. Leave it in this article for now.<br>5. Challenges question and answer is very good. In fact, this article should provides some of the answers. Can have a question on similarity measures?<br>6. In milestones, add one for doc2vec.<br>7. Another question: about different levels of clustering: word, sentence, paragraph, document: different techniques exist for each.<br>7. Figure in summary is good. If you can source suitable images for other answers, it will it easier for readers to understand.<br>
+</li>
+<li id="300.1774" class="last-one " data-edittext="1. Just added ref/citation for the image. Use this as an example to insert the other refs.
+2. We don&amp;#039;t allow nested lists within answers. You may have to restructure answers into a single list.
+3. Use of &amp;quot;Sun et al.&amp;quot; is okay. Just include the ref/citation.
+4. I have not read the actual content. Will do the full review once you are done.">
+  <div class="item-head">
+        <span class="">2019-12-01 14:45:22</span>
+    <div class="pull-right" data-id="300" data-vid="1774">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. Just added ref/citation for the image. Use this as an example to insert the other refs.<br>2. We don't allow nested lists within answers. You may have to restructure answers into a single list.<br>3. Use of "Sun et al." is okay. Just include the ref/citation.<br>4. I have not read the actual content. Will do the full review once you are done.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the principle behind text clustering?</a></li>
+            <li><a href="#qst-ans-1">What are the use cases of text clustering?</a></li>
+            <li><a href="#qst-ans-2">How is text clustering different from text classification?</a></li>
+            <li><a href="#qst-ans-3">What are the types of clustering?</a></li>
+            <li><a href="#qst-ans-4">What are the steps involved in text clustering?</a></li>
+            <li><a href="#qst-ans-5">What are the steps involved in text pre-processing?</a></li>
+            <li><a href="#qst-ans-6">What are the levels of text clustering?</a></li>
+            <li><a href="#qst-ans-7">How do I define or extract textual features for clustering?</a></li>
+            <li><a href="#qst-ans-8">How can I measure similarity in text clustering?</a></li>
+            <li><a href="#qst-ans-9">Which are some common text clustering algorithms?</a></li>
+            <li><a href="#qst-ans-10">How can I evaluate the efficiency of a text clustering algorithm?</a></li>
+            <li><a href="#qst-ans-11">What are the common challenges involved in text clustering?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="482" height="219" src="/images/article/242/4320.1575221317.s.png" data-fullsrc="/images/article/242/4320.1575221317.png" title="Text clustering. Source: Kunwar 2013." alt="Text clustering. Source: Kunwar 2013."><div class="uk-thumbnail-caption">Text clustering. Source: Kunwar 2013.<sup class="inline-citation"><a href="#Kunwar-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kunwar 2013"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The amount of text data being generated in the recent years has exploded exponentially. It's essential for organizations to have a structure in place to mine actionable insights from the text being generated. From social media analytics to risk management and cybercrime protection, dealing with textual data has never been more important.
+</p><p>Text clustering is the task of grouping a set of unlabelled texts in such a way that texts in the same cluster are more similar to each other than to those in other clusters. Text clustering algorithms process text and determine if natural clusters (groups) exist in the data.<sup class="inline-citation"><a href="#Renvoisé-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Renvoisé 2017"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the principle behind text clustering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1294" height="618" src="/images/article/242/5756.1575789137.s.png" data-fullsrc="/images/article/242/5756.1575789137.png" title="Semantically similar sentences. Source: Yang and Tar 2018." alt="Semantically similar sentences. Source: Yang and Tar 2018."><div class="uk-thumbnail-caption">Semantically similar sentences. Source: Yang and Tar 2018.<sup class="inline-citation"><a href="#Yang-and-Tar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang and Tar 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The big idea is that documents can be represented numerically as vectors of features. The similarity in text can be compared by measuring the distance between these feature vectors. Objects that are near each other should belong to the same cluster. Objects that are far from each other should belong to different clusters.<sup class="inline-citation"><a href="#IBM-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IBM 2014"></a></sup> <sup class="inline-citation"><a href="#Sieg-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sieg 2018"></a></sup> 
+</p><p>Essentially, text clustering involves three aspects:<sup class="inline-citation"><a href="#Renvoisé-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Renvoisé 2017"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Selecting a suitable distance measure to identify the proximity of two feature vectors.</li>
+<li>A criterion function that tells us that we've got the best possible clusters and stop further processing.</li>
+<li>An algorithm to optimize the criterion function. A greedy algorithm will start with some initial clustering and refine the clusters iteratively.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are the use cases of text clustering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="800" height="371" src="/images/article/242/7041.1575619552.s.png" data-fullsrc="/images/article/242/7041.1575619552.png" title="Applications of text clustering. Source: Nabi 2018." alt="Applications of text clustering. Source: Nabi 2018."><div class="uk-thumbnail-caption">Applications of text clustering. Source: Nabi 2018.<sup class="inline-citation"><a href="#Nabi-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nabi 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>We note a few use cases:
+</p><ul class="list-in-ans">
+<li><strong>Document Retrieval</strong>: To improve recall, start by adding other documents from the same cluster.<sup class="inline-citation"><a href="#Matuszek-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Matuszek 2012, slide 28"></a></sup> </li>
+<li><strong>Taxonomy Generation</strong>: Automatically generate hierarchical taxonomies for browsing content.<sup class="inline-citation"><a href="#Matuszek-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Matuszek 2012, slide 28"></a></sup> </li>
+<li><strong>Fake News Identification</strong>:  Detect if a news is genuine or fake.<sup class="inline-citation"><a href="#Hosseinimotlagh-and-Papalexakis-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hosseinimotlagh and Papalexakis 2018"></a></sup> </li>
+<li><strong>Language Translation</strong>: Translation of a sentence from one language to another.</li>
+<li><strong>Spam Mail Filtering</strong>: Detect unsolicited and unwanted email/messages.<sup class="inline-citation"><a href="#Sasaki-and-Shinnou-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sasaki and Shinnou 2005"></a></sup> </li>
+<li><strong>Customer Support Issue Analysis</strong>: Identify commonly reported support issues.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How is text clustering different from text classification?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="819" height="515" src="/images/article/242/4328.1575203482.s.png" data-fullsrc="/images/article/242/4328.1575203482.png" title="Clustering is unsupervised whereas classification is supervised. Source: Valcheva 2018." alt="Clustering is unsupervised whereas classification is supervised. Source: Valcheva 2018."><div class="uk-thumbnail-caption">Clustering is unsupervised whereas classification is supervised. Source: Valcheva 2018.<sup class="inline-citation"><a href="#Valcheva-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Valcheva 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Classification is a supervised learning approach that maps an input to an output based on example input-output pairs. Clustering is a unsupervised learning approach.
+</p><ul class="list-in-ans">
+<li><strong>Classification</strong>: If the prediction value tends to be category like yes/no or positive/negative, then it falls under classification type problem in machine learning. The different classes are known in advance. For example, given a sentence, predict whether it's a negative or positive review.<sup class="inline-citation"><a href="#Valcheva-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Valcheva 2018"></a></sup> </li>
+<li><strong>Clustering</strong>: Clustering is the task of partitioning the dataset into groups called clusters. The goal is to split up the data in such a way that points within single cluster are very similar and points in different clusters are different. It determines grouping among unlabelled data.<sup class="inline-citation"><a href="#Valcheva-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Valcheva 2018"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are the types of clustering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="500" height="203" src="/images/article/242/4624.1575654127.s.jpg" data-fullsrc="/images/article/242/4624.1575654127.jpg" title="Hard versus soft clustering. Source: Withanawasam 2015." alt="Hard versus soft clustering. Source: Withanawasam 2015."><div class="uk-thumbnail-caption">Hard versus soft clustering. Source: Withanawasam 2015.<sup class="inline-citation"><a href="#Withanawasam-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Withanawasam 2015"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Broadly, clustering can be divided into two groups:
+</p><ul class="list-in-ans">
+<li><strong>Hard Clustering</strong>: This groups items such that each item is assigned to only one cluster. For example, we want to know if a tweet is expressing a positive or negative sentiment. <em>k-means</em> is a hard clustering algorithm.</li>
+<li><strong>Soft Clustering</strong>: Sometimes we don't need a binary answer. Soft clustering is about grouping items such that an item can belong to multiple clusters. <em>Fuzzy C Means (<abbr data-title="» Firebase Cloud Messaging
+» Fuzzy C Means">FCM</abbr>)</em> is a soft clustering algorithm.<sup class="inline-citation"><a href="#Malik-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Malik 2019"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are the steps involved in text clustering?</article-question>
+          <article-answer><p>Any text clustering approach involves broadly the following steps:
+</p><ul class="list-in-ans">
+<li><strong>Text pre-processing</strong>: Text can be noisy, hiding information between stop words, inflexions and sparse representations. Pre-processing makes the dataset easier to work with.</li>
+<li><strong>Feature Extraction</strong>: One of the commonly used technique to extract the features from textual data is calculating the frequency of words/tokens in the document/corpus.<sup class="inline-citation"><a href="#Nabi-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nabi 2018"></a></sup> </li>
+<li><strong>Clustering</strong>: We can then cluster different text documents based on the features we have generated.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are the steps involved in text pre-processing?</article-question>
+          <article-answer><p>Below are the main components involved in pre-processing.
+</p><ul class="list-in-ans">
+<li><strong>Tokenization</strong>: Tokenization is the process of parsing text data into smaller units (tokens) such as words and phrases.</li>
+<li><strong>Transformation</strong>: It converts the text to lowercase, removes all diacritics/accents in the text, and parses html tags.</li>
+<li><strong>Normalization</strong>:  Text normalization is the process of transforming a text into a canonical (root) form. Stemming and lemmatization techniques are used for deriving the root word.</li>
+<li><strong>Filtering</strong>: Stop words are common words used in a language, such as 'the', 'a', 'on', 'is', or 'all'. These words do not carry important meaning for text clustering and are usually removed from texts.<sup class="inline-citation"><a href="#Nabi-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nabi 2018"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are the levels of text clustering?</article-question>
+          <article-answer><p>Text clustering can be document level, sentence level or word level.
+</p><ul class="list-in-ans">
+<li><strong>Document level</strong>: It serves to regroup documents about the same topic. Document clustering has applications in news articles, emails, search engines, etc.</li>
+<li><strong>Sentence level</strong>: It's used to cluster sentences derived from different documents. Tweet analysis is an example.<sup class="inline-citation"><a href="#Mnasri-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mnasri 2016"></a></sup> </li>
+<li><strong>Word level</strong>: Word clusters are groups of words based on a common theme. The easiest way to build a cluster is by collecting synonyms for a particular word.<sup class="inline-citation"><a href="#hitbullseye-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="hitbullseye 2019"></a></sup> For example, WordNet is a lexical database for the English language that groups English words into sets of synonyms called <em>synsets</em>.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>How do I define or extract textual features for clustering?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="640" height="480" src="/images/article/242/7696.1575653668.s.png" data-fullsrc="/images/article/242/7696.1575653668.png" title="BOW with word as feature. Source: Hoonlor 2011, fig. 2.1." alt="BOW with word as feature. Source: Hoonlor 2011, fig. 2.1."><div class="uk-thumbnail-caption">BOW with word as feature. Source: Hoonlor 2011, fig. 2.1.<sup class="inline-citation"><a href="#Hoonlor-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hoonlor 2011, fig. 2.1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In general, <em>words</em> can be used to represent a common class of feature. <em>Word characteristics</em> are also features. For example, capitalization matters: US versus us, White House versus white house. <em>Part of speech</em> and <em>grammatical structure</em> also add to textual features. <em>Semantics</em> can be a textual feature: buy versus purchase.<sup class="inline-citation"><a href="#Vydiswaran-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vydiswaran 2019"></a></sup> 
+</p><p>The mapping from textual data to real-valued vectors is called feature extraction. One of the simplest techniques to numerically represent text is <strong>Bag of Words (BOW)</strong>.<sup class="inline-citation"><a href="#Hoonlor-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hoonlor 2011"></a></sup> In BOW, we make a list of unique words in the text corpus called vocabulary. Then we can represent each sentence or document as a vector, with each word represented as <em>1 for presence</em> and <em>0 for absence</em>.<sup class="inline-citation"><a href="#Nabi-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nabi 2018"></a></sup> 
+</p><p>Another representation is to count the number of times each word appears in a document. The most popular approach is using the <strong>Term Frequency-Inverse Document Frequency (<abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr>)</strong> technique.<sup class="inline-citation"><a href="#Nabi-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nabi 2018"></a></sup> 
+</p><p>More recently, word embeddings are being used to map words into feature vectors. A popular model for word embeddings is <strong>word2vec</strong>.<sup class="inline-citation"><a href="#Eduonix-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Eduonix 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>How can I measure similarity in text clustering?</article-question>
+          <article-answer><p>Words can be similar lexically or semantically:<sup class="inline-citation"><a href="#Ganesan-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ganesan 2015"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Lexical similarity</strong>: Words are similar lexically if they have a similar character sequence. Lexical similarity can be measured using string-based algorithms that operate on string sequences and character composition.</li>
+<li><strong>Semantic similarity</strong>: Words are similar semantically if they have the same meaning, are opposite of each other, used in the same way, used in the same context or one is a type of another. Semantic similarity can be measured using corpus-based or knowledge-based algorithms.</li></ul><p>Some of the metrics for computing similarity between two pieces of text are <em>Jaccard coefficient</em>, <em>cosine similarity</em> and <em>Euclidean distance</em>.</p></article-answer>
+        </li>
+                <li id="qst-ans-9">
+          <article-question>Which are some common text clustering algorithms?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="853" height="680" src="/images/article/242/5085.1575627300.s.jpg" data-fullsrc="/images/article/242/5085.1575627300.jpg" title="Some types of text clustering algorithms. Source: Khosla et al. 2019, fig. 4." alt="Some types of text clustering algorithms. Source: Khosla et al. 2019, fig. 4."><div class="uk-thumbnail-caption">Some types of text clustering algorithms. Source: Khosla et al. 2019, fig. 4.<sup class="inline-citation"><a href="#Khosla-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khosla et al. 2019, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Ignoring neural network models, we can identify different types:<sup class="inline-citation"><a href="#Allahyari-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Allahyari et al. 2017, sec. 4"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Hierarchical</strong>: In the <em>divisive</em> approach, we start with one cluster and split that into sub-clusters. Example algorithms include DIANA and MONA. In the <em>agglomerative</em> approach, each document starts as its own cluster and then we merge similar ones into bigger clusters. Examples include BIRCH and CURE.</li>
+<li><strong>Partitioning</strong>: k-means is a popular algorithm but requires the right choice of <em>k</em>. Other examples are ISODATA and <abbr data-title="» Pachinko Allocation Model">PAM</abbr>.<sup class="inline-citation"><a href="#Xu-and-Wunsch-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xu and Wunsch 2005"></a></sup> </li>
+<li><strong>Density</strong>: Instead of using a distance measure, we form clusters based on how many data points fall within a given radius. DBSCAN is the most well-known algorithm.<sup class="inline-citation"><a href="#Nandi-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nandi 2015"></a></sup> </li>
+<li><strong>Graph</strong>: Some algorithms have made use of knowledge graphs to assess document similarity. This addresses the problem of polysemy (ambiguity) and synonymy (similar meaning).<sup class="inline-citation"><a href="#Paul-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Paul et al. 2016"></a></sup> </li>
+<li><strong>Probabilistic</strong>: A cluster of words belong to a topic and the task is to identify these topics. Words also have probabilities that they belong to a topic. <em>Topic Modelling</em> is a separate <abbr data-title="» Natural Language Processing">NLP</abbr> task but it's similar to soft clustering.<sup class="inline-citation"><a href="#Krishan-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Krishan 2016"></a></sup> <abbr data-title="» Probabilistic LSA">pLSA</abbr> and <abbr data-title="» Latent Dirichlet Allocation">LDA</abbr> are example topic models.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-10">
+          <article-question>How can I evaluate the efficiency of a text clustering algorithm?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="390" height="148" src="/images/article/242/3463.1575690756.s.gif" data-fullsrc="/images/article/242/3463.1575690756.gif" title="Internal quality measure: more compact clusters on the left. Source: Hassani and Seidl 2016." alt="Internal quality measure: more compact clusters on the left. Source: Hassani and Seidl 2016."><div class="uk-thumbnail-caption">Internal quality measure: more compact clusters on the left. Source: Hassani and Seidl 2016.<sup class="inline-citation"><a href="#Hassani-and-Seidl-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hassani and Seidl 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Measuring the quality of a clustering algorithm has shown to be as important as the algorithm itself. We can evaluate it in two ways:
+</p><ul class="list-in-ans">
+<li><strong>External quality measure</strong>: External knowledge is required for measuring the external quality. For example, we can conduct surveys of users of the application that includes text clustering.<sup class="inline-citation"><a href="#Jajoo-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jajoo 2008"></a></sup> </li>
+<li><strong>Internal quality measure</strong>: The evaluation of the clustering is compared only with the result itself, that is, the structure of found clusters and their relations to one another. Two main concepts are compactness and separation. <em>Compactness</em> measures how closely data points are grouped in a cluster. <em>Separation</em> measures how different the found clusters are from each other.<sup class="inline-citation"><a href="#Hassani-and-Seidl-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hassani and Seidl 2016"></a></sup> More formally, compactness is intra-cluster variance whereas separation is inter-cluster distance.<sup class="inline-citation"><a href="#Veress-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Veress 2013, slide 55"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-11">
+          <article-question>What are the common challenges involved in text clustering?</article-question>
+          <article-answer><p>Document clustering is being studied for many decades. It's far from trivial or a solved problem. The challenges include the following:<sup class="inline-citation"><a href="#Jajoo-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jajoo 2008"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Selecting <em>appropriate features</em> of documents that should be used for clustering.</li>
+<li>Selecting an <em>appropriate similarity measure</em> between documents.</li>
+<li>Selecting an <em>appropriate clustering method</em> utilising the above similarity measure.</li>
+<li><em>Implementing the clustering algorithm</em> in an efficient way that makes it feasible in terms of memory and <abbr data-title="» Central Processing Unit">CPU</abbr> resources.</li>
+<li>Finding ways of <em>assessing the quality</em> of the performed clustering.</li></ul></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1971</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="720" height="540" src="/images/article/242/2262.1575219780.s.png" data-fullsrc="/images/article/242/2262.1575219780.png" title="Vector space model. Source: Perone 2013." alt="Vector space model. Source: Perone 2013."><div class="uk-thumbnail-caption milestone-img-caption">Vector space model. Source: Perone 2013.<sup class="inline-citation"><a href="#Perone-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Perone 2013"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Text mining research in general relies on a vector space model. Salton first proposes it to model text documents as vectors. Features are considered to be the words in the document collection and feature values come from different term weighting schemes, the most popular of which is the <strong>Term Frequency-Inverse Document Frequency (<abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr>)</strong>.<sup class="inline-citation"><a href="#Salton-1971" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Salton 1971"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1983</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Massart et al. in the book <em>The Interpretation of Analytical Chemical Data by the Use of Cluster Analysis</em> introduces various clustering methods, including hierarchical and non-hierarchical methods. They show how clustering can be used to interpret large quantities of analytical data. They discuss how clustering is related to other pattern recognition techniques.<sup class="inline-citation"><a href="#Massart-and-Kaufman-1983" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Massart and Kaufman 1983"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1992</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Cutting et al. adapt partition-based clustering algorithms to cluster documents. Two of the techniques are Buckshot and Fractionation. <strong>Buckshot</strong> selects a small sample of documents to pre-cluster them using a standard clustering algorithm and assigns the rest of the documents to the clusters formed. <strong>Fractionation</strong> finds k centres by initially breaking N documents into N/m buckets of a fixed size m &gt; k. Each cluster is then treated as if it's an individual document and the whole process is repeated until there are only K clusters.<sup class="inline-citation"><a href="#Cutting-et-al.-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cutting et al. 1992"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1997</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Huang introduces <strong>k-modes</strong>, an extension to the well-known k-means algorithm for clustering numerical data. By defining the mode notion for categorical clusters and introducing an incremental update rule for cluster modes, the algorithm preserves the scaling properties of k-means. Naturally, it also inherits its disadvantages, such as dependence on the seed clusters and the inability to automatically detect the number of clusters.<sup class="inline-citation"><a href="#Huang-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Huang 1997"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2008</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Sun et al. develop a novel hierarchal algorithm for document clustering. They use cluster overlapping phenomenon to design cluster merging criteria. The system computes the overlap rate in order to improve time efficiency.<sup class="inline-citation"><a href="#Sun-et-al.-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sun et al. 2008"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Allahyari-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1707.02919" data-archivedts="20200621045633">
+            Allahyari, Mehdi, Seyedamin Pouriyeh, Mehdi Assefi, Saied Safaei, Elizabeth D. Trippe, Juan B. Gutierrez, and Krys Kochut. 2017. "A Brief Survey of Text Mining: Classification, Clustering and Extraction Techniques." arXiv, v2, July 28. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045633/https://arxiv.org/abs/1707.02919"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:56:33 UTC"></i></a></li>
+              <li id="Cutting-et-al.-1992">
+                  <a rel="nofollow" href="https://sigir.org/wp-content/uploads/2017/06/p148.pdf" data-archivedts="20200621045818">
+            Cutting, Douglass R., David R. Karger, Jan O. Pedersen, and John W. Tukey. 1992. "Scatter/gather: A cluster-based approach to browsing large document collections." Proceedings of the 15th Annual International ACM SIGIR Conference on Research and Development in Information Retrieval, pp. 318-329. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045818/https://sigir.org/wp-content/uploads/2017/06/p148.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:58:18 UTC"></i></a></li>
+              <li id="Eduonix-2019">
+                  <a rel="nofollow" href="https://blog.eduonix.com/artificial-intelligence/clustering-similar-sentences-together-using-machine-learning/" data-archivedts="20200621050003">
+            Eduonix. 2019. "Clustering Similar Sentences Together Using Machine Learning." Blog, Eduonix Learning Solutions, April 23. Updated 2019-04-30. Accessed 2019-12-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621050003/https://blog.eduonix.com/artificial-intelligence/clustering-similar-sentences-together-using-machine-learning/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:00:03 UTC"></i></a></li>
+              <li id="Ganesan-2015">
+                  <a rel="nofollow" href="https://kavita-ganesan.com/what-is-text-similarity/#.XenzrOgzZPY" data-archivedts="20200621045902">
+            Ganesan, Kavita. 2015. "What is text similarity?" November 08. Updated 2019-11-09. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045902/https://kavita-ganesan.com/what-is-text-similarity/#.XenzrOgzZPY"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:59:02 UTC"></i></a></li>
+              <li id="Hassani-and-Seidl-2016">
+                  <a rel="nofollow" href="https://link.springer.com/article/10.1007/s40595-016-0086-9" data-archivedts="20220119164203">
+            Hassani, Marwan, and Thomas Seidl. 2016. "Using internal evaluation measures to validate the quality of diverse stream clustering algorithms." Vietnam Journal of Computer Science, vol. 4, no. 3, pp. 171-183. Accessed 2019-12-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119164203/https://link.springer.com/article/10.1007/s40595-016-0086-9"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 16:42:03 UTC"></i></a></li>
+              <li id="Hoonlor-2011">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/268050206">
+            Hoonlor, Apirak. 2011. "Sequential patterns and temporal patterns for text mining." PhD Thesis, Rensselaer Polytechnic Institute. Accessed 2019-12-06.
+          </a>
+                </li>
+              <li id="Hosseinimotlagh-and-Papalexakis-2018">
+                  <a rel="nofollow" href="http://snap.stanford.edu/mis2/files/MIS2_paper_2.pdf" data-archivedts="20200621045729">
+            Hosseinimotlagh, Seyedmehdi and Evangelos E. Papalexakis. 2018. "Unsupervised Content-Based Identification of Fake News Articles with Tensor Decomposition Ensembles." Misinformation and Misbehavior Mining on the Web Workshop held in conjunction with WSDM 2018, Los Angeles, California, USA. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045729/http://snap.stanford.edu/mis2/files/MIS2_paper_2.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:57:29 UTC"></i></a></li>
+              <li id="Huang-1997">
+                  <a rel="nofollow" href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.134.83&amp;rep=rep1&amp;type=pdf" data-archivedts="20200621045828">
+            Huang, Z. 1997. "A fast clustering algorithm to cluster very large categorical data sets in data mining." Proceedings of ACM Workshop on Research Issues on Data Mining and Knowledge Discovery. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045828/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.134.83&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:58:28 UTC"></i></a></li>
+              <li id="IBM-2014">
+                  <a rel="nofollow" href="https://www.ibm.com/support/knowledgecenter/en/SSLVMB_23.0.0/spss/tutorials/hca_methodology.html">
+            IBM. 2014. "Clustering Principles." SPSS Statistics 23.0.0, IBM Knowledge Center, October 24. Accessed 2019-12-06.
+          </a>
+                </li>
+              <li id="Jajoo-2008">
+                  <a rel="nofollow" href="https://cse.iitkgp.ac.in/~abhij/facad/03UG/Report/03CS3024_Pankaj_Jajoo.pdf" data-archivedts="20200621045752">
+            Jajoo, Pankaj. 2008. "Document Clustering." Thesis, Master of Technology, Indian Institute of Technology Kharagpur. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045752/https://cse.iitkgp.ac.in/~abhij/facad/03UG/Report/03CS3024_Pankaj_Jajoo.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:57:52 UTC"></i></a></li>
+              <li id="Khosla-et-al.-2019">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/333621242">
+            Khosla, Meenakshi, Keith W Jamison, Gia H. Ngo, Amy Kuceyeski, and Mert R. Sabuncu. 2019. "Machine learning in resting-state fMRI analysis." Magnetic Resonance Imaging, vol. 64, June. Accessed 2019-12-06.
+          </a>
+                </li>
+              <li id="Krishan-2016">
+                  <a rel="nofollow" href="https://iksinc.online/2016/05/16/topic-modeling-and-document-clustering-whats-the-difference/" data-archivedts="20200621045659">
+            Krishan. 2016. "Topic Modeling and Document Clustering; What’s the Difference?" Blog, Integrated Knowledge Solutions, May 16. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045659/https://iksinc.online/2016/05/16/topic-modeling-and-document-clustering-whats-the-difference/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:56:59 UTC"></i></a></li>
+              <li id="Kunwar-2013">
+                  <a rel="nofollow" href="https://www.codeproject.com/Articles/439890/Text-Documents-Clustering-using-K-Means-Algorithm" data-archivedts="20200621045803">
+            Kunwar, Samir. 2013. "Text Documents Clustering using K-Means Algorithm." CodeProject, January 26. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045803/https://www.codeproject.com/Articles/439890/Text-Documents-Clustering-using-K-Means-Algorithm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:58:03 UTC"></i></a></li>
+              <li id="Malik-2019">
+                  <a rel="nofollow" href="https://medium.com/fintechexplained/machine-learning-hard-vs-soft-clustering-dc92710936af" data-archivedts="20200621045934">
+            Malik, Farhad. 2019. "Machine Learning Hard Vs Soft Clustering." FinTechExplained, on Medium, June 07. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045934/https://medium.com/fintechexplained/machine-learning-hard-vs-soft-clustering-dc92710936af"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:59:34 UTC"></i></a></li>
+              <li id="Massart-and-Kaufman-1983">
+                  Massart, Désiré Luc and Leonard Kaufman. 1983. "The interpretation of analytical chemical data by the use of cluster analysis." Wiley.
+                </li>
+              <li id="Matuszek-2012">
+                  <a rel="nofollow" href="https://slideplayer.com/slide/3361661/" data-archivedts="20200621045940">
+            Matuszek, Paul. 2012. "Text Mining Applications: Document Clustering." CSC 9010, Villanova University, on SlidePlayer. Accessed 2019-12-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045940/https://slideplayer.com/slide/3361661/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:59:40 UTC"></i></a></li>
+              <li id="Mnasri-2016">
+                  <a rel="nofollow" href="http://www.lumenai.fr/blog/quick-review-on-text-clustering-and-text-similarity-approaches" data-archivedts="20200621045844">
+            Mnasri, Maali. 2016. "Quick review on Text Clustering and Text Similarity Approaches." Blog, LumenAI, June 29. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045844/http://www.lumenai.fr/blog/quick-review-on-text-clustering-and-text-similarity-approaches"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:58:44 UTC"></i></a></li>
+              <li id="Nabi-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/machine-learning-text-processing-1d5a2d638958">
+            Nabi, Javaid. 2018. "Machine Learning — Text Processing." Towards Data Science, on Medium, September 13. Accessed 2019-12-06.
+          </a>
+                </li>
+              <li id="Nandi-2015">
+                  <a rel="nofollow" href="https://blog.dominodatalab.com/topology-and-density-based-clustering/" data-archivedts="20200621045653">
+            Nandi, Manojit. 2015. "Density-Based Clustering." Blog, Domino Data Lab, September 09. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045653/https://blog.dominodatalab.com/topology-and-density-based-clustering/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:56:53 UTC"></i></a></li>
+              <li id="Paul-et-al.-2016">
+                  <a rel="nofollow" href="https://www.aifb.kit.edu/images/4/41/ESWC-2016.pdf" data-archivedts="20200621045706">
+            Paul, Christian, Achim Rettinger, Aditya Mogadala, Craig A. Knoblock, and Pedro Szekely. 2016. "Efficient Graph-based Document Similarity." Proceedings of the 13th International Conference on The Semantic Web, Latest Advances and New Domains, vol. 9678, pp. 334-349, May 29 - June 02. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045706/https://www.aifb.kit.edu/images/4/41/ESWC-2016.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:57:06 UTC"></i></a></li>
+              <li id="Perone-2013">
+                  <a rel="nofollow" href="http://blog.christianperone.com/2013/09/machine-learning-cosine-similarity-for-vector-space-models-part-iii/" data-archivedts="20200621045810">
+            Perone, Christian S. 2013. "Machine Learning :: Cosine Similarity for Vector Space Models (Part III)." Blog, September 12. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045810/http://blog.christianperone.com/2013/09/machine-learning-cosine-similarity-for-vector-space-models-part-iii/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:58:10 UTC"></i></a></li>
+              <li id="Renvoisé-2017">
+                  <a rel="nofollow" href="https://cai.tools.sap/blog/introduction-text-clustering/" data-archivedts="20200621045722">
+            Renvoisé, Paul. 2017. "Introduction To Text Clustering: Research Findings." Blog, SAP Conversational AI, January 19. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045722/https://cai.tools.sap/blog/introduction-text-clustering/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:57:22 UTC"></i></a></li>
+              <li id="Salton-1971">
+                  <a rel="nofollow" href="https://dl.acm.org/citation.cfm?id=1102022">
+            Salton, Gerard. 1971. "The SMART Retrieval System—Experiments in Automatic Document Processing." Prentice-Hall. Accessed 2019-12-01.
+          </a>
+                </li>
+              <li id="Sasaki-and-Shinnou-2005">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/4219195_Spam_detector_using_text_clustering" data-archivedts="20200621045743">
+            Sasaki, Minoru and H. Shinnou. 2005. "Spam detector using text clustering." International Conference on Cyberworlds. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045743/https://www.researchgate.net/publication/4219195_Spam_detector_using_text_clustering"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:57:43 UTC"></i></a></li>
+              <li id="Sieg-2018">
+                  <a rel="nofollow" href="https://medium.com/@adriensieg/text-similarities-da019229c894" data-archivedts="20200621045917">
+            Sieg, Adrien. 2018. "Text Similarities : Estimate the degree of similarity between two texts." Medium, July 05. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045917/https://medium.com/@adriensieg/text-similarities-da019229c894"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:59:17 UTC"></i></a></li>
+              <li id="Sun-et-al.-2008">
+                  <a rel="nofollow" href="https://ieeexplore.ieee.org/abstract/document/4483087" data-archivedts="20200621045836">
+            Sun, Haojun, Zhihui Liu, and Lingjun Kong. 2008. "A Document Clustering Method Based on Hierarchical Algorithm with Model Clustering." Proceedings of International Conference on Advanced Information Networking and Applications, March 25-28. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045836/https://ieeexplore.ieee.org/abstract/document/4483087"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:58:36 UTC"></i></a></li>
+              <li id="Valcheva-2018">
+                  <a rel="nofollow" href="http://intellspot.com/unsupervised-vs-supervised-learning/" data-archivedts="20220119164159">
+            Valcheva, Silvia. 2018. "Supervised vs Unsupervised Learning: Algorithms and Examples." Intellspot, March 11. Accessed 2019-12-01.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119164159/http://intellspot.com/unsupervised-vs-supervised-learning/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 16:41:59 UTC"></i></a></li>
+              <li id="Veress-2013">
+                  <a rel="nofollow" href="https://www.slideshare.net/gveress/cluster-training-2013" data-archivedts="20200621045948">
+            Veress, Gabor. 2013. "Clustering." SlideShare, October 16. Accessed 2019-12-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045948/https://www.slideshare.net/gveress/cluster-training-2013"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:59:48 UTC"></i></a></li>
+              <li id="Vydiswaran-2019">
+                  <a rel="nofollow" href="https://www.coursera.org/lecture/python-text-mining/identifying-features-from-text-8nUhf" data-archivedts="20200621045925">
+            Vydiswaran, V. G. Vinod. 2019. "Identifying Features from Text." Applied Text Mining in Python, University of Michigan, on Coursera. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045925/https://www.coursera.org/lecture/python-text-mining/identifying-features-from-text-8nUhf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:59:25 UTC"></i></a></li>
+              <li id="Withanawasam-2015">
+                  <a rel="nofollow" href="https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781783554997/2/ch02lvl1sec19/types-of-clustering" data-archivedts="20200621050010">
+            Withanawasam, Jayani. 2015. "Types of clustering." In: Apache Mahout Essentials, Packt, June 18. Accessed 2019-12-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621050010/https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781783554997/2/ch02lvl1sec19/types-of-clustering"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:00:10 UTC"></i></a></li>
+              <li id="Xu-and-Wunsch-2005">
+                  <a rel="nofollow" href="http://axon.cs.byu.edu/Dan/678/papers/Cluster/Xu.pdf" data-archivedts="20200621045640">
+            Xu, Rui, and Donald Wunsch. 2005. "Survey of clustering algorithms." IEEE Trans. on Neural Networks, vol. 16, no. 3, pp. 645–678, May. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045640/http://axon.cs.byu.edu/Dan/678/papers/Cluster/Xu.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:56:40 UTC"></i></a></li>
+              <li id="Yang-and-Tar-2018">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2018/05/advances-in-semantic-textual-similarity.html" data-archivedts="20200621045956">
+            Yang, Yinfei and Chris Tar. 2018. "Advances in Semantic Textual Similarity." Google AI Blog, May 17. Accessed 2019-12-08.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045956/https://ai.googleblog.com/2018/05/advances-in-semantic-textual-similarity.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:59:56 UTC"></i></a></li>
+              <li id="hitbullseye-2019">
+                  <a rel="nofollow" href="https://www.hitbullseye.com/list-of-word-clusters.php" data-archivedts="20200621045853">
+            hitbullseye. 2019. "Learn Words through Word Groups/Clusters." hitbullseye. Accessed 2019-12-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621045853/https://www.hitbullseye.com/list-of-word-clusters.php"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 04:58:53 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://cai.tools.sap/blog/introduction-text-clustering/">Renvoisé, Paul. 2017. "Introduction To Text Clustering: Research Findings." Blog, SAP Conversational AI, January 19. Accessed 2019-12-01.</a></li>
+                                      <li><a rel="nofollow" href="http://axon.cs.byu.edu/Dan/678/papers/Cluster/Xu.pdf">Xu, Rui, and Donald Wunsch. 2005. "Survey of clustering algorithms." IEEE Trans. on Neural Networks, vol. 16, no. 3, pp. 645–678, May. Accessed 2019-12-06.</a></li>
+                                      <li><a rel="nofollow" href="https://sigir.org/wp-content/uploads/2017/06/p148.pdf">Cutting, Douglass R., David R. Karger, Jan O. Pedersen, and John W. Tukey. 1992. "Scatter/gather: A cluster-based approach to browsing large document collections." Proceedings of the 15th Annual International ACM SIGIR Conference on Research and Development in Information Retrieval, pp. 318-329. Accessed 2019-12-01.</a></li>
+                                      <li><a rel="nofollow" href="https://link.springer.com/article/10.1007%2FBF01890115">Day, William H. E., and Herbert Edelsbrunner. 1984. "Efficient algorithms for agglomerative hierarchical clustering methods." Journal of Classification, vol. 1, no. 7, pp. 7-24, December. Accessed 2019-12-08.</a></li>
+                                      <li><a rel="nofollow" href="http://nmis.isti.cnr.it/sebastiani/Publications/ACMCS02.pdf">Sebastiani, Fabrizio. 2002. "Machine learning in automated text categorization." ACM Computing Surveys, vol. 34, no. 1, pp. 1-47, March. Accessed 2019-12-08.</a></li>
+                                      <li>Croft, W. B. 1978. "Organizing and Searching Large Files of Documents." Ph.D. Thesis, University of Cambridge.</li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="Sudha-Nadchal" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/Sudha-Nadchal" rel="nofollow noindex">Sudha-Nadchal</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 29
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 4851
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 6
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1575
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1841
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                35
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                4
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              27
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              62K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Text Clustering." Version 35, January 19. Accessed 2026-11-29. https://devopediaorg.github.io/text-clustering</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    19 Jan 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/text%20analytics">text analytics</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/text-clustering" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/text-classification">Text Classification</a>
+      </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+<li>
+          <a href="/information-retrieval">Information Retrieval</a>
+      </li>
+<li>
+          <a href="/topic-modelling">Topic Modelling</a>
+      </li>
+<li>
+          <a href="/lemmatization">Lemmatization</a>
+      </li>
+<li>
+      Clustering
+    <a href="/site-map/add-article?title=Clustering" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+<div id="improve-msgs-modal" class="uk-modal">
+  <div class="improve-msgs-modal uk-modal-dialog">
+    <a class="uk-modal-close uk-close"></a>    
+    <h2>Article Warnings</h2>
+    <a href=""></a>    
+    <ul>
+            <li><a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests" target="_blank" rel="nofollow noopener">Readability score</a> of this article is below 50 (49). Use shorter sentences. Use simpler words.</li>
+          </ul>
+  </div>
+</div>
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164fc12fda.ad8b25d22aec9b07b92f27df8c39faf0">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164fc12fda.ad8b25d22aec9b07b92f27df8c39faf0">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

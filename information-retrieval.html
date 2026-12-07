@@ -1,0 +1,1583 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, pabitra_data, devbot5S">
+    <meta name="description" content="Architecture of an ad hoc IR system. Source: Jurafsky and Martin 2009, sec. 23.2. Information Retrieval (IR) refers to finding out relevant information from any kind of data. It may be audio, video, document, article or an image. Traditional ways of information retrieval consist of breaking down data into subsets or clusters across dimensions and finding relevant information according to problem statement.">
+    <title>Information Retrieval</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/information-retrieval" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Information Retrieval">
+          <meta property="og:description" content="Architecture of an ad hoc IR system. Source: Jurafsky and Martin 2009, sec. 23.2. Information Retrieval (IR) refers to finding out relevant information from any kind of data. It may be audio, video, document, article or an image. Traditional ways of information retrieval consist of breaking down data into subsets or clusters across dimensions and finding relevant information according to problem statement.">
+          <meta property="og:url" content="https://devopediaorg.github.io/information-retrieval">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, pabitra_data, devbot5S">
+          <meta property="article:published_time" content="2020-01-08T10:07:01Z">
+          <meta property="article:modified_time" content="2022-02-15T11:54:36Z">
+          <meta property="og:updated_time" content="2022-02-15T11:54:36Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/238/9898.1578376316.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/238/9898.1578376316.png">
+          <meta property="og:image:alt" content="A systematic approach to information retrieval.  Source: https://www.researchgate.net/publication/2368257">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Architecture of an ad hoc IR system. Source: Jurafsky and Martin 2009, sec. 23.2. Information Retrieval (IR) refers to finding out relevant information from any kind of data. It may be audio, video, document, article or an image. Traditional ways of information retrieval consist of breaking down data into subsets or clusters across dimensions and finding relevant information according to problem statement.">
+          <meta name="twitter:title" content="Information Retrieval">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/238/9898.1578376316.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/information-retrieval"
+    },
+    "headline": "Information Retrieval",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/238/9898.1578376316.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, pabitra_data, devbot5S"
+    },
+    "keywords": "algorithms, data science, natural language processing, text analytics",
+    "wordcount": "2362",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/information-retrieval",
+    "datePublished": "2020-01-08T10:07:01Z",
+    "dateCreated": "2019-11-15T12:22:55Z",
+    "dateModified": "2022-02-15T11:54:36Z",
+    "description": "Architecture of an ad hoc IR system. Source: Jurafsky and Martin 2009, sec. 23.2. Information Retrieval (IR) refers to finding out relevant information from any kind of data. It may be audio, video, document, article or an image. Traditional ways of information retrieval consist of breaking down data into subsets or clusters across dimensions and finding relevant information according to problem statement."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164e601d95.17d69c24ef495b4e3dec941676602663">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164e601d95.17d69c24ef495b4e3dec941676602663">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Information Retrieval</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="238" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the difference between Information Retrieval (IR) and Information Extraction (IE)?</a></li>
+            <li><a href="#qst-ans-1">Could you mention some applications of IR?</a></li>
+            <li><a href="#qst-ans-2">What are some essential terms used in information retrieval?</a></li>
+            <li><a href="#qst-ans-3">Does information retrieval search through structured or unstructured documents?</a></li>
+            <li><a href="#qst-ans-4">What are the various models of IR?</a></li>
+            <li><a href="#qst-ans-5">How is information retrieval represented?</a></li>
+            <li><a href="#qst-ans-6">Which are some basic techniques used in information retrieval?</a></li>
+            <li><a href="#qst-ans-7">What are some useful resources on Information Retrieval?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/data%20science">data science</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/text%20analytics">text analytics</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/information-retrieval" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Ranking in Information Retrieval
+    <a href="/site-map/add-article?title=Ranking%20in%20Information%20Retrieval" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Neural Information Retrieval
+    <a href="/site-map/add-article?title=Neural%20Information%20Retrieval" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/stemming">Stemming</a>
+      </li>
+<li>
+          <a href="/topic-modelling">Topic Modelling</a>
+      </li>
+<li>
+          <a href="/question-answering">Question Answering</a>
+      </li>
+<li>
+          <a href="/structured-vs-unstructured-data">Structured vs Unstructured Data</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">15</span>
+    <span class="">2022-02-15 11:54:36</span>
+    <div class="pull-right" data-id="238" data-vid="3373"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3373,1922</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">15,3373</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">14</span>
+    <span class="">2020-01-08 10:07:01</span>
+    <div class="pull-right" data-id="238" data-vid="1922"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1922,1916</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">14,1922</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updating main content. More images, questions and milestones.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">13</span>
+    <span class="">2020-01-07 05:53:40</span>
+    <div class="pull-right" data-id="238" data-vid="1916"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1916,1915</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">13,1916</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Deleted Summary image: poor quality and could not be found in reference. Updated one image. Updated image captions.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">12</span>
+    <span class="">2020-01-07 05:28:47</span>
+    <div class="pull-right" data-id="238" data-vid="1915"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1915,1912</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">12,1915</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Correcting wrong formatting of refs and citations. Some refs should really be links. Will update later.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">11</span>
+    <span class="">2020-01-06 13:42:28</span>
+    <div class="pull-right" data-id="238" data-vid="1912"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1912,1837</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">11,1912</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Review in progress. Updated See Also. Spelling corrections. Moved media positions within answer.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2020-01-03 01:21:27</span>
+    <div class="pull-right" data-id="238" data-vid="1837"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1837,1825</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,1837</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      made possible changes
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2019-12-16 02:03:01</span>
+    <div class="pull-right" data-id="238" data-vid="1825"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1825,1771</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,1825</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      pic added in document presentation and little changes
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2019-11-28 12:00:17</span>
+    <div class="pull-right" data-id="238" data-vid="1771"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1771,1768</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,1771</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      need more changes
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2019-11-23 11:39:26</span>
+    <div class="pull-right" data-id="238" data-vid="1768"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1768,1767</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,1768</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      complete from my side, please tell if anything needs to be updated 
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2019-11-23 10:52:18</span>
+    <div class="pull-right" data-id="238" data-vid="1767"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1767,1766</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,1767</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      sources added
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-11-22 02:38:10</span>
+    <div class="pull-right" data-id="238" data-vid="1766"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1766,1765</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1766</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      reff edit
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-11-22 02:37:22</span>
+    <div class="pull-right" data-id="238" data-vid="1765"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1765,1764</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1765</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      summary added
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-11-20 02:32:20</span>
+    <div class="pull-right" data-id="238" data-vid="1764"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1764,1763</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1764</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      discussion started
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-11-18 02:15:33</span>
+    <div class="pull-right" data-id="238" data-vid="1763"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1763,1758</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1763</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      milestones updated
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-11-15 12:22:55</span>
+    <div class="pull-right" data-id="238" data-vid="1758"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1758</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+      </div>
+      Plan on comments 
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3373" class="">2022-02-15 11:54:36 by devbot5S</option>
+                                <option value="1922" class="">2020-01-08 10:07:01 by arvindpdmn</option>
+                                <option value="1916" class="">2020-01-07 05:53:40 by arvindpdmn</option>
+                                <option value="1915" class="">2020-01-07 05:28:47 by arvindpdmn</option>
+                                <option value="1912" class="">2020-01-06 13:42:28 by arvindpdmn</option>
+                                <option value="1837" class="">2020-01-03 01:21:27 by pabitra_data</option>
+                                <option value="1825" class="">2019-12-16 02:03:01 by pabitra_data</option>
+                                <option value="1771" class="">2019-11-28 12:00:17 by pabitra_data</option>
+                                <option value="1768" class="">2019-11-23 11:39:26 by pabitra_data</option>
+                                <option value="1767" class="">2019-11-23 10:52:18 by pabitra_data</option>
+                                <option value="1766" class="">2019-11-22 02:38:10 by pabitra_data</option>
+                                <option value="1765" class="">2019-11-22 02:37:22 by pabitra_data</option>
+                                <option value="1764" class="">2019-11-20 02:32:20 by pabitra_data</option>
+                                <option value="1763" class="">2019-11-18 02:15:33 by pabitra_data</option>
+                                <option value="1758" class="">2019-11-15 12:22:55 by pabitra_data</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="323.0" class=" " data-edittext="Article published with some edits to note:
+1. Friedel and regex deleted because it&amp;#039;s not directly relevant. Could not also find in the source info about hidden info concept.
+2. What are the steps before execution of IR? This question was reframed as another question about important terms. Image is retained.
+3. Last question: answer is revised to be brief with relevant links.">
+  <div class="item-head">
+        <span class="">2020-01-08 10:12:34</span>
+    <div class="pull-right" data-id="323" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Article published with some edits to note:<br>1. Friedel and regex deleted because it's not directly relevant. Could not also find in the source info about hidden info concept.<br>2. What are the steps before execution of IR? This question was reframed as another question about important terms. Image is retained.<br>3. Last question: answer is revised to be brief with relevant links.<br>
+</li>
+<li id="317.0" class=" " data-edittext="1. Source image is of poor quality, and i have edited the image from 2 slides to give a better meaning,
+2. added links to reff
+3. the description of ir is explained in 2, 3 and 4 which is self-explanotory
+4. last question is for revealing sources to learn">
+  <div class="item-head">
+        <span class="">2020-01-03 01:25:10</span>
+    <div class="pull-right" data-id="317" data-vid="0">-<br><span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+  </div>
+  1. Source image is of poor quality, and i have edited the image from 2 slides to give a better meaning,<br>2. added links to reff<br>3. the description of ir is explained in 2, 3 and 4 which is self-explanotory<br>4. last question is for revealing sources to learn<br>
+</li>
+<li id="299.0" class=" " data-edittext="1. General comment: the article has useful information but a beginner who reads it will have incomplete understanding. Needs to be improved but good start.
+2. There is no clear description of IR: user enters a query, system parses the query, system searches, ranks matches, filters matches, shows results, etc. This basic process is useful for beginners.
+3. Some refs are missing links to the source. Prefer to add links to make is easier to verify for readers or other authors.
+4. Discussion images: image 1 is poor quality. See if there&amp;#039;s a better quality version. Image 2 is truncated. See if we can get the whole image. Caption missing in image 3.
+5. Milestones must be in present tense. Otherwise, relevant milestones have been included. There could be many more but what you have written can be published. I&amp;#039;ll do further research when publishing this article.
+6. Summary: don&amp;#039;t understand this &amp;quot;Distinct from of information retreival started after 1950&amp;#039;s after Mooers Law.&amp;quot;
+7. &amp;quot;Brainstorming&amp;quot; is not the right word in the question. The question is really about the IR process.
+8. &amp;quot;How is information retrieval represented?&amp;quot; Answer is hard to understand. Use examples to make it easier for reader.
+9. Last question is probably not relevant for this topic. The topic is too broad.">
+  <div class="item-head">
+        <span class="">2019-11-28 06:40:54</span>
+    <div class="pull-right" data-id="299" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. General comment: the article has useful information but a beginner who reads it will have incomplete understanding. Needs to be improved but good start.<br>2. There is no clear description of IR: user enters a query, system parses the query, system searches, ranks matches, filters matches, shows results, etc. This basic process is useful for beginners.<br>3. Some refs are missing links to the source. Prefer to add links to make is easier to verify for readers or other authors.<br>4. Discussion images: image 1 is poor quality. See if there's a better quality version. Image 2 is truncated. See if we can get the whole image. Caption missing in image 3.<br>5. Milestones must be in present tense. Otherwise, relevant milestones have been included. There could be many more but what you have written can be published. I'll do further research when publishing this article.<br>6. Summary: don't understand this "Distinct from of information retreival started after 1950's after Mooers Law."<br>7. "Brainstorming" is not the right word in the question. The question is really about the IR process.<br>8. "How is information retrieval represented?" Answer is hard to understand. Use examples to make it easier for reader.<br>9. Last question is probably not relevant for this topic. The topic is too broad.<br>
+</li>
+<li id="297.0" class="last-one " data-edittext="Steps to go ahead with research-
+1. Complete milestones 
+2. Plan for questions and then proceed 
+
+questions are-
+1.What are linguistic resources predefined for nlp
+2. Different level of analysis of a word corpus 
+3. different retreival methods
+4. corpus representations and its role in information retreival
+5. workflow details">
+  <div class="item-head">
+        <span class="">2019-11-15 12:43:22</span>
+    <div class="pull-right" data-id="297" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a><br>
+  </div>
+  Steps to go ahead with research-<br>1. Complete milestones <br>2. Plan for questions and then proceed <br><br>questions are-<br>1.What are linguistic resources predefined for nlp<br>2. Different level of analysis of a word corpus <br>3. different retreival methods<br>4. corpus representations and its role in information retreival<br>5. workflow details<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the difference between Information Retrieval (IR) and Information Extraction (IE)?</a></li>
+            <li><a href="#qst-ans-1">Could you mention some applications of IR?</a></li>
+            <li><a href="#qst-ans-2">What are some essential terms used in information retrieval?</a></li>
+            <li><a href="#qst-ans-3">Does information retrieval search through structured or unstructured documents?</a></li>
+            <li><a href="#qst-ans-4">What are the various models of IR?</a></li>
+            <li><a href="#qst-ans-5">How is information retrieval represented?</a></li>
+            <li><a href="#qst-ans-6">Which are some basic techniques used in information retrieval?</a></li>
+            <li><a href="#qst-ans-7">What are some useful resources on Information Retrieval?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1158" height="496" src="/images/article/238/9904.1578476979.s.png" data-fullsrc="/images/article/238/9904.1578476979.png" title="Architecture of an ad hoc IR system. Source: Jurafsky and Martin 2009, sec. 23.2." alt="Architecture of an ad hoc IR system. Source: Jurafsky and Martin 2009, sec. 23.2."><div class="uk-thumbnail-caption">Architecture of an ad hoc <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> system. Source: Jurafsky and Martin 2009, sec. 23.2.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Information Retrieval (<abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>) refers to finding out relevant information from any kind of data. It may be audio, video, document, article or an image. Traditional ways of information retrieval consist of breaking down data into subsets or clusters across dimensions and finding relevant information according to problem statement.
+</p><p>There are various ways to retrieve information from any unstructured data. It started with rule-based models. More recently, neural networks are being used.
+</p><p>The way humans understand is far more complex than how machines understand. Machines follow the logic of finding out similarities, differences or links with the input data. But it's hard to interpret many-to-many relationships. Humans are able to do this for all previous information stored in memory whenever an image, text or video appears.<sup class="inline-citation"><a href="#Xiong-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xiong 2016"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the difference between Information Retrieval (<abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>) and Information Extraction (<abbr data-title="» Information Element
+» Information Extraction
+» Internet Explorer">IE</abbr>)?</article-question>
+          <article-answer><p><abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> is about searching and retrieving unstructured documents that fulfil a specific search query. <abbr data-title="» Information Element
+» Information Extraction
+» Internet Explorer">IE</abbr> is about obtaining structured representation of key information from unstructured documents. For example, <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> can help us find all documents about fishing whereas <abbr data-title="» Information Element
+» Information Extraction
+» Internet Explorer">IE</abbr> can tell who went fishing and what type of fish was caught.<sup class="inline-citation"><a href="#Wikipedia-2019d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019d"></a></sup> 
+</p><p>Information retrieval is the process of gathering information or sources that are appropriate to the topic from a collection of raw text data.<sup class="inline-citation"><a href="#Wikipedia-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019b"></a></sup> 
+</p><p>Information extraction is a kind of automated process where rule-based algorithm is applied to structured data after it is obtained from any unstructured source. It involves <abbr data-title="» Natural Language Processing">NLP</abbr> techniques of cleaning and arranging it in a matrix. It also involves activities like automatic annotation or content extraction.<sup class="inline-citation"><a href="#Wikipedia-2019d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019d"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Could you mention some applications of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>?</article-question>
+          <article-answer><p>Web search is an example of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. A search engine might search billions of web documents to respond to a query such as "Italian restaurants near me" or "flights to London tomorrow". A more personal example is to search through emails. <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> in this case is typically executed by the mail program such as GMail.<sup class="inline-citation"><a href="#Agarwal-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Agarwal 2017"></a></sup> 
+</p><p>Searching through online discussion forums or Q&amp;A archives is another <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> application. Text classification is typically used to classify posts, questions and answers.<sup class="inline-citation"><a href="#Hoogeveen-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hoogeveen et al. 2017"></a></sup> 
+</p><p>In any enterprise system, we might need to retrieve patent documents, research papers or other publications based on a keyword or phrase. In a library, we might want to obtain books with specific words in its title, or by author name, or by genre. In an e-commerce site, we might want to apply various criteria and see a filtered list of products.<sup class="inline-citation"><a href="#Srivastava-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Srivastava 2015"></a></sup> 
+</p><p>As an example of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> for multimedia, MPEG-7 is a standard that's used to describe multimedia content. This metadata can be searched to retrieve audio/video clips that are of interest to the user.<sup class="inline-citation"><a href="#Lalmas-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lalmas et al. 2001"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are some essential terms used in information retrieval?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="902" height="660" src="/images/article/238/9898.1578376316.s.png" data-fullsrc="/images/article/238/9898.1578376316.png" title="A systematic approach to information retrieval. Source: Lalmas et al. 2001, fig. 2." alt="A systematic approach to information retrieval. Source: Lalmas et al. 2001, fig. 2."><div class="uk-thumbnail-caption">A systematic approach to information retrieval. Source: Lalmas et al. 2001, fig. 2.<sup class="inline-citation"><a href="#Lalmas-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lalmas et al. 2001, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>While the term "record" is common in databases, the equivalent term in <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> is <strong>document</strong>. It refers to a basic unit of data stored in the system. A document can be a newspaper article, an encyclopaedia entry, a paragraph in a report, a web page, an entire website, etc. It really depends on the application.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.1"></a></sup> 
+</p><p>A set of documents indexed and stored is called a <strong>collection</strong>. Alternative names include archive, corpus, and digital library.<sup class="inline-citation"><a href="#Greengrass-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Greengrass 2000, sec. 2.1"></a></sup> 
+</p><p><strong>Query</strong> is what the user submits to the system to meet her information need. A query is composed of one or more terms. A <strong>term</strong> is a lexical item but it could be a phrase as well.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.1"></a></sup> 
+</p><p>To search through each document is a slow inefficient process. Instead, each document is indexed in advance. The <strong>index</strong> is a structured representation of the document. Searching through this representation is much faster.<sup class="inline-citation"><a href="#Baeza-Yates-and-Ribeiro-Neto-1999" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baeza-Yates and Ribeiro-Neto 1999"></a></sup> A similar representation of the query aids the retrieval function.<sup class="inline-citation"><a href="#Lalmas-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lalmas et al. 2001, sec. 2.3"></a></sup> 
+</p><p>In practice, <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> systems use <strong>inverted index</strong> that maps each index term to a list of documents in which it occurs.<sup class="inline-citation"><a href="#Salton-et-al.-1982" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Salton et al. 1982"></a></sup> <sup class="inline-citation"><a href="#Manning-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Manning et al. 2009, fig. 1.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Does information retrieval search through structured or unstructured documents?</article-question>
+          <article-answer><p>Information retrieval typically concerns itself with <strong>unstructured documents</strong>. <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> started with a focus on text. More recently, due to machine learning and improved processing capability, other types such as image, audio, and video can also be retrieved.<sup class="inline-citation"><a href="#Greengrass-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Greengrass 2000, sec. 2.1"></a></sup> 
+</p><p>While documents may be unstructured, often they are accompanied by <strong>structured metadata</strong>. Metadata is data about the document. For example, an email will have fields date, from, to, subject, and body. This is useful structured information.<sup class="inline-citation"><a href="#Greengrass-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Greengrass 2000, 2.1.2"></a></sup> Another example is a photograph taken with a digital camera. Useful metadata might include date, camera model, exposure setting, and picture dimensions.<sup class="inline-citation"><a href="#Wikipedia-2019c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019c"></a></sup> 
+</p><p>Sometimes documents are <strong>semi-structured</strong> in the sense that specific information are in "standard" locations that heuristic algorithms can identify.<sup class="inline-citation"><a href="#Greengrass-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Greengrass 2000, 2.1.1"></a></sup> Text documents with sections and sub-sections are also semi-structured. <abbr data-title="» EXtensible Markup Language">XML</abbr> documents can be seen as semi-structured that <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> systems can exploit.<sup class="inline-citation"><a href="#Lalmas-et-al.-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lalmas et al. 2001, sec. 2.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are the various models of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="886" height="506" src="/images/article/238/1053.1574508337.s.gif" data-fullsrc="/images/article/238/1053.1574508337.gif" title="Taxonomy of Classic IR Models. Source: Chen 2008, slide 2." alt="Taxonomy of Classic IR Models. Source: Chen 2008, slide 2."><div class="uk-thumbnail-caption">Taxonomy of Classic <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> Models. Source: Chen 2008, slide 2.<sup class="inline-citation"><a href="#Chen-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen 2008, slide 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> models can be categorized into Classic, Structured and Browsing models. Classic models include Boolean, Vector Space and Probabilistic models.<sup class="inline-citation"><a href="#Chen-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen 2008, slides 2"></a></sup> 
+</p><p>Boolean primitives (AND, <abbr data-title="» Operations Research">OR</abbr>, NOT) can be used in queries according to user's information need. This requires some skills for any complex <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. Different vocabularies will result in problems of string matching. This is the most used approach.<sup class="inline-citation"><a href="#O'Riordan-and-Sorensen-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="O'Riordan and Sorensen 1997"></a></sup> 
+</p><p>Vector space models use vectors to map documents, phrases or terms. Words/terms can be categorized to high or low resolving power weights according to vector dimension of document. This helps in finding out positive/negative or similar/opposite matches and retrieve information.<sup class="inline-citation"><a href="#O'Riordan-and-Sorensen-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="O'Riordan and Sorensen 1997"></a></sup> 
+</p><p>Probability distribution models use different distribution types to find out similarity between documents. It can be one of two types: similarity-based and expected-utility-based. <abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr> and <abbr data-title="» Hidden Markov Model">HMM</abbr> can be used in different frameworks to generate multiple words within the same model, making comparison easier. <abbr data-title="» Hidden Markov Model">HMM</abbr> gives better accuracy than traditional <abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr> models.<sup class="inline-citation"><a href="#Miller-et-al.-1999" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Miller et al. 1999"></a></sup> 
+</p><p>Two broad matching strategies are:<sup class="inline-citation"><a href="#Chen-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen 2008, slide 3"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Literal Term</strong>: Vector Space Model (<abbr data-title="» Vector Space Model">VSM</abbr>), Hidden Markov Model (<abbr data-title="» Hidden Markov Model">HMM</abbr>), Language Model (<abbr data-title="» Language Model
+» Language Modelling">LM</abbr>)</li>
+<li><strong>Concept</strong>: Latent Semantic Analysis (<abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr>), Probabilistic Latent Semantic Analysis (<abbr data-title="» Probabilistic Latent Semantic Analysis">PLSA</abbr>), Topical Mixture Model (<abbr data-title="» Topical Mixture Model">TMM</abbr>)</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How is information retrieval represented?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="837" height="511" src="/images/article/238/2507.1576461601.s.png" data-fullsrc="/images/article/238/2507.1576461601.png" title="Document representation in vector space model. Source: Baazeem 2015, fig. 4." alt="Document representation in vector space model. Source: Baazeem 2015, fig. 4."><div class="uk-thumbnail-caption">Document representation in vector space model. Source: Baazeem 2015, fig. 4.<sup class="inline-citation"><a href="#Baazeem-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baazeem 2015, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Information is any unstructured form of data which consists of insights of any particular domain. It needs to be converted to a format that can then be parsed/extracted into structured form. Information in text format can be represented as document representation or query representation.
+</p><p>The content of a document can be represented as a collection of terms such as terms, phrases or other units. Every term will be having their weights which gives its importance to that document. A proper term weighting is needed according to various aspects of words, phrases, names, statistical, linguistic and other means for better <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>.<sup class="inline-citation"><a href="#Strzalkowski-1994" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Strzalkowski 1994"></a></sup> 
+</p><p>Query representation is based on conventional approach to formulate a query based on a keyword or set of keywords. But in several cases there's no relevant context for user to select appropriate keywords. In that case, maximal frequent sequences is used to retrieve relevant documents from an input document. A <strong>bag-of-words model</strong> is used to identify keywords and extract similar documents.<sup class="inline-citation"><a href="#Merlo-Galeazzi-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Merlo-Galeazzi et al. 2013"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Which are some basic techniques used in information retrieval?</article-question>
+          <article-answer><p>Let's say a query has the term 'processed'. A strict match for this word will leave out documents that contain variants such as 'processing' and 'process'. <strong>Stemming</strong> or <strong>lemmatization</strong> solve this but they create their own problems.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.1.3"></a></sup> <sup class="inline-citation"><a href="#Manning-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Manning et al. 2009, 2.2.4"></a></sup> 
+</p><p>Often it doesn't make sense to index words such as 'to', 'be', 'for', etc. A <strong>stop list</strong> of these high-frequency words are often omitted for indexing.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.1.3"></a></sup> 
+</p><p>Suppose the user searches for 'high blood pressure'. The <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> system may also search for 'hypertension' and 'hypertension, renal'. This is called <strong>query expansion</strong>.<sup class="inline-citation"><a href="#Zhou-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhou et al. 2006, pp. 3"></a></sup> Query expansion usually involves pre-generating a suitable thesaurus using <strong>term clustering</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.1.6"></a></sup> 
+</p><p>When a query has multiple terms, some terms may be more important than others. This is done by <strong>term weighting</strong>. <strong><abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr></strong> is a popular approach.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.1.2"></a></sup> 
+</p><p>To improve <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> performance, <strong>relevance feedback</strong> can be used, typically in <abbr data-title="» Vector Space Model">VSM</abbr>. User is shown a small set of retrieved documents to get feedback on what's relevant and what's not. The <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> system then refines the query to improve performance.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, sec. 23.1.6"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some useful resources on Information Retrieval?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1294" height="381" src="/images/article/238/3201.1578477015.s.png" data-fullsrc="/images/article/238/3201.1578477015.png" title="Some collections for IR research. Source: Melucci 2015, slide 47." alt="Some collections for IR research. Source: Melucci 2015, slide 47."><div class="uk-thumbnail-caption">Some collections for <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> research. Source: Melucci 2015, slide 47.<sup class="inline-citation"><a href="#Melucci-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Melucci 2015, slide 47"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><a rel="nofollow" class="article-link" href="https://www.csee.umbc.edu/csee/research/cadip/readings/IR.report.120600.book.pdf">Greengrass (2000)</a> offers a comprehensive survey of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>.<sup class="inline-citation"><a href="#Greengrass-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Greengrass 2000"></a></sup> Nyamisa et al. (2017) is another survey paper.<sup class="inline-citation"><a href="#Nyamisa-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nyamisa et al. 2017"></a></sup> Zhou et al. (2006) introduces basic terms and concepts.<sup class="inline-citation"><a href="#Zhou-et-al.-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhou et al. 2006"></a></sup> There's also a comprehensive <a rel="nofollow" class="article-link" href="http://people.ischool.berkeley.edu/~hearst/irbook/glossary.html">online <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> glossary</a>.
+</p><p><a rel="nofollow" class="article-link" href="http://web.stanford.edu/class/cs276/">Stanford University's CS276 course</a> on <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> is worth studying. Among the books for <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>, you can look into <a rel="nofollow" class="article-link" href="https://nlp.stanford.edu/IR-book/pdf/irbookprint.pdf">Manning et al. (2009)</a>, <a rel="nofollow" class="article-link" href="https://ciir.cs.umass.edu/irbook/">Croft et al. (2015)</a> and <a rel="nofollow" class="article-link" href="https://www.amazon.com/Information-Retrieval-Data-Structures-Algorithms/dp/0134638379">Frakes et al. (1992)</a>.
+</p><p>For <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> research, you'll need collections. <a rel="nofollow" class="article-link" href="http://www.search-engines-book.com/collections/">Wiki Small/Large and CACM collections</a> are available for free download. <a rel="nofollow" class="article-link" href="https://catalog.ldc.upenn.edu/LDC93T3A">TIPSTER Complete</a> is another useful collection. Other important collections include the Cranfield collection, TREC, GOV2, Reuters-21578, Reuters-RCV1, and 20 Newgroups. For cross-language <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>, there's NTCIR and CLEF.<sup class="inline-citation"><a href="#Manning-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Manning et al. 2009, sec. 8.2"></a></sup> 
+</p><p>To keep track of latest developments, ACM's <a rel="nofollow" class="article-link" href="https://sigir.org/">Special Interest Group on Information Retrieval (<abbr data-title="» Special Interest Group on Information Retrieval">SIGIR</abbr>)</a> is the place to visit.</p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>1931</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="466" height="680" src="/images/article/238/8931.1578477040.s.png" data-fullsrc="/images/article/238/8931.1578477040.png" title="Search plate containing 'GE MN' looks for documents that match this metadata. Source: Goldberg 1931." alt="Search plate containing 'GE MN' looks for documents that match this metadata. Source: Goldberg 1931."><div class="uk-thumbnail-caption milestone-img-caption">Search plate containing 'GE <abbr data-title="» Master Node">MN</abbr>' looks for documents that match this metadata. Source: Goldberg 1931.<sup class="inline-citation"><a href="#Goldberg-1931" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goldberg 1931"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Emanuel Goldberg receives a US patent for a machine that does information retrieval. The machine is opto-electric in nature. Light is passed through a negative search plate containing the search terms. Document matches are picked up by activating a photoelectric cell. All matches are recorded on a photographic plate.<sup class="inline-citation"><a href="#Goldberg-1931" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goldberg 1931"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>1950</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Calvin Mooers coins the term <strong>Information Retrieval</strong>.<sup class="inline-citation"><a href="#Wikipedia-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1952</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1074" height="630" src="/images/article/238/2859.1578477135.s.jpg" data-fullsrc="/images/article/238/2859.1578477135.jpg" title="Punched holes of search card must match with those of record cards. Source: Luhn 1952, pp. 7." alt="Punched holes of search card must match with those of record cards. Source: Luhn 1952, pp. 7."><div class="uk-thumbnail-caption milestone-img-caption">Punched holes of search card must match with those of record cards. Source: Luhn 1952, pp. 7.<sup class="inline-citation"><a href="#Luhn-1952" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luhn 1952, pp. 7"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>H. P. Luhn describes an early <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> system from IBM. It makes use of punched cards and a photoelectric scanning unit. Information is indexed and encoded into <strong>record cards</strong>. A query is input as a <strong>search card</strong>. Plug connections on a switchboard control how search terms are to be combined.<sup class="inline-citation"><a href="#Luhn-1952" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luhn 1952"></a></sup> This is therefore one of the earliest implementations of the <strong>Boolean Model</strong> for <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>.<sup class="inline-citation"><a href="#Melucci-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Melucci 2009"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1957</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="415" height="680" src="/images/article/238/1799.1578477154.s.png" data-fullsrc="/images/article/238/1799.1578477154.png" title="A dictionary of notions to aid information retrieval. Source: Luhn 1957, fig. 2." alt="A dictionary of notions to aid information retrieval. Source: Luhn 1957, fig. 2."><div class="uk-thumbnail-caption milestone-img-caption">A dictionary of notions to aid information retrieval. Source: Luhn 1957, fig. 2.<sup class="inline-citation"><a href="#Luhn-1957" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luhn 1957, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>H. P. Luhn proposes a <strong>statistical approach</strong> to <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. Content can be identified based on the frequency of occurrence of words.<sup class="inline-citation"><a href="#Salton-and-Lesk-1965" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Salton and Lesk 1965, sec. 1"></a></sup> This also means that documents can be indexed automatically based on the words they contain. This is therefore the first attempt at <strong>automatic indexing</strong>.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, Historical Notes"></a></sup> The system uses statistical information to group words into "notional" families.<sup class="inline-citation"><a href="#Luhn-1957" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luhn 1957"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1959</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Cavin Mooers notes that often using information is not rewarded. Those who are at work are seen as getting the job done rather than fussing about information. Having information means you have to read it, understand it, store it carefully and make decisions based on it. These observations lead Mooers to define <strong>Mooers' Law</strong>,<sup class="inline-citation"><a href="#Mooers-1996" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mooers 1996"></a></sup></p><blockquote>An information retrieval system will tend not to be used whenever it is more painful and troublesome for a customer to have information than for him not to have it.</blockquote></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1960</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Maron and Kuhns publish a paper titled <em>On Relevance, Probabilistic Indexing and Information Retrieval</em>.<sup class="inline-citation"><a href="#Maron-and-Kuhns-1960" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Maron and Kuhns 1960"></a></sup> Where previous <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> systems returned matching documents, the idea in this paper is to rank documents by computing <strong>probability of relevance</strong>. The paper also introduces the notion of <strong>query expansion</strong>. In years to come, this goes on to become one of the most influential papers in the field of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>.<sup class="inline-citation"><a href="#Thompson-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Thompson 2008"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1965</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Salton and Lesk propose <strong>SMART</strong> retrieval system. It goes beyond Luhn's work of 1957. It uses the original search words along with their word stems. It uses synonym dictionaries to account for variations in vocabulary. It uses relations between words and surrounding words to determine the nature of content.<sup class="inline-citation"><a href="#Salton-and-Lesk-1965" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Salton and Lesk 1965, sec. 1"></a></sup> Over the years, the SMART system develops or uses many important concepts such as vector model, term weighting, relevance feedback, and cosine similarity measure.<sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, Historical Notes"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1976</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Robertson and Jones implement a <strong>probabilistic model</strong> to <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. From the distribution of index terms in documents, they determine term weights.<sup class="inline-citation"><a href="#Robertson-and-Jones-1976" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Robertson and Jones 1976"></a></sup> <sup class="inline-citation"><a href="#Jurafsky-and-Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jurafsky and Martin 2009, Historical Notes"></a></sup> This work is perhaps the first real application of the probability to <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> as proposed by Maron and Kuhns in 1960.<sup class="inline-citation"><a href="#Miller-et-al.-1999" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Miller et al. 1999, sec. 1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1982</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="838" height="259" src="/images/article/238/5023.1574043046.s.png" data-fullsrc="/images/article/238/5023.1574043046.png" title="Illustrating the traditional Boolean model. Source: Khilfeh 2014, fig. 1." alt="Illustrating the traditional Boolean model. Source: Khilfeh 2014, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Illustrating the traditional Boolean model. Source: Khilfeh 2014, fig. 1.<sup class="inline-citation"><a href="#Khilfeh-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Khilfeh 2014, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Salton et al. propose the <strong>extended Boolean model</strong>. Output from a traditional Boolean model is hard to control and retrieved documents are not ranked. The extended model assigns weights to terms in both queries and documents. This enables the model to rank retrieved documents based on similarity to queries.<sup class="inline-citation"><a href="#Salton-et-al.-1982" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Salton et al. 1982"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1988</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Dumais et al. note two common problems in <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>: same word has many meanings, different words express the same concept. These result in irrelevant documents or missed relevant documents respectively. They therefore propose a novel method that maps terms and documents into a lower dimensional <strong>semantic space</strong>. In later years, this field is named <strong>Latent Semantic Analysis (<abbr data-title="» Latent Semantic Analysis
+» Licensed Shared Access">LSA</abbr>)</strong>.<sup class="inline-citation"><a href="#Dumais-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dumais 2007"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1992</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In the US, <strong>Text Retrieval Conference (TREC)</strong> is launched to facilitate research and collaboration in <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. It goes on to become an almost annual event. The growth of the web and the need for large-scale <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> makes TREC all the more relevant.<sup class="inline-citation"><a href="#Wikipedia-2019e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019e"></a></sup> TREC produces test collections that are useful for <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> research.<sup class="inline-citation"><a href="#Manning-et-al.-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Manning et al. 2009, sec. 8.2"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>At <abbr data-title="» Special Interest Group on Information Retrieval">SIGIR</abbr>'98, Ponte and Croft propose the use of <strong>Language Modelling (<abbr data-title="» Language Model
+» Language Modelling">LM</abbr>)</strong> to the task of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. They note that typical <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> systems lack a good indexing model. Existing indexing models make unwarranted parametric assumptions. They therefore propose a single non-parametric model for both indexing and retrieval. They show better performance compared to <abbr data-title="» Term Frequency-Inverse Document Frequency">TF-IDF</abbr> weighting.<sup class="inline-citation"><a href="#Ponte-and-Croft-1998" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ponte and Croft 1998, Abstract"></a></sup> In 2001, Zhai and Lafferty study different smoothing techniques for such language models.<sup class="inline-citation"><a href="#Zhai-and-Lafferty-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhai and Lafferty 2001"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>1998</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Google is founded for web search. By now, many other search engines are already popular: Lycos (1994), Yahoo! Search (1995), Excite (1995), AltaVista (1995), Yandex (1997).<sup class="inline-citation"><a href="#Wikipedia-2019f" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019f"></a></sup> These engines become the best instantiations of <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. They use features that until now were only experimental.<sup class="inline-citation"><a href="#Wikipedia-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019b"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1581" height="588" src="/images/article/238/6720.1578477181.s.png" data-fullsrc="/images/article/238/6720.1578477181.png" title="Two NN architectures to score query-document relevance: (A) Two mirror models with shared weights; (B) Joint model. Source: Zhang et al. 2017, fig. 4." alt="Two NN architectures to score query-document relevance: (A) Two mirror models with shared weights; (B) Joint model. Source: Zhang et al. 2017, fig. 4."><div class="uk-thumbnail-caption milestone-img-caption">Two NN architectures to score query-document relevance: (A) Two mirror models with shared weights; (B) Joint model. Source: Zhang et al. 2017, fig. 4.<sup class="inline-citation"><a href="#Zhang-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2017, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>There's growing interest in applying neural networks to <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr>. This is called <strong>Neural <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr></strong>. The network learns representations of queries and documents.<sup class="inline-citation"><a href="#Zhang-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2017"></a></sup> In one application of Neural <abbr data-title="» Incremental Redundancy
+» Information Retrieval
+» Intermediate Representation">IR</abbr> from 2019, two deep models are trained, one for image and one for text. This allows a user to retrieve images based on a textual query, or vice versa.<sup class="inline-citation"><a href="#Hua-and-Du-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hua and Du 2019"></a></sup> However, early work on content-based image retrieval can be traced to the work of Wan et al. (2014).<sup class="inline-citation"><a href="#Wan-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wan et al. 2014"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Agarwal-2017">
+                  <a rel="nofollow" href="https://medium.com/@shubhamagarwal328/information-retrieval-in-natural-language-processing-part-1-96c9a62fdb5f" data-archivedts="20200620152520">
+            Agarwal, Shubham. 2017. "Information Retrieval in Natural Language Processing — Part 1." Medium, November 9. Accessed 2019-11-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152520/https://medium.com/@shubhamagarwal328/information-retrieval-in-natural-language-processing-part-1-96c9a62fdb5f"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:25:20 UTC"></i></a></li>
+              <li id="Baazeem-2015">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/312471174">
+            Baazeem, Ibtehal Salem. 2015. "Analysing the Effects of Latent Semantic Analysis Parameters on Plain Language Visualisation." Thesis, The School of Information Technology and Electrical Engineering, The University of Queensland, June 15. Accessed 2019-12-16.
+          </a>
+                </li>
+              <li id="Baeza-Yates-and-Ribeiro-Neto-1999">
+                  <a rel="nofollow" href="http://people.ischool.berkeley.edu/~hearst/irbook/glossary.html" data-archivedts="20200620152321">
+            Baeza-Yates, Ricardo, and Berthier Ribeiro-Neto. 1999. "Glossary." In: Modern Information Retrieval, Addison Wesley Longman Publishing Co. Inc. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152321/http://people.ischool.berkeley.edu/~hearst/irbook/glossary.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:23:21 UTC"></i></a></li>
+              <li id="Chen-2008">
+                  <a rel="nofollow" href="http://berlin.csie.ntnu.edu.tw/Berlin_Research/Surevy/Lectures/20080721-Latent%20Semantic%20Approaches%20for%20Information%20Retrieval%20and%20Language%20Modeling%20.pdf">
+            Chen, Berlin. 2008. "Latent Semantic Approaches for Information Retrieval and Language Modeling." Department of Computer Science &amp; Information Engineering, National Taiwan Normal University, July. Accessed 2019-11-23.
+          </a>
+                </li>
+              <li id="Dumais-2007">
+                  <a rel="nofollow" href="https://www.routledgehandbooks.com/doi/10.4324/9780203936399.ch16" data-archivedts="20200620152147">
+            Dumais, Susan. 2007. "LSA and information retrieval: Getting back to basics." Chapter 16 in: Handbook of Latent Semantic Analysis, CRC Press, pp. 293-321. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152147/https://www.routledgehandbooks.com/doi/10.4324/9780203936399.ch16"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:21:47 UTC"></i></a></li>
+              <li id="Goldberg-1931">
+                  <a rel="nofollow" href="https://patents.google.com/patent/US1838389A/en" data-archivedts="20200620152252">
+            Goldberg, E. 1931. "Statistical machine." US Patent 1,838,389, filed 1928-04-05, December 29. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152252/https://patents.google.com/patent/US1838389A/en"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:22:52 UTC"></i></a></li>
+              <li id="Greengrass-2000">
+                  <a rel="nofollow" href="https://www.csee.umbc.edu/csee/research/cadip/readings/IR.report.120600.book.pdf" data-archivedts="20200620152307">
+            Greengrass, Ed. 2000. "Information Retrieval: A Survey." Department of Computer Science and Electrical Engineering, University of Maryland Baltimore County, November 30. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152307/https://www.csee.umbc.edu/csee/research/cadip/readings/IR.report.120600.book.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:23:07 UTC"></i></a></li>
+              <li id="Hoogeveen-et-al.-2017">
+                  <a rel="nofollow" href="https://people.eng.unimelb.edu.au/tbaldwin/pubs/fntir2018.pdf" data-archivedts="20200620152348">
+            Hoogeveen, Doris, Li Wang, Timothy Baldwin, and Karin M. Verspoor. 2017. "Web Forum Retrieval and Text Analytics: a Survey." Foundations and Trends in Information Retrieval, now Pubishers Inc., Preprint, pp. 1-163. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152348/https://people.eng.unimelb.edu.au/tbaldwin/pubs/fntir2018.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:23:48 UTC"></i></a></li>
+              <li id="Hua-and-Du-2019">
+                  <a rel="nofollow" href="https://ieeexplore.ieee.org/abstract/document/8784629" data-archivedts="20200620152422">
+            Hua, Yan and Jianhe Du. 2019. "Uniting Image and Text Deep Networks via Bi-directional Triplet Loss for Retrieval." 2019 IEEE 9th International Conference on Electronics Information and Emergency Communication (ICEIEC), pp. 297-300, July 12-14. Accessed 2019-11-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152422/https://ieeexplore.ieee.org/abstract/document/8784629"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:24:22 UTC"></i></a></li>
+              <li id="Jurafsky-and-Martin-2009">
+                  <a rel="nofollow" href="https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B23%5D%20Question%20Answering%20and%20Summarization.pdf" data-archivedts="20200620152259">
+            Jurafsky, Daniel and James H. Martin. 2009. "Question Answering and Summarization." Chapter 23 in Speech and Language Processing, Second Edition, Prentice-Hall, Inc. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152259/https://github.com/rain1024/slp2-pdf/blob/master/chapter-wise-pdf/%5B23%5D%20Question%20Answering%20and%20Summarization.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:22:59 UTC"></i></a></li>
+              <li id="Khilfeh-2014">
+                  <a rel="nofollow" href="https://rabahk.wordpress.com/2014/01/30/information-retrieval-boolean-retrieval/" data-archivedts="20200620152429">
+            Khilfeh, Rabah. 2014. "Information Retrieval – Boolean Retrieval." On Wordpress, January 30. Accessed 2019-11-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152429/https://rabahk.wordpress.com/2014/01/30/information-retrieval-boolean-retrieval/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:24:29 UTC"></i></a></li>
+              <li id="Lalmas-et-al.-2001">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/2368257">
+            Lalmas, Mounia, Benoit Mory, Katerina Moutogianni, Thomas Rlleke, Wolfgang Putz, and Thomas Rölleke. 2001. "Searching Multimedia Data Using Mpeg-7 Descriptions In A Broadcast Terminal." ResearchGate. Accessed 2019-11-23.
+          </a>
+                </li>
+              <li id="Luhn-1952">
+                  <a rel="nofollow" href="https://babel.hathitrust.org/cgi/pt?id=mdp.39015022456514" data-archivedts="20200620152328">
+            Luhn, H. P. 1952. "The IBM Electronic Information Searching System." Presented at the Symposium on Machine Techniques for Information Selection, MIT Industrial Liaison Program, June 10-11. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152328/https://babel.hathitrust.org/cgi/pt?id=mdp.39015022456514"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:23:28 UTC"></i></a></li>
+              <li id="Luhn-1957">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/0760/77a5771747ad7355120f1ba64cfd603141c6.pdf" data-archivedts="20200620152336">
+            Luhn, H. P. 1957. "A Statistical Approach to Mechanized Encoding and Searching of Literary Information." IBM Journal, pp. 309-317, October. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152336/https://pdfs.semanticscholar.org/0760/77a5771747ad7355120f1ba64cfd603141c6.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:23:36 UTC"></i></a></li>
+              <li id="Manning-et-al.-2009">
+                  <a rel="nofollow" href="https://nlp.stanford.edu/IR-book/pdf/irbookprint.pdf" data-archivedts="20200620152542">
+            Manning, Christopher D., Prabhakar Raghavan, and Hinrich Schütze. 2009. "Introduction to Information Retrieval." Online Draft, Cambridge University Press, April 1. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152542/https://nlp.stanford.edu/IR-book/pdf/irbookprint.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:25:42 UTC"></i></a></li>
+              <li id="Maron-and-Kuhns-1960">
+                  <a rel="nofollow" href="https://www.rand.org/pubs/external_publications/EP19600702.html" data-archivedts="20200620152233">
+            Maron, M. E. and K. L. Kuhns. 1960. "On Relevance, Probabilistic Indexing and Information Retrieval." Journal of the Associations of Computing Machinery, vol. 7, no. 4, pp. 216-244, July. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152233/https://www.rand.org/pubs/external_publications/EP19600702.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:22:33 UTC"></i></a></li>
+              <li id="Melucci-2009">
+                  <a rel="nofollow" href="https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-39940-9_917">
+            Melucci, Massimo. 2009. "Boolean Model." In: Liu, L. and M. Tamer Özsu (eds), Encyclopedia of Database Systems, Springer, Boston, MA. Accessed 2020-01-07.
+          </a>
+                </li>
+              <li id="Melucci-2015">
+                  <a rel="nofollow" href="https://www.irit.fr/cimi-machine-learning/sites/irit.fr.CMS-DRUPAL7.cimi_ml/files/pictures/lecture-1.pdf" data-archivedts="20200620152240">
+            Melucci, Massimo. 2015. "Information Retrieval and Machine Learning." CIMI School in Machine Learning. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152240/https://www.irit.fr/cimi-machine-learning/sites/irit.fr.CMS-DRUPAL7.cimi_ml/files/pictures/lecture-1.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:22:40 UTC"></i></a></li>
+              <li id="Merlo-Galeazzi-et-al.-2013">
+                  <a rel="nofollow" href="https://ieeexplore.ieee.org/document/7814436" data-archivedts="20200620152436">
+            Merlo-Galeazzi, R., J. A. Carrasco-Ochoa, J. F. Martínez-Trinidad and J. A. Olvera-López. 2013. "Information Retrieval Based on a Query Document Using Maximal Frequent Sequences." 32nd International Conference of the Chilean Computer Science Society (SCCC), Temuco, 2013, pp. 58-62. Accessed 2019-11-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152436/https://ieeexplore.ieee.org/document/7814436"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:24:36 UTC"></i></a></li>
+              <li id="Miller-et-al.-1999">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/2316139">
+            Miller, David R. H., Tim Leek, and Richard M. Schwartz. 1999. "A Hidden Markov Model Information Retrieval System." SIGIR '99: Proceedings of the 22nd annual international ACM SIGIR conference on Research and development in information retrieval, August, pp. 214–221. Accessed 2019-11-20.
+          </a>
+                </li>
+              <li id="Mooers-1996">
+                  <a rel="nofollow" href="https://asistdl.onlinelibrary.wiley.com/doi/full/10.1002/bult.37">
+            Mooers, Calvin N. 1996. "Mooers' Law or Why Some Retrieval Systems Are Used and Others Are Not." Bulletin of the American Society for Information Science and Technology, October/November. Accessed 2020-01-07.
+          </a>
+                </li>
+              <li id="Nyamisa-et-al.-2017">
+                  <a rel="nofollow" href="http://www.sciencepublishinggroup.com/journal/paperinfo?journalid=131&amp;doi=10.11648/j.net.20170502.12" data-archivedts="20200620152504">
+            Nyamisa, Mang'are Fridah, Waweru Mwangi, and Wilson Cheruiyot. 2017. "A Survey of Information Retrieval Techniques." Advances in Networks, vol. 5, no. 2, pp. 40-46, November. Accessed 2019-11-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152504/http://www.sciencepublishinggroup.com/journal/paperinfo?journalid=131&amp;doi=10.11648/j.net.20170502.12"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:25:04 UTC"></i></a></li>
+              <li id="O'Riordan-and-Sorensen-1997">
+                  <a rel="nofollow" href="http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.23.9525" data-archivedts="20200620152443">
+            O'Riordan, Colm, and Humphrey Sorensen. 1997. "Information Filtering and Retrieval: An Overview." Proceedings of the 16th Annual International Conference of the IEEE, Atlanta, GA, USA, pp. A42-A49. Accessed 2019-11-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152443/http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.23.9525"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:24:43 UTC"></i></a></li>
+              <li id="Ponte-and-Croft-1998">
+                  <a rel="nofollow" href="http://ciir.cs.umass.edu/pubfiles/ir-120.pdf" data-archivedts="20200620152212">
+            Ponte, Jay M. and W. Bruce Croft. 1998. "A Language Modeling Approach to Information Retrieval." SIGIR'98, Melbourne, Australia, pp. 275-281, August. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152212/http://ciir.cs.umass.edu/pubfiles/ir-120.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:22:12 UTC"></i></a></li>
+              <li id="Robertson-and-Jones-1976">
+                  <a rel="nofollow" href="http://www.staff.city.ac.uk/~sb317/papers/RSJ76.pdf">
+            Robertson, S. E. and K. Sparck Jones. 1976. "Relevance Weighting of Search Terms." Journal of American Society of Information Science, vol. 27, no. 3, pp. 129-146, May-June. Accessed 2020-01-07.
+          </a>
+                </li>
+              <li id="Salton-and-Lesk-1965">
+                  <a rel="nofollow" href="https://dl.acm.org/doi/10.1145/364955.364990">
+            Salton, G. and M. E. Lesk. 1965. "The SMART automatic document retrieval systems—an illustration." Communications of the ACM, vol. 8, no. 6,  Accessed 2019-11-18.
+          </a>
+                </li>
+              <li id="Salton-et-al.-1982">
+                  <a rel="nofollow" href="https://ecommons.cornell.edu/handle/1813/6351" data-archivedts="20200620152408">
+            Salton, Gerard, Edward A. Fox, and Harry Wu. 1982. "Extended Boolean Information Retrieval." Technical Report TR 82-511, Cornell University, August. Accessed 2019-11-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152408/https://ecommons.cornell.edu/handle/1813/6351"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:24:08 UTC"></i></a></li>
+              <li id="Srivastava-2015">
+                  <a rel="nofollow" href="https://www.analyticsvidhya.com/blog/2015/04/information-retrieval-system-explained/" data-archivedts="20200620152512">
+            Srivastava, Tavish. 2015. "Information Retrieval System explained in simple terms!" Blog, Analytics Vidya, April 7. Accessed 2019-11-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152512/https://www.analyticsvidhya.com/blog/2015/04/information-retrieval-system-explained/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:25:12 UTC"></i></a></li>
+              <li id="Strzalkowski-1994">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/H94-1072/">
+            Strzalkowski, Tomek. 1994. "Document Representation in Natural Language Text Retrieval." Human Language Technology: Proceedings of a Workshop held at Plainsboro, New Jersey, pp. 364-369, March 8-11. Accessed 2019-11-20.
+          </a>
+                </li>
+              <li id="Thompson-2008">
+                  <a rel="nofollow" href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.492.4978&amp;rep=rep1&amp;type=pdf" data-archivedts="20200620152225">
+            Thompson, Paul. 2008. "Looking back: On relevance, probabilistic indexing and information retrieval." Information Processing and Management, vol. 44, pp. 963–970, Elsevier. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152225/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.492.4978&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:22:25 UTC"></i></a></li>
+              <li id="Wan-et-al.-2014">
+                  <a rel="nofollow" href="https://ink.library.smu.edu.sg/cgi/viewcontent.cgi?article=3320&amp;context=sis_research" data-archivedts="20200620152154">
+            Wan, Ji, Dayong Wang, Steven C.H. Hoi, Pengcheng Wu, Jianke Zhu, Yongdong Zhang, and Jintao Li. 2014. "Deep Learning for Content-Based Image Retrieval: A Comprehensive Study." Proceedings of the ACM International Conference on Multimedia, Orlando. pp. 157-166, November 3-7. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152154/https://ink.library.smu.edu.sg/cgi/viewcontent.cgi?article=3320&amp;context=sis_research"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:21:54 UTC"></i></a></li>
+              <li id="Wikipedia-2019a">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Calvin_Mooers" data-archivedts="20200620152103">
+            Wikipedia. 2019a. "Calvin Mooers." Wikipedia, October 28. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152103/https://en.wikipedia.org/wiki/Calvin_Mooers"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:21:03 UTC"></i></a></li>
+              <li id="Wikipedia-2019b">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Information_retrieval" data-archivedts="20200620152110">
+            Wikipedia. 2019b. "Information retrieval." Wikipedia, December 18. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152110/https://en.wikipedia.org/wiki/Information_retrieval"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:21:10 UTC"></i></a></li>
+              <li id="Wikipedia-2019c">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Exif" data-archivedts="20200620152117">
+            Wikipedia. 2019c. "Exif." Wikipedia, December 12. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152117/https://en.wikipedia.org/wiki/Exif"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:21:17 UTC"></i></a></li>
+              <li id="Wikipedia-2019d">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Information_extraction" data-archivedts="20200620152125">
+            Wikipedia. 2019d. "Information extraction." Wikipedia, December 17. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152125/https://en.wikipedia.org/wiki/Information_extraction"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:21:25 UTC"></i></a></li>
+              <li id="Wikipedia-2019e">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Text_Retrieval_Conference" data-archivedts="20200620152132">
+            Wikipedia. 2019e. "Text Retrieval Conference." Wikipedia, December 5. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152132/https://en.wikipedia.org/wiki/Text_Retrieval_Conference"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:21:32 UTC"></i></a></li>
+              <li id="Wikipedia-2019f">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Web_search_engine" data-archivedts="20200620152139">
+            Wikipedia. 2019f. "Web search engine." Wikipedia, January 5. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152139/https://en.wikipedia.org/wiki/Web_search_engine"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:21:39 UTC"></i></a></li>
+              <li id="Xiong-2016">
+                  <a rel="nofollow" href="https://www.cs.cmu.edu/~cx/papers/knowledge_based_text_representation.pdf" data-archivedts="20200620152450">
+            Xiong, Chenyan. 2016. "Knowledge Based Text Representation for Information Retrieval." Thesis, Language Technologies Institute, May. Accessed 2019-11-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152450/https://www.cs.cmu.edu/~cx/papers/knowledge_based_text_representation.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:24:50 UTC"></i></a></li>
+              <li id="Zhai-and-Lafferty-2001">
+                  <a rel="nofollow" href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.94.8019&amp;rep=rep1&amp;type=pdf" data-archivedts="20200620152201">
+            Zhai, Chengxiang, and John Lafferty. 2001. "A Study of Smoothing Methods for Language Models Applied to Ad Hoc Information Retrieval." SIGIR'01, New York, NY, USA, pp. 334–342. Accessed 2020-01-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152201/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.94.8019&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:22:01 UTC"></i></a></li>
+              <li id="Zhang-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1611.06792" data-archivedts="20200620152415">
+            Zhang, Ye, Md Mustafizur Rahman, Alex Braylan, Brandon Dang, Heng-Lu Chang, Henna Kim, Quinten McNamara, Aaron Angert, Edward Banner, Vivek Khetan, Tyler McDonnell, An Thanh Nguyen, Dan Xu, Byron C. Wallace, and Matthew Lease. 2017. "Neural Information Retrieval: A Literature Review." arXiv, v3, March 3. Accessed 2019-11-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620152415/https://arxiv.org/abs/1611.06792"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 15:24:15 UTC"></i></a></li>
+              <li id="Zhou-et-al.-2006">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/7059436">
+            Zhou, Wei, Neil Smalheiser, and Clement Wu. 2006. "A tutorial on information retrieval: Basic terms and concepts." Journal of Biomedical Discovery and Collaboration, vol. 1, February. Accessed 2019-11-23.
+          </a>
+                </li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.researchgate.net/publication/7059436">Zhou, Wei, Neil Smalheiser, and Clement Wu. 2006. "A tutorial on information retrieval: Basic terms and concepts." Journal of Biomedical Discovery and Collaboration, vol. 1, February. Accessed 2019-11-23.</a></li>
+                                      <li><a rel="nofollow" href="https://nlp.stanford.edu/IR-book/pdf/irbookprint.pdf">Manning, Christopher D., Prabhakar Raghavan, and Hinrich Schütze. 2009. "Introduction to Information Retrieval." Online Draft, Cambridge University Press, April 1. Accessed 2020-01-07.</a></li>
+                                      <li><a rel="nofollow" href="https://ciir.cs.umass.edu/irbook/">Croft, W. Bruce, Donald Metzler, and Trevor Strohman. 2015. "Search engines: Information Retrieval in Practice." Previously published by Pearson Education, Inc. Accessed 2020-01-07.</a></li>
+                                      <li><a rel="nofollow" href="https://www.amazon.com/Information-Retrieval-Data-Structures-Algorithms/dp/0134638379">Frakes, William B, and Ricardo Baeza-Yates. 1992. "Information Retrieval: Data Structures And Algorithms." Prentice Hall. Accessed 2020-01-07.</a></li>
+                                      <li><a rel="nofollow" href="http://web.stanford.edu/class/cs276/">Manning, Christopher, and Pandu Nayak. 2019. "CS 276 / LING 286: Information Retrieval and Web Search." Stanford University. Accessed 2020-01-07.</a></li>
+                                      <li><a rel="nofollow" href="https://www.csee.umbc.edu/csee/research/cadip/readings/IR.report.120600.book.pdf">Greengrass, Ed. 2000. "Information Retrieval: A Survey." Department of Computer Science and Electrical Engineering, University of Maryland Baltimore County, November 30. Accessed 2020-01-07.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2315
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="pabitra_data" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/pabitra_data" rel="nofollow noindex">pabitra_data</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 10
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1391
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 7
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2362
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                3
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                15
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                4
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              22K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Information Retrieval." Version 15, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/information-retrieval</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 373px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/data%20science">data science</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/text%20analytics">text analytics</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/information-retrieval" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Ranking in Information Retrieval
+    <a href="/site-map/add-article?title=Ranking%20in%20Information%20Retrieval" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Neural Information Retrieval
+    <a href="/site-map/add-article?title=Neural%20Information%20Retrieval" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/stemming">Stemming</a>
+      </li>
+<li>
+          <a href="/topic-modelling">Topic Modelling</a>
+      </li>
+<li>
+          <a href="/question-answering">Question Answering</a>
+      </li>
+<li>
+          <a href="/structured-vs-unstructured-data">Structured vs Unstructured Data</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164e601d95.17d69c24ef495b4e3dec941676602663">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164e601d95.17d69c24ef495b4e3dec941676602663">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

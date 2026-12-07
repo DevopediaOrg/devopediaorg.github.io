@@ -1,0 +1,1103 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="In machine translation, the encoder-decoder architecture is common. The encoder reads a sequence of words and represents it with a high-dimensional real-valued vector. This vector, often called the context vector, is given to the decoder, which then generates another sequence of words in the target language. If the input sequence is very long, a single vector from the encoder doesn't give enough information for the decoder.">
+    <title>Attention Mechanism in Neural Networks</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/attention-mechanism-in-neural-networks" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Attention Mechanism in Neural Networks">
+          <meta property="og:description" content="In machine translation, the encoder-decoder architecture is common. The encoder reads a sequence of words and represents it with a high-dimensional real-valued vector. This vector, often called the context vector, is given to the decoder, which then generates another sequence of words in the target language. If the input sequence is very long, a single vector from the encoder doesn't give enough information for the decoder.">
+          <meta property="og:url" content="https://devopediaorg.github.io/attention-mechanism-in-neural-networks">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2019-11-15T17:17:54Z">
+          <meta property="article:modified_time" content="2019-11-16T10:40:47Z">
+          <meta property="og:updated_time" content="2019-11-16T10:40:47Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/237/1233.1573836823.jpg">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/237/1233.1573836823.jpg">
+          <meta property="og:image:alt" content="Attention heatmaps of clinical events in ICUs.  Source: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0211057">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="In machine translation, the encoder-decoder architecture is common. The encoder reads a sequence of words and represents it with a high-dimensional real-valued vector. This vector, often called the context vector, is given to the decoder, which then generates another sequence of words in the target language. If the input sequence is very long, a single vector from the encoder doesn't give enough information for the decoder.">
+          <meta name="twitter:title" content="Attention Mechanism in Neural Networks">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/237/1233.1573836823.jpg">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/attention-mechanism-in-neural-networks"
+    },
+    "headline": "Attention Mechanism in Neural Networks",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/237/1233.1573836823.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, machine learning, modelling",
+    "wordcount": "1955",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/attention-mechanism-in-neural-networks",
+    "datePublished": "2019-11-15T17:17:54Z",
+    "dateCreated": "2019-11-13T16:18:53Z",
+    "dateModified": "2019-11-16T10:40:47Z",
+    "description": "In machine translation, the encoder-decoder architecture is common. The encoder reads a sequence of words and represents it with a high-dimensional real-valued vector. This vector, often called the context vector, is given to the decoder, which then generates another sequence of words in the target language. If the input sequence is very long, a single vector from the encoder doesn't give enough information for the decoder."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164e05076f.bfb064ba7665c9113dc9157ccdfbe43a">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164e05076f.bfb064ba7665c9113dc9157ccdfbe43a">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Attention Mechanism in Neural Networks</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="237" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain attention with an example?</a></li>
+            <li><a href="#qst-ans-1">Could you describe the architecture of attention?</a></li>
+            <li><a href="#qst-ans-2">What do you mean by "alignment" in the context of attention mechanism?</a></li>
+            <li><a href="#qst-ans-3">What is self-attention?</a></li>
+            <li><a href="#qst-ans-4">Could you describe some applications of attention mechanism?</a></li>
+            <li><a href="#qst-ans-5">What's the difference between global and local attention?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    16 Nov 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/attention-mechanism-in-neural-networks" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/transformer-neural-network-architecture">Transformer Neural Network Architecture</a>
+      </li>
+<li>
+      Sequence-to-Sequence Model
+    <a href="/site-map/add-article?title=Sequence-to-Sequence%20Model" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/neural-networks-for-nlp">Neural Networks for NLP</a>
+      </li>
+<li>
+          <a href="/bert-language-model">BERT (Language Model)</a>
+      </li>
+<li>
+      Bidirectional LSTM
+    <a href="/site-map/add-article?title=Bidirectional%20LSTM" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-11-16 10:40:47</span>
+    <div class="pull-right" data-id="237" data-vid="1762"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1762,1759</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1762</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated caption due to Devopedia issue with single quote. Improved an answer.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-11-15 17:17:54</span>
+    <div class="pull-right" data-id="237" data-vid="1759"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1759,1754</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1759</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing content. Lots of useful images added.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-11-13 16:18:53</span>
+    <div class="pull-right" data-id="237" data-vid="1754"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1754</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version with some questions.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1762" class="">2019-11-16 10:40:47 by arvindpdmn</option>
+                                <option value="1759" class="">2019-11-15 17:17:54 by arvindpdmn</option>
+                                <option value="1754" class="">2019-11-13 16:18:53 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 395.75px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain attention with an example?</a></li>
+            <li><a href="#qst-ans-1">Could you describe the architecture of attention?</a></li>
+            <li><a href="#qst-ans-2">What do you mean by "alignment" in the context of attention mechanism?</a></li>
+            <li><a href="#qst-ans-3">What is self-attention?</a></li>
+            <li><a href="#qst-ans-4">Could you describe some applications of attention mechanism?</a></li>
+            <li><a href="#qst-ans-5">What's the difference between global and local attention?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1930" height="467" src="/images/article/237/2680.1573836637.s.png" data-fullsrc="/images/article/237/2680.1573836637.png" title="Context vectors (right) carry attention information from encoder to decoder. Source: Su 2018, fig. 15." alt="Context vectors (right) carry attention information from encoder to decoder. Source: Su 2018, fig. 15."><div class="uk-thumbnail-caption">Context vectors (right) carry attention information from encoder to decoder. Source: Su 2018, fig. 15.<sup class="inline-citation"><a href="#Su-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Su 2018, fig. 15"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In machine translation, the encoder-decoder architecture is common. The encoder reads a sequence of words and represents it with a high-dimensional real-valued vector. This vector, often called the <strong>context vector</strong>, is given to the decoder, which then generates another sequence of words in the target language. If the input sequence is very long, a single vector from the encoder doesn't give enough information for the decoder.<sup class="inline-citation"><a href="#Su-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Su 2018"></a></sup> 
+</p><p>Attention is about giving more contextual information to the decoder. At every decoding step, the decoder is informed how much "attention" it should give to each input word.<sup class="inline-citation"><a href="#Karim-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karim 2019"></a></sup> <sup class="inline-citation"><a href="#Ramamoorthy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramamoorthy 2018"></a></sup> While attention started this way in sequence-to-sequence modelling, it was later applied to words within the same sequence, giving rise to self-attention and transformer architecture.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> 
+</p><p>Since the late 2010s, attention mechanism has become popular, sometimes replacing <abbr data-title="» Convolutional Neural Network">CNN</abbr>s, <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s and <abbr data-title="» Long Short Term Memory">LSTM</abbr>s.<sup class="inline-citation"><a href="#Culurciello-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Culurciello 2018"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain attention with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="629" height="680" src="/images/article/237/2401.1573836657.s.jpg" data-fullsrc="/images/article/237/2401.1573836657.jpg" title="Heatmap showing attention between source and target languages. Source: Bahdanau et al. 2016, fig. 3." alt="Heatmap showing attention between source and target languages. Source: Bahdanau et al. 2016, fig. 3."><div class="uk-thumbnail-caption">Heatmap showing attention between source and target languages. Source: Bahdanau et al. 2016, fig. 3.<sup class="inline-citation"><a href="#Bahdanau-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahdanau et al. 2016, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider an example from machine translation. The sentence "The agreement on the European Economic Area was signed in August 1992" is to be translated to French, which might be "L'accord sur la zone économique européenne a été signé en août 1992". We can see that "Economic" becomes "économique" and "European" becomes "européenne", but their positions are swapped. The phrase "was signed" becomes "a été signé". Thus, translation depends not just on individual words but also their context within the sentence. Attention is meant to capture this context.<sup class="inline-citation"><a href="#Bahdanau-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahdanau et al. 2016"></a></sup> 
+</p><p>In this example, attention is passed from the encoder to the decoder. The decoder generates the translated words one by one. Each output word is influenced by all input words in different amounts. Attention captures these weights.<sup class="inline-citation"><a href="#Bahdanau-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahdanau et al. 2016"></a></sup> 
+</p><p>We can also visualize attention via heatmaps. In the figure, we map English words to translated French words. We note that sometimes a translated word is attended to by multiple English words. Lighter colours represent higher attention.<sup class="inline-citation"><a href="#Bahdanau-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahdanau et al. 2016"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Could you describe the architecture of attention?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="831" height="680" src="/images/article/237/6649.1573836679.s.png" data-fullsrc="/images/article/237/6649.1573836679.png" title="Attention is calculated from hidden states of encoder and recent hidden state of decoder. Source: Karim 2019." alt="Attention is calculated from hidden states of encoder and recent hidden state of decoder. Source: Karim 2019."><div class="uk-thumbnail-caption">Attention is calculated from hidden states of encoder and recent hidden state of decoder. Source: Karim 2019.<sup class="inline-citation"><a href="#Karim-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karim 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Let's consider machine translation as explained by Bahdanau et al. (2014). Encoder is a bidirectional <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> while the decoder is an <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>. The input sequence is fed into the encoder whose hidden states are exposed to the decoder via the attention layer. More specifically, the backward and forward hidden encoder states are concatenated. These states are weighted to give a context vector that's used by the decoder. Attention weights are calculated by aligning the decoder's last hidden state with the encoder hidden states.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> 
+</p><p>The decoder's current hidden state is a function of it's previous hidden state, previous output word and the context vector. Attention is passed via the context vector, which itself is based on the alignment of encoder and decoder states.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> 
+</p><p>Luong et al. proposed a slightly different architecture. Their encoder and decoder are each a 2-layer <abbr data-title="» Long Short Term Memory">LSTM</abbr>. It also uses a feedforward network for the final output. In Google's Neural Machine Translation, 8-layer <abbr data-title="» Long Short Term Memory">LSTM</abbr> is used in encoder and decoder. The first encoder layer is bidirectional. Both encoder and decoder include some residual connections.<sup class="inline-citation"><a href="#Karim-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karim 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What do you mean by "alignment" in the context of attention mechanism?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1194" height="680" src="/images/article/237/2506.1573836697.s.png" data-fullsrc="/images/article/237/2506.1573836697.png" title="Illustrating different alignment score functions. Source: Karim 2019." alt="Illustrating different alignment score functions. Source: Karim 2019."><div class="uk-thumbnail-caption">Illustrating different alignment score functions. Source: Karim 2019.<sup class="inline-citation"><a href="#Karim-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Karim 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Bahdanau et al. align the decoder's sequence with the encoder's sequence. An alignment score quantifies how well output at position <em>i</em> is aligned to the input at position <em>j</em>. The context vector that goes to the decoder is based on the weighted sum of the encoder's <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> hidden states \(h_j\). These weights come from the alignment. Mathematically, given an alignment model <em>a</em>, alignment energy <em>e</em>, context vector <em>c</em>, and weights α, we have:<sup class="inline-citation"><a href="#Bahdanau-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahdanau et al. 2016, sec. 3.1"></a></sup> 
+</p><p>$$e_{ij} = a(s_{i-1},h_j)\\\alpha_{ij} = exp(e_{ij})/\sum_{k=1}^{T_x}{exp(e_{ik})}\\c_i = \sum_{j=1}^{T_x}{\alpha_{ij}h_j}$$
+</p><p>The decoder's hidden state is based on it's previous hidden state \(s_{i-1}\), the previous predicted word and the current context vector. At each time step, the context vector is adjusted via the alignment model and attention. Thus, at step step, the decoder selectively attends to the input sequence via the encoder hidden states.<sup class="inline-citation"><a href="#Bahdanau-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahdanau et al. 2016, sec. 3.1"></a></sup> 
+</p><p>Bahdanau et al. concatenated the forward and backward encoder hidden states and added these with decoder hidden state. Luong et al. proposed many other alternative alignment scores. Vaswani et al. proposed the scaled dot product.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What is self-attention?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1081" height="477" src="/images/article/237/2067.1573836716.s.png" data-fullsrc="/images/article/237/2067.1573836716.png" title="Self-attention applied to sentiment analysis. Source: Cheng et al. 2016, fig. 5." alt="Self-attention applied to sentiment analysis. Source: Cheng et al. 2016, fig. 5."><div class="uk-thumbnail-caption">Self-attention applied to sentiment analysis. Source: Cheng et al. 2016, fig. 5.<sup class="inline-citation"><a href="#Cheng-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2016, fig. 5"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Self-attention is about attending to words within the sequence, such as within the encoder or decoder. By seeing how one word attends to other words in the sequence, we're able to capture syntactical structures.
+</p><p>Consider the sentence "The animal didn't cross the street because it was too tired". The word "it" refers to the animal. What happens if we replace "tired" with "wide"? The word "it" now refers to the street. Attention understands this. In the former case there's high attention linking "it" and "animal" but in the latter case high attention shifts to "street".<sup class="inline-citation"><a href="#Uszkoreit-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Uszkoreit 2017"></a></sup> 
+</p><p>Self-attention was earlier applied together with <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s.<sup class="inline-citation"><a href="#Cheng-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2016"></a></sup> Later, self-attention came to stand on its own. Vaswani et al.'s paper titled <em>Attention is all you need</em> showed how we can get rid of <abbr data-title="» Convolutional Neural Network">CNN</abbr>s and <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s. <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s in particular are hard to parallelize on <abbr data-title="» Graphics Processing Unit">GPU</abbr>s, which is a problem solved by self-attention.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you describe some applications of attention mechanism?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="837" height="680" src="/images/article/237/1233.1573836823.s.jpg" data-fullsrc="/images/article/237/1233.1573836823.jpg" title="Attention heatmaps of clinical events in ICUs. Source: Kaji et al. 2019, fig. 3." alt="Attention heatmaps of clinical events in ICUs. Source: Kaji et al. 2019, fig. 3."><div class="uk-thumbnail-caption">Attention heatmaps of clinical events in ICUs. Source: Kaji et al. 2019, fig. 3.<sup class="inline-citation"><a href="#Kaji-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kaji et al. 2019, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Beyond its early application to machine translation, attention mechanism has been applied to other <abbr data-title="» Natural Language Processing">NLP</abbr> tasks such as sentiment analysis, <abbr data-title="» Parts of Speech
+» Point-of-sale">POS</abbr> tagging, document classification,<sup class="inline-citation"><a href="#Ramamoorthy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramamoorthy 2018"></a></sup> text classification,<sup class="inline-citation"><a href="#Kränkel-and-Lee-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kränkel and Lee 2019"></a></sup> and relation classification.<sup class="inline-citation"><a href="#Zhang-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2018"></a></sup> One research used human eye-tracking corpora to derive attention and enhance <abbr data-title="» Natural Language Processing">NLP</abbr> tasks.<sup class="inline-citation"><a href="#Barrett-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett et al. 2018"></a></sup> In another study, semantic role labelling was improved using linguistically-informed self-attention.<sup class="inline-citation"><a href="#Strubell-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Strubell et al. 2018"></a></sup> 
+</p><p>By combining <abbr data-title="» Convolutional Neural Network">CNN</abbr> with self-attention, the Google Brain team achieved top results for image classification and object detection.<sup class="inline-citation"><a href="#Reichman-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reichman 2019"></a></sup> In Visual Question Answering (<abbr data-title="» Variational Quantum Algorithm
+» Visual QA
+» Visual Question Answering">VQA</abbr>), where there's a need to focus on small areas or details of the image, attention mechanism is useful.<sup class="inline-citation"><a href="#Kembhavi-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kembhavi 2019"></a></sup> Attention is also useful for image captioning.<sup class="inline-citation"><a href="#Xu-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xu et al. 2016"></a></sup> 
+</p><p>In speech recognition, attention aligns characters and audio.<sup class="inline-citation"><a href="#Chan-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chan et al. 2015"></a></sup> 
+</p><p>In one medical study, higher attention was given to abnormal heartbeats from ECG readings to more accurately detect specific heart conditions.<sup class="inline-citation"><a href="#Zhang-and-Li-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang and Li 2019"></a></sup> In another study based on ICU data, feature-level attention was used rather than attention on embeddings. This provided physicians better interpretability.<sup class="inline-citation"><a href="#Kaji-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kaji et al. 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What's the difference between global and local attention?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="679" height="680" src="/images/article/237/3729.1573836963.s.png" data-fullsrc="/images/article/237/3729.1573836963.png" title="Local attention using a Gaussian function. Source: Ramamoorthy 2018." alt="Local attention using a Gaussian function. Source: Ramamoorthy 2018."><div class="uk-thumbnail-caption">Local attention using a Gaussian function. Source: Ramamoorthy 2018.<sup class="inline-citation"><a href="#Ramamoorthy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramamoorthy 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The distinction between global versus local attention originated in Luong et al. (2015). In the task of neural machine translation, global attention implies we attend to all the input words, and local attention means we attend to only a subset of words.<sup class="inline-citation"><a href="#Luong-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luong et al. 2015"></a></sup> 
+</p><p>It's said that local attention is a combination of hard and soft attentions. Like hard attention, it focuses on a subset. Like soft attention, it's differentiable and hence easier to implement and train. It's computationally simpler than global or soft attentions.<sup class="inline-citation"><a href="#Luong-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luong et al. 2015"></a></sup> 
+</p><p>Given the decoder's current state, local attention first selects the best aligned position \(p_t\) in the input sequence. Note that selecting \(p_t\) is not directly influenced by the encoder's states. Local attention is also called <strong>window-based attention</strong> because it's about selecting a window of input tokens for attention distribution. This window is centred on \(p_t\). To keep the approach differentiable, a Gaussian distribution is applied on the window. Attention \(a_t\) is therefore focused around \(p_t\).<sup class="inline-citation"><a href="#Ramamoorthy-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ramamoorthy 2018"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Even before attention mechanism becomes popular via <abbr data-title="» Natural Language Processing">NLP</abbr> in later years, it's used in computer vision.<sup class="inline-citation"><a href="#Zhang-and-Li-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang and Li 2019, sec. 2.2.2"></a></sup> Mnih et al. propose a method to focus on important parts of an image that are then processed at high resolution. Instead of processing the entire image at once, it's processed sequentially, attending to different locations as is relevant to the task.<sup class="inline-citation"><a href="#Mnih-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mnih et al. 2014"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1079" height="560" src="/images/article/237/4407.1573837113.s.png" data-fullsrc="/images/article/237/4407.1573837113.png" title="Encoder-decoder architecture with attention. Source: Weng 2018, fig. 4." alt="Encoder-decoder architecture with attention. Source: Weng 2018, fig. 4."><div class="uk-thumbnail-caption milestone-img-caption">Encoder-decoder architecture with attention. Source: Weng 2018, fig. 4.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Bahdanau et al. apply the concept of <strong>attention</strong> to the seq2seq model used in machine translation. This helps the decoder to "pay attention" to important parts of the source sentence. Encoder is a bidirectional <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>.<sup class="inline-citation"><a href="#Bahdanau-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahdanau et al. 2016, sec. 3.1"></a></sup> Unlike earlier seq2seq models that use only the encoder's last hidden state, attention mechanism uses all hidden states of encoder and decoder to generate the context vector. It also aligns the input and output sequences, with alignment score parameterized by a feed-forward network.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1497" height="393" src="/images/article/237/9408.1573837131.s.jpg" data-fullsrc="/images/article/237/9408.1573837131.jpg" title="Soft attention versus hard attention in computer vision. Source: Xu et al. 2016, fig. 2." alt="Soft attention versus hard attention in computer vision. Source: Xu et al. 2016, fig. 2."><div class="uk-thumbnail-caption milestone-img-caption">Soft attention versus hard attention in computer vision. Source: Xu et al. 2016, fig. 2.<sup class="inline-citation"><a href="#Xu-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xu et al. 2016, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Xu et al. propose the use of visual attention to the task of image captioning. They distinguish between <strong>soft attention</strong> and <strong>hard attention</strong>. Soft deterministic attention is smooth and differentiable, and is trained by standard back propagation. Hard stochastic attention is trained by maximizing an approximate variational lower bound. Soft attention is similar to Bahdanau et al.'s proposal.<sup class="inline-citation"><a href="#Xu-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Xu et al. 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1206" height="535" src="/images/article/237/1098.1573837157.s.png" data-fullsrc="/images/article/237/1098.1573837157.png" title="(a) Single layer model. (b) Multi-hop attention model. Source: Sukhbaatar et al. 2015, fig. 1." alt="(a) Single layer model. (b) Multi-hop attention model. Source: Sukhbaatar et al. 2015, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">(a) Single layer model. (b) Multi-hop attention model. Source: Sukhbaatar et al. 2015, fig. 1.<sup class="inline-citation"><a href="#Sukhbaatar-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sukhbaatar et al. 2015, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Sukhbaatar et al. propose the concept of <strong>multi-hop attention</strong>. Each hop or layer contains attention weights. Input and output from each layer is fed to the next higher layer. Thus, no hard decisions are taken in each layer. Outputs from each layer are passed on in a "soft" manner until prediction after the last layer.<sup class="inline-citation"><a href="#Sukhbaatar-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sukhbaatar et al. 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1385" height="680" src="/images/article/237/3525.1573837175.s.png" data-fullsrc="/images/article/237/3525.1573837175.png" title="Comparing global attention versus local attention. Source: Luong et al. 2015, fig. 2, 3." alt="Comparing global attention versus local attention. Source: Luong et al. 2015, fig. 2, 3."><div class="uk-thumbnail-caption milestone-img-caption">Comparing global attention versus local attention. Source: Luong et al. 2015, fig. 2, 3.<sup class="inline-citation"><a href="#Luong-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luong et al. 2015, fig. 2, 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Luong et al. distinguish between <strong>global attention</strong> versus <strong>local attention</strong>. In global attention, we attend to all the input words. In local attention, we attend to only a subset of words.<sup class="inline-citation"><a href="#Luong-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Luong et al. 2015"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="996" height="643" src="/images/article/237/1559.1573837193.s.jpg" data-fullsrc="/images/article/237/1559.1573837193.jpg" title="Attention-based VQA outperforms traditional VQA. Source: Chen et al. 2016, fig. 1." alt="Attention-based VQA outperforms traditional VQA. Source: Chen et al. 2016, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Attention-based <abbr data-title="» Variational Quantum Algorithm
+» Visual QA
+» Visual Question Answering">VQA</abbr> outperforms traditional <abbr data-title="» Variational Quantum Algorithm
+» Visual QA
+» Visual Question Answering">VQA</abbr>. Source: Chen et al. 2016, fig. 1.<sup class="inline-citation"><a href="#Chen-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2016, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Attention mechanism has been applied to computer vision. For <strong>Visual Question Answering (<abbr data-title="» Variational Quantum Algorithm
+» Visual QA
+» Visual Question Answering">VQA</abbr>)</strong>, Chet et al. propose Attention-Based Configurable Convolutional Neural Network (<abbr data-title="» Abstract Base Class">ABC</abbr>-<abbr data-title="» Convolutional Neural Network">CNN</abbr>). The query text guides the model to pay attention to relevant image regions. In traditional <abbr data-title="» Variational Quantum Algorithm
+» Visual QA
+» Visual Question Answering">VQA</abbr> models, visual processing and question understanding are done separately.<sup class="inline-citation"><a href="#Chen-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chen et al. 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1666" height="501" src="/images/article/237/8404.1573837211.s.png" data-fullsrc="/images/article/237/8404.1573837211.png" title="Visualizing attention at word level and sentence level. Source: Yang et al. 2016, fig. 6." alt="Visualizing attention at word level and sentence level. Source: Yang et al. 2016, fig. 6."><div class="uk-thumbnail-caption milestone-img-caption">Visualizing attention at word level and sentence level. Source: Yang et al. 2016, fig. 6.<sup class="inline-citation"><a href="#Yang-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang et al. 2016, fig. 6"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Yang et al. propose the <strong>Hierarchical Attention Network (<abbr data-title="» Hierarchical Attention Network">HAN</abbr>)</strong>. This comes from their insight that documents have a hierarchical structure (words, sentences, document). <abbr data-title="» Hierarchical Attention Network">HAN</abbr> has two levels of attention: word level and sentence level. This enables the model to more accurately do document classification. It improves on the state-of-the-art when tested on Yelp, IMDb and Amazon datasets.<sup class="inline-citation"><a href="#Yang-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang et al. 2016"></a></sup> Kränkel and Lee provide a good <a rel="nofollow" class="article-link" href="https://humboldt-wi.github.io/blog/research/information_systems_1819/group5_han/">description of <abbr data-title="» Hierarchical Attention Network">HAN</abbr></a>.</p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img src="/images/article/237/8298.1573837233.svg" data-fullsrc="/images/article/237/8298.1573837233.svg" title="Embed, encode, attend, and predict. Source: Honnibal 2016." alt="Embed, encode, attend, and predict. Source: Honnibal 2016."><div class="uk-thumbnail-caption milestone-img-caption">Embed, encode, attend, and predict. Source: Honnibal 2016.<sup class="inline-citation"><a href="#Honnibal-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Honnibal 2016"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Matthew Honnibal describes what he calls as the new neural network playbook for <abbr data-title="» Natural Language Processing">NLP</abbr>. It's a four-step approach: <strong>embed, encode, attend, predict</strong>. This highlights the importance and usefulness of attention mechanism. Word embeddings do the embed part at word level. Bidirectional <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s do the encode part at sequence level. Using a context vector, attend part produces a vector that's given to a feed-forward network. The predict part is done by this network.<sup class="inline-citation"><a href="#Honnibal-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Honnibal 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1691" height="680" src="/images/article/237/5115.1573837267.s.png" data-fullsrc="/images/article/237/5115.1573837267.png" title="Shallow or deep inter-attention and intra-attention fusion. Source: Cheng et al. 2016, fig. 3." alt="Shallow or deep inter-attention and intra-attention fusion. Source: Cheng et al. 2016, fig. 3."><div class="uk-thumbnail-caption milestone-img-caption">Shallow or deep inter-attention and intra-attention fusion. Source: Cheng et al. 2016, fig. 3.<sup class="inline-citation"><a href="#Cheng-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2016, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>For the task of machine reading, Cheng et al. propose the use of both inter-attention (between encoder and decoder) and intra-attention (within encoder or decoder). <strong>Intra-attention</strong> (later to be called self-attention) is about attending to tokens within a sequence, thus uncovering lexical relations between tokens.<sup class="inline-citation"><a href="#Cheng-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cheng et al. 2016"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1600" height="661" src="/images/article/237/2391.1573837314.s.png" data-fullsrc="/images/article/237/2391.1573837314.png" title="Encoder self-attention distribution for the word 'it' in different contexts. Source: Uszkoreit 2017." alt="Encoder self-attention distribution for the word 'it' in different contexts. Source: Uszkoreit 2017."><div class="uk-thumbnail-caption milestone-img-caption">Encoder self-attention distribution for the word 'it' in different contexts. Source: Uszkoreit 2017.<sup class="inline-citation"><a href="#Uszkoreit-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Uszkoreit 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Vaswani et al. propose the <strong>transformer</strong> model in which they use a seq2seq model without <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>. The transformer model relies only on <strong>self-attention</strong>.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017"></a></sup> Self-attention is about attending to different tokens of the sequence.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> Self-attention leads to powerful language models including <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> (2018) and <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 (2019).<sup class="inline-citation"><a href="#Vig-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vig 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1243" height="582" src="/images/article/237/2084.1573837334.s.png" data-fullsrc="/images/article/237/2084.1573837334.png" title="Attention mechanism (left) and multi-head attention (right). Source: Veličković et al. 2018, fig. 1." alt="Attention mechanism (left) and multi-head attention (right). Source: Veličković et al. 2018, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Attention mechanism (left) and multi-head attention (right). Source: Veličković et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Veličković-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Veličković et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Veličković et al. apply attention to nodes in a graph. Nodes attend to neighbours. The computation can be parallelized.<sup class="inline-citation"><a href="#Veličković-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Veličković et al. 2018"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Bahdanau-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1409.0473" data-archivedts="20200620102133">
+            Bahdanau, Dzmitry, Kyunghyun Cho, and Yoshua Bengio. 2016. "Neural Machine Translation by Jointly Learning to Align and Translate." arXiv, v7, May 19. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102133/https://arxiv.org/abs/1409.0473"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:21:33 UTC"></i></a></li>
+              <li id="Barrett-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/K18-1030/" data-archivedts="20200620102314">
+            Barrett, Maria, Joachim Bingel, Nora Hollenstein, Marek Rei, and Anders Søgaard. 2018. "Sequence Classification with Human Attention." Proceedings of the 22nd Conference on Computational Natural Language Learning, Association for Computational Linguistics, pp. 302-312, October. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102314/https://www.aclweb.org/anthology/K18-1030/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:14 UTC"></i></a></li>
+              <li id="Chan-et-al.-2015">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1508.01211" data-archivedts="20200620102333">
+            Chan, William, Navdeep Jaitly, Quoc V. Le, and Oriol Vinyals. 2015. "Listen, Attend and Spell." arXiv, v2, August 20. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102333/https://arxiv.org/abs/1508.01211"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:33 UTC"></i></a></li>
+              <li id="Chen-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1511.05960" data-archivedts="20200620102242">
+            Chen, Kan, Jiang Wang, Liang-Chieh Chen, Haoyuan Gao, Wei Xu, and Ram Nevatia. 2016. "ABC-CNN: An Attention Based Convolutional Neural Network for Visual Question Answering." arXiv, v2, April 03. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102242/https://arxiv.org/abs/1511.05960"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:42 UTC"></i></a></li>
+              <li id="Cheng-et-al.-2016">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D16-1053/" data-archivedts="20200620102255">
+            Cheng, Jianpeng, Li Dong, and Mirella Lapata. 2016. "Long Short-Term Memory-Networks for Machine Reading." Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing, Association for Computational Linguistics, pp. 551-561, November. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102255/https://www.aclweb.org/anthology/D16-1053/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:55 UTC"></i></a></li>
+              <li id="Culurciello-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/the-fall-of-rnn-lstm-2d1594c74ce0">
+            Culurciello, Eugenio. 2018. "The fall of RNN / LSTM." Towards Data Science, on Medium, April 13. Accessed 2019-11-13.
+          </a>
+                </li>
+              <li id="Honnibal-2016">
+                  <a rel="nofollow" href="https://explosion.ai/blog/deep-learning-formula-nlp" data-archivedts="20200620102320">
+            Honnibal, Matthew. 2016. "Embed, encode, attend, predict: The new deep learning formula for state-of-the-art NLP models." Blog, Explosion.ai, November 10. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102320/https://explosion.ai/blog/deep-learning-formula-nlp"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:20 UTC"></i></a></li>
+              <li id="Kaji-et-al.-2019">
+                  <a rel="nofollow" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0211057" data-archivedts="20200620102235">
+            Kaji, Deepak A., John R. Zech, Jun S. Kim, Samuel K. Cho, Neha S. Dangayach, Anthony B. Costa, and Eric K. Oermann. 2019. "An attention based deep learning model of clinical events in the intensive care unit." PLOS, February 13. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102235/https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0211057"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:35 UTC"></i></a></li>
+              <li id="Karim-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/attn-illustrated-attention-5ec4ad276ee3">
+            Karim, Raimi. 2019. "Attn: Illustrated Attention." Towards Data Science, on Medium, January 20. Accessed 2019-11-13.
+          </a>
+                </li>
+              <li id="Kembhavi-2019">
+                  <a rel="nofollow" href="https://medium.com/ai2-blog/may-i-have-your-attention-please-eb6cfafce938" data-archivedts="20200620102227">
+            Kembhavi, Aniruddha. 2019. "May I have your attention please?" AI2, on Medium, June 14. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102227/https://medium.com/ai2-blog/may-i-have-your-attention-please-eb6cfafce938"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:27 UTC"></i></a></li>
+              <li id="Kränkel-and-Lee-2019">
+                  <a rel="nofollow" href="https://humboldt-wi.github.io/blog/research/information_systems_1819/group5_han/" data-archivedts="20200620102200">
+            Kränkel, Maria, and Hee-Eun Lee. 2019. "Text Classification with Hierarchical Attention Networks." Seminar Information Systems, HU-Berlin, February 08. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102200/https://humboldt-wi.github.io/blog/research/information_systems_1819/group5_han/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:00 UTC"></i></a></li>
+              <li id="Luong-et-al.-2015">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1508.04025" data-archivedts="20200620102346">
+            Luong, Minh-Thang, Hieu Pham, and Christopher D. Manning. 2015. "Effective Approaches to Attention-based Neural Machine Translation." arXiv, v5, September 20. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102346/https://arxiv.org/abs/1508.04025"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:46 UTC"></i></a></li>
+              <li id="Mnih-et-al.-2014">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1406.6247" data-archivedts="20200620102301">
+            Mnih, Volodymyr, Nicolas Heess, Alex Graves, and Koray Kavukcuoglu. 2014. "Recurrent Models of Visual Attention." arXiv, v1, June 24. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102301/https://arxiv.org/abs/1406.6247"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:01 UTC"></i></a></li>
+              <li id="Ramamoorthy-2018">
+                  <a rel="nofollow" href="https://www.saama.com/blog/attention-mechanism-benefits-and-applications/">
+            Ramamoorthy, Suriyadeepan. 2018. "Attention Mechanism: Benefits and Applications." Blog, Saama, April 19. Accessed 2019-11-13.
+          </a>
+                </li>
+              <li id="Reichman-2019">
+                  <a rel="nofollow" href="https://www.lyrn.ai/2019/05/03/attention-augmented-convolutional-networks/" data-archivedts="20200620102213">
+            Reichman, Ran. 2019. "Attention Augmented Convolutional Networks." LyrnAI, May 03. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102213/https://www.lyrn.ai/2019/05/03/attention-augmented-convolutional-networks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:13 UTC"></i></a></li>
+              <li id="Strubell-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/D18-1548/" data-archivedts="20200620102307">
+            Strubell, Emma, Patrick Verga, Daniel Andor, David Weiss, and Andrew McCallum. 2018. "Linguistically-Informed Self-Attention for Semantic Role Labeling." Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, Association for Computational Linguistics, pp. 5027-5038, October-November. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102307/https://www.aclweb.org/anthology/D18-1548/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:07 UTC"></i></a></li>
+              <li id="Su-2018">
+                  <a rel="nofollow" href="https://medium.com/@bgg/seq2seq-pay-attention-to-self-attention-part-1-d332e85e9aad" data-archivedts="20200620102146">
+            Su, Ta-Chun. 2018. "Seq2seq pay Attention to Self Attention: Part 1." Medium, October 03. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102146/https://medium.com/@bgg/seq2seq-pay-attention-to-self-attention-part-1-d332e85e9aad"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:21:46 UTC"></i></a></li>
+              <li id="Sukhbaatar-et-al.-2015">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1503.08895" data-archivedts="20200620102353">
+            Sukhbaatar, Sainbayar, Arthur Szlam, Jason Weston, and Rob Fergus. 2015. "End-To-End Memory Networks." arXiv, v5, November 24. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102353/https://arxiv.org/abs/1503.08895"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:53 UTC"></i></a></li>
+              <li id="Uszkoreit-2017">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html" data-archivedts="20200620102340">
+            Uszkoreit, Jakob. 2017. "Transformer: A Novel Neural Network Architecture for Language Understanding." Google AI Blog, August 31. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102340/https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:40 UTC"></i></a></li>
+              <li id="Vaswani-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1706.03762" data-archivedts="20200620102140">
+            Vaswani, Ashish, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. 2017. "Attention Is All You Need." arXiv, v5, December 06. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102140/https://arxiv.org/abs/1706.03762"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:21:40 UTC"></i></a></li>
+              <li id="Veličković-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1710.10903" data-archivedts="20200620102153">
+            Veličković, Petar, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio. 2018. "Graph Attention Networks." arXiv, v3, February 04. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102153/https://arxiv.org/abs/1710.10903"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:21:53 UTC"></i></a></li>
+              <li id="Vig-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/openai-gpt-2-understanding-language-generation-through-visualization-8252f683b2f8">
+            Vig, Jesse. 2019. "OpenAI GPT-2: Understanding Language Generation through Visualization." Towards Data Science, via Medium, March 05. Accessed 2019-11-14.
+          </a>
+                </li>
+              <li id="Weng-2018">
+                  <a rel="nofollow" href="https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html" data-archivedts="20200620102126">
+            Weng, Lilian. 2018. "Attention? Attention!" Lil'Log, June 24. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102126/https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:21:26 UTC"></i></a></li>
+              <li id="Xu-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1502.03044" data-archivedts="20200620102326">
+            Xu, Kelvin, Jimmy Ba, Ryan Kiros, Kyunghyun Cho, Aaron Courville, Ruslan Salakhutdinov, Richard Zemel, and Yoshua Bengio. 2016. "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention." arXiv, v3, April 19. Accessed 2019-11-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102326/https://arxiv.org/abs/1502.03044"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:23:26 UTC"></i></a></li>
+              <li id="Yang-et-al.-2016">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/N16-1174/" data-archivedts="20200620102248">
+            Yang, Zichao, Diyi Yang, Chris Dyer, Xiaodong He, Alex Smola, and Eduard Hovy. 2016. "Hierarchical Attention Networks for Document Classification." Proceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Association for Computational Linguistics, pp. 1480-1489, June. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102248/https://www.aclweb.org/anthology/N16-1174/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:48 UTC"></i></a></li>
+              <li id="Zhang-and-Li-2019">
+                  <a rel="nofollow" href="https://www.mdpi.com/2076-3417/9/16/3328" data-archivedts="20200620102220">
+            Zhang, Yue and Jie Li. 2019. "Application of Heartbeat-Attention Mechanism for Detection of Myocardial Infarction Using 12-Lead ECG Records." Applied Sciences, vol. 9, no. 16, 3328. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102220/https://www.mdpi.com/2076-3417/9/16/3328"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:20 UTC"></i></a></li>
+              <li id="Zhang-et-al.-2018">
+                  <a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S187705091830601X" data-archivedts="20200620102206">
+            Zhang, Xiaobin, Fucai Chen, and Ruiyang Huang. 2018. "A Combination of RNN and CNN for Attention-based Relation Classification." Procedia Computer Science, vol. 131, pp. 911-917, Elsevier. Accessed 2019-11-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200620102206/https://www.sciencedirect.com/science/article/pii/S187705091830601X"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-20 10:22:06 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://towardsdatascience.com/attn-illustrated-attention-5ec4ad276ee3">Karim, Raimi. 2019. "Attn: Illustrated Attention." Towards Data Science, on Medium, January 20. Accessed 2019-11-13.</a></li>
+                                      <li><a rel="nofollow" href="https://blog.floydhub.com/attention-mechanism/">Loye, Gabriel. 2019. "Attention Mechanism." Blog, FloydHub, September 15. Accessed 2019-11-13.</a></li>
+                                      <li><a rel="nofollow" href="https://nlp.seas.harvard.edu/slides/iclr17.pdf">Kim, Yoon, Carl Denton, Luong Hoang, and Alexander M. Rush. 2017. "Structured Attention Networks." Harvard NLP. Accessed 2019-11-13.</a></li>
+                                      <li><a rel="nofollow" href="https://labs.eleks.com/2019/06/neural-machine-translation-attention-mechanism.html">Konstantinov, Michael. 2019. "Neural Machine Translation With Attention Mechanism: Step-by-step Guide." Eleks Labs, June 25. Accessed 2019-11-13.</a></li>
+                                      <li><a rel="nofollow" href="https://machinetalk.org/2019/03/29/neural-machine-translation-with-attention-mechanism/">Tran, Trung. 2019. "Neural Machine Translation With Attention Mechanism." Machine Talk, March 29. Accessed 2019-11-13.</a></li>
+                                      <li><a rel="nofollow" href="https://explosion.ai/blog/deep-learning-formula-nlp">Honnibal, Matthew. 2016. "Embed, encode, attend, predict: The new deep learning formula for state-of-the-art NLP models." Blog, Explosion.ai, November 10. Accessed 2019-11-14.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3523
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1955
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              11
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              31K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2019. "Attention Mechanism in Neural Networks." Version 3, November 16. Accessed 2026-11-29. https://devopediaorg.github.io/attention-mechanism-in-neural-networks</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    16 Nov 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 343px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/modelling">modelling</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/attention-mechanism-in-neural-networks" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/transformer-neural-network-architecture">Transformer Neural Network Architecture</a>
+      </li>
+<li>
+      Sequence-to-Sequence Model
+    <a href="/site-map/add-article?title=Sequence-to-Sequence%20Model" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/neural-networks-for-nlp">Neural Networks for NLP</a>
+      </li>
+<li>
+          <a href="/bert-language-model">BERT (Language Model)</a>
+      </li>
+<li>
+      Bidirectional LSTM
+    <a href="/site-map/add-article?title=Bidirectional%20LSTM" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164e05076f.bfb064ba7665c9113dc9157ccdfbe43a">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164e05076f.bfb064ba7665c9113dc9157ccdfbe43a">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

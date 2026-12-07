@@ -1,0 +1,1163 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Large datasets stored on a single server can hit performance limits. One way to improve performance on a single server is to upgrade the server with higher CPU, more CPU cores, more RAM, more storage and faster I/O. This is called vertical scaling. It's expensive and has its limits. Sharding is a better and more scalable solution.">
+    <title>MongoDB Sharding</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/mongodb-sharding" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="MongoDB Sharding">
+          <meta property="og:description" content="Large datasets stored on a single server can hit performance limits. One way to improve performance on a single server is to upgrade the server with higher CPU, more CPU cores, more RAM, more storage and faster I/O. This is called vertical scaling. It's expensive and has its limits. Sharding is a better and more scalable solution.">
+          <meta property="og:url" content="https://devopediaorg.github.io/mongodb-sharding">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2021-10-14T06:27:00Z">
+          <meta property="article:modified_time" content="2021-10-16T13:59:45Z">
+          <meta property="og:updated_time" content="2021-10-16T13:59:45Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/354/3229.1634191543.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/354/3229.1634191543.png">
+          <meta property="og:image:alt" content="MongoDB does horizontal scaling via sharding.  Source: https://pepa.holla.cz/wp-content/uploads/2016/07/MongoDB-in-Action-2nd-Edition.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Large datasets stored on a single server can hit performance limits. One way to improve performance on a single server is to upgrade the server with higher CPU, more CPU cores, more RAM, more storage and faster I/O. This is called vertical scaling. It's expensive and has its limits. Sharding is a better and more scalable solution.">
+          <meta name="twitter:title" content="MongoDB Sharding">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/354/3229.1634191543.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/mongodb-sharding"
+    },
+    "headline": "MongoDB Sharding",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/354/3229.1634191543.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "data, performance, distributed storage, scalability, mongodb",
+    "wordcount": "1851",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/mongodb-sharding",
+    "datePublished": "2021-10-14T06:27:00Z",
+    "dateCreated": "2021-10-12T05:07:59Z",
+    "dateModified": "2021-10-16T13:59:45Z",
+    "description": "Large datasets stored on a single server can hit performance limits. One way to improve performance on a single server is to upgrade the server with higher CPU, more CPU cores, more RAM, more storage and faster I/O. This is called vertical scaling. It's expensive and has its limits. Sharding is a better and more scalable solution."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11672f0df1e.49033f605e8ccd99015b4db747bb99ec">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11672f0df1e.49033f605e8ccd99015b4db747bb99ec">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">MongoDB Sharding</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="354" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the architecture of a sharded cluster in MongoDB?</a></li>
+            <li><a href="#qst-ans-1">What's a chunk in the context of MongoDB sharding?</a></li>
+            <li><a href="#qst-ans-2">What are the different ways to shard data into MongoDB?</a></li>
+            <li><a href="#qst-ans-3">How do I select a suitable shard key in MongoDB?</a></li>
+            <li><a href="#qst-ans-4">Given an uneven data distribution in a MongoDB sharded cluster, how can I correct this?</a></li>
+            <li><a href="#qst-ans-5">Could you explain zones and zone sharding in MongoDB?</a></li>
+            <li><a href="#qst-ans-6">Could you share some tips for data sharding in MongoDB?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    16 Oct 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/performance">performance</a>
+        <a href="/site-map/browse-articles/distributed%20storage">distributed storage</a>
+        <a href="/site-map/browse-articles/scalability">scalability</a>
+        <a href="/site-map/browse-articles/mongodb">mongodb</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/mongodb-sharding" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also"><li>
+      Database Scaling
+    <a href="/site-map/add-article?title=Database%20Scaling" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Database Partitioning
+    <a href="/site-map/add-article?title=Database%20Partitioning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Resharding Databases
+    <a href="/site-map/add-article?title=Resharding%20Databases" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      NoSQL Databases
+    <a href="/site-map/add-article?title=NoSQL%20Databases" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/mongodb">MongoDB</a>
+      </li>
+<li>
+          <a href="/mongodb-query-language">MongoDB Query Language</a>
+      </li>
+</ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0"><i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br></span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2021-10-16 13:59:45</span>
+    <div class="pull-right" data-id="354" data-vid="2661"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2661,2653</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2661</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Associating mongodb tag.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-10-16 04:17:25</span>
+    <div class="pull-right" data-id="354" data-vid="2653"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2653,2649</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2653</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Correcting version number in milestone.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-10-14 06:27:00</span>
+    <div class="pull-right" data-id="354" data-vid="2649"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2649,2648</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2649</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing all content and publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-10-12 11:17:17</span>
+    <div class="pull-right" data-id="354" data-vid="2648"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2648,2647</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2648</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding See Also. Completing Milestones.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-10-12 05:07:59</span>
+    <div class="pull-right" data-id="354" data-vid="2647"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2647</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Questions identified.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2661" class="">2021-10-16 13:59:45 by arvindpdmn</option>
+                                <option value="2653" class="">2021-10-16 04:17:25 by arvindpdmn</option>
+                                <option value="2649" class="">2021-10-14 06:27:00 by arvindpdmn</option>
+                                <option value="2648" class="">2021-10-12 11:17:17 by arvindpdmn</option>
+                                <option value="2647" class="">2021-10-12 05:07:59 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 444px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the architecture of a sharded cluster in MongoDB?</a></li>
+            <li><a href="#qst-ans-1">What's a chunk in the context of MongoDB sharding?</a></li>
+            <li><a href="#qst-ans-2">What are the different ways to shard data into MongoDB?</a></li>
+            <li><a href="#qst-ans-3">How do I select a suitable shard key in MongoDB?</a></li>
+            <li><a href="#qst-ans-4">Given an uneven data distribution in a MongoDB sharded cluster, how can I correct this?</a></li>
+            <li><a href="#qst-ans-5">Could you explain zones and zone sharding in MongoDB?</a></li>
+            <li><a href="#qst-ans-6">Could you share some tips for data sharding in MongoDB?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1165" height="680" src="/images/article/354/3229.1634191543.s.png" data-fullsrc="/images/article/354/3229.1634191543.png" title="MongoDB does horizontal scaling via sharding. Source: Adapted from Banker et al. 2016, fig. 1.4." alt="MongoDB does horizontal scaling via sharding. Source: Adapted from Banker et al. 2016, fig. 1.4."><div class="uk-thumbnail-caption">MongoDB does horizontal scaling via sharding. Source: Adapted from Banker et al. 2016, fig. 1.4.<sup class="inline-citation"><a href="#Banker-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Banker et al. 2016, fig. 1.4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Large datasets stored on a single server can hit performance limits. One way to improve performance on a single server is to upgrade the server with higher <abbr data-title="» Central Processing Unit">CPU</abbr>, more <abbr data-title="» Central Processing Unit">CPU</abbr> cores, more <abbr data-title="» Random Access Memory">RAM</abbr>, more storage and faster I/O. This is called <strong>vertical scaling</strong>. It's expensive and has its limits. Sharding is a better and more scalable solution.<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> 
+</p><p>With sharding, large datasets are distributed across multiple machines. While each machine may not be very powerful, each one handles only a subset of the overall workload. Thus, high performance is achieved even on large datasets. This approach is called <strong>horizontal scaling</strong>. MongoDB does horizontal scaling via sharding.<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> 
+</p><p>A <strong>shard key</strong> is used to distribute data evenly across all shards.<sup class="inline-citation"><a href="#MongoDB-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021b"></a></sup> MongoDB can also <strong>reshard</strong> the data in case shards become unbalanced over time.<sup class="inline-citation"><a href="#MongoDB-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021a"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the architecture of a sharded cluster in MongoDB?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/354/4560.1634191559.svg" data-fullsrc="/images/article/354/4560.1634191559.svg" title="Architecture of a sharded cluster. Source: MongoDB Docs 2021c." alt="Architecture of a sharded cluster. Source: MongoDB Docs 2021c."><div class="uk-thumbnail-caption">Architecture of a sharded cluster. Source: MongoDB Docs 2021c.<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Sharding is applied on a MongoDB collection, which basically consists of multiple documents. Documents of a collection are distributed across a cluster of machines or nodes. We call this a <strong>sharded cluster</strong>. It consists of the following components:<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Shard</strong>: Each shard holds a subset of the data, that is, some documents of the collection. Each shard can be deployed as a replica set that consists of <code>mongod</code> instances.</li>
+<li><strong>Router</strong>: When queries are made on a collection, only relevant shards need to be queried. One or more routers, called <code>mongos</code>, perform this task. Applications should never connect directly to the shards. They should always connect via the routers.<sup class="inline-citation"><a href="#MongoDB-Docs-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021e"></a></sup> </li>
+<li><strong>Config Server</strong>: One or more of these store metadata and configuration settings for the cluster. Similar to the shards, config servers are replica sets.</li></ul><p>Multiple collections can share a sharded cluster. Moreover, a sharded cluster can include collections that are not sharded, that is, collections that are simply replica sets. Unsharded collections are stored on the <strong>primary shard</strong>. Each database has a primary shard. Even for unsharded collections, clients should connect via the router.<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What's a chunk in the context of MongoDB sharding?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1262" height="531" src="/images/article/354/7582.1634191578.s.jpg" data-fullsrc="/images/article/354/7582.1634191578.jpg" title="An example chunk configuration. Source: Terpko 2018, slide 6." alt="An example chunk configuration. Source: Terpko 2018, slide 6."><div class="uk-thumbnail-caption">An example chunk configuration. Source: Terpko 2018, slide 6.<sup class="inline-citation"><a href="#Terpko-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Terpko 2018, slide 6"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A <strong>chunk</strong> is a contiguous range of shard key values within a particular shard. Chunk ranges include the lower boundary and exclude the upper boundary. A chunk size is by default 64 MB and can be configured in the range 1-1024 MB. If a chunk exceeds its configured size, MongoDB automatically splits it into smaller chunks. However, automatic splitting happens only when data is inserted or updated.<sup class="inline-citation"><a href="#MongoDB-Docs-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021h"></a></sup> <sup class="inline-citation"><a href="#MongoDB-Docs-2021f" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021f"></a></sup> If necessary, manual splitting can be performed.<sup class="inline-citation"><a href="#MongoDB-Docs-2021g" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021g"></a></sup> 
+</p><p>If data distribution becomes uneven, MongoDB's <em>balancer</em> process migrates chunks from one shard to another. From this perspective, chunk is the smallest unit of data that can be migrated. It's not possible to move just some documents of a chunk to another shard. However, it's possible to configure a chunk with a single shard key value.<sup class="inline-citation"><a href="#MongoDB-Docs-2021i" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021i"></a></sup> 
+</p><p>It's possible to remove a shard. But before this happens, chunks from that shard are moved to other shards. This process is called <strong>draining</strong>.<sup class="inline-citation"><a href="#MongoDB-Docs-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021h"></a></sup> 
+</p><p>Sometimes during incomplete migrations, a document can be present on multiple shards. This is called an <strong>orphaned document</strong>.<sup class="inline-citation"><a href="#MongoDB-Docs-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021h"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the different ways to shard data into MongoDB?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/354/8063.1634191671.svg" data-fullsrc="/images/article/354/8063.1634191671.svg" title="MongoDB sharding strategies. Source: Adapted from MongoDB Docs 2021c." alt="MongoDB sharding strategies. Source: Adapted from MongoDB Docs 2021c."><div class="uk-thumbnail-caption">MongoDB sharding strategies. Source: Adapted from MongoDB Docs 2021c.<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>MongoDB partitions a collection based on a <strong>shard key</strong>, which is based on one or more fields. A unique shard key value can exist in only one chunk. To shard a collection, it must have an index that starts with the shard key. This is called <strong>shard key index</strong>.<sup class="inline-citation"><a href="#MongoDB-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021b"></a></sup> A range of shard key values define a chunk. Each chunk is associated with one shard. Multiple chunks can reside on a shard.<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> 
+</p><p>MongoDB has two sharding strategies:<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Hashed Sharding</strong>: Hash of the shard key value is computed. Particularly for monotonically increasing or decreasing shard key, hashed sharding distributes data more evenly. MongoDB automatically computes the hashes when querying with indexes. For a compound index, only one field can be hashed.<sup class="inline-citation"><a href="#MongoDB-Docs-2021n" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021n"></a></sup> </li>
+<li><strong>Ranged Sharding</strong>: Data is partitioned based on a range of shard key values. Each chunk is assigned a range.</li></ul><p>A MongoDB router queries only shards relevant to a query. In some cases, it <strong>broadcasts</strong> the query to all shards. Selecting a suitable shard key and sharding strategy can minimize the number of shards involved in a query.<sup class="inline-citation"><a href="#MongoDB-Docs-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021e"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>How do I select a suitable shard key in MongoDB?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/354/6569.1634191599.svg" data-fullsrc="/images/article/354/6569.1634191599.svg" title="Problems if shard key is not selected correctly. Source: Adapted from MongoDB Docs 2021b." alt="Problems if shard key is not selected correctly. Source: Adapted from MongoDB Docs 2021b."><div class="uk-thumbnail-caption">Problems if shard key is not selected correctly. Source: Adapted from MongoDB Docs 2021b.<sup class="inline-citation"><a href="#MongoDB-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A suitable shard key has some desirable properties:<sup class="inline-citation"><a href="#MongoDB-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021b"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>High Cardinality</strong>: Low cardinality implies fewer unique values and hence fewer shards. For example, choosing <code>continent</code> field as the shard key limits the cluster to a maximum of seven shards. Instead, use a compound index by combining <code>continent</code> field with another field of high cardinality.</li>
+<li><strong>Low Frequency</strong>: Implies all documents are accessed equally. Suppose only 20% of documents are commonly accessed. This could lead to some shards getting overloaded. Chunks holding high frequency documents may grow faster, become indivisible and result in bottlenecks. Instead, use a compound index that includes a low frequency field.</li>
+<li><strong>Grows Non-Monotonically</strong>: If shard key increases monotonically, inserts end up in a chunk that has the <code>maxKey</code> upper bound. The shard containing this chunk presents a write bottleneck. To solve this, use hashed sharding. Another technique is that when a chunk is split, the new chunk with <code>maxKey</code> is located on another shard.</li>
+<li><strong>Handle Common Query Patterns</strong>: A query hits only a few shards. Common queries achieve even distribution.</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Given an uneven data distribution in a MongoDB sharded cluster, how can I correct this?</article-question>
+          <article-answer><p>It's hard to predict how a collection will grow or how the application will evolve. The data distribution may start out evenly but may become uneven over time. Therefore there's a need to continuously improve how we shard a collection.<sup class="inline-citation"><a href="#MongoDB-YouTube-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB YouTube 2020, 13:36"></a></sup> 
+</p><p>MongoDB 4.2 introduced <strong>mutable shard key values</strong>. However, the shard key itself couldn't be changed.<sup class="inline-citation"><a href="#MongoDB-YouTube-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB YouTube 2020, 7:50"></a></sup> 
+</p><p>MongoDB 4.4 introduced <strong>refinable shard key</strong>. One or more fields can be suffixed to the current shard key. For example, if using <code>customer_id</code> as the shard key didn't result in an even distribution, the shard key could be refined by adding <code>order_id</code> (which has a higher cardinality). Thus, the shard key becomes <code>{"customer_id" : 1, "order_id": 1}</code>.<sup class="inline-citation"><a href="#MongoDB-YouTube-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB YouTube 2020, 9:13"></a></sup> 
+</p><p>MongoDB 4.4 also introduced <strong>compound hashed shard key</strong> in which one of the fields can be hashed. A compound shard key uses more than one field. In the previous example, if <code>order_id</code> is monotonically increasing, then just adding it to the shard key will not solve our problem. Instead, the shard key can be refined to <code>{"customer_id" : 1, "order_id": "hashed"}</code>.<sup class="inline-citation"><a href="#MongoDB-YouTube-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB YouTube 2020, 15:32"></a></sup> 
+</p><p>From MongoDB 5.0, we can simply <strong>reshard</strong> the collection.<sup class="inline-citation"><a href="#MongoDB-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021d"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Could you explain zones and zone sharding in MongoDB?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/354/3848.1634191691.svg" data-fullsrc="/images/article/354/3848.1634191691.svg" title="Illustrating zones in MongoDB. Source: MongoDB Docs 2021m." alt="Illustrating zones in MongoDB. Source: MongoDB Docs 2021m."><div class="uk-thumbnail-caption">Illustrating zones in MongoDB. Source: MongoDB Docs 2021m.<sup class="inline-citation"><a href="#MongoDB-Docs-2021m" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021m"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Zones are abstractions defined based on the shard key. They help implement <strong>data locality</strong>. For instance, data is stored on shards geographically closer to application servers. This could be for performance or regulatory reasons. We might want to isolate a subset of data on a specific set of shards. Another reason is to route data to match hardware capabilities.<sup class="inline-citation"><a href="#MongoDB-Docs-2021m" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021m"></a></sup> 
+</p><p>A zone can be associated with one or more shards in the cluster. A shard can associate with multiple zones. It's okay for a shard not belong to any zone. When balancing data, MongoDB migrates chunks to other shards within the zone.<sup class="inline-citation"><a href="#MongoDB-Docs-2021m" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021m"></a></sup> 
+</p><p>A zone is defined by a range of shard key values. If hashed, range is based on the hashed values. Range includes the lower bound and excludes the upper bound. If a compound shard key is used, range definition must include the prefix field. For example, given the shard key <code>{ a : 1, b : 1, c : 1 }</code>, zone range must contain <code>a</code> field.<sup class="inline-citation"><a href="#MongoDB-Docs-2021m" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021m"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>Could you share some tips for data sharding in MongoDB?</article-question>
+          <article-answer><p>If you're not sure if a collection requires sharding, you can leave it unsharded. When more data arrives, you may get a better idea about how to define the shard key and how many shards to use. It's possible to <a rel="nofollow" class="article-link" href="https://docs.mongodb.com/manual/tutorial/convert-replica-set-to-replicated-shard-cluster/">migrate from a replica set to a sharded cluster</a>.<sup class="inline-citation"><a href="#MongoDB-Docs-2021k" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021k"></a></sup> 
+</p><p>Suppose you observe jumbo chunks, uneven load distribution or reduced query performance over time. These are indications that the shard key is suboptimal. Either refine the key or reshard the collection.<sup class="inline-citation"><a href="#MongoDB-Docs-2021j" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021j"></a></sup> 
+</p><p>MongoDB's <em>balancer</em> process does auto-splitting as required. In some cases, to achieve easy insertion and high write throughput, <strong>pre-splitting</strong> can be done to balance the distribution quickly.<sup class="inline-citation"><a href="#MongoDB-Docs-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021h"></a></sup> 
+</p><p>Multiple routers can reduce latency but can increase load on config servers. More servers and components also leads to complexity. MongoDB Atlas, Ops Manager, Mongostat,<sup class="inline-citation"><a href="#Maynard-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Maynard 2014"></a></sup> and other tools can simplify the management.<sup class="inline-citation"><a href="#MongoDB-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB 2021"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>MongoDB 1.0</strong> is released.<sup class="inline-citation"><a href="#Done-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Done 2021"></a></sup> By August, this version becomes generally available for production environments.<sup class="inline-citation"><a href="#MongoDB-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB 2009"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2010</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 1.6 is released. <strong>Sharding is now production ready</strong>, thus making MongoDB horizontally scalable. A <code>mongod</code> instance can be upgraded to a distributed cluster without any downtime.<sup class="inline-citation"><a href="#MongoDB-Docs-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2010"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 2.2 is released with support for <strong>tag-aware sharding</strong>. For example, this can be used to ensure data is closest to application servers that use them. An improvement is that if the shard key is the prefix of existing index, there's no need to maintain a separate index.<sup class="inline-citation"><a href="#MongoDB-Docs-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2012"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2013</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 2.4 is released. This release supports <strong>hashing of index</strong>. When a hashed index is used as the shard key, this enables more even distribution of documents across shards.<sup class="inline-citation"><a href="#MongoDB-Docs-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 3.0 is released. Replica sets and sharded clusters can have members with <strong>different storage engines</strong> but performance can vary with workload.<sup class="inline-citation"><a href="#MongoDB-Docs-2015a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2015a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 3.2 is released. Config servers previously used three mirrored <code>mongod</code> instances. They can now be deployed as replica sets. This means that a sharded cluster can have more than 3 (maximum 50) config servers. Master-slave replication for components of sharded cluster is deprecated.<sup class="inline-citation"><a href="#MongoDB-Docs-2015b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2015b"></a></sup> Master-slave replication is removed in MongoDB 4.0 (September 2021). Replica sets must be used instead.<sup class="inline-citation"><a href="#MongoDB-Docs-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 3.4 is released. We can now associate shards with one or more <strong>zones</strong>.<sup class="inline-citation"><a href="#MongoDB-Docs-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2016"></a></sup> Zone sharding can be considered a renaming of tag-aware sharding.<sup class="inline-citation"><a href="#Mangal-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mangal 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 3.6 is released. From this release, a shard can't be a standalone instance. It has to be a replica set.<sup class="inline-citation"><a href="#MongoDB-Docs-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2017"></a></sup> This ensure redundancy and high availability.<sup class="inline-citation"><a href="#MongoDB-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021d"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 4.2 is released. This supports <strong>mutable shard key values</strong>. With the exception of a shard key based on immutable <code>_id</code> field, any other shard key value is mutable.<sup class="inline-citation"><a href="#MongoDB-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 4.4 is released. Two new features are <strong>refinable shard key</strong> and <strong>compound hashed shard key</strong>. The latter supports zone sharding as well. These help split huge indivisible chunks due to the current shard key.<sup class="inline-citation"><a href="#MongoDB-Docs-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2020"></a></sup> Some documents may not have the shard key fields. These are treated as null values when distributing the documents but not when routing queries.<sup class="inline-citation"><a href="#MongoDB-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021c"></a></sup> The previous shard key size limit of 512 bytes is removed in this version.<sup class="inline-citation"><a href="#MongoDB-Docs-2021l" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021l, Shard Key Limitations"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>MongoDB 5.0 is released with support for <strong>resharding</strong> of a collection. This can solve the problem of uneven data distribution caused by the current shard key.<sup class="inline-citation"><a href="#MongoDB-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="MongoDB Docs 2021d"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Banker-et-al.-2016">
+                  <a rel="nofollow" href="https://pepa.holla.cz/wp-content/uploads/2016/07/MongoDB-in-Action-2nd-Edition.pdf" data-archivedts="20210303003019">
+            Banker, Kyle, Peter Bakkum, Shaun Verch, Douglas Garrett, and Tim Hawkins. 2016. "MongoDB in Action." Second Edition, Manning Publications. Accessed 2021-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210303003019/https://pepa.holla.cz/wp-content/uploads/2016/07/MongoDB-in-Action-2nd-Edition.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-03-03 00:30:19 UTC"></i></a></li>
+              <li id="Done-2021">
+                  <a rel="nofollow" href="https://www.practical-mongodb-aggregations.com/intro/history.html" data-archivedts="20211012043939">
+            Done, Paul. 2021. "History Of MongoDB Aggregations." Section 1.2 in: Practical MongoDB Aggregations, v3.00, MongoDB, Inc. Accessed 2021-10-10.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012043939/https://www.practical-mongodb-aggregations.com/intro/history.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 04:39:39 UTC"></i></a></li>
+              <li id="Mangal-2018">
+                  <a rel="nofollow" href="https://www.percona.com/blog/2018/06/13/zone-based-sharding-in-mongodb/" data-archivedts="20211014063259">
+            Mangal, Aayushi. 2018. "Zone Based Sharding in MongoDB." Blog, Percona, June 13. Accessed 2021-10-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063259/https://www.percona.com/blog/2018/06/13/zone-based-sharding-in-mongodb/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:32:59 UTC"></i></a></li>
+              <li id="Maynard-2014">
+                  <a rel="nofollow" href="https://www.bugsnag.com/blog/mongo-sharding" data-archivedts="20211014063215">
+            Maynard, Simon. 2014. "A Year Running a Sharded MongoDB Cluster: Tools &amp; tips from the frontline." Blog, Bugsnag, Smartbear Software, October 7. Accessed 2021-10-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063215/https://www.bugsnag.com/blog/mongo-sharding"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:32:15 UTC"></i></a></li>
+              <li id="MongoDB-2009">
+                  <a rel="nofollow" href="https://www.mongodb.com/blog/post/10-ga-released" data-archivedts="20211012044105">
+            MongoDB. 2009. "1.0 GA Released." Blog, MongoDB, August 27. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012044105/https://www.mongodb.com/blog/post/10-ga-released"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 04:41:05 UTC"></i></a></li>
+              <li id="MongoDB-2021">
+                  <a rel="nofollow" href="https://www.mongodb.com/basics/sharding">
+            MongoDB. 2021. "Sharding in MongoDB." MongoDB, June 16. Accessed 2021-10-12.
+          </a>
+                </li>
+              <li id="MongoDB-Docs-2010">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/1.6/" data-archivedts="20211012043618">
+            MongoDB Docs. 2010. "Release Notes for MongoDB 1.6." August. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012043618/https://docs.mongodb.com/manual/release-notes/1.6/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 04:36:18 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2012">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/2.2/" data-archivedts="20211012111756">
+            MongoDB Docs. 2012. "Release Notes for MongoDB 2.2." August. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012111756/https://docs.mongodb.com/manual/release-notes/2.2/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 11:17:56 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2013">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/2.4/" data-archivedts="20211012111810">
+            MongoDB Docs. 2013. "Release Notes for MongoDB 2.4." March 19. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012111810/https://docs.mongodb.com/manual/release-notes/2.4/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 11:18:10 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2015a">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/3.0/" data-archivedts="20211012043633">
+            MongoDB Docs. 2015a. "Release Notes for MongoDB 3.0." March 3. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012043633/https://docs.mongodb.com/manual/release-notes/3.0/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 04:36:33 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2015b">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/3.2/" data-archivedts="20211012043648">
+            MongoDB Docs. 2015b. "Release Notes for MongoDB 3.2." December 8. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012043648/https://docs.mongodb.com/manual/release-notes/3.2/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 04:36:48 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2016">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/3.4/" data-archivedts="20211012043703">
+            MongoDB Docs. 2016. "Release Notes for MongoDB 3.4." November 29. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012043703/https://docs.mongodb.com/manual/release-notes/3.4/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 04:37:03 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2017">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/3.6/" data-archivedts="20211014063144">
+            MongoDB Docs. 2017. "Release Notes for MongoDB 3.6." November. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063144/https://docs.mongodb.com/manual/release-notes/3.6/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:31:44 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2018">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/4.0/" data-archivedts="20211012043718">
+            MongoDB Docs. 2018. "Release Notes for MongoDB 4.0." June. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012043718/https://docs.mongodb.com/manual/release-notes/4.0/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 04:37:18 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2019">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/4.2/" data-archivedts="20211012111908">
+            MongoDB Docs. 2019. "Release Notes for MongoDB 4.2." August. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012111908/https://docs.mongodb.com/manual/release-notes/4.2/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 11:19:08 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2020">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/4.4/" data-archivedts="20211012111923">
+            MongoDB Docs. 2020. "Release Notes for MongoDB 4.4." June. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012111923/https://docs.mongodb.com/manual/release-notes/4.4/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 11:19:23 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021a">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/release-notes/5.0/" data-archivedts="20211012043603">
+            MongoDB Docs. 2021a. "Release Notes for MongoDB 5.0." July 13. Accessed 2021-10-11.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211012043603/https://docs.mongodb.com/manual/release-notes/5.0/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-12 04:36:03 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021b">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/core/sharding-choose-a-shard-key/" data-archivedts="20211014062816">
+            MongoDB Docs. 2021b. "Choose a Shard Key." Documentation, MongoDB 5.0. Accessed 2021-10-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014062816/https://docs.mongodb.com/manual/core/sharding-choose-a-shard-key/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:28:16 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021c">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/sharding/" data-archivedts="20211014062830">
+            MongoDB Docs. 2021c. "Sharding." Documentation, MongoDB 5.0. Accessed 2021-10-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014062830/https://docs.mongodb.com/manual/sharding/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:28:30 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021d">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/core/sharded-cluster-shards/" data-archivedts="20211014062844">
+            MongoDB Docs. 2021d. "Shards." Documentation, MongoDB 5.0. Accessed 2021-10-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014062844/https://docs.mongodb.com/manual/core/sharded-cluster-shards/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:28:44 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021e">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/core/sharded-cluster-query-router/" data-archivedts="20211014062857">
+            MongoDB Docs. 2021e. "mongos." Documentation, MongoDB 5.0. Accessed 2021-10-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014062857/https://docs.mongodb.com/manual/core/sharded-cluster-query-router/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:28:57 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021f">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/tutorial/modify-chunk-size-in-sharded-cluster/" data-archivedts="20211014062913">
+            MongoDB Docs. 2021f. "Modify Chunk Size in a Sharded Cluster." Documentation, MongoDB 5.0. Accessed 2021-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014062913/https://docs.mongodb.com/manual/tutorial/modify-chunk-size-in-sharded-cluster/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:29:13 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021g">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/tutorial/split-chunks-in-sharded-cluster/" data-archivedts="20211014062928">
+            MongoDB Docs. 2021g. "Split Chunks in a Sharded Cluster." Documentation, MongoDB 5.0. Accessed 2021-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014062928/https://docs.mongodb.com/manual/tutorial/split-chunks-in-sharded-cluster/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:29:28 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021h">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/reference/glossary/" data-archivedts="20211014062941">
+            MongoDB Docs. 2021h. "Glossary." Documentation, MongoDB 5.0. Accessed 2021-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014062941/https://docs.mongodb.com/manual/reference/glossary/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:29:41 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021i">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/core/sharding-data-partitioning/" data-archivedts="20211014062956">
+            MongoDB Docs. 2021i. "Data Partitioning with Chunks." Documentation, MongoDB 5.0. Accessed 2021-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014062956/https://docs.mongodb.com/manual/core/sharding-data-partitioning/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:29:56 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021j">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/core/sharding-change-a-shard-key/" data-archivedts="20211014063011">
+            MongoDB Docs. 2021j. "Change a Shard Key." Documentation, MongoDB 5.0. Accessed 2021-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063011/https://docs.mongodb.com/manual/core/sharding-change-a-shard-key/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:30:11 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021k">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/tutorial/convert-replica-set-to-replicated-shard-cluster/" data-archivedts="20211014063028">
+            MongoDB Docs. 2021k. "Convert a Replica Set to a Sharded Cluster." Documentation, MongoDB 5.0. Accessed 2021-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063028/https://docs.mongodb.com/manual/tutorial/convert-replica-set-to-replicated-shard-cluster/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:30:28 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021l">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/reference/limits/" data-archivedts="20211014063043">
+            MongoDB Docs. 2021l. "MongoDB Limits and Thresholds." Documentation, MongoDB 5.0. Accessed 2021-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063043/https://docs.mongodb.com/manual/reference/limits/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:30:43 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021m">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/core/zone-sharding/" data-archivedts="20211014063059">
+            MongoDB Docs. 2021m. "Zones." Documentation, MongoDB 5.0. Accessed 2021-10-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063059/https://docs.mongodb.com/manual/core/zone-sharding/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:30:59 UTC"></i></a></li>
+              <li id="MongoDB-Docs-2021n">
+                  <a rel="nofollow" href="https://docs.mongodb.com/manual/core/hashed-sharding/" data-archivedts="20211014063115">
+            MongoDB Docs. 2021n. "Hashed Sharding." Documentation, MongoDB 5.0. Accessed 2021-10-14.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063115/https://docs.mongodb.com/manual/core/hashed-sharding/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:31:15 UTC"></i></a></li>
+              <li id="MongoDB-YouTube-2020">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=wGgMnJQunEc" data-archivedts="20211014063228">
+            MongoDB YouTube. 2020. "More Flexibility?! Sharding Gets Even Easier with MongoDB 4.4." MongoDB, on YouTube, June 11. Accessed 2021-10-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063228/https://www.youtube.com/watch?v=wGgMnJQunEc"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:32:28 UTC"></i></a></li>
+              <li id="Terpko-2018">
+                  <a rel="nofollow" href="https://www.slideshare.net/JasonTerpko/mongodb-chunks-distribution-splitting-and-merging" data-archivedts="20211014063245">
+            Terpko, Jason. 2018. "MongoDB Chunks - Distribution, Splitting, and Merging." Slides, Rackspace, on SlideShare, April 21. Accessed 2021-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211014063245/https://www.slideshare.net/JasonTerpko/mongodb-chunks-distribution-splitting-and-merging"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-10-14 06:32:45 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.mongodb.com/blog/post/on-selecting-a-shard-key-for-mongodb">Zola, William. 2015. "On Selecting a Shard Key for MongoDB." Blog, MongoDB, June 18. Updated 2019-09-03. Accessed 2021-10-12.</a></li>
+                                      <li><a rel="nofollow" href="https://docs.mongodb.com/manual/sharding/">MongoDB Docs. 2021c. "Sharding." Documentation, MongoDB 5.0. Accessed 2021-10-12.</a></li>
+                                      <li><a rel="nofollow" href="https://www.bmc.com/blogs/mongodb-sharding-explained/">Wickramasinghe, Shanika. 2020. "MongoDB Sharding: Concepts, Examples &amp; Tutorials." Blog, BMC Software, November 11. Accessed 2021-10-12.</a></li>
+                                      <li><a rel="nofollow" href="https://hevodata.com/learn/implementing-mongodb-sharding-6-easy-steps/">Chhabra, Manik. 2021. "Implementing MongoDB Sharding: 6 Easy Steps." Hevo Data, March 12. Accessed 2021-10-12.</a></li>
+                                      <li><a rel="nofollow" href="https://www.kenwalger.com/blog/nosql/mongodb/choosing-good-shard-key-mongodb/">Alger, Ken W. 2017. "Choosing a good Shard Key in MongoDB." Blog, June 12. Accessed 2021-10-12.</a></li>
+                                      <li><a rel="nofollow" href="https://dzone.com/articles/10-things-you-should-know-about-mongodb-sharding">Kaplan, Moshe. 2018. "10 Things You Should Know About MongoDB Sharding." Database Zone, DZone, November 26. Accessed 2021-10-12.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div><div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2059
+      </div>
+    </div>
+  </div>
+</div>
+
+
+          
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">1851</div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">1</div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">5</div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">1</div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">9121</div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2021. "MongoDB Sharding." Version 5, October 16. Accessed 2026-11-29. https://devopediaorg.github.io/mongodb-sharding</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    16 Oct 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 328px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/performance">performance</a>
+        <a href="/site-map/browse-articles/distributed%20storage">distributed storage</a>
+        <a href="/site-map/browse-articles/scalability">scalability</a>
+        <a href="/site-map/browse-articles/mongodb">mongodb</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/mongodb-sharding" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also"><li>
+      Database Scaling
+    <a href="/site-map/add-article?title=Database%20Scaling" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Database Partitioning
+    <a href="/site-map/add-article?title=Database%20Partitioning" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Resharding Databases
+    <a href="/site-map/add-article?title=Resharding%20Databases" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      NoSQL Databases
+    <a href="/site-map/add-article?title=NoSQL%20Databases" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/mongodb">MongoDB</a>
+      </li>
+<li>
+          <a href="/mongodb-query-language">MongoDB Query Language</a>
+      </li>
+</ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11672f0df1e.49033f605e8ccd99015b4db747bb99ec">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11672f0df1e.49033f605e8ccd99015b4db747bb99ec">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

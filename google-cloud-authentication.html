@@ -1,0 +1,1042 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Google Cloud supports three main types of credentials by which apps can gain access to APIs and services. These are API keys, OAuth 2.0 client IDs and service accounts. This article gives an overview of these methods. It offers some guidelines on how to choose the right authentication method for an application.">
+    <title>Google Cloud Authentication</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/google-cloud-authentication" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Google Cloud Authentication">
+          <meta property="og:description" content="Google Cloud supports three main types of credentials by which apps can gain access to APIs and services. These are API keys, OAuth 2.0 client IDs and service accounts. This article gives an overview of these methods. It offers some guidelines on how to choose the right authentication method for an application.">
+          <meta property="og:url" content="https://devopediaorg.github.io/google-cloud-authentication">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2021-09-29T11:15:39Z">
+          <meta property="article:modified_time" content="2021-09-29T11:15:39Z">
+          <meta property="og:updated_time" content="2021-09-29T11:15:39Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/351/5307.1632913326.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/351/5307.1632913326.png">
+          <meta property="og:image:alt" content="Seamless sign-in and sign-up flows using Google Identity Services.  Source: https://developers.google.com/identity/gsi/web">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Google Cloud supports three main types of credentials by which apps can gain access to APIs and services. These are API keys, OAuth 2.0 client IDs and service accounts. This article gives an overview of these methods. It offers some guidelines on how to choose the right authentication method for an application.">
+          <meta name="twitter:title" content="Google Cloud Authentication">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/351/5307.1632913326.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/google-cloud-authentication"
+    },
+    "headline": "Google Cloud Authentication",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/351/5307.1632913326.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "security, cloud, google cloud platform, authentication",
+    "wordcount": "1383",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/google-cloud-authentication",
+    "datePublished": "2021-09-29T11:15:39Z",
+    "dateCreated": "2021-09-28T04:53:07Z",
+    "dateModified": "2021-09-29T11:15:39Z",
+    "description": "Google Cloud supports three main types of credentials by which apps can gain access to APIs and services. These are API keys, OAuth 2.0 client IDs and service accounts. This article gives an overview of these methods. It offers some guidelines on how to choose the right authentication method for an application."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11671e75496.f9d00572fe2d804405b879ec821139e0">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11671e75496.f9d00572fe2d804405b879ec821139e0">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Google Cloud Authentication</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="351" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the different authentication methods available in Google Cloud?</a></li>
+            <li><a href="#qst-ans-1">How do I select a suitable Google Cloud authentication method?</a></li>
+            <li><a href="#qst-ans-2">Could you share some use cases for each Google Cloud authentication method?</a></li>
+            <li><a href="#qst-ans-3">Could you share some tips related to Google Cloud authentication?</a></li>
+            <li><a href="#qst-ans-4">What are some best practices when using API keys?</a></li>
+            <li><a href="#qst-ans-5">What are some best practices when using service accounts?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    29 Sep 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/cloud">cloud</a>
+        <a href="/site-map/browse-articles/google%20cloud%20platform">google cloud platform</a>
+        <a href="/site-map/browse-articles/authentication">authentication</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/google-cloud-authentication" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/oauth">OAuth</a>
+      </li>
+<li>
+      API Key Management
+    <a href="/site-map/add-article?title=API%20Key%20Management" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/json-web-token">JSON Web Token</a>
+      </li>
+<li>
+      Google Cloud Platform
+    <a href="/site-map/add-article?title=Google%20Cloud%20Platform" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Google Cloud Service Account
+    <a href="/site-map/add-article?title=Google%20Cloud%20Service%20Account" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Authentication as a Service
+    <a href="/site-map/add-article?title=Authentication%20as%20a%20Service" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-09-29 11:15:39</span>
+    <div class="pull-right" data-id="351" data-vid="2637"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2637,2636</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2637</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing all content and publishing.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-09-28 04:53:07</span>
+    <div class="pull-right" data-id="351" data-vid="2636"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2636</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Starting with some questions
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2637" class="">2021-09-29 11:15:39 by arvindpdmn</option>
+                                <option value="2636" class="">2021-09-28 04:53:07 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 434px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the different authentication methods available in Google Cloud?</a></li>
+            <li><a href="#qst-ans-1">How do I select a suitable Google Cloud authentication method?</a></li>
+            <li><a href="#qst-ans-2">Could you share some use cases for each Google Cloud authentication method?</a></li>
+            <li><a href="#qst-ans-3">Could you share some tips related to Google Cloud authentication?</a></li>
+            <li><a href="#qst-ans-4">What are some best practices when using API keys?</a></li>
+            <li><a href="#qst-ans-5">What are some best practices when using service accounts?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1267" height="680" src="/images/article/351/4686.1632913213.s.png" data-fullsrc="/images/article/351/4686.1632913213.png" title="Screenshot showing three main types of credentials. Source: Devopedia 2021." alt="Screenshot showing three main types of credentials. Source: Devopedia 2021."><div class="uk-thumbnail-caption">Screenshot showing three main types of credentials. Source: Devopedia 2021.<i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Google Cloud supports three main types of credentials by which apps can gain access to <abbr data-title="» Application Programming Interface">API</abbr>s and services. These are <abbr data-title="» Application Programming Interface">API</abbr> keys, OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr>s and service accounts.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021a"></a></sup> This article gives an overview of these methods. It offers some guidelines on how to choose the right authentication method for an application.
+</p><p>Improper use of these methods or careless management of credentials can lead to a security breach. It can result in identity theft and data theft/loss. This article shares some best practices for better security.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are the different authentication methods available in Google Cloud?</article-question>
+          <article-answer><p>Anyone with a Google account can login to Google by supplying a valid username and password. Two-Factor Authentication (2FA) enhances security by adding one more step to the authentication process.<sup class="inline-citation"><a href="#Garun-and-Krasnoff-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Garun and Krasnoff 2021"></a></sup> In Google, 2FA is called 2-Step Verification.<sup class="inline-citation"><a href="#Google-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google 2021"></a></sup> For a better user experience, Google also provides Sign In with Google, One Tap and Automatic sign-in.<sup class="inline-citation"><a href="#Google-Developers-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021b"></a></sup> 
+</p><p>Often developers want their apps to have access to Google accounts or services, for the apps themselves or on behalf of end users. Google offers two ways to achieve this:<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021a"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>User Account</strong>: Represents a developer or administrator. Used when an application needs to access Google Cloud resources on behalf of the user. Managed by Google Accounts. Credentials used include <abbr data-title="» Application Programming Interface">API</abbr> keys and OAuth 2.0 client credentials.</li>
+<li><strong>Service Account</strong>: Represents non-human users. Used when an application needs to access Google Cloud resources on its own without any user intervention. Managed by Google's Identity and Access Management (<abbr data-title="» Identity and Access Management">IAM</abbr>). Credentials include service account keys. Unlike a user account, a service account doesn't have a user-facing login interface.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021g" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021g"></a></sup> </li></ul><p>Google Cloud <abbr data-title="» Application Programming Interface">API</abbr>s use OAuth 2.0 protocol to authenticate both user accounts and service accounts.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>How do I select a suitable Google Cloud authentication method?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1102" height="466" src="/images/article/351/2573.1632913231.s.png" data-fullsrc="/images/article/351/2573.1632913231.png" title="Mapping application requirement to a suitable authentication method. Source: Adapted from Google Cloud Docs 2021a." alt="Mapping application requirement to a suitable authentication method. Source: Adapted from Google Cloud Docs 2021a."><div class="uk-thumbnail-caption">Mapping application requirement to a suitable authentication method. Source: Adapted from Google Cloud Docs 2021a.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021a"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Many Google Cloud <abbr data-title="» Application Programming Interface">API</abbr>s allow anonymous access to public data. <strong><abbr data-title="» Application Programming Interface">API</abbr> keys</strong> can be used. These identify the application, not the actual user.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021a"></a></sup> 
+</p><p>If your app requires access to a user's private data, then <strong>OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr></strong> can be used. In OAuth 2.0 terminology, your application is called the client. The client <abbr data-title="» Intrusion Detection">ID</abbr> identifies the application. The user is prompted to allow Google share some of his/her data with your application. Your application can now use Google Cloud <abbr data-title="» Application Programming Interface">API</abbr>s on behalf of the user.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021a"></a></sup> 
+</p><p>Where user authorization is not possible, use a <strong>service account</strong>. For apps running inside Google Cloud, it's automatically created. Otherwise, you manually create a service account. You download the credentials as a <abbr data-title="» JavaScript Object Notation">JSON</abbr> file that your app can use.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021a"></a></sup> Your app assumes the identity of the service account so that users are not involved.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021h"></a></sup> Such server-to-server interactions are sometimes called <em>Two-Legged OAuth (2LO)</em>.<sup class="inline-citation"><a href="#Google-Developers-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Could you share some use cases for each Google Cloud authentication method?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1117" height="680" src="/images/article/351/5112.1632913254.s.jpg" data-fullsrc="/images/article/351/5112.1632913254.jpg" title="A selection of Google Cloud APIs, mostly accessible via API keys. Source: Adapted from Dr Droid 2017." alt="A selection of Google Cloud APIs, mostly accessible via API keys. Source: Adapted from Dr Droid 2017."><div class="uk-thumbnail-caption">A selection of Google Cloud <abbr data-title="» Application Programming Interface">API</abbr>s, mostly accessible via <abbr data-title="» Application Programming Interface">API</abbr> keys. Source: Adapted from Dr Droid 2017.<sup class="inline-citation"><a href="#Dr-Droid-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dr Droid 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Google Cloud has dozens of <abbr data-title="» Application Programming Interface">API</abbr>s that can be accessed via <abbr data-title="» Application Programming Interface">API</abbr> keys or OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr>s. Some of these <abbr data-title="» Application Programming Interface">API</abbr>s are Google Drive, Google Calendar, GMail, YouTube Data,<sup class="inline-citation"><a href="#Dr-Droid-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dr Droid 2017"></a></sup> App Engine Admin, Cloud Datastore, Cloud Speech-to-Text, Cloud Vision, Firebase Management, and many more.<sup class="inline-citation"><a href="#Google-Developers-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021c"></a></sup> 
+</p><p>For example, YouTube Data <abbr data-title="» Application Programming Interface">API</abbr> can be used read metadata of any video. It's implemented via the <code>videos</code> endpoint. Since this is public data, an <abbr data-title="» Application Programming Interface">API</abbr> key is sufficient. The same <abbr data-title="» Application Programming Interface">API</abbr> also allows an app to manage videos and playlists that you own. This requires OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr>.<sup class="inline-citation"><a href="#Google-Developers-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2020"></a></sup> 
+</p><p>Managing your appointments on Google Calendar or your drafts on GMail are further examples where OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr> can be used.<sup class="inline-citation"><a href="#Google-Developers-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021d"></a></sup> Web/mobile apps can use OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr> for visitors to quickly create accounts on their platforms.<sup class="inline-citation"><a href="#Pearson-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Pearson 2020"></a></sup> 
+</p><p>Consider an external application that wants to store nightly data backups to Google Drive. A service account suits this use case.<sup class="inline-citation"><a href="#Stilliard-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stilliard 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Could you share some tips related to Google Cloud authentication?</article-question>
+          <article-answer><p><abbr data-title="» Application Programming Interface">API</abbr> keys, OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr>s and service accounts are typically created via a web interface called <em>Google Cloud Console</em>. In all cases, the credentials fall within the scope of a project that has an associated billing account.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021d"></a></sup> Advanced users can look at the <em><abbr data-title="» Application Programming Interface">API</abbr> Keys <abbr data-title="» Application Programming Interface">API</abbr></em> to create or manage <abbr data-title="» Application Programming Interface">API</abbr> keys via <code>gcloud</code> <abbr data-title="» Command Line Interface
+» Cross Link Interference">CLI</abbr>. <code>gcloud</code> can also be used to manage service accounts.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021k" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021k"></a></sup> 
+</p><p>Developers can try out <abbr data-title="» Application Programming Interface">API</abbr>s using the <a rel="nofollow" class="article-link" href="https://developers.google.com/apis-explorer">Google <abbr data-title="» Application Programming Interface">API</abbr> Explorer</a>. This helps in understanding the <abbr data-title="» Application Programming Interface">API</abbr>s before doing it programmatically from application code. While it's possible to implement OAuth 2.0 flows, it's easier to use Google Cloud Client Libraries.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021a"></a></sup> 
+</p><p>When using OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr>s, code your apps to ask for minimum required permissions. This is done by setting <em>scopes</em>. Google maintains a list of available <a rel="nofollow" class="article-link" href="https://developers.google.com/identity/protocols/oauth2/scopes">OAuth 2.0 Scopes</a> per <abbr data-title="» Application Programming Interface">API</abbr>.<sup class="inline-citation"><a href="#Google-Developers-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021d"></a></sup> 
+</p><p>For local development, use <code>gcloud auth login</code> and <code>gcloud auth application-default login</code> commands. Use short-lived tokens.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021c"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are some best practices when using <abbr data-title="» Application Programming Interface">API</abbr> keys?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="540" height="254" src="/images/article/351/4310.1632913273.s.png" data-fullsrc="/images/article/351/4310.1632913273.png" title="API keys are for projects, authentication is for users. Source: Google Cloud Docs 2021f." alt="API keys are for projects, authentication is for users. Source: Google Cloud Docs 2021f."><div class="uk-thumbnail-caption"><abbr data-title="» Application Programming Interface">API</abbr> keys are for projects, authentication is for users. Source: Google Cloud Docs 2021f.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021f" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021f"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Don't embed <abbr data-title="» Application Programming Interface">API</abbr> keys directly in code. Store them in environment variables or in files outside your application's version controlled source code. Do a code review to ensure <abbr data-title="» Application Programming Interface">API</abbr> keys aren't there by mistake.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021e"></a></sup> 
+</p><p>When not used, delete <abbr data-title="» Application Programming Interface">API</abbr> keys to minimize security attacks. Regenerate <abbr data-title="» Application Programming Interface">API</abbr> keys periodically.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021e"></a></sup> 
+</p><p>For better security, place restrictions on the use of <abbr data-title="» Application Programming Interface">API</abbr> keys:<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021e" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021e"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Source</strong>: Restrictions on who can use the key. Restrict by <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> referrers, <abbr data-title="» Internet Protocol">IP</abbr> addresses, Android apps or iOS apps. <abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> referrers can be whitelisted by subdomains, paths, protocols (<abbr data-title="» Hyper Text Transfer Protocol">HTTP</abbr> or HTTPS) and even wildcards.</li>
+<li><strong>Target</strong>: Restrictions on what services are allowed. For example, restrict the key to only Google Drive <abbr data-title="» Application Programming Interface">API</abbr>.</li></ul><p><abbr data-title="» Application Programming Interface">API</abbr> keys are vulnerable to man-in-the-middle attacks since they're part of the request. Don't use them when <abbr data-title="» Application Programming Interface">API</abbr> calls contain user data.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021f" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021f"></a></sup> 
+</p><p>Don't use <abbr data-title="» Application Programming Interface">API</abbr> keys to identify users. An <abbr data-title="» Application Programming Interface">API</abbr> key only identifies the project. Don't use <abbr data-title="» Application Programming Interface">API</abbr> keys for secure authorization. <abbr data-title="» Application Programming Interface">API</abbr> keys are useful to block anonymous traffic, control volume of <abbr data-title="» Application Programming Interface">API</abbr> requests, identify usage patterns, or filter logs by the <abbr data-title="» Application Programming Interface">API</abbr> key.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021f" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021f"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are some best practices when using service accounts?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/351/1572.1632913291.svg" data-fullsrc="/images/article/351/1572.1632913291.svg" title="Choosing a service account. Source: Google Cloud Docs 2021g." alt="Choosing a service account. Source: Google Cloud Docs 2021g."><div class="uk-thumbnail-caption">Choosing a service account. Source: Google Cloud Docs 2021g.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021g" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021g"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Service accounts are both a resource and an identity. As an identity, avoid granting Owner/Editor/Viewer roles to a service account. Grant instead a predefined or custom role.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021b"></a></sup> In general, grant only minimum necessary permissions.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021h"></a></sup> 
+</p><p>Use unique, descriptive names so that it's easier to manage multiple accounts. Delete accounts if they're unused since they present a security risk.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021h"></a></sup> Disable accounts before deleting them.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021g" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021g"></a></sup> 
+</p><p>Service account keys are either Google Cloud-managed or user-managed. For the latter, follow processes for key storage, distribution, revocation, rotation and recovery.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021h" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021h"></a></sup> 
+</p><p>Don't use service accounts to access data without user consent. Don't use service accounts during development. Instead authenticate using tools such as <code>gcloud</code>, <code>gsutil</code>, <code>terraform</code>, etc. In other words, use your personal credentials in a development environment.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021g" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021g"></a></sup> 
+</p><p>You can attach applications to an existing service account. On a <abbr data-title="» Google Kubernetes Engine">GKE</abbr> cluster, use multiple Google Cloud and Kubernetes service accounts and map them via Workload Identity.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021g" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021g"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Apr<br>2008</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Google previews <strong>App Engine</strong>, a platform for developing and hosting web applications in Google-managed data centres. App Engine is therefore the first cloud service offered by Google. It marks the birth of Google Cloud.<sup class="inline-citation"><a href="#Wikipedia-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2021"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><abbr data-title="» Internet Engineering Task Force">IETF</abbr> releases <strong>OAuth 2.0</strong> as <abbr data-title="» Request for Comments">RFC</abbr> 6749.<sup class="inline-citation"><a href="#Hardt-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hardt 2012"></a></sup> Although OAuth 2.0 is designed for authorization and not for user authentication,<sup class="inline-citation"><a href="#OAuth.com-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OAuth.com 2017"></a></sup> Google Cloud later uses OAuth 2.0 for both authorization and authentication.<sup class="inline-citation"><a href="#Google-Developers-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2011</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="309" height="680" src="/images/article/351/1040.1632913310.s.png" data-fullsrc="/images/article/351/1040.1632913310.png" title="Google API Explorer interface for the projects.tenants.companies.list endpoint of Cloud Talent Solution API. Source: Google Cloud Docs 2021i." alt="Google API Explorer interface for the projects.tenants.companies.list endpoint of Cloud Talent Solution API. Source: Google Cloud Docs 2021i."><div class="uk-thumbnail-caption milestone-img-caption">Google <abbr data-title="» Application Programming Interface">API</abbr> Explorer interface for the projects.tenants.companies.list endpoint of Cloud Talent Solution <abbr data-title="» Application Programming Interface">API</abbr>. Source: Google Cloud Docs 2021i.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021i" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021i"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Google launches <strong>Google <abbr data-title="» Application Programming Interface">API</abbr> Explorer</strong> that allows developers to experiment with Google's <abbr data-title="» Application Programming Interface">API</abbr>s before implementing them in their apps.<sup class="inline-citation"><a href="#Falconer-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Falconer 2011"></a></sup> By August 2021, the Explorer supports 230 <abbr data-title="» Application Programming Interface">API</abbr>s.<sup class="inline-citation"><a href="#Google-Developers-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021c"></a></sup> <abbr data-title="» Application Programming Interface">API</abbr> keys and OAuth 2.0 client <abbr data-title="» Intrusion Detection">ID</abbr>s can be used with the Explorer.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021i" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021i"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Aug<br>2021</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1853" height="590" src="/images/article/351/5307.1632913326.s.png" data-fullsrc="/images/article/351/5307.1632913326.png" title="Seamless sign-in and sign-up flows using Google Identity Services. Source: Google Developers 2021b." alt="Seamless sign-in and sign-up flows using Google Identity Services. Source: Google Developers 2021b."><div class="uk-thumbnail-caption milestone-img-caption">Seamless sign-in and sign-up flows using Google Identity Services. Source: Google Developers 2021b.<sup class="inline-citation"><a href="#Google-Developers-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021b"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Google launches <strong>Google Identity Services</strong>, a single <abbr data-title="» Software Development Kit">SDK</abbr> that brings together different ways of authenticating users. It provides developers frictionless flows to onboard users to their platforms. <em>Sign in with Google</em> and <em>One Tap</em> are two such flows. These use secure tokens rather than passwords.<sup class="inline-citation"><a href="#Verley-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Verley 2021"></a></sup> These internally use OAuth 2.0. Developers can use client libraries provided by Google to quickly implement these flows.<sup class="inline-citation"><a href="#Google-Developers-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2021b"></a></sup> An alternative is <em>Firebase Authentication</em>.<sup class="inline-citation"><a href="#Google-Cloud-Docs-2021j" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Cloud Docs 2021j"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Dr-Droid-2017">
+                  <a rel="nofollow" href="https://www.androhub.com/how-to-show-youtube-video-thumbnail-play-youtube-video-in-android-app/list_of_google_apis/" data-archivedts="20210929112041">
+            Dr Droid. 2017. "List of Google APIs." Androhub, November 11. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112041/https://www.androhub.com/how-to-show-youtube-video-thumbnail-play-youtube-video-in-android-app/list_of_google_apis/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:20:41 UTC"></i></a></li>
+              <li id="Falconer-2011">
+                  <a rel="nofollow" href="https://thenextweb.com/news/google-launches-api-explorer" data-archivedts="20210929112109">
+            Falconer, Joel. 2011. "Google launches API Explorer." The Next Web, March 8. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112109/https://thenextweb.com/news/google-launches-api-explorer"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:21:09 UTC"></i></a></li>
+              <li id="Garun-and-Krasnoff-2021">
+                  <a rel="nofollow" href="https://www.theverge.com/22215571/factor-authentication-2fa-apple-microsoft-google-how-to" data-archivedts="20210929112024">
+            Garun, Natt, and Barbara Krasnoff. 2021. "How to set up two-factor authentication on your online accounts." The Verge, June 10. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112024/https://www.theverge.com/22215571/factor-authentication-2fa-apple-microsoft-google-how-to"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:20:24 UTC"></i></a></li>
+              <li id="Google-2021">
+                  <a rel="nofollow" href="https://www.google.com/landing/2step/" data-archivedts="20210929112011">
+            Google. 2021. "Google 2-Step Verification." Google. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112011/https://www.google.com/landing/2step/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:20:11 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021a">
+                  <a rel="nofollow" href="https://cloud.google.com/docs/authentication" data-archivedts="20210912190616">
+            Google Cloud Docs. 2021a. "Authentication overview." Authentication, Documentation, Google Cloud, September 22. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210912190616/https://cloud.google.com/docs/authentication"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-12 19:06:16 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021b">
+                  <a rel="nofollow" href="https://cloud.google.com/docs/authentication/getting-started" data-archivedts="20210929111628">
+            Google Cloud Docs. 2021b. "Getting started with authentication." Authentication, Documentation, Google Cloud, September 22. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111628/https://cloud.google.com/docs/authentication/getting-started"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:16:28 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021c">
+                  <a rel="nofollow" href="https://cloud.google.com/docs/authentication/best-practices-applications" data-archivedts="20210929111643">
+            Google Cloud Docs. 2021c. "Best practices to securely authenticate applications in Google Cloud." Authentication, Documentation, Google Cloud, September 22. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111643/https://cloud.google.com/docs/authentication/best-practices-applications"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:16:43 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021d">
+                  <a rel="nofollow" href="https://cloud.google.com/docs/authentication/end-user" data-archivedts="20210929111658">
+            Google Cloud Docs. 2021d. "Authenticating as an end user." Authentication, Documentation, Google Cloud, September 24. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111658/https://cloud.google.com/docs/authentication/end-user"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:16:58 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021e">
+                  <a rel="nofollow" href="https://cloud.google.com/docs/authentication/api-keys" data-archivedts="20210929111717">
+            Google Cloud Docs. 2021e. "Using API keys." Authentication, Documentation, Google Cloud, September 22. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111717/https://cloud.google.com/docs/authentication/api-keys"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:17:17 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021f">
+                  <a rel="nofollow" href="https://cloud.google.com/endpoints/docs/openapi/when-why-api-key" data-archivedts="20210929111730">
+            Google Cloud Docs. 2021f. "Why and when to use API keys." OpenAPI, Cloud Endpoints Documentation, Google Cloud, September 22. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111730/https://cloud.google.com/endpoints/docs/openapi/when-why-api-key"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:17:30 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021g">
+                  <a rel="nofollow" href="https://cloud.google.com/iam/docs/best-practices-for-using-and-managing-service-accounts" data-archivedts="20210929111743">
+            Google Cloud Docs. 2021g. "Best practices for using and managing service accounts." IAM Documentation, Google Cloud, September 24. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111743/https://cloud.google.com/iam/docs/best-practices-for-using-and-managing-service-accounts"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:17:43 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021h">
+                  <a rel="nofollow" href="https://cloud.google.com/iam/docs/understanding-service-accounts" data-archivedts="20210929111758">
+            Google Cloud Docs. 2021h. "Understanding service accounts." IAM Documentation, Google Cloud, September 24. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111758/https://cloud.google.com/iam/docs/understanding-service-accounts"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:17:58 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021i">
+                  <a rel="nofollow" href="https://cloud.google.com/talent-solution/job-search/docs/quickstart-api-explorer" data-archivedts="20210929111813">
+            Google Cloud Docs. 2021i. "Try Cloud Talent Solution using the API Explorer." Cloud Talent Solution Documentation, Google Cloud, September 22. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111813/https://cloud.google.com/talent-solution/job-search/docs/quickstart-api-explorer"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:18:13 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021j">
+                  <a rel="nofollow" href="https://cloud.google.com/appengine/docs/standard/python3/authenticating-users" data-archivedts="20210929111828">
+            Google Cloud Docs. 2021j. "Authenticating Users." App Engine Documentation, Google Cloud, September 27. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111828/https://cloud.google.com/appengine/docs/standard/python3/authenticating-users"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:18:28 UTC"></i></a></li>
+              <li id="Google-Cloud-Docs-2021k">
+                  <a rel="nofollow" href="https://cloud.google.com/api-keys/docs/get-started-api-keys" data-archivedts="20210929111843">
+            Google Cloud Docs. 2021k. "Getting started with API Keys." App Keys API Documentation, Google Cloud, September 23. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111843/https://cloud.google.com/api-keys/docs/get-started-api-keys"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:18:43 UTC"></i></a></li>
+              <li id="Google-Developers-2020">
+                  <a rel="nofollow" href="https://developers.google.com/youtube/v3/docs/videos" data-archivedts="20210929111956">
+            Google Developers. 2020. "Videos." YouTube Data API, v3, Documentation, Google Developers, July 28. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111956/https://developers.google.com/youtube/v3/docs/videos"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:19:56 UTC"></i></a></li>
+              <li id="Google-Developers-2021a">
+                  <a rel="nofollow" href="https://developers.google.com/identity/protocols/oauth2/service-account" data-archivedts="20210929111858">
+            Google Developers. 2021a. "Using OAuth 2.0 for Server to Server Applications." OAuth 2.0, Google Identity, Google Developers, August 19. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111858/https://developers.google.com/identity/protocols/oauth2/service-account"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:18:58 UTC"></i></a></li>
+              <li id="Google-Developers-2021b">
+                  <a rel="nofollow" href="https://developers.google.com/identity/gsi/web" data-archivedts="20210929111912">
+            Google Developers. 2021b. "Sign In With Google." Google Identity, Google Developers. Accessed 2021-09-28.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111912/https://developers.google.com/identity/gsi/web"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:19:12 UTC"></i></a></li>
+              <li id="Google-Developers-2021c">
+                  <a rel="nofollow" href="https://developers.google.com/apis-explorer" data-archivedts="20210929111927">
+            Google Developers. 2021c. "Google APIs Explorer." Google Developers. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111927/https://developers.google.com/apis-explorer"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:19:27 UTC"></i></a></li>
+              <li id="Google-Developers-2021d">
+                  <a rel="nofollow" href="https://developers.google.com/identity/protocols/oauth2/scopes" data-archivedts="20210929111942">
+            Google Developers. 2021d. "OAuth 2.0 Scopes for Google APIs." Google Identity, Google Developers, February 23. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929111942/https://developers.google.com/identity/protocols/oauth2/scopes"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:19:42 UTC"></i></a></li>
+              <li id="Hardt-2012">
+                  <a rel="nofollow" href="https://tools.ietf.org/html/rfc6749" data-archivedts="20210929112203">
+            Hardt, D. ed. 2012. "The OAuth 2.0 Authorization Framework." RFC 6749, IETF, October. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112203/https://tools.ietf.org/html/rfc6749"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:22:03 UTC"></i></a></li>
+              <li id="OAuth.com-2017">
+                  <a rel="nofollow" href="https://www.oauth.com/oauth2-servers/openid-connect/authorization-vs-authentication/" data-archivedts="20210929112218">
+            OAuth.com. 2017. "Authorization vs Authentication." August 10. Updated 2018-07-12. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112218/https://www.oauth.com/oauth2-servers/openid-connect/authorization-vs-authentication/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:22:18 UTC"></i></a></li>
+              <li id="Pearson-2020">
+                  <a rel="nofollow" href="https://www.nylas.com/blog/integrate-google-oauth" data-archivedts="20210929112135">
+            Pearson, Ben Lloyd. 2020. "How to Integrate Users Into Your App With Google OAuth 2.0." Blog, Nylas, April 23. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112135/https://www.nylas.com/blog/integrate-google-oauth"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:21:35 UTC"></i></a></li>
+              <li id="Stilliard-2018">
+                  <a rel="nofollow" href="https://blog.stapps.io/gdrive-backups-with-service-accounts/" data-archivedts="20210929112123">
+            Stilliard, Andrew. 2018. "gdrive backups with service accounts." Blog, Stapps.io, January 22. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112123/https://blog.stapps.io/gdrive-backups-with-service-accounts/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:21:23 UTC"></i></a></li>
+              <li id="Verley-2021">
+                  <a rel="nofollow" href="https://developers.googleblog.com/2021/07/launching-our-new-google-identity-services-apis.html" data-archivedts="20210929112055">
+            Verley, Filip. 2021. "Launching our new Google Identity Services APIs." Blog, Google Developers, August 3. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112055/https://developers.googleblog.com/2021/07/launching-our-new-google-identity-services-apis.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:20:55 UTC"></i></a></li>
+              <li id="Wikipedia-2021">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Google_Cloud_Platform" data-archivedts="20210929112150">
+            Wikipedia. 2021. "Google Cloud Platform." Wikipedia, September 13. Accessed 2021-09-29.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210929112150/https://en.wikipedia.org/wiki/Google_Cloud_Platform"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-09-29 11:21:50 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://cloud.google.com/docs/authentication">Google Cloud Docs. 2021a. "Authentication overview." Authentication, Documentation, Google Cloud, September 22. Accessed 2021-09-28.</a></li>
+                                      <li><a rel="nofollow" href="https://cloud.google.com/docs/authentication/getting-started">Google Cloud Docs. 2021b. "Getting started with authentication." Authentication, Documentation, Google Cloud, September 22. Accessed 2021-09-28.</a></li>
+                                      <li><a rel="nofollow" href="https://cloud.google.com/appengine/docs/standard/python3/access-control">Google Cloud Docs. 2021k. "Setting Up Access Control." App Engine Documentation, Google Cloud, September 27. Accessed 2021-09-29.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2035
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1383
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                2
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              12K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2021. "Google Cloud Authentication." Version 2, September 29. Accessed 2026-11-29. https://devopediaorg.github.io/google-cloud-authentication</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    29 Sep 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 350.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/cloud">cloud</a>
+        <a href="/site-map/browse-articles/google%20cloud%20platform">google cloud platform</a>
+        <a href="/site-map/browse-articles/authentication">authentication</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/google-cloud-authentication" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/oauth">OAuth</a>
+      </li>
+<li>
+      API Key Management
+    <a href="/site-map/add-article?title=API%20Key%20Management" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/json-web-token">JSON Web Token</a>
+      </li>
+<li>
+      Google Cloud Platform
+    <a href="/site-map/add-article?title=Google%20Cloud%20Platform" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Google Cloud Service Account
+    <a href="/site-map/add-article?title=Google%20Cloud%20Service%20Account" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Authentication as a Service
+    <a href="/site-map/add-article?title=Authentication%20as%20a%20Service" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11671e75496.f9d00572fe2d804405b879ec821139e0">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11671e75496.f9d00572fe2d804405b879ec821139e0">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

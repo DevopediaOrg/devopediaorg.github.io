@@ -1,0 +1,1375 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, surya, ibrahim-syed, + 1 more">
+    <meta name="description" content="In many applications, there's a need to decide between two alternatives. In the military, radar operators look at approaching objects and decide if it's a threat. Doctors look at an image and decide if it's a tumour. For facial recognition, an algorithm has to decide if it's a match. In Machine Learning, we call this binary classification while in radar we call it signal detection.">
+    <title>ROC Curve</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/roc-curve" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="ROC Curve">
+          <meta property="og:description" content="In many applications, there's a need to decide between two alternatives. In the military, radar operators look at approaching objects and decide if it's a threat. Doctors look at an image and decide if it's a tumour. For facial recognition, an algorithm has to decide if it's a match. In Machine Learning, we call this binary classification while in radar we call it signal detection.">
+          <meta property="og:url" content="https://devopediaorg.github.io/roc-curve">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, surya, ibrahim-syed, + 1 more">
+          <meta property="article:published_time" content="2019-08-22T13:48:41Z">
+          <meta property="article:modified_time" content="2019-08-22T13:48:41Z">
+          <meta property="og:updated_time" content="2019-08-22T13:48:41Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/192/4802.1566480704.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/192/4802.1566480704.png">
+          <meta property="og:image:alt" content="ROC curve showing that it's slope equals the threshold.  Source: https://deepblue.lib.umich.edu/handle/2027.42/7068">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="In many applications, there's a need to decide between two alternatives. In the military, radar operators look at approaching objects and decide if it's a threat. Doctors look at an image and decide if it's a tumour. For facial recognition, an algorithm has to decide if it's a match. In Machine Learning, we call this binary classification while in radar we call it signal detection.">
+          <meta name="twitter:title" content="ROC Curve">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/192/4802.1566480704.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/roc-curve"
+    },
+    "headline": "ROC Curve",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/192/4802.1566480704.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, surya, ibrahim-syed, + 1 more"
+    },
+    "keywords": "tools, data, statistics, visualization",
+    "wordcount": "2052",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/roc-curve",
+    "datePublished": "2019-08-22T13:48:41Z",
+    "dateCreated": "2019-07-03T14:48:15Z",
+    "dateModified": "2019-08-22T13:48:41Z",
+    "description": "In many applications, there's a need to decide between two alternatives. In the military, radar operators look at approaching objects and decide if it's a threat. Doctors look at an image and decide if it's a tumour. For facial recognition, an algorithm has to decide if it's a match. In Machine Learning, we call this binary classification while in radar we call it signal detection."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164027b83e.c8f821fc56d0013a353e5d1b5957584a">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164027b83e.c8f821fc56d0013a353e5d1b5957584a">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">ROC Curve</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="192" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">How do we define or plot the ROC Curve?</a></li>
+            <li><a href="#qst-ans-1">Which application domains are using ROC Curves?</a></li>
+            <li><a href="#qst-ans-2">What is AUC and its significance?</a></li>
+            <li><a href="#qst-ans-3">How do I interpret an AUC value?</a></li>
+            <li><a href="#qst-ans-4">Why do I need an ROC Curve when TPR and FPR may be adequate?</a></li>
+            <li><a href="#qst-ans-5">For a binary classification problem, how to I select the optimum threshold on the ROC Curve?</a></li>
+            <li><a href="#qst-ans-6">How do I apply ROC Curves to multiclass problems?</a></li>
+            <li><a href="#qst-ans-7">What are some pitfalls or drawbacks of using ROC Curve and AUC?</a></li>
+            <li><a href="#qst-ans-8">What software packages are available for ROC analysis?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>4 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    22 Aug 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/statistics">statistics</a>
+        <a href="/site-map/browse-articles/visualization">visualization</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/roc-curve" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/hypothesis-testing-and-types-of-errors">Hypothesis Testing and Types of Errors</a>
+      </li>
+<li>
+          Statistical Classification
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+      Data Visualization
+    <a href="/site-map/add-article?title=Data%20Visualization" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/confusion-matrix">Confusion Matrix</a>
+      </li>
+<li>
+      Detection Theory
+    <a href="/site-map/add-article?title=Detection%20Theory" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/machine-learning">Machine Learning</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2019-08-22 13:48:41</span>
+    <div class="pull-right" data-id="192" data-vid="1564"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1564,1511</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,1564</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding content and images. Revising existing content. Removing content w/o citations or violating copyrights.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2019-07-23 08:44:25</span>
+    <div class="pull-right" data-id="192" data-vid="1511"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1511,1510</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,1511</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Spelling correction. Added See Also items. Review in progress.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2019-07-23 08:26:16</span>
+    <div class="pull-right" data-id="192" data-vid="1510"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1510,1509</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,1510</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Reformat references and citations in the correct manner. Review in progress.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2019-07-21 02:29:49</span>
+    <div class="pull-right" data-id="192" data-vid="1509"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1509,1507</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,1509</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/surya" rel="nofollow noindex">surya</a><br>
+      </div>
+      interpreting AUC Values
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-07-17 14:01:18</span>
+    <div class="pull-right" data-id="192" data-vid="1507"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1507,1506</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1507</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/surya" rel="nofollow noindex">surya</a><br>
+      </div>
+      AUC-ROC curve
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-07-17 13:38:04</span>
+    <div class="pull-right" data-id="192" data-vid="1506"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1506,1505</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1506</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/surya" rel="nofollow noindex">surya</a><br>
+      </div>
+      AUC-ROC curve
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-07-16 15:38:08</span>
+    <div class="pull-right" data-id="192" data-vid="1505"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1505,1502</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1505</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/ibrahim-syed" rel="nofollow noindex">ibrahim-syed</a><br>
+      </div>
+      Answered first question and uploaded picture.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-07-16 09:57:20</span>
+    <div class="pull-right" data-id="192" data-vid="1502"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1502,1476</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1502</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/Vikas-Goel-google" rel="nofollow noindex">Vikas-Goel-google</a><br>
+      </div>
+      Incomplete answer to multiclass ROC
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-07-03 14:48:15</span>
+    <div class="pull-right" data-id="192" data-vid="1476"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1476</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Questions identified
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="1564" class="">2019-08-22 13:48:41 by arvindpdmn</option>
+                                <option value="1511" class="">2019-07-23 08:44:25 by arvindpdmn</option>
+                                <option value="1510" class="">2019-07-23 08:26:16 by arvindpdmn</option>
+                                <option value="1509" class="">2019-07-21 02:29:49 by surya</option>
+                                <option value="1507" class="">2019-07-17 14:01:18 by surya</option>
+                                <option value="1506" class="">2019-07-17 13:38:04 by surya</option>
+                                <option value="1505" class="">2019-07-16 15:38:08 by ibrahim-syed</option>
+                                <option value="1502" class="">2019-07-16 09:57:20 by Vikas-Goel-google</option>
+                                <option value="1476" class="">2019-07-03 14:48:15 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="244.0" class=" " data-edittext="Yes, you can work on Statistical Classification. Yes, you should have q&amp;amp;a in Discussion.">
+  <div class="item-head">
+        <span class="">2019-07-24 03:35:06</span>
+    <div class="pull-right" data-id="244" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Yes, you can work on Statistical Classification. Yes, you should have q&amp;a in Discussion.<br>
+</li>
+<li id="243.0" class=" " data-edittext="So, the references must be placed in the reference section. will correct it from further, I have decided to work on statistical classification. There are no sub questions in it, should I myself frame a few and answer them,or just answer it in general.">
+  <div class="item-head">
+        <span class="">2019-07-24 01:30:00</span>
+    <div class="pull-right" data-id="243" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/surya" rel="nofollow noindex">surya</a><br>
+  </div>
+  So, the references must be placed in the reference section. will correct it from further, I have decided to work on statistical classification. There are no sub questions in it, should I myself frame a few and answer them,or just answer it in general.<br>
+</li>
+<li id="241.0" class=" " data-edittext="You can proceed with those sir. I thought of finishing the last one, ill do it by today. It will be helpful,if you add summary and milestone, that way ill get an instinct on how to do them, from my next article.">
+  <div class="item-head">
+        <span class="">2019-07-21 05:51:02</span>
+    <div class="pull-right" data-id="241" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/surya" rel="nofollow noindex">surya</a><br>
+  </div>
+  You can proceed with those sir. I thought of finishing the last one, ill do it by today. It will be helpful,if you add summary and milestone, that way ill get an instinct on how to do them, from my next article.<br>
+</li>
+<li id="240.0" class=" " data-edittext="Should I review it now or wait for you to complete the last question? You can also add Summary and Milestones. Or I can do it instead. Let me know.">
+  <div class="item-head">
+        <span class="">2019-07-21 03:59:59</span>
+    <div class="pull-right" data-id="240" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Should I review it now or wait for you to complete the last question? You can also add Summary and Milestones. Or I can do it instead. Let me know.<br>
+</li>
+<li id="239.0" class=" " data-edittext="Thank you for the support sir. I would definitely like to meet you. Can I call you once today, at the time you are comfortable with, to take this forward.
+I just went through the guidelines, and am fine with all of them. As you told, Its for  Developer, by Developers. I shall definitely work my part, for the community.">
+  <div class="item-head">
+        <span class="">2019-07-20 02:07:15</span>
+    <div class="pull-right" data-id="239" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/surya" rel="nofollow noindex">surya</a><br>
+  </div>
+  Thank you for the support sir. I would definitely like to meet you. Can I call you once today, at the time you are comfortable with, to take this forward.<br>I just went through the guidelines, and am fine with all of them. As you told, Its for  Developer, by Developers. I shall definitely work my part, for the community.<br>
+</li>
+<li id="238.0" class=" " data-edittext="@surya, awesome! I&amp;#039;ll definitely guide you. Start by reading this page: https://devopediaorg.github.io/site-map/author-guidelines
+We can meet if you want to discuss further. You can select any topic you want.">
+  <div class="item-head">
+        <span class="">2019-07-19 14:12:11</span>
+    <div class="pull-right" data-id="238" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  @surya, awesome! I'll definitely guide you. Start by reading this page: <a rel="nofollow noopener" href="https://devopediaorg.github.io/site-map/author-guidelines" target="_blank">https://devopediaorg.github.io/site-map/author-guidelines</a><br>We can meet if you want to discuss further. You can select any topic you want.<br>
+</li>
+<li id="237.0" class=" " data-edittext="Sir, would like to contribute more to devopedia. Am taking this as an opportunity to learn and grow, under many you here. since I learnt about devopedia at the meetup in google, I&amp;#039;ve become more fascinated to contribute to the developer community. Please guide me sir.">
+  <div class="item-head">
+        <span class="">2019-07-19 13:57:09</span>
+    <div class="pull-right" data-id="237" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/surya" rel="nofollow noindex">surya</a><br>
+  </div>
+  Sir, would like to contribute more to devopedia. Am taking this as an opportunity to learn and grow, under many you here. since I learnt about devopedia at the meetup in google, I've become more fascinated to contribute to the developer community. Please guide me sir.<br>
+</li>
+<li id="236.0" class=" " data-edittext="@surya, cool. Will review it later today or tomorrow. Thanks for your contributions.">
+  <div class="item-head">
+        <span class="">2019-07-19 07:49:34</span>
+    <div class="pull-right" data-id="236" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  @surya, cool. Will review it later today or tomorrow. Thanks for your contributions.<br>
+</li>
+<li id="235.1507" class="last-one " data-edittext="I have submitted the summary of AUC and its significance, please do have a check and let me know for corrections.">
+  <div class="item-head">
+        <span class="">2019-07-19 03:12:55</span>
+    <div class="pull-right" data-id="235" data-vid="1507">Summary<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/surya" rel="nofollow noindex">surya</a><br>
+  </div>
+  I have submitted the summary of AUC and its significance, please do have a check and let me know for corrections.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="active">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li class="active"><a href="#qst-ans-0">How do we define or plot the ROC Curve?</a></li>
+            <li><a href="#qst-ans-1">Which application domains are using ROC Curves?</a></li>
+            <li><a href="#qst-ans-2">What is AUC and its significance?</a></li>
+            <li><a href="#qst-ans-3">How do I interpret an AUC value?</a></li>
+            <li><a href="#qst-ans-4">Why do I need an ROC Curve when TPR and FPR may be adequate?</a></li>
+            <li><a href="#qst-ans-5">For a binary classification problem, how to I select the optimum threshold on the ROC Curve?</a></li>
+            <li><a href="#qst-ans-6">How do I apply ROC Curves to multiclass problems?</a></li>
+            <li><a href="#qst-ans-7">What are some pitfalls or drawbacks of using ROC Curve and AUC?</a></li>
+            <li><a href="#qst-ans-8">What software packages are available for ROC analysis?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>In many applications, there's a need to decide between two alternatives. In the military, radar operators look at approaching objects and decide if it's a threat. Doctors look at an image and decide if it's a tumour. For facial recognition, an algorithm has to decide if it's a match. In Machine Learning, we call this <strong>binary classification</strong> while in radar we call it <strong>signal detection</strong>.
+</p><p>The decision depends on a threshold. <strong>Receiver Operating Characteristic (<abbr data-title="» Receiver Operating Characteristic">ROC</abbr>) Curve</strong> is a graphical plot that helps us see the performance of a binary classifier or diagnostic test when the threshold is varied. Using the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve, we can select a threshold that best suits our application. The idea is to maximize correct classification or detection while minimizing false positives. <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve is also useful when comparing alternative classifiers or diagnostic tests.<sup class="inline-citation"><a href="#Hajian-Tilaki-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hajian-Tilaki 2013"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>How do we define or plot the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="637" height="600" src="/images/article/192/2166.1566480631.s.png" data-fullsrc="/images/article/192/2166.1566480631.png" title="ROC Curve plotted when threshold β is varied. Source: Wikimedia Commons 2015." alt="ROC Curve plotted when threshold β is varied. Source: Wikimedia Commons 2015."><div class="uk-thumbnail-caption"><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve plotted when threshold β is varied. Source: Wikimedia Commons 2015.<sup class="inline-citation"><a href="#Wikimedia-Commons-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikimedia Commons 2015"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Let's take a binary classification problem that has two distributions: one for positives and one for negatives. To classify subjects into one of these two classes, we select a threshold. Anything above the threshold is classified as positive. The accuracy of the classifier depends directly on the threshold we use. <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve is plotted by varying the thresholds and recording the classifier's performance at each threshold.<sup class="inline-citation"><a href="#Joy-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Joy et al. 2005"></a></sup> 
+</p><p><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve plots <strong>True Positive Rate (<abbr data-title="» True Positive Rate">TPR</abbr>)</strong>  versus <strong>False Positive Rate (<abbr data-title="» False Positive Rate">FPR</abbr>)</strong>. <abbr data-title="» True Positive Rate">TPR</abbr> is also called recall or sensitivity. <abbr data-title="» True Positive Rate">TPR</abbr> is the probability that we detect a signal when it's present. <abbr data-title="» False Positive Rate">FPR</abbr> is the complement of specificity: (1-specificity). <abbr data-title="» False Positive Rate">FPR</abbr> is the probability that we detect a signal when it's not present.<sup class="inline-citation"><a href="#Tape-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tape 2019b"></a></sup> Being based on only recall and specificity, <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve is independent of prevalence, that is, how common is the condition in the population.<sup class="inline-citation"><a href="#Kumar-and-Indrayan-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kumar and Indrayan 2011, pp. 280"></a></sup> 
+</p><p>An ideal classifier will have an <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve that rises sharply from origin until <abbr data-title="» False Positive Rate">FPR</abbr> rises when <abbr data-title="» True Positive Rate">TPR</abbr> is already high. Each point on the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve represents the performance of the classifier at one threshold value.<sup class="inline-citation"><a href="#Tape-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tape 2019b"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Which application domains are using <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curves?</article-question>
+          <article-answer><p><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> started in radar applications. It was later applied in many other domains including psychology, medicine, radiology, biometrics, and meteorology. More recently, it's being used in machine learning and data mining.<sup class="inline-citation"><a href="#Wikipedia-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019"></a></sup> 
+</p><p>In medical practice, it's used for assessing diagnostic biomarkers, imaging tests or even risk assessment.<sup class="inline-citation"><a href="#Hajian-Tilaki-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hajian-Tilaki 2013, Abstract"></a></sup> It's been used to analyse information processing in the brain during sensory difference testing.<sup class="inline-citation"><a href="#Wichchukit-and-O'Mahony-2010" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wichchukit and O'Mahony 2010"></a></sup> 
+</p><p>In bioinformatics and computational genomics, <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> analysis is being applied. In particular, it's used to classify biological sequences and protein structures.<sup class="inline-citation"><a href="#Sonego-et-al.-2008" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sonego et al. 2008"></a></sup> 
+</p><p><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> has been used to describe the performance of instruments built to detect explosives.<sup class="inline-citation"><a href="#Young-et-al.-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Young et al. 2013"></a></sup> In engineering, it's been used to evaluate the accuracy of pipeline reliability analysis and predict the failure threshold value.<sup class="inline-citation"><a href="#Tee-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tee et al. 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What is <abbr data-title="» Area Under the Curve">AUC</abbr> and its significance?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="361" height="330" src="/images/article/192/6778.1563371995.s.jpg" data-fullsrc="/images/article/192/6778.1563371995.jpg" title="A high AUC will leave a small top-left corner outside the area. Source: Narkhede 2018." alt="A high AUC will leave a small top-left corner outside the area. Source: Narkhede 2018."><div class="uk-thumbnail-caption">A high <abbr data-title="» Area Under the Curve">AUC</abbr> will leave a small top-left corner outside the area. Source: Narkhede 2018.<sup class="inline-citation"><a href="#Narkhede-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Narkhede 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>After plotting the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve, the area under it is called <strong>Area Under the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve (<abbr data-title="» Area Under the Curve">AUC</abbr>)</strong>,<sup class="inline-citation"><a href="#Bradley-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bradley 1997"></a></sup> <strong>Area Under the Curve (<abbr data-title="» Area Under the Curve">AUC</abbr>)</strong>, or <strong>AUROC</strong>. It's been said that "<abbr data-title="» Receiver Operating Characteristic">ROC</abbr> is a probability curve and <abbr data-title="» Area Under the Curve">AUC</abbr> represents degree or measure of separability". In other words, <abbr data-title="» Area Under the Curve">AUC</abbr> is a single metric that can be used to quantify how well two classes are separated by a binary classifier.<sup class="inline-citation"><a href="#Narkhede-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Narkhede 2018"></a></sup> It's also useful when comparing different classifiers.<sup class="inline-citation"><a href="#Ekelund-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ekelund 2011"></a></sup> 
+</p><p><abbr data-title="» Area Under the Curve">AUC</abbr> has some useful properties. It's <strong>scale-invariant</strong>. This means it tells how well predictions are ranked rather than their absolute values. <abbr data-title="» Area Under the Curve">AUC</abbr> is also <strong>classification-threshold-invariant</strong>. We can objectively compare prediction models irrespective of classification thresholds used. However, these properties are not desirable for some applications.<sup class="inline-citation"><a href="#Google-Developers-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Google Developers 2019"></a></sup> 
+</p><p><abbr data-title="» Area Under the Curve">AUC</abbr> is also <strong>prevalence-invariant</strong>. Suppose a health condition is prevalent in only 1% of the population. A simple classifier can achieve 99% accuracy by predicting negative always. <abbr data-title="» Area Under the Curve">AUC</abbr> however gives a more useful value of 0.5.<sup class="inline-citation"><a href="#Li-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>How do I interpret an <abbr data-title="» Area Under the Curve">AUC</abbr> value?</article-question>
+          <article-answer><p>Since both axes of the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve range [0,1], <abbr data-title="» Area Under the Curve">AUC</abbr> also ranges [0,1]. Some researchers map <abbr data-title="» Area Under the Curve">AUC</abbr> to <strong>Gini Coefficient</strong>, which is 2*<abbr data-title="» Area Under the Curve">AUC</abbr>-1, with range [-1,-1].<sup class="inline-citation"><a href="#Li-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Li 2018"></a></sup> 
+</p><p>More realistically, <abbr data-title="» Area Under the Curve">AUC</abbr> has a range [0.5,1] since the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve is expected to be above the diagonal. Value 0.5 implies very poor separation and is represented by the diagonal <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve. Value 1 implies perfect separation, where <abbr data-title="» True Positive Rate">TPR</abbr> is always 1 at all values of <abbr data-title="» False Positive Rate">FPR</abbr>. As a thumb rule, we have an excellent classifier if <abbr data-title="» Area Under the Curve">AUC</abbr> is &gt;=0.9 and a good classifier when it's &gt;= 0.8.<sup class="inline-citation"><a href="#Tape-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tape 2019a"></a></sup> <sup class="inline-citation"><a href="#Ekelund-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ekelund 2011"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Why do I need an <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve when <abbr data-title="» True Positive Rate">TPR</abbr> and <abbr data-title="» False Positive Rate">FPR</abbr> may be adequate?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1413" height="543" src="/images/article/192/3579.1566480657.s.jpg" data-fullsrc="/images/article/192/3579.1566480657.jpg" title="Illustrating how an ROC Curve aids analysis. Source: Adapted from Joy et al. 2005, fig. C-2, C-3, C-4." alt="Illustrating how an ROC Curve aids analysis. Source: Adapted from Joy et al. 2005, fig. C-2, C-3, C-4."><div class="uk-thumbnail-caption">Illustrating how an <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve aids analysis. Source: Adapted from Joy et al. 2005, fig. C-2, C-3, C-4.<sup class="inline-citation"><a href="#Joy-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Joy et al. 2005, fig. C-2, C-3, C-4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve is a useful tool to compare classification methods and decide which one is better. Suppose a computer algorithm is implemented to diagnose a medical condition. Using <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curves, we can compare its performance against a doctor's diagnosis, and against doctor's diagnosis when aided with computer-assisted detection (<abbr data-title="» Computer Aided Design
+» Computer-assisted Detection">CAD</abbr>). As shown in figure, a doctor using <abbr data-title="» Computer Aided Design
+» Computer-assisted Detection">CAD</abbr> gives best performance. The other two approaches have the same <abbr data-title="» Area Under the Curve">AUC</abbr> but the doctor has a higher specificity (lower <abbr data-title="» False Positive Rate">FPR</abbr>).<sup class="inline-citation"><a href="#Joy-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Joy et al. 2005"></a></sup> 
+</p><p>In any binary classification problem, it's not possible to agree on a single threshold and consequently on values of sensitivity and specificity. Take the case of diagnostic testing as an example. Threshold would be adjusted based on the context and available information, such as patient history, presence of symptoms, or even likelihood of getting sued for a missed cancer. If we just plot two points for two classifiers, it's hard to know which one is better. Once we plot entire <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curves, it's easy to see which one is better.<sup class="inline-citation"><a href="#Joy-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Joy et al. 2005"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>For a binary classification problem, how to I select the optimum threshold on the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="700" height="643" src="/images/article/192/1390.1566480679.s.png" data-fullsrc="/images/article/192/1390.1566480679.png" title="Measures for selecting threshold from an ROC curve. Source: Kumar and Indrayan 2011, fig. 1." alt="Measures for selecting threshold from an ROC curve. Source: Kumar and Indrayan 2011, fig. 1."><div class="uk-thumbnail-caption">Measures for selecting threshold from an <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve. Source: Kumar and Indrayan 2011, fig. 1.<sup class="inline-citation"><a href="#Kumar-and-Indrayan-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kumar and Indrayan 2011, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>There are basically two methods of determining the optimum threshold:<sup class="inline-citation"><a href="#Tee-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Tee et al. 2015"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Minimum-d</strong>: This is the shortest distance of the curve from the top-left corner or (0,1) point.</li>
+<li><strong>Youden index</strong>: This is the vertical distance from the curve to the diagonal. To find the optimum point on the curve, we should maximize the Youden index.</li></ul><p><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve and <abbr data-title="» Area Under the Curve">AUC</abbr> ignore prevalence or misclassification costs. For example, poor sensitivity means missed cancer and delayed treatment whereas poor specificity means unnecessary treatment.<sup class="inline-citation"><a href="#Halligan-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Halligan et al. 2015"></a></sup> Likewise, a false positive on a blood test for HIV simply means a discarded blood sample but a false negative will infect the blood recipient.<sup class="inline-citation"><a href="#Streiner-and-Cairney-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Streiner and Cairney 2007"></a></sup> It's for this reason decision makers should consider financial costs, and combine <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> analysis with utility-based decision theory to find the optimum threshold.<sup class="inline-citation"><a href="#Hajian-Tilaki-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hajian-Tilaki 2013"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>How do I apply <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curves to multiclass problems?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="677" height="483" src="/images/article/192/1991.1563270818.s.png" data-fullsrc="/images/article/192/1991.1563270818.png" title="Precision vs. Recall curves are suited for multiclass problems. Source: Döring 2018." alt="Precision vs. Recall curves are suited for multiclass problems. Source: Döring 2018."><div class="uk-thumbnail-caption">Precision vs. Recall curves are suited for multiclass problems. Source: Döring 2018.<sup class="inline-citation"><a href="#Döring-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Döring 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Given \(c\) classes, the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> space has \(c(c-1)\) dimensions. This makes it difficult to apply <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve methodology to multiclass problems. However, some attempt has been made to apply it to 3 classes where <abbr data-title="» Area Under the Curve">AUC</abbr> concept is extended to <strong>Volume Under the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Surface (VUS)</strong>.<sup class="inline-citation"><a href="#Wikipedia-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019"></a></sup> 
+</p><p>One approach is to reframe the problem into \(c\) one-vs-all binary classifiers. However, <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve may not be suitable since <abbr data-title="» False Positive Rate">FPR</abbr> will be underestimated due to large number of negative data points. For this reason, Precision vs. Recall curve is more suitable.<sup class="inline-citation"><a href="#Döring-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Döring 2018"></a></sup> 
+</p><p>For computing the <abbr data-title="» Area Under the Curve">AUC</abbr>, one technique is to average pairwise comparisons. This equivalent <abbr data-title="» Area Under the Curve">AUC</abbr> value is useful since we can ignore the costs associated with different kinds of misclassification errors.<sup class="inline-citation"><a href="#Hand-and-Till-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hand and Till 2001"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some pitfalls or drawbacks of using <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve and <abbr data-title="» Area Under the Curve">AUC</abbr>?</article-question>
+          <article-answer><p>In practice, <abbr data-title="» Area Under the Curve">AUC</abbr> must be presented with a confidence interval, such as 95% <abbr data-title="» Continuous Integration">CI</abbr>, since it's estimated from a population sample.<sup class="inline-citation"><a href="#Park-et-al.-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Park et al. 2004"></a></sup> However, one research in clinical chemistry showed that many researchers failed to include <abbr data-title="» Continuous Integration">CI</abbr> or constructed them incorrectly.<sup class="inline-citation"><a href="#Obuchowski-et-al.-2004" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Obuchowski et al. 2004"></a></sup> 
+</p><p><abbr data-title="» Area Under the Curve">AUC</abbr> involves loss of information. Two <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curves crossing each other can have the same <abbr data-title="» Area Under the Curve">AUC</abbr> but each will have a range of thresholds at which it's better.<sup class="inline-citation"><a href="#Hand-and-Till-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hand and Till 2001, sec. 2"></a></sup> <sup class="inline-citation"><a href="#Joy-et-al.-2005" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Joy et al. 2005"></a></sup> Clinicians and patients interpret sensitivity and specificity but don't find <abbr data-title="» Area Under the Curve">AUC</abbr> useful. They're not interested in performance across all thresholds.<sup class="inline-citation"><a href="#Halligan-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Halligan et al. 2015"></a></sup> In <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr>, <strong>cost curves</strong> have been proposed as an alternative.<sup class="inline-citation"><a href="#Berrar-and-Flach-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Berrar and Flach 2012"></a></sup> Another alternative is <strong>H-measure</strong>.<sup class="inline-citation"><a href="#Rickert-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rickert 2019"></a></sup> 
+</p><p><abbr data-title="» Area Under the Curve">AUC</abbr> ignores the misclassification costs. A new test may be deemed worthless by using <abbr data-title="» Area Under the Curve">AUC</abbr> alone. <abbr data-title="» Area Under the Curve">AUC</abbr> also ignores prevalence but it's known that prevalence affects test results. While sensitivity and specificity are also independent of prevalence, prevalence can be considered during interpretation of the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve.<sup class="inline-citation"><a href="#Halligan-et-al.-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Halligan et al. 2015"></a></sup> 
+</p><p>Jorge M. Lobo et al. give many other reasons why <a rel="nofollow" class="article-link" href="https://www2.unil.ch/biomapper/Download/Lobo-GloEcoBioGeo-2007.pdf"><abbr data-title="» Area Under the Curve">AUC</abbr> is not a suitable measure</a>.</p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>What software packages are available for <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> analysis?</article-question>
+          <article-answer><p>In R language, we can use the <em>pROC</em> package. Once we obtain the actual and predicted values, we can obtain the <abbr data-title="» Area Under the Curve">AUC</abbr> along with confidence interval using the function <code>ci.auc()</code>.<sup class="inline-citation"><a href="#Treadway-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Treadway 2019"></a></sup> On GitHub, <code>sachsmc/plotROC</code> is an open source package for easily plotting <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curves. It uses <em>ggplot2</em>, to which it adds handy functions for plotting: <code>geom_roc</code>, <code>geom_rocci</code> and <code>style_roc</code>.<sup class="inline-citation"><a href="#Sachs-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sachs 2018"></a></sup> 
+</p><p>In Python, a webpage on Scikit-learn gives <a rel="nofollow" class="article-link" href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html">code examples</a> showing how to plot <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curves and compute <abbr data-title="» Area Under the Curve">AUC</abbr> for both binary and multiclass problems. It makes use of functions <code>roc_curve</code> and <code>auc</code> that are part of <em>sklearn.metrics</em> package.<sup class="inline-citation"><a href="#Scikit-learn-Docs-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Scikit-learn Docs 2019"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1940</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The idea of <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> starts in the 1940s with the use of radar during World War II. The task is to identify enemy aircraft while avoiding false detection of benign objects. <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> provides a suitable threshold for radar receiver operators. This also explains the origin of the term <strong>Receiver Operating Characteristic (<abbr data-title="» Receiver Operating Characteristic">ROC</abbr>)</strong>.<sup class="inline-citation"><a href="#Wikipedia-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1950</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>In the 1950s, psychologists start using <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> when studying the relationship between psychological experience and physical stimuli.<sup class="inline-citation"><a href="#Hajian-Tilaki-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hajian-Tilaki 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1953</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="434" height="680" src="/images/article/192/4802.1566480704.s.png" data-fullsrc="/images/article/192/4802.1566480704.png" title="ROC curve showing that it's slope equals the threshold. Source: Peterson and Birdsall 1953, fig. 1.3." alt="ROC curve showing that it's slope equals the threshold. Source: Peterson and Birdsall 1953, fig. 1.3."><div class="uk-thumbnail-caption milestone-img-caption"><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve showing that it's slope equals the threshold. Source: Peterson and Birdsall 1953, fig. 1.3.<sup class="inline-citation"><a href="#Peterson-and-Birdsall-1953" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Peterson and Birdsall 1953, fig. 1.3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Peterson and Birdsall explain the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve in detail in the context of signal detection theory. They plot probability of signal detection versus probability of false alarm. Curve-1 represents optimum operation, curve-3 sets the lower limit, and curve-2 is by guessing. Curve-1 is produced by varying the operating level or threshold β, which is also the slope of the curve at that point. The value on the y-intercept is the one that needs to be maximized.<sup class="inline-citation"><a href="#Peterson-and-Birdsall-1953" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Peterson and Birdsall 1953"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1960</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>L.B. Lusted applies <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> methodology to compare different studies of chest film interpretations for detection of pulmonary tuberculosis. This is the first application of <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> to radiology. It subsequently inspires the use of <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> in many diagnostic imaging systems.<sup class="inline-citation"><a href="#Hajian-Tilaki-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hajian-Tilaki 2013"></a></sup> Lusted himself publishes <em>Decision-making studies in patient management</em> in 1971.<sup class="inline-citation"><a href="#Hanley-and-McNeil-1982" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hanley and McNeil 1982, References"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1968</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Dorfman and Alf develop a method of curve fitting and use software to automate <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> analysis. A maximum likelihood approach under binomial assumption is developed. Many other programs written in FORTRAN are developed later: ROCFIT, CORROC, ROCPWR, and LABROC.<sup class="inline-citation"><a href="#Hajian-Tilaki-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hajian-Tilaki 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1969</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The concept of <strong>Free-Response Receiver Operating Characteristic (<abbr data-title="» Free-Response Receiver Operating Characteristic">FROC</abbr>) Curve</strong> is introduced in auditory domain. In free-response analysis, in addition to detection, we also need to point out the location. The term "free-response" was coined in 1961. In 1978, <abbr data-title="» Free-Response Receiver Operating Characteristic">FROC</abbr> is applied for the first time in imaging. <abbr data-title="» Free-Response Receiver Operating Characteristic">FROC</abbr> can help where <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> can fail. For example, <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> can show location-level false positive and false negative that could "cancel" each other. This gives an image-level true positive: image shows cancer but wrong location is reported.<sup class="inline-citation"><a href="#Chakraborty-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Chakraborty 2013"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1982</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Although <strong>Area Under the <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve (<abbr data-title="» Area Under the Curve">AUC</abbr>)</strong> was previously used, Hanley and McNeil develop analytical techniques to bring out its statistical properties. They estimate the standard error for different underlying distributions and sample sizes.<sup class="inline-citation"><a href="#Hanley-and-McNeil-1982" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hanley and McNeil 1982"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1989</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>As one of the earliest application of <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve to <strong>machine learning</strong>, K.A. Spackman uses it evaluate and compare <abbr data-title="» Machine Learning
+» Maximum Likelihood
+» Meta Language">ML</abbr> algorithms.<sup class="inline-citation"><a href="#Fawcett-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fawcett 2006, sec. 1"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1997</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Andrew Bradley notes that <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> curve is useful for visualizing a classifier's performance but not suitable for comparing multiple classification methods. A single performance measure is more desirable. He discusses how <strong><abbr data-title="» Area Under the Curve">AUC</abbr></strong> can be used as a measure for comparing <strong>machine learning</strong> algorithms. He explains why <abbr data-title="» Area Under the Curve">AUC</abbr> is a better measure than overall accuracy.<sup class="inline-citation"><a href="#Bradley-1997" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bradley 1997"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2000</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1303" height="593" src="/images/article/192/7421.1566480729.s.jpg" data-fullsrc="/images/article/192/7421.1566480729.jpg" title="ROC Curves, AUC values and threshold selection. Source: Swets et al. 2000." alt="ROC Curves, AUC values and threshold selection. Source: Swets et al. 2000."><div class="uk-thumbnail-caption milestone-img-caption"><abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curves, <abbr data-title="» Area Under the Curve">AUC</abbr> values and threshold selection. Source: Swets et al. 2000.<sup class="inline-citation"><a href="#Swets-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swets et al. 2000"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>An article titled <em>Better decisions through science</em> appears in Scientific American. It brings <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curve to the attention of a wider audience.<sup class="inline-citation"><a href="#Fawcett-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fawcett 2006, sec. 1"></a></sup> One example in this article talks about glaucoma diagnosis using eye fluid pressure. It defines the basic terms and shows hypothetical distribution curves, <abbr data-title="» Receiver Operating Characteristic">ROC</abbr> Curves, and <abbr data-title="» Area Under the Curve">AUC</abbr>. It states that <abbr data-title="» Area Under the Curve">AUC</abbr> is a reflection of a test's accuracy.<sup class="inline-citation"><a href="#Swets-et-al.-2000" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swets et al. 2000"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2001</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Hand and Till generalize the concept of <abbr data-title="» Area Under the Curve">AUC</abbr> for multiclass problems.<sup class="inline-citation"><a href="#Hand-and-Till-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hand and Till 2001"></a></sup> In 2007, Landgrebe and Duin approximate the problem via pairwise analysis.<sup class="inline-citation"><a href="#Landgrebe-and-Duin-2007" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Landgrebe and Duin 2007"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Berrar-and-Flach-2012">
+                  <a rel="nofollow" href="https://academic.oup.com/bib/article/13/1/83/218392" data-archivedts="20200621033348">
+            Berrar, Daniel, and Peter Flach. 2012. "Caveats and pitfalls of ROC analysis in clinical microarray research (and how to avoid them)." Briefings in Bioinformatics, vol. 13, no. 1, pp. 83–97, January. Accessed 2019-07-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033348/https://academic.oup.com/bib/article/13/1/83/218392"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:33:48 UTC"></i></a></li>
+              <li id="Bradley-1997">
+                  <a rel="nofollow" href="https://www.cse.ust.hk/nevinZhangGroup/readings/yi/Bradley_PR97.pdf" data-archivedts="20200621033441">
+            Bradley, Andrew P. 1997. "The use of the area under the ROC curve in the evaluation of machine learning algorithms." Pattern Recognition, vol. 30, no. 7, pp. 1145-1159, Elsevier Science Ltd. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033441/https://www.cse.ust.hk/nevinZhangGroup/readings/yi/Bradley_PR97.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:34:41 UTC"></i></a></li>
+              <li id="Chakraborty-2013">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3679336/" data-archivedts="20200621033455">
+            Chakraborty, D. P. 2013. "A brief history of free-response receiver operating characteristic paradigm data analysis." Academic Radiology, 20(7), 915–919, July. doi:10.1016/j.acra.2013.03.001. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033455/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3679336/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:34:55 UTC"></i></a></li>
+              <li id="Döring-2018">
+                  <a rel="nofollow" href="https://www.datascienceblog.net/post/machine-learning/performance-measures-multi-class-problems/" data-archivedts="20200621033318">
+            Döring, Matthias. 2018. "Performance Measures for Multi-Class Problems." Data Science Blog, December 04. Accessed 2019-07-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033318/https://www.datascienceblog.net/post/machine-learning/performance-measures-multi-class-problems/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:33:18 UTC"></i></a></li>
+              <li id="Ekelund-2011">
+                  <a rel="nofollow" href="https://acutecaretesting.org/en/articles/roc-curves-what-are-they-and-how-are-they-used" data-archivedts="20200621033333">
+            Ekelund, Suzanne. 2011. "ROC curves – what are they and how are they used?" Acute Care Testing, January. Accessed 2019-07-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033333/https://acutecaretesting.org/en/articles/roc-curves-what-are-they-and-how-are-they-used"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:33:33 UTC"></i></a></li>
+              <li id="Fawcett-2006">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/222511520">
+            Fawcett, Tom. 2006. "Introduction to ROC analysis." Pattern Recognition Letters, 27(8):861-874, June. Accessed 2019-08-20.
+          </a>
+                </li>
+              <li id="Google-Developers-2019">
+                  <a rel="nofollow" href="https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc" data-archivedts="20200621033250">
+            Google Developers. 2019. "Classification: ROC Curve and AUC." Crash Course, Machine Learning, Google, March 05. Accessed 2019-07-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033250/https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:32:50 UTC"></i></a></li>
+              <li id="Hajian-Tilaki-2013">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3755824/" data-archivedts="20200621033357">
+            Hajian-Tilaki, Karimollah. 2013. "Receiver Operating Characteristic (ROC) Curve Analysis for Medical Diagnostic Test Evaluation." Caspian Journal of Internal Medicine, vol. 4, no. 2, pp. 627-35. Accessed 2019-07-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033357/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3755824/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:33:57 UTC"></i></a></li>
+              <li id="Halligan-et-al.-2015">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4356897/" data-archivedts="20200621033340">
+            Halligan, Steve, Douglas G. Altman, and Susan Mallett. 2015. "Disadvantages of using the area under the receiver operating characteristic curve to assess imaging tests: A discussion and proposal for an alternative approach." European Radiology, vol. 25, no. 4, pp. 932–939. Accessed 2019-07-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033340/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4356897/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:33:40 UTC"></i></a></li>
+              <li id="Hand-and-Till-2001">
+                  <a rel="nofollow" href="https://link.springer.com/content/pdf/10.1023%2FA%3A1010920819831.pdf">
+            Hand, David J. and Robert J. Till. 2001. "A Simple Generalisation of the Area Under the ROCCurve for Multiple Class Classification Problems." Machine Learning, vol. 45, pp. 171–186, Kluwer Academic Publishers. Accessed 2019-08-20.
+          </a>
+                </li>
+              <li id="Hanley-and-McNeil-1982">
+                  <a rel="nofollow" href="http://www.med.mcgill.ca/epidemiology/hanley/software/Hanley_McNeil_Radiology_82.pdf" data-archivedts="20200621033523">
+            Hanley, James A., and Barbara J. McNeil. 1982. "The meaning and use of the area under a receiver operating characteristic (ROC) curve." Radiology, vol. 143, no.1, pp. 29-36, April. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033523/http://www.med.mcgill.ca/epidemiology/hanley/software/Hanley_McNeil_Radiology_82.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:35:23 UTC"></i></a></li>
+              <li id="Joy-et-al.-2005">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/books/NBK22319/" data-archivedts="20200621033503">
+            Joy, Janet E, Edward E Penhoet, and Diana B Petitti, eds. 2005. "ROC Analysis: Key Statistical Tool for Evaluating Detection Technologies." Appendix C in Saving Women's Lives: Strategies for Improving Breast Cancer Detection and Diagnosis, National Academies Press. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033503/https://www.ncbi.nlm.nih.gov/books/NBK22319/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:35:03 UTC"></i></a></li>
+              <li id="Kumar-and-Indrayan-2011">
+                  <a rel="nofollow" href="http://medind.nic.in/ibv/t11/i4/ibvt11i4p277.pdf" data-archivedts="20200621033512">
+            Kumar, Rajeev and Abhaya Indrayan. 2011. "Receiver Operating Characteristic (ROC) Curvefor Medical Researchers." Indian Pediatrics, vol. 48, pp. 277-287, April 17. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033512/http://medind.nic.in/ibv/t11/i4/ibvt11i4p277.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:35:12 UTC"></i></a></li>
+              <li id="Landgrebe-and-Duin-2007">
+                  <a rel="nofollow" href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.108.3250&amp;rep=rep1&amp;type=pdf" data-archivedts="20200621033541">
+            Landgrebe, Thomas C.W. and Robert P.W. Duin. 2007. "Approximating the multiclass ROC by pairwise analysis." Pattern Recognition Letters, vol. 28, pp. 1747–1758, Elsevier. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033541/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.108.3250&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:35:41 UTC"></i></a></li>
+              <li id="Li-2018">
+                  <a rel="nofollow" href="https://luckytoilet.wordpress.com/2018/04/04/useful-properties-of-roc-curves-auc-scoring-and-gini-coefficients/" data-archivedts="20200621033241">
+            Li, Bai. 2018. "Useful properties of ROC curves, AUC scoring, and Gini Coefficients." Lucky's Notes, April 04. Accessed 2019-08-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033241/https://luckytoilet.wordpress.com/2018/04/04/useful-properties-of-roc-curves-auc-scoring-and-gini-coefficients/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:32:41 UTC"></i></a></li>
+              <li id="Narkhede-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/understanding-auc-roc-curve-68b2303cc9c5">
+            Narkhede, Sarang. 2018. "Understanding AUC - ROC Curve." Towards Data Science, via Medium, June 26. Accessed 2019-07-23.
+          </a>
+                </li>
+              <li id="Obuchowski-et-al.-2004">
+                  <a rel="nofollow" href="http://clinchem.aaccjnls.org/content/50/7/1118">
+            Obuchowski, Nancy A., Michael L. Lieber, and Frank H. Wians. 2004. "ROC Curves in Clinical Chemistry: Uses, Misuses, and Possible Solutions." Clinical Chemistry, vol. 50, no. 7, pp. 1118-1125, June 30. Accessed 2019-08-22.
+          </a>
+                </li>
+              <li id="Park-et-al.-2004">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2698108/" data-archivedts="20200621033234">
+            Park, Seong Ho, Jin Mo Goo, and Chan-Hee Jo. 2004. "Receiver Operating Characteristic (ROC) Curve: Practical Review for Radiologists." Korean J Radiol., vol. 5, no. 1, pp. 11–18, Jan-Mar. Accessed 2019-08-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033234/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2698108/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:32:34 UTC"></i></a></li>
+              <li id="Peterson-and-Birdsall-1953">
+                  <a rel="nofollow" href="https://deepblue.lib.umich.edu/handle/2027.42/7068" data-archivedts="20200621033432">
+            Peterson, William Wesley, and Theodore G. Birdsall. 1953. "The theory of signal detectability." TR No. 13, Engineering Research Institute, Univ. of Michigan, June. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033432/https://deepblue.lib.umich.edu/handle/2027.42/7068"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:34:32 UTC"></i></a></li>
+              <li id="Rickert-2019">
+                  <a rel="nofollow" href="https://rviews.rstudio.com/2019/01/17/roc-curves/" data-archivedts="20200621033206">
+            Rickert, Joseph. 2019. "ROC Curves." R Views, RStudio, January 17. Accessed 2019-08-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033206/https://rviews.rstudio.com/2019/01/17/roc-curves/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:32:06 UTC"></i></a></li>
+              <li id="Sachs-2018">
+                  <a rel="nofollow" href="http://sachsmc.github.io/plotROC/" data-archivedts="20200621033222">
+            Sachs, Michael C. 2018. "Generate ROC Curve Charts for Print and Interactive Use." Via GitHub IO, June 01. Accessed 2019-08-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033222/http://sachsmc.github.io/plotROC/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:32:22 UTC"></i></a></li>
+              <li id="Scikit-learn-Docs-2019">
+                  <a rel="nofollow" href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html" data-archivedts="20200621033325">
+            Scikit-learn Docs. 2019. "Receiver Operating Characteristic (ROC)." Scikit-learn v0.21.3, July 30. Accessed 2019-08-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033325/https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:33:25 UTC"></i></a></li>
+              <li id="Sonego-et-al.-2008">
+                  <a rel="nofollow" href="https://academic.oup.com/bib/article/9/3/198/255891" data-archivedts="20200621033551">
+            Sonego, Paolo, András Kocsor, and Sándor Pongor. 2008. "ROC analysis: applications to the classification of biological sequences and 3D structures." Briefings in Bioinformatics, vol, 9, no. 3, pp. 198–209, May. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033551/https://academic.oup.com/bib/article/9/3/198/255891"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:35:51 UTC"></i></a></li>
+              <li id="Streiner-and-Cairney-2007">
+                  <a rel="nofollow" href="https://journals.sagepub.com/doi/pdf/10.1177/070674370705200210">
+            Streiner, David L., and John Cairney. 2007. "What’s Under the ROC? An Introduction to Receiver Operating Characteristics Curves." The Canadian Journal of Psychiatry, vol. 52, no. 2, pp. 121-128. February. Accessed 2019-08-22.
+          </a>
+                </li>
+              <li id="Swets-et-al.-2000">
+                  <a rel="nofollow" href="https://pdfs.semanticscholar.org/63f8/034fad7b708174ccadf43ef78d2d9fcbf0e3.pdf">
+            Swets, J.A., R.M. Dawes, and J. Monahan. 2000. "Better decisions through science." Scientific American, pp. 82–87, October. Accessed 2019-08-20.
+          </a>
+                </li>
+              <li id="Tape-2019a">
+                  <a rel="nofollow" href="http://gim.unmc.edu/dxtests/roc3.htm" data-archivedts="20200621033305">
+            Tape, Thomas G. 2019a. "The Area Under an ROC Curve." Interpreting Diagnostic Tests, University of Nebraska Medical Center. Accessed 2019-07-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033305/http://gim.unmc.edu/dxtests/roc3.htm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:33:05 UTC"></i></a></li>
+              <li id="Tape-2019b">
+                  <a rel="nofollow" href="http://gim.unmc.edu/dxtests/roc2.htm" data-archivedts="20200621033312">
+            Tape, Thomas G. 2019b. "Plotting and Intrepretating an ROC Curve." Interpreting Diagnostic Tests, University of Nebraska Medical Center. Accessed 2019-07-23.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033312/http://gim.unmc.edu/dxtests/roc2.htm"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:33:12 UTC"></i></a></li>
+              <li id="Tee-et-al.-2015">
+                  <a rel="nofollow" href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.1009.5992&amp;rep=rep1&amp;type=pdf" data-archivedts="20200621033413">
+            Tee, Kong Fah, Lutfor Rahman Khan, and Tahani Coolen-Maturi. 2015. "Application of receiver operating characteristic curve for pipeline reliability analysis." Proc IMechE Part O: Journal of Risk and Reliability, December. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033413/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.1009.5992&amp;rep=rep1&amp;type=pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:34:13 UTC"></i></a></li>
+              <li id="Treadway-2019">
+                  <a rel="nofollow" href="http://theautomatic.net/2019/08/20/how-to-get-an-auc-confidence-interval/" data-archivedts="20200621033212">
+            Treadway, Andrew. 2019. "How to get an AUC confidence interval." Open Source Automation, August 20. Accessed 2019-08-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033212/http://theautomatic.net/2019/08/20/how-to-get-an-auc-confidence-interval/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:32:12 UTC"></i></a></li>
+              <li id="Wichchukit-and-O'Mahony-2010">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pubmed/21535617">
+            Wichchukit, Sukanya and Michael O'Mahony. 2010. "A transfer of technology from engineering: use of ROC curves from signal detection theory to investigate information processing in the brain during sensory difference testing." J Food Sci., 75(9):R183-93, Nov-Dec. Accessed 2019-08-20.
+          </a>
+                </li>
+              <li id="Wikimedia-Commons-2015">
+                  <a rel="nofollow" href="https://commons.wikimedia.org/wiki/File:ROC_curves_colors.svg" data-archivedts="20200621033425">
+            Wikimedia Commons. 2015. "File:ROC curves colors.svg." Wikimedia Commons, December 05. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033425/https://commons.wikimedia.org/wiki/File:ROC_curves_colors.svg"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:34:25 UTC"></i></a></li>
+              <li id="Wikipedia-2019">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Receiver_operating_characteristic" data-archivedts="20200621033257">
+            Wikipedia. 2019. "Receiver operating characteristic." Wikipedia, August 17. Accessed 2019-08-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033257/https://en.wikipedia.org/wiki/Receiver_operating_characteristic"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:32:57 UTC"></i></a></li>
+              <li id="Young-et-al.-2013">
+                  <a rel="nofollow" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3892809/" data-archivedts="20200621033406">
+            Young, M., Wen Fan, Anna Raeva, and Jose Almirall. 2013. "Application of Receiver Operating Characteristic (ROC) Curves for Explosives Detection Using Different Sampling and Detection Techniques." Sensors (Basel, Switzerland), 13(12), 16867–16881. doi:10.3390/s131216867. Accessed 2019-08-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621033406/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3892809/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 03:34:06 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="http://www.umich.edu/~ners580/ners-bioe_481/lectures/pdfs/1978-02-JNM_Turner-intuitiveROC.pdf">Turner, David A. 1978. "An Intuitive Approach to Receiver Operating Characteristic Curve Analysis." J Nucl Med, vol. 19, no. 2, pp. 213-220. Accessed 2019-08-22.</a></li>
+                                      <li><a rel="nofollow" href="https://medium.com/bcggamma/beyond-the-roc-auc-toward-defining-better-performance-metrics-b11f5d35adda">Bohne, Julien. 2018. "Beyond the ROC AUC: Toward Defining Better Performance Metrics." BCG Gamma, via Medium, November 01. Accessed 2019-08-22.</a></li>
+                                      <li><a rel="nofollow" href="https://www2.unil.ch/biomapper/Download/Lobo-GloEcoBioGeo-2007.pdf">Lobo, Jorge M., Alberto Jiménez-Valverde, and Raimundo Real. 2007. "AUC: a misleading measure of the performance of predictive distribution models." Global Ecology and Biogeography, Blackwell Publishing Ltd. Accessed 2019-07-23.</a></li>
+                                      <li><a rel="nofollow" href="https://pdfs.semanticscholar.org/63f8/034fad7b708174ccadf43ef78d2d9fcbf0e3.pdf">Swets, J.A., R.M. Dawes, and J. Monahan. 2000. "Better decisions through science." Scientific American, pp. 82–87, October. Accessed 2019-08-20.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3013
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="surya" src="/images/avatar/1330.1477607503.1563373365.jpg" alt="Avatar of user surya">
+    <a href="/user/surya" rel="nofollow noindex">surya</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 479
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="ibrahim-syed" src="/images/avatar/facebook_2442111049142430.jpg" alt="Avatar of user ibrahim-syed">
+    <a href="/user/ibrahim-syed" rel="nofollow noindex">ibrahim-syed</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 223
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="Vikas-Goel-google" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/Vikas-Goel-google" rel="nofollow noindex">Vikas-Goel-google</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 79
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2052
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                4
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                9
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                9
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              24K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2019. "ROC Curve." Version 9, August 22. Accessed 2026-11-29. https://devopediaorg.github.io/roc-curve</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>4 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    22 Aug 2019</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 320.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/tools">tools</a>
+        <a href="/site-map/browse-articles/data">data</a>
+        <a href="/site-map/browse-articles/statistics">statistics</a>
+        <a href="/site-map/browse-articles/visualization">visualization</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/roc-curve" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/hypothesis-testing-and-types-of-errors">Hypothesis Testing and Types of Errors</a>
+      </li>
+<li>
+          Statistical Classification
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+      Data Visualization
+    <a href="/site-map/add-article?title=Data%20Visualization" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/confusion-matrix">Confusion Matrix</a>
+      </li>
+<li>
+      Detection Theory
+    <a href="/site-map/add-article?title=Detection%20Theory" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/machine-learning">Machine Learning</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164027b83e.c8f821fc56d0013a353e5d1b5957584a">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164027b83e.c8f821fc56d0013a353e5d1b5957584a">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

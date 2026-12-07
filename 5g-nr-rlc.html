@@ -1,0 +1,1027 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="The Radio Link Control (RLC) sublayer of 5G NR protocol stack interfaces to PDCP sublayer from above and MAC sublayer from below. It interfaces to PDCP via RLC channels and to MAC via logical channels. There's a one-to-one mapping: RLC SDUs belonging to an RLC channel are mapped to a single logical channel.">
+    <title>5G NR RLC</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/5g-nr-rlc" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="5G NR RLC">
+          <meta property="og:description" content="The Radio Link Control (RLC) sublayer of 5G NR protocol stack interfaces to PDCP sublayer from above and MAC sublayer from below. It interfaces to PDCP via RLC channels and to MAC via logical channels. There's a one-to-one mapping: RLC SDUs belonging to an RLC channel are mapped to a single logical channel.">
+          <meta property="og:url" content="https://devopediaorg.github.io/5g-nr-rlc">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2021-03-19T10:44:05Z">
+          <meta property="article:modified_time" content="2021-03-22T06:46:53Z">
+          <meta property="og:updated_time" content="2021-03-22T06:46:53Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/325/1021.1616146723.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/325/1021.1616146723.png">
+          <meta property="og:image:alt" content="Unlike LTE RLC, 5G NR RLC doesn't support concatenation.  Source: http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="The Radio Link Control (RLC) sublayer of 5G NR protocol stack interfaces to PDCP sublayer from above and MAC sublayer from below. It interfaces to PDCP via RLC channels and to MAC via logical channels. There's a one-to-one mapping: RLC SDUs belonging to an RLC channel are mapped to a single logical channel.">
+          <meta name="twitter:title" content="5G NR RLC">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/325/1021.1616146723.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/5g-nr-rlc"
+    },
+    "headline": "5G NR RLC",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/325/1021.1616146723.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "networking, protocol, wireless, 5g tech",
+    "wordcount": "1416",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/5g-nr-rlc",
+    "datePublished": "2021-03-19T10:44:05Z",
+    "dateCreated": "2021-03-18T05:27:40Z",
+    "dateModified": "2021-03-22T06:46:53Z",
+    "description": "The Radio Link Control (RLC) sublayer of 5G NR protocol stack interfaces to PDCP sublayer from above and MAC sublayer from below. It interfaces to PDCP via RLC channels and to MAC via logical channels. There's a one-to-one mapping: RLC SDUs belonging to an RLC channel are mapped to a single logical channel."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116699eb066.8600f5bc629fc6771748663874a03420">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116699eb066.8600f5bc629fc6771748663874a03420">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">5G NR RLC</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="325" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the architecture of 5G NR RLC sublayer?</a></li>
+            <li><a href="#qst-ans-1">Which logical channels are carried by each RLC transmission mode?</a></li>
+            <li><a href="#qst-ans-2">What are the main functions of 5G NR RLC?</a></li>
+            <li><a href="#qst-ans-3">What are data PDUs and control PDUs in 5G NR RLC?</a></li>
+            <li><a href="#qst-ans-4">Could you describe the main procedures in 5G NR RLC?</a></li>
+            <li><a href="#qst-ans-5">How is 5G NR RLC different from LTE RLC?</a></li>
+            <li><a href="#qst-ans-6">What RLC parameters are configured by 5G NR RRC?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    22 Mar 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/protocol">protocol</a>
+        <a href="/site-map/browse-articles/wireless">wireless</a>
+        <a href="/site-map/browse-articles/5g%20tech">5g tech</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/5g-nr-rlc" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/5g-nr-rlc-pdu">5G NR RLC PDU</a>
+      </li>
+<li>
+          <a href="/5g-nr-rlc-acknowledged-mode">5G NR RLC Acknowledged Mode</a>
+      </li>
+<li>
+      5G NR Logical Channel Prioritization
+    <a href="/site-map/add-article?title=5G%20NR%20Logical%20Channel%20Prioritization" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/5g-nr-mac">5G NR MAC</a>
+      </li>
+<li>
+      5G NR PDCP
+    <a href="/site-map/add-article?title=5G%20NR%20PDCP" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/5g-nr-phy">5G NR PHY</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-03-22 06:46:53</span>
+    <div class="pull-right" data-id="325" data-vid="2458"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2458,2450</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2458</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Updated stack image with entity details.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-03-19 10:44:05</span>
+    <div class="pull-right" data-id="325" data-vid="2450"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2450,2449</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2450</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Content updated with images. Could do with more refs but not many out there.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-03-18 05:27:40</span>
+    <div class="pull-right" data-id="325" data-vid="2449"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2449</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Questions identified. See also items added.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="2458" class="">2021-03-22 06:46:53 by arvindpdmn</option>
+                                <option value="2450" class="">2021-03-19 10:44:05 by arvindpdmn</option>
+                                <option value="2449" class="">2021-03-18 05:27:40 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 431.25px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li class="">
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What's the architecture of 5G NR RLC sublayer?</a></li>
+            <li><a href="#qst-ans-1">Which logical channels are carried by each RLC transmission mode?</a></li>
+            <li><a href="#qst-ans-2">What are the main functions of 5G NR RLC?</a></li>
+            <li><a href="#qst-ans-3">What are data PDUs and control PDUs in 5G NR RLC?</a></li>
+            <li><a href="#qst-ans-4">Could you describe the main procedures in 5G NR RLC?</a></li>
+            <li><a href="#qst-ans-5">How is 5G NR RLC different from LTE RLC?</a></li>
+            <li><a href="#qst-ans-6">What RLC parameters are configured by 5G NR RRC?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/325/5156.1616395556.svg" data-fullsrc="/images/article/325/5156.1616395556.svg" title="5G NR RLC sublayer and its interfaces. Source: Devopedia 2021." alt="5G NR RLC sublayer and its interfaces. Source: Devopedia 2021."><div class="uk-thumbnail-caption">5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> sublayer and its interfaces. Source: Devopedia 2021.<i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The <strong>Radio Link Control (<abbr data-title="» Radio Link Control">RLC</abbr>)</strong> sublayer of 5G <abbr data-title="» New Radio">NR</abbr> protocol stack interfaces to PDCP sublayer from above and <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> sublayer from below. It interfaces to PDCP via <abbr data-title="» Radio Link Control">RLC</abbr> channels and to <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> via logical channels. There's a one-to-one mapping: <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>s belonging to an <abbr data-title="» Radio Link Control">RLC</abbr> channel are mapped to a single logical channel.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1"></a></sup> 
+</p><p>An <abbr data-title="» Radio Link Control">RLC</abbr> entity in a 5G <abbr data-title="» User Equipment">UE</abbr> has its peer <abbr data-title="» Radio Link Control">RLC</abbr> entity in the <abbr data-title="» Generation NodeB">gNB</abbr>, or other <abbr data-title="» User Equipment">UE</abbr>s in the case of <abbr data-title="» New Radio">NR</abbr> sidelink communication.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1"></a></sup> An <abbr data-title="» Radio Link Control">RLC</abbr> entity can be configured in one of three transmission modes: Transparent Mode (<abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr>), Unacknowledged Mode (<abbr data-title="» Unacknowledged Mode">UM</abbr>) and Acknowledged Mode (<abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>). Each mode supports a set of functions.<sup class="inline-citation"><a href="#ETSI-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021b, sec. 6.3"></a></sup> Mode is configured by <abbr data-title="» Radio Resource Control">RRC</abbr> and depends on the higher layer service requirements.</p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What's the architecture of 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> sublayer?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1088" height="680" src="/images/article/325/8395.1616146684.s.png" data-fullsrc="/images/article/325/8395.1616146684.png" title="Overview model of 5G NR RLC. Source: ETSI 2021a, fig. 4.2.1-1." alt="Overview model of 5G NR RLC. Source: ETSI 2021a, fig. 4.2.1-1."><div class="uk-thumbnail-caption">Overview model of 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr>. Source: <abbr data-title="» European Telecommunication Standards Institute">ETSI</abbr> 2021a, fig. 4.2.1-1.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, fig. 4.2.1-1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The <abbr data-title="» Radio Link Control">RLC</abbr> sublayer can have multiple <abbr data-title="» Radio Link Control">RLC</abbr> entities. Each entity is of a specific mode. In the transmit direction, an <abbr data-title="» Radio Link Control">RLC</abbr> entity receives <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>s from PDCP on an <abbr data-title="» Radio Link Control">RLC</abbr> channel and sends out <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr>s to <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> on a logical channel. An <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr> contains <abbr data-title="» Radio Link Control">RLC</abbr> header plus <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>, but header is absent in <abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1"></a></sup> 
+</p><p><abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr> and <abbr data-title="» Unacknowledged Mode">UM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entities are configured as either transmitting or receiving. <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity has both transmit and receive functionality. Thus, <abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr> and <abbr data-title="» Unacknowledged Mode">UM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entities are <strong>unidirectional</strong> whereas <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity is <strong>bidirectional</strong>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1"></a></sup> 
+</p><p>A single <abbr data-title="» Radio Link Control">RLC</abbr> entity is mapped to a single PDCP entity. But a single PDCP entity can send its <abbr data-title="» Protocol Data Unit">PDU</abbr>s to a maximum of eight <abbr data-title="» Radio Link Control">RLC</abbr> entities. For example, a bidirectional PDCP entity is mapped to two <abbr data-title="» Unacknowledged Mode">UM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entities, one for transmit and one for receive. Dual Connectivity (<abbr data-title="» Dual Connectivity">DC</abbr>), Dual Active Protocol Stack (<abbr data-title="» Dual Active Protocol Stack">DAPS</abbr>) and PDCP duplication are scenarios where a PDCP entity maps to more than one <abbr data-title="» Radio Link Control">RLC</abbr> entity.<sup class="inline-citation"><a href="#ETSI-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2020a, sec. 4.2.1"></a></sup> 
+</p><p>For Integrated Access and Backhaul (<abbr data-title="» Integrated Access and Backhaul
+» Internet Architecture Board">IAB</abbr>), <abbr data-title="» Radio Link Control">RLC</abbr>'s upper layer is Backhaul Adaptation Protocol (<abbr data-title="» Backhaul Adaptation Protocol">BAP</abbr>) sublayer, not discussed here.<sup class="inline-citation"><a href="#ETSI-2021d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021d, sec. 4.2.1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>Which logical channels are carried by each <abbr data-title="» Radio Link Control">RLC</abbr> transmission mode?</article-question>
+          <article-answer><p>Logical channels BCCH, SBCCH, PCCH, and <abbr data-title="» Deep Learning">DL</abbr>/<abbr data-title="» Ubiquitous Language">UL</abbr> CCCH are carried in <strong><abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr></strong>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1.1"></a></sup> These correspond to system broadcast, sidelink broadcast, paging and SRB0 signalling.<sup class="inline-citation"><a href="#ETSI-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021b, sec. 6.3.1"></a></sup> <sup class="inline-citation"><a href="#Jaji-and-Jain-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jaji and Jain 2020"></a></sup> 
+</p><p>In <strong><abbr data-title="» Unacknowledged Mode">UM</abbr></strong>, applicable logical channels are <abbr data-title="» Deep Learning">DL</abbr>/<abbr data-title="» Ubiquitous Language">UL</abbr> DTCH, SCCH and STCH.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1.2"></a></sup> 
+</p><p>Signalling other than SRB0 goes in <strong><abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr></strong>.<sup class="inline-citation"><a href="#ETSI-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021b, sec. 6.3.1"></a></sup> The corresponding logical channel is <abbr data-title="» Deep Learning">DL</abbr>/<abbr data-title="» Ubiquitous Language">UL</abbr> DCCH. User plane traffic on <abbr data-title="» Deep Learning">DL</abbr>/<abbr data-title="» Ubiquitous Language">UL</abbr> DTCH is also carried in this mode. Sidelink logical channels SCCH and STCH can go in <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1.3"></a></sup> 
+</p><p>Thus, Signalling Radio Bearers (<abbr data-title="» Signalling Radio Bearer">SRB</abbr>s) are mapped to either <abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr> (SRB0) or <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> (non-SRB0). Data Radio Bearers (<abbr data-title="» Data Radio Bearer">DRB</abbr>s) are mapped to either <abbr data-title="» Unacknowledged Mode">UM</abbr> or <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>,<sup class="inline-citation"><a href="#ETSI-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021b, sec. 6.3.1"></a></sup> which is configured via <abbr data-title="» Radio Resource Control">RRC</abbr> signalling.</p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>What are the main functions of 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="/images/article/325/2401.1616149227.svg" data-fullsrc="/images/article/325/2401.1616149227.svg" title="RLC functions mapped to TM, UM and AM. Source: Devopedia 2021." alt="RLC functions mapped to TM, UM and AM. Source: Devopedia 2021."><div class="uk-thumbnail-caption"><abbr data-title="» Radio Link Control">RLC</abbr> functions mapped to <abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr>, <abbr data-title="» Unacknowledged Mode">UM</abbr> and <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>. Source: Devopedia 2021.<i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>All three modes can <strong>transfer upper layer <abbr data-title="» Protocol Data Unit">PDU</abbr>s</strong>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.4"></a></sup> 
+</p><p><abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity is the simplest. It doesn't add any header or segment <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>s. An <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr> is simply an <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1.1"></a></sup> 
+</p><p><abbr data-title="» Unacknowledged Mode">UM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity <strong>segments</strong> <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>s and adds a header to each <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr>. In the receive direction, the entity <strong>reassembles</strong> the segments and delivers a complete <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr> to upper layer. The receiving entity may <strong>discard</strong> <abbr data-title="» Radio Link Control">RLC</abbr> segments and <abbr data-title="» Service Data Unit">SDU</abbr>s based on sequence number (<abbr data-title="» Secondary Node
+» Sequence Number
+» Serving Network
+» Subscriber Number">SN</abbr>), reassembly window size and reassembly timer.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 5.2.2"></a></sup> 
+</p><p><abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity has the important feature of <strong>error correction through ARQ</strong>. The receiving entity sends feedback on STATUS <abbr data-title="» Protocol Data Unit">PDU</abbr>s. This tells the transmitting entity to retransmit <abbr data-title="» Protocol Data Unit">PDU</abbr>s not correctly received. Thus, bidirectional transfer capability, acknowledgments and retransmission distinguish <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity. It can <strong>detect and discard duplicate <abbr data-title="» Protocol Data Unit">PDU</abbr>s</strong>. It supports segmentation, reassembly and discard functionalities, similar to <abbr data-title="» Unacknowledged Mode">UM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity. In addition, <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity can <strong>re-segment</strong> previously lost or erroneous segments before retransmitting them.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1.3, 5.2.3, 5.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are data <abbr data-title="» Protocol Data Unit">PDU</abbr>s and control <abbr data-title="» Protocol Data Unit">PDU</abbr>s in 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr>?</article-question>
+          <article-answer><p><strong><abbr data-title="» Radio Link Control">RLC</abbr> data <abbr data-title="» Protocol Data Unit">PDU</abbr>s</strong> carry upper layer <abbr data-title="» Protocol Data Unit">PDU</abbr>s. These are named <abbr data-title="» TM Data">TMD</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr>, <abbr data-title="» UM Data">UMD</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr> and <abbr data-title="» Am Data">AMD</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr> for the respective <abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr>, <abbr data-title="» Unacknowledged Mode">UM</abbr> and <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> entities.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 6.1.2"></a></sup> Apart from actual data traffic (DTCH or STCH), these <abbr data-title="» Protocol Data Unit">PDU</abbr>s may be carrying control information from upper layers. For example, all <abbr data-title="» Radio Resource Control">RRC</abbr> signalling on <abbr data-title="» Signalling Radio Bearer">SRB</abbr>s are treated as data at <abbr data-title="» Radio Link Control">RLC</abbr> sublayer.
+</p><p><strong><abbr data-title="» Radio Link Control">RLC</abbr> control <abbr data-title="» Protocol Data Unit">PDU</abbr>s</strong> are control information generated and consumed at <abbr data-title="» Radio Link Control">RLC</abbr>. These are applicable only for <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entities. In Release 15 and 16, the only such <abbr data-title="» Protocol Data Unit">PDU</abbr> is the <em>STATUS <abbr data-title="» Protocol Data Unit">PDU</abbr></em>. It's sent by the receiving side of an <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity to inform the sending side about correctly received or lost <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr>s.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 6.1.3"></a></sup> Via a feature call <strong>polling</strong>, indicated via the <abbr data-title="» Radio Link Control">RLC</abbr> header, the transmitting side can request the receiving side to send a STATUS <abbr data-title="» Protocol Data Unit">PDU</abbr>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 5.3.3"></a></sup> 
+</p><p>Control <abbr data-title="» Protocol Data Unit">PDU</abbr>s are sent on the same logical channels as the data <abbr data-title="» Protocol Data Unit">PDU</abbr>s of that <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 4.2.1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you describe the main procedures in 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr>?</article-question>
+          <article-answer><p><strong><abbr data-title="» Radio Link Control">RLC</abbr> entity procedures</strong> include <abbr data-title="» Radio Link Control">RLC</abbr> establishment, re-establishment and release. These are applicable to all transmission modes, though the details vary. When a new radio bearer is configured, <abbr data-title="» Radio Link Control">RLC</abbr> establishment happens. <abbr data-title="» Radio Link Control">RLC</abbr> re-establishment is initiated by upper layers to recover from errors. In this procedure, timers are stopped and reset; state variables are reinitialized; <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>s, segments and <abbr data-title="» Protocol Data Unit">PDU</abbr>s are discarded. <abbr data-title="» Radio Link Control">RLC</abbr> release procedure happens when the <abbr data-title="» Radio Link Control">RLC</abbr> entity is no longer needed.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 5.1"></a></sup> 
+</p><p><strong>Data transfer procedures</strong> include specific transmit and receive procedures for <abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr>, <abbr data-title="» Unacknowledged Mode">UM</abbr> and <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> entities. This includes segmentation and reassembly; handling of sequence numbers, window sizes and timers; interfacing to PDCP and <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>; and more.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 5.2"></a></sup> 
+</p><p><strong><abbr data-title="» Service Data Unit">SDU</abbr> discard</strong> procedure allows a higher layer to request <abbr data-title="» Unacknowledged Mode">UM</abbr> or <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entities to discard a particular <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>, provided the <abbr data-title="» Service Data Unit">SDU</abbr> or its segment has not yet been submitted to <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 5.4"></a></sup> 
+</p><p><strong>Data volume calculation</strong> is done at <abbr data-title="» Radio Link Control">RLC</abbr> for <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> to send Buffer Status Reports (<abbr data-title="» Buffer Status Report">BSR</abbr>s). This calculation includes <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>s and segments not yet part of <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr>s, <abbr data-title="» Radio Link Control">RLC</abbr> data <abbr data-title="» Protocol Data Unit">PDU</abbr>s (initial or retransmit) and the STATUS <abbr data-title="» Protocol Data Unit">PDU</abbr>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, sec. 5.5"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How is 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> different from LTE <abbr data-title="» Radio Link Control">RLC</abbr>?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1146" height="517" src="/images/article/325/1021.1616146723.s.png" data-fullsrc="/images/article/325/1021.1616146723.png" title="Unlike LTE RLC, 5G NR RLC doesn't support concatenation. Source: Dahlman et al. 2018, fig. 6.10." alt="Unlike LTE RLC, 5G NR RLC doesn't support concatenation. Source: Dahlman et al. 2018, fig. 6.10."><div class="uk-thumbnail-caption">Unlike LTE <abbr data-title="» Radio Link Control">RLC</abbr>, 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> doesn't support concatenation. Source: Dahlman et al. 2018, fig. 6.10.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, fig. 6.10"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Concatenation</strong> is when multiple <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr>s can be packed into a single <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr>. Segmentation is when an <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr> is segmented and sent on multiple <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr>s. LTE <abbr data-title="» Radio Link Control">RLC</abbr> can do both concatenation and segmentation whereas 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> is allowed to do only segmentation.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 6.4.3"></a></sup> 
+</p><p>This design change relates to how 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> sends its <abbr data-title="» Protocol Data Unit">PDU</abbr>s to <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>. LTE <abbr data-title="» Radio Link Control">RLC</abbr> concatenates <abbr data-title="» Service Data Unit">SDU</abbr>s and sends a single <abbr data-title="» Protocol Data Unit">PDU</abbr> to <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> per Transmission Time Interval (<abbr data-title="» Transmission Time Interval">TTI</abbr>). 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> can send multiple <abbr data-title="» Protocol Data Unit">PDU</abbr>s to <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> in any given <abbr data-title="» Transmission Time Interval">TTI</abbr>. 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> packs them into a single <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> <abbr data-title="» Protocol Data Unit">PDU</abbr> for transmission. This improves latency since <abbr data-title="» Radio Link Control">RLC</abbr> can prepare its <abbr data-title="» Protocol Data Unit">PDU</abbr>s in advance even before <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> informs how many bytes can be sent.<sup class="inline-citation"><a href="#Dahlman-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dahlman et al. 2018, sec. 6.4.3"></a></sup> 
+</p><p>The other difference is that LTE <abbr data-title="» Radio Link Control">RLC</abbr> does <strong>in-sequence delivery</strong> of upper layer <abbr data-title="» Service Data Unit">SDU</abbr>s. This is not required of 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr>. For improved latency, an <abbr data-title="» Radio Link Control">RLC</abbr> <abbr data-title="» Service Data Unit">SDU</abbr> can be delivered as soon as it's received. Any ordering that may be required is the role of PDCP.<sup class="inline-citation"><a href="#ETSI-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2020a, sec. 4.4"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What <abbr data-title="» Radio Link Control">RLC</abbr> parameters are configured by 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Resource Control">RRC</abbr>?</article-question>
+          <article-answer><p><abbr data-title="» Radio Link Control">RLC</abbr> configuration is <strong>per logical channel</strong>. It's independent of numerologies or transmission durations.<sup class="inline-citation"><a href="#ETSI-2021b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021b, sec. 6.3.1"></a></sup> <abbr data-title="» Radio Resource Control">RRC</abbr> provides the mapping between logical channel identify, radio bearer identity and <abbr data-title="» Radio Link Control">RLC</abbr> configuration.<sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c, pp. 581"></a></sup> <sup class="inline-citation"><a href="#ShareTechnote-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ShareTechnote 2021"></a></sup> 
+</p><p>For <abbr data-title="» Thing Model
+» Transparent Mode">TM</abbr>, there's no configuration required from <abbr data-title="» Radio Resource Control">RRC</abbr>.<sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c, pp. 582-584"></a></sup> 
+</p><p>Sequence number field in <abbr data-title="» Radio Link Control">RLC</abbr> header can be 6 or 12 bits for <abbr data-title="» Unacknowledged Mode">UM</abbr>, and 12 or 18 bits for <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>.<sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c, pp. 582-584"></a></sup> For <abbr data-title="» Signalling Radio Bearer">SRB</abbr>s other than SRB0, <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> uses 12-bit <abbr data-title="» Secondary Node
+» Sequence Number
+» Serving Network
+» Subscriber Number">SN</abbr>. For groupcast and broadcast in sidelink, <abbr data-title="» Unacknowledged Mode">UM</abbr> uses 6-bit <abbr data-title="» Secondary Node
+» Sequence Number
+» Serving Network
+» Subscriber Number">SN</abbr>.<sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c, pp. 783"></a></sup> 
+</p><p>Reassembly timer is also configured for <abbr data-title="» Unacknowledged Mode">UM</abbr> and <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>. <abbr data-title="» Radio Resource Control">RRC</abbr> signalling between <abbr data-title="» User Equipment">UE</abbr> and <abbr data-title="» Generation NodeB">gNB</abbr> defines this only for <abbr data-title="» Deep Learning">DL</abbr> <abbr data-title="» Unacknowledged Mode">UM</abbr> and <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>. For <abbr data-title="» Ubiquitous Language">UL</abbr> <abbr data-title="» Unacknowledged Mode">UM</abbr> and <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>, this timer is known within the <abbr data-title="» Generation NodeB">gNB</abbr>.<sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c, pp. 582-584"></a></sup> 
+</p><p>Additional parameters configured for <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> include poll retransmit timer, status prohibit timer, pollPDU, pollByte, and maxRetxThreshold. Polling parameters and maxRetxThreshold are on the transmit side of the <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> entity. Status prohibit timer is on the receive side.<sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c, pp. 582-584"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Apr<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>An early draft of 5G <abbr data-title="» New Radio">NR</abbr> <abbr data-title="» Radio Link Control">RLC</abbr> specification <strong><abbr data-title="» Technical Specification
+» Time Splitting">TS</abbr> 38.322</strong> is released. This evolves to version 1.0.0 by September.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, Annex A"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP publishes <strong>Release 15</strong> "early drop".<sup class="inline-citation"><a href="#Dano-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dano 2019"></a></sup> <abbr data-title="» Radio Link Control">RLC</abbr> specification <abbr data-title="» Technical Specification
+» Time Splitting">TS</abbr> 38.322 is updated to version 15.0.0.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, Annex A"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>As part of Release 16, <abbr data-title="» Technical Specification
+» Time Splitting">TS</abbr> 38.322 version 16.0.0, <abbr data-title="» Radio Link Control">RLC</abbr> specification is updated for <strong>V2X sidelink communication</strong>.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, Annex A"></a></sup> <sup class="inline-citation"><a href="#3GPP-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP 2020b"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>3GPP publishes Release 16 specifications.<sup class="inline-citation"><a href="#3GPP-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="3GPP 2020a"></a></sup> <abbr data-title="» Radio Link Control">RLC</abbr> specification is <abbr data-title="» Technical Specification
+» Time Splitting">TS</abbr> 38.322 version 16.1.0.<sup class="inline-citation"><a href="#ETSI-2021a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021a, Annex A"></a></sup> For <abbr data-title="» Acknowledged Mode
+» Additive Manufacturing">AM</abbr>, poll retransmit timer and status prohibit timer are updated to include <strong>low timer values</strong> of 1ms, 2ms, 3ms and 4ms.<sup class="inline-citation"><a href="#ETSI-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ETSI 2021c, pp. 582-584"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="3GPP-2020a">
+                  <a rel="nofollow" href="https://www.3gpp.org/release-16" data-archivedts="20210322064809">
+            3GPP. 2020a. "Release 16." 3GPP. Accessed 2021-03-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210322064809/https://www.3gpp.org/release-16"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-03-22 06:48:09 UTC"></i></a></li>
+              <li id="3GPP-2020b">
+                  <a rel="nofollow" href="https://www.3gpp.org/ftp/TSG_RAN/TSG_RAN/TSGR_88e/Docs/RP-201231.zip">
+            3GPP. 2020b. "R2-2002311: CR for 38.322 for NR V2X." Change request, 3GPP TSG-RAN WG2 #109-e, February 24 - March 6. Accessed 2021-03-09.
+          </a>
+                </li>
+              <li id="Dahlman-et-al.-2018">
+                  <a rel="nofollow" href="http://antena.fe.uni-lj.si/literatura/vt/Dahlman,%20Erik_%20Parkvall,%20Stefan_%20Sk%C3%B6ld,%20Johan-5G%20NR%20_%20the%20next%20generation%20wireless%20access%20technology-Academic%20Press%20(2018).pdf">
+            Dahlman, Erik, Stefan Parkvall, and Johan Skold. 2018. "5G NR: The Next Generation Wireless Access Technology." Academic Press. Accessed 2021-02-23.
+          </a>
+                </li>
+              <li id="Dano-2019">
+                  <a rel="nofollow" href="https://www.lightreading.com/5g/another-set-of-5g-standards-was-just-released-but-no-one-really-cares/d/d-id/750681" data-archivedts="20210310043623">
+            Dano, Mike. 2019. "Another set of 5G standards was just released, but no one really cares." LightReading, April 5. Accessed 2021-02-25.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210310043623/https://www.lightreading.com/5g/another-set-of-5g-standards-was-just-released-but-no-one-really-cares/d/d-id/750681"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-03-10 04:36:23 UTC"></i></a></li>
+              <li id="ETSI-2020a">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138323/16.02.00_60/ts_138323v160200p.pdf" data-archivedts="20210322064752">
+            ETSI. 2020a. "TS 138 323: 5G; NR; Packet Data Convergence Protocol (PDCP) specification." V16.2.0, November. Accessed 2021-03-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210322064752/https://www.etsi.org/deliver/etsi_ts/138300_138399/138323/16.02.00_60/ts_138323v160200p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-03-22 06:47:52 UTC"></i></a></li>
+              <li id="ETSI-2021a">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/16.02.00_60/ts_138322v160200p.pdf">
+            ETSI. 2021a. "TS 138 322: 5G; NR; Radio Link Control (RLC) protocol specification." V16.2.0, January. Accessed 2021-03-18.
+          </a>
+                </li>
+              <li id="ETSI-2021b">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/16.04.00_60/ts_138300v160400p.pdf" data-archivedts="20210310034258">
+            ETSI. 2021b. "TS 138 300: 5G; NR; NR and NG-RAN Overall description; Stage-2." V16.4.0, January. Accessed 2021-03-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210310034258/https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/16.04.00_60/ts_138300v160400p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-03-10 03:42:58 UTC"></i></a></li>
+              <li id="ETSI-2021c">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/16.03.01_60/ts_138331v160301p.pdf" data-archivedts="20210310043521">
+            ETSI. 2021c. "TS 138 331: 5G; NR; Radio Resource Control (RRC); Protocol specification." V16.3.1, January. Accessed 2021-03-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210310043521/https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/16.03.01_60/ts_138331v160301p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-03-10 04:35:21 UTC"></i></a></li>
+              <li id="ETSI-2021d">
+                  <a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138340/16.03.00_60/ts_138340v160300p.pdf" data-archivedts="20210322064738">
+            ETSI. 2021d. "TS 138 340: 5G; NR; Backhaul Adaptation Protocol (BAP) specification." V16.3.0, January. Accessed 2021-03-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210322064738/https://www.etsi.org/deliver/etsi_ts/138300_138399/138340/16.03.00_60/ts_138340v160300p.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-03-22 06:47:38 UTC"></i></a></li>
+              <li id="Jaji-and-Jain-2020">
+                  <a rel="nofollow" href="http://www.techplayon.com/5g-nr-layer-2-radio-link-control-rlc-overview/">
+            Jaji, Mangala and Prerit Jain. 2020. "5G NR Layer 2 – Radio Link Control (RLC) Overview." Techplayon, October 13. Accessed 2021-03-18.
+          </a>
+                </li>
+              <li id="ShareTechnote-2021">
+                  <a rel="nofollow" href="http://www.sharetechnote.com/html/5G/5G_RLC.html" data-archivedts="20210320155105">
+            ShareTechnote. 2021. "5G/NR - RLC." ShareTechnote. Accessed 2021-03-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20210320155105/http://www.sharetechnote.com/html/5G/5G_RLC.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-03-20 15:51:05 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/16.02.00_60/ts_138322v160200p.pdf">ETSI. 2021a. "TS 138 322: 5G; NR; Radio Link Control (RLC) protocol specification." V16.2.0, January. Accessed 2021-03-18.</a></li>
+                                      <li><a rel="nofollow" href="http://www.techplayon.com/5g-nr-layer-2-radio-link-control-rlc-overview/">Jaji, Mangala and Prerit Jain. 2020. "5G NR Layer 2 – Radio Link Control (RLC) Overview." Techplayon, October 13. Accessed 2021-03-18.</a></li>
+                                      <li><a rel="nofollow" href="http://www.sharetechnote.com/html/5G/5G_RLC.html">ShareTechnote. 2021. "5G/NR - RLC." ShareTechnote. Accessed 2021-03-18.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2747
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1416
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                3
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                0
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              24K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2021. "5G NR RLC." Version 3, March 22. Accessed 2026-11-29. https://devopediaorg.github.io/5g-nr-rlc</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    22 Mar 2021</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 343px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/protocol">protocol</a>
+        <a href="/site-map/browse-articles/wireless">wireless</a>
+        <a href="/site-map/browse-articles/5g%20tech">5g tech</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/5g-nr-rlc" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/5g-nr-rlc-pdu">5G NR RLC PDU</a>
+      </li>
+<li>
+          <a href="/5g-nr-rlc-acknowledged-mode">5G NR RLC Acknowledged Mode</a>
+      </li>
+<li>
+      5G NR Logical Channel Prioritization
+    <a href="/site-map/add-article?title=5G%20NR%20Logical%20Channel%20Prioritization" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/5g-nr-mac">5G NR MAC</a>
+      </li>
+<li>
+      5G NR PDCP
+    <a href="/site-map/add-article?title=5G%20NR%20PDCP" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/5g-nr-phy">5G NR PHY</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116699eb066.8600f5bc629fc6771748663874a03420">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116699eb066.8600f5bc629fc6771748663874a03420">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

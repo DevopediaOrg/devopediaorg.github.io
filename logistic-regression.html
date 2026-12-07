@@ -1,0 +1,1469 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="barsiwala, arvindpdmn">
+    <meta name="description" content="Suppose we're asked to classify emails into two categories: spam or not spam. Compare this with another application that attempts to predict product sales given recent advertising expense. Unlike the second example in which the target variable is continuous, email classification predicts a categorical variable.">
+    <title>Logistic Regression</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/logistic-regression" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Logistic Regression">
+          <meta property="og:description" content="Suppose we're asked to classify emails into two categories: spam or not spam. Compare this with another application that attempts to predict product sales given recent advertising expense. Unlike the second example in which the target variable is continuous, email classification predicts a categorical variable.">
+          <meta property="og:url" content="https://devopediaorg.github.io/logistic-regression">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="barsiwala, arvindpdmn">
+          <meta property="article:published_time" content="2021-01-22T05:53:05Z">
+          <meta property="article:modified_time" content="2022-01-19T15:36:26Z">
+          <meta property="og:updated_time" content="2022-01-19T15:36:26Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/305/5893.1610998124.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/305/5893.1610998124.png">
+          <meta property="og:image:alt" content="Logistic function.  Source: https://christophm.github.io/interpretable-ml-book/logistic.html">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Suppose we're asked to classify emails into two categories: spam or not spam. Compare this with another application that attempts to predict product sales given recent advertising expense. Unlike the second example in which the target variable is continuous, email classification predicts a categorical variable.">
+          <meta name="twitter:title" content="Logistic Regression">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/305/5893.1610998124.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/logistic-regression"
+    },
+    "headline": "Logistic Regression",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/305/5893.1610998124.png",
+    "author": {
+        "@type": "Person",
+        "name": "barsiwala, arvindpdmn"
+    },
+    "keywords": "algorithms, machine learning, statistics, classification",
+    "wordcount": "1261",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/logistic-regression",
+    "datePublished": "2021-01-22T05:53:05Z",
+    "dateCreated": "2021-01-06T07:11:32Z",
+    "dateModified": "2022-01-19T15:36:26Z",
+    "description": "Suppose we're asked to classify emails into two categories: spam or not spam. Compare this with another application that attempts to predict product sales given recent advertising expense. Unlike the second example in which the target variable is continuous, email classification predicts a categorical variable."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116641e61f0.b4b9e0b131f0f279bc3f5fe102ba6ada">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116641e61f0.b4b9e0b131f0f279bc3f5fe102ba6ada">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Logistic Regression</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="305" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain logistic regression with an example?</a></li>
+            <li><a href="#qst-ans-1">What are different types of logistic regression?</a></li>
+            <li><a href="#qst-ans-2">Why can't I use linear regression for predicting classes?</a></li>
+            <li><a href="#qst-ans-3">What is the logistic function?</a></li>
+            <li><a href="#qst-ans-4">What are GLMs and how are they relevant to logistic regression?</a></li>
+            <li><a href="#qst-ans-5">What is the logistic regression equation and the logit function?</a></li>
+            <li><a href="#qst-ans-6">What is the cost function for logistic regression?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    19 Jan 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/statistics">statistics</a>
+        <a href="/site-map/browse-articles/classification">classification</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/logistic-regression" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Multinomial Logistic Regression
+    <a href="/site-map/add-article?title=Multinomial%20Logistic%20Regression" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/linear-regression">Linear Regression</a>
+      </li>
+<li>
+          <a href="/types-of-regression">Types of Regression</a>
+      </li>
+<li>
+          <a href="/regression-modelling">Regression Modelling</a>
+      </li>
+<li>
+          Statistical Classification
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+          <a href="/machine-learning-model">Machine Learning Model</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">10</span>
+    <span class="">2022-01-19 15:36:26</span>
+    <div class="pull-right" data-id="305" data-vid="3151"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3151,2365</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">10,3151</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor fix to URL in Further Reading
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2021-01-22 08:58:07</span>
+    <div class="pull-right" data-id="305" data-vid="2365"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2365,2364</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,2365</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Moved a paragraph. Improving inline display of fractions.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2021-01-22 05:53:05</span>
+    <div class="pull-right" data-id="305" data-vid="2364"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2364,2362</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,2364</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Combined first qa with summary. Reorganized other content. Added one more image. Formatting changes. Log-likelihood changed to negative log-likelihood. Introduced the term logit.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2021-01-22 03:06:01</span>
+    <div class="pull-right" data-id="305" data-vid="2362"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2362,2360</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,2362</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor formatting improvements. Spelling corrections. Added two sample code examples.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2021-01-21 10:16:07</span>
+    <div class="pull-right" data-id="305" data-vid="2360"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2360,2353</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,2360</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+      </div>
+      Removed Styling, corrected the formatting for references and further reading, added the last question, added milestones
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2021-01-19 10:41:11</span>
+    <div class="pull-right" data-id="305" data-vid="2353"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2353,2352</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2353</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+      </div>
+      Added See Also, Further Reading
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2021-01-19 07:06:40</span>
+    <div class="pull-right" data-id="305" data-vid="2352"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2352,2347</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2352</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+      </div>
+      Added See Also
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2021-01-12 07:46:33</span>
+    <div class="pull-right" data-id="305" data-vid="2347"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2347,2336</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2347</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+      </div>
+      Added a question and updated 4th question
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2021-01-08 05:18:36</span>
+    <div class="pull-right" data-id="305" data-vid="2336"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2336,2335</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,2336</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+      </div>
+      Updated first question, added another question and added citations.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2021-01-06 07:11:32</span>
+    <div class="pull-right" data-id="305" data-vid="2335"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,2335</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+      </div>
+      Added Summary and three questions and answers in Discussion.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3151" class="">2022-01-19 15:36:26 by arvindpdmn</option>
+                                <option value="2365" class="">2021-01-22 08:58:07 by arvindpdmn</option>
+                                <option value="2364" class="">2021-01-22 05:53:05 by arvindpdmn</option>
+                                <option value="2362" class="">2021-01-22 03:06:01 by arvindpdmn</option>
+                                <option value="2360" class="">2021-01-21 10:16:07 by barsiwala</option>
+                                <option value="2353" class="">2021-01-19 10:41:11 by barsiwala</option>
+                                <option value="2352" class="">2021-01-19 07:06:40 by barsiwala</option>
+                                <option value="2347" class="">2021-01-12 07:46:33 by barsiwala</option>
+                                <option value="2336" class="">2021-01-08 05:18:36 by barsiwala</option>
+                                <option value="2335" class="">2021-01-06 07:11:32 by barsiwala</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="515.0" class=" " data-edittext="@barsiwala Well-written article. Initially I got the impression that there&amp;#039;s just too much math. But the derivation seems to be useful in understanding the concept. Hope these equations don&amp;#039;t scare readers.
+I initially imagined multinomial logistic regression as part of this article. We&amp;#039;ll keep that as a separate article.
+Milestone sections can be vastly improved. Keep in view for the future.">
+  <div class="item-head">
+        <span class="">2021-01-22 05:56:01</span>
+    <div class="pull-right" data-id="515" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  @barsiwala Well-written article. Initially I got the impression that there's just too much math. But the derivation seems to be useful in understanding the concept. Hope these equations don't scare readers.<br>I initially imagined multinomial logistic regression as part of this article. We'll keep that as a separate article.<br>Milestone sections can be vastly improved. Keep in view for the future.<br>
+</li>
+<li id="513.2360" class=" " data-edittext="[Draft Approval Comment]
+Will publish shortly.">
+  <div class="item-head">
+        <span class="">2021-01-21 10:16:08</span>
+    <div class="pull-right" data-id="513" data-vid="2360">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Will publish shortly.<br>
+</li>
+<li id="511.2353" class=" " data-edittext="[Draft Approval Comment]
+Approving addition of Further Reading and updates to References.">
+  <div class="item-head">
+        <span class="">2021-01-19 10:41:12</span>
+    <div class="pull-right" data-id="511" data-vid="2353">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Approving addition of Further Reading and updates to References.<br>
+</li>
+<li id="509.0" class=" " data-edittext="&amp;quot;Accessed 01-06-2021&amp;quot; change to &amp;quot;Accessed 2021-01-06.&amp;quot;">
+  <div class="item-head">
+        <span class="">2021-01-19 08:11:35</span>
+    <div class="pull-right" data-id="509" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  "Accessed 01-06-2021" change to "Accessed 2021-01-06."<br>
+</li>
+<li id="508.0" class=" " data-edittext="For example, &amp;quot;Jason Brownlee&amp;quot; should be written as &amp;quot;Brownlee, Jason.&amp;quot; Cite as [(Brownlee 2016)].
+For two authors, &amp;quot;Brownlee, Jason and John Smith.&amp;quot; Cite as [(Brownlee and Smith 2016)].
+For 3 or more authors, &amp;quot;Brownlee, Jason, John Smith, and Mary Ann.&amp;quot; Cite as [(Brownlee et al. 2016)]">
+  <div class="item-head">
+        <span class="">2021-01-19 08:10:14</span>
+    <div class="pull-right" data-id="508" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  For example, "Jason Brownlee" should be written as "Brownlee, Jason." Cite as [(Brownlee 2016)].<br>For two authors, "Brownlee, Jason and John Smith." Cite as [(Brownlee and Smith 2016)].<br>For 3 or more authors, "Brownlee, Jason, John Smith, and Mary Ann." Cite as [(Brownlee et al. 2016)]<br>
+</li>
+<li id="507.0" class=" " data-edittext="Regarding the references, can you please let me know what exactly is the issue?">
+  <div class="item-head">
+        <span class="">2021-01-19 08:04:55</span>
+    <div class="pull-right" data-id="507" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+  </div>
+  Regarding the references, can you please let me know what exactly is the issue?<br>
+</li>
+<li id="506.0" class=" " data-edittext="Yes I am working on the milestones too.">
+  <div class="item-head">
+        <span class="">2021-01-19 08:02:52</span>
+    <div class="pull-right" data-id="506" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+  </div>
+  Yes I am working on the milestones too.<br>
+</li>
+<li id="505.0" class=" " data-edittext="See if you can identify at least 3 milestones to highlight.">
+  <div class="item-head">
+        <span class="">2021-01-19 08:01:32</span>
+    <div class="pull-right" data-id="505" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  See if you can identify at least 3 milestones to highlight.<br>
+</li>
+<li id="504.0" class=" " data-edittext="Yes, you can remove it. Thx">
+  <div class="item-head">
+        <span class="">2021-01-19 08:01:05</span>
+    <div class="pull-right" data-id="504" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Yes, you can remove it. Thx<br>
+</li>
+<li id="503.2352" class=" " data-edittext="Thnanks Arvind. Should I remove the styling?">
+  <div class="item-head">
+        <span class="">2021-01-19 07:59:54</span>
+    <div class="pull-right" data-id="503" data-vid="2352">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a><br>
+  </div>
+  Thnanks Arvind. Should I remove the styling?<br>
+</li>
+<li id="502.0" class=" " data-edittext="Formatting of author names in references is not proper. See examples from other published articles.">
+  <div class="item-head">
+        <span class="">2021-01-19 07:09:38</span>
+    <div class="pull-right" data-id="502" data-vid="0">References<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Formatting of author names in references is not proper. See examples from other published articles.<br>
+</li>
+<li id="501.2352" class=" " data-edittext="[Draft Approval Comment]
+Good progress. Will do a formal review and edit. BTW, we don&amp;#039;t authors to mix content and styling. Thus, for equations, &amp;quot;bbox&amp;quot; and &amp;quot;boldsymbol&amp;quot; should not be allowed. This is seen as a bug in Devopedia, to be fixed in next release.">
+  <div class="item-head">
+        <span class="">2021-01-19 07:06:40</span>
+    <div class="pull-right" data-id="501" data-vid="2352">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Good progress. Will do a formal review and edit. BTW, we don't authors to mix content and styling. Thus, for equations, "bbox" and "boldsymbol" should not be allowed. This is seen as a bug in Devopedia, to be fixed in next release.<br>
+</li>
+<li id="493.2347" class=" " data-edittext="[Draft Approval Comment]
+Nice selection of image comparing to linear regression.">
+  <div class="item-head">
+        <span class="">2021-01-12 07:46:34</span>
+    <div class="pull-right" data-id="493" data-vid="2347">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Nice selection of image comparing to linear regression.<br>
+</li>
+<li id="489.2336" class=" " data-edittext="[Draft Approval Comment]
+Good to see the progress with content and images. Based on preview comments, you can continue editing. Once all warnings are removed, we can publish it.">
+  <div class="item-head">
+        <span class="">2021-01-08 05:18:36</span>
+    <div class="pull-right" data-id="489" data-vid="2336">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Good to see the progress with content and images. Based on preview comments, you can continue editing. Once all warnings are removed, we can publish it.<br>
+</li>
+<li id="488.0" class=" " data-edittext="1. Summary talks about only binary classification. Logistic regression is applicable to non-binary classification as well.
+2. First question could be written as &amp;quot;Could you explain logistic regression with an example?&amp;quot;
+3. Which are the different types of logistic regression? Ans: binary, nominal, ordinal (with brief explanation of each). Or if you have more details, each one can be a separate question.
+4. How is logistic regression related to the GLM? Perhaps, this is covered or can be merged with a question on cost function (NLL)?
+5. Hope the article will cover the logic scale and introduce the logistic regression equation.
+6. A useful reference: https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1553-2712.2011.01185.x
+7. Another question on best practices. See https://www.researchgate.net/publication/261697623_Best_Practices_in_Logistic_Regression">
+  <div class="item-head">
+        <span class="">2021-01-06 12:06:48</span>
+    <div class="pull-right" data-id="488" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. Summary talks about only binary classification. Logistic regression is applicable to non-binary classification as well.<br>2. First question could be written as "Could you explain logistic regression with an example?"<br>3. Which are the different types of logistic regression? Ans: binary, nominal, ordinal (with brief explanation of each). Or if you have more details, each one can be a separate question.<br>4. How is logistic regression related to the GLM? Perhaps, this is covered or can be merged with a question on cost function (NLL)?<br>5. Hope the article will cover the logic scale and introduce the logistic regression equation.<br>6. A useful reference: <a rel="nofollow noopener" href="https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1553-2712.2011.01185.x" target="_blank">https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1553-2712.2011.01185.x</a><br>7. Another question on best practices. See <a rel="nofollow noopener" href="https://www.researchgate.net/publication/261697623_Best_Practices_in_Logistic_Regression" target="_blank">https://www.researchgate.net/publication/261697623_Best_Practices_in_Logistic_Regression</a><br>
+</li>
+<li id="487.2335" class="last-one " data-edittext="[Draft Approval Comment]
+Approving but more work is needed. Current content has no citations. It&amp;#039;s usually difficult to add citations later since authors may forget the source.">
+  <div class="item-head">
+        <span class="">2021-01-06 07:11:33</span>
+    <div class="pull-right" data-id="487" data-vid="2335">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>Approving but more work is needed. Current content has no citations. It's usually difficult to add citations later since authors may forget the source.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 469px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Could you explain logistic regression with an example?</a></li>
+            <li><a href="#qst-ans-1">What are different types of logistic regression?</a></li>
+            <li><a href="#qst-ans-2">Why can't I use linear regression for predicting classes?</a></li>
+            <li><a href="#qst-ans-3">What is the logistic function?</a></li>
+            <li><a href="#qst-ans-4">What are GLMs and how are they relevant to logistic regression?</a></li>
+            <li><a href="#qst-ans-5">What is the logistic regression equation and the logit function?</a></li>
+            <li><a href="#qst-ans-6">What is the cost function for logistic regression?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="768" height="384" src="/images/article/305/2940.1610049615.s.png" data-fullsrc="/images/article/305/2940.1610049615.png" title="Logistic regression model. Source: Polamuri 2017." alt="Logistic regression model. Source: Polamuri 2017."><div class="uk-thumbnail-caption">Logistic regression model. Source: Polamuri 2017.<sup class="inline-citation"><a href="#Polamuri-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Polamuri 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Suppose we're asked to classify emails into two categories: spam or not spam. Compare this with another application that attempts to predict product sales given recent advertising expense.<sup class="inline-citation"><a href="#Bock-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bock 2018"></a></sup> Unlike the second example in which the target variable is continuous, email classification predicts a <strong>categorical variable</strong>.<sup class="inline-citation"><a href="#Lumen-Learning-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lumen Learning 2021"></a></sup> 
+</p><p><strong>Logistic regression</strong> is a statistical method used for classifying a target variable that is categorical in nature. It is an extension of a linear regression model.<sup class="inline-citation"><a href="#Molnar-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Molnar 2021"></a></sup> It uses a logistic function to estimate the probability of a target variable belonging to a particular class or category.<sup class="inline-citation"><a href="#Wikipedia-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020a"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Could you explain logistic regression with an example?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="273" height="187" src="/images/article/305/3100.1611211194.s.png" data-fullsrc="/images/article/305/3100.1611211194.png" title="Logistic regression is used for email classification. Source: Waseem 2020." alt="Logistic regression is used for email classification. Source: Waseem 2020."><div class="uk-thumbnail-caption">Logistic regression is used for email classification. Source: Waseem 2020.<sup class="inline-citation"><a href="#Waseem-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Waseem 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Consider email classification as an example. To be able to predict if an email is spam or not, we will extract relevant information from the emails such as:<sup class="inline-citation"><a href="#Goel-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goel 2018"></a></sup> 
+</p><ul class="list-in-ans">
+<li>Sender of the email</li>
+<li>Number of typos in the email</li>
+<li>Occurrence of words or phrases such as "offer", "prize", "free gift", etc.</li></ul><p>The above information is converted into a vector of numerical features. These numerical features are linearly combined and then transformed using a logistic function to give a score in the range 0 to 1. This score is the probability of an email being either spam or not. If the probability is higher than 50%, then the email will be classified as spam.<sup class="inline-citation"><a href="#Goel-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Goel 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are different types of logistic regression?</article-question>
+          <article-answer><p>There are three types of logistic regression:<sup class="inline-citation"><a href="#Swaminathan-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Swaminathan 2018"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Binary or binomial</strong>: where the dependent variable can have only two outcomes. Examples: spam/not-spam, dead/alive, pass/fail.</li>
+<li><strong>Multiclass or multinomial</strong>: where the dependent variable is classified into three or more categories and these categories are not ordered. Examples: types of cuisines (Italian, Mediterranean, Chinese).</li>
+<li><strong>Ordinal</strong>: where the dependent variable is classified into three or more categories and these categories are ordered. Examples: movie rating (1-5).</li></ul></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>Why can't I use linear regression for predicting classes?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="700" height="300" src="/images/article/305/3195.1610178097.s.png" data-fullsrc="/images/article/305/3195.1610178097.png" title="Linear Regression vs Logistic Regression. Source: Jaiswal 2021." alt="Linear Regression vs Logistic Regression. Source: Jaiswal 2021."><div class="uk-thumbnail-caption">Linear Regression vs Logistic Regression. Source: Jaiswal 2021.<sup class="inline-citation"><a href="#Jaiswal-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jaiswal 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In classification problems, we are predicting the probability that the outcome variable belongs to a particular class. If linear regression is used for classification, it will <strong>treat the classes or categories as numbers</strong>. It will fit the best line that minimises the distance between the data points and the line. The linear regression equation would just give scores that lie along the best fit line. These scores cannot be interpreted as probabilities. A meaningful threshold cannot be set to distinguish the classes.<sup class="inline-citation"><a href="#Molnar-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Molnar 2021"></a></sup> 
+</p><p>Also, the linear regression model fits a straight line that can extrapolate. <strong>Values can go out of range</strong>, such as below 0 or above 1 (-∞ to ∞).<sup class="inline-citation"><a href="#Molnar-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Molnar 2021"></a></sup> Since probability lies in a fixed range between 0 to 1, in logistic regression, a logistic function is applied so that the dependent variable only takes values between 0 and 1.</p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What is the logistic function?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="952" height="680" src="/images/article/305/5893.1610998124.s.png" data-fullsrc="/images/article/305/5893.1610998124.png" title="Logistic function. Source: Molnar 2021." alt="Logistic function. Source: Molnar 2021."><div class="uk-thumbnail-caption">Logistic function. Source: Molnar 2021.<sup class="inline-citation"><a href="#Molnar-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Molnar 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong>Logistic function</strong> also known as <strong>sigmoid function</strong> is <strong>an S-shaped curve</strong> that can take any real-valued number and transforms it into a number between 0 and 1 using the following equation:<sup class="inline-citation"><a href="#Brownlee-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Brownlee 2016"></a></sup> 
+</p><p>$$f(x)= \frac{1}{1+e^{-x}}$$
+</p><p>In the above image as x approaches ∞, then, f(x) becomes 1 and as x approaches -∞, then, f(x) becomes 0.
+</p><p>$$f(x) = \frac{1}{1+e^{-∞}} = 1, \qquad e^{-∞}\to 0$$
+</p><p>$$f(x) = \frac{1}{1+e^{-(-∞)}} = \frac{1}{1+ e^∞} = 0, \qquad 1/∞ \to 0$$</p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>What are <abbr data-title="» Generalized Linear Model">GLM</abbr>s and how are they relevant to logistic regression?</article-question>
+          <article-answer><p><strong>Generalized Linear Models</strong> (<abbr data-title="» Generalized Linear Model">GLM</abbr>s) are a class of <strong>non-linear regression models</strong> that can be used in certain cases where linear models do not fit well.<sup class="inline-citation"><a href="#Sheldon-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sheldon 2019"></a></sup> They're applicable when the outcome variable follows a non-linear distribution such as binomial, exponential, poisson, etc.
+</p><p>A <abbr data-title="» Generalized Linear Model">GLM</abbr> is represented by the following equation:<sup class="inline-citation"><a href="#Molnar-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Molnar 2021"></a></sup> 
+</p><p>$$\large{g(E(y))=\beta_0+\beta_1{}x_{1}+\ldots{}\beta_p{}x_{p}}$$
+</p><p>Where,
+</p><ul class="list-in-ans">
+<li>\(E(y)\) is the mean value or the expected value of the outcome variable that follows an assumed distribution</li>
+<li>\(\beta_0+\beta_1{}x_{1}+\ldots{}\beta_p{}x_{p}\) is the linear predictor i.e. the weighted sum of features where \(\beta\) is the weight and x is the explanatory variable.</li>
+<li>\(g\) is the link function that mathematically links the expected value of the outcome variable and the linear predictor.</li></ul><p><abbr data-title="» Generalized Linear Model">GLM</abbr> is a generalised form of linear regression and logistic regression is a specific type of <abbr data-title="» Generalized Linear Model">GLM</abbr>. For logistic regression, we can derive a specific link function \(g\) called the <strong>logit function</strong>.<sup class="inline-citation"><a href="#Grace-Martin-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Grace-Martin 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What is the logistic regression equation and the logit function?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="816" height="680" src="/images/article/305/7489.1611294406.s.png" data-fullsrc="/images/article/305/7489.1611294406.png" title="Effect of coefficients on the logistic function. Source: van den Berg 2020." alt="Effect of coefficients on the logistic function. Source: van den Berg 2020."><div class="uk-thumbnail-caption">Effect of coefficients on the logistic function. Source: van den Berg 2020.<sup class="inline-citation"><a href="#van-den-Berg-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van den Berg 2020"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Let's start with the linear regression equation:
+</p><p>$$y=\beta_0+\beta_1{}x_{1}\qquad(1)$$
+</p><p>We derive the link function for logistic regression. In linear regression, \(y\) is a continuous variable. Since we want a probability for logistic regression, we will wrap the linear predictor in a logistic function so that the values do not go below 0 or beyond 1. We will denote this as probability with \(p\):
+</p><p>$$p=\frac{1}{1+e^{-(\beta_0+\beta_1{}x_{1})}}\qquad(2)$$
+</p><p>The figure shows the probability that a person, given his/her age, will die within the next five years. We note that changing \(\beta_0\) shifts the curve while changing \(\beta_1\) affects steepness.<sup class="inline-citation"><a href="#van-den-Berg-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="van den Berg 2020"></a></sup> 
+</p><p>Using (1) we can rewrite (2) as:
+</p><p>$$p=\frac{1}{1+e^{-y}}=\frac{e^y}{1+ e^y}\qquad(3)$$
+</p><p>If \(p\) is the probability that an email is spam, then the probability of a non-spam email can be written as:
+</p><p>$$q=1-p=1-\frac{1}{1+e^{-y}}=\frac{1}{1+e^y}\qquad(4)$$
+</p><p>Dividing (3) by (4) we get,
+</p><p>$$\frac{p}{1-p}=e^y$$
+</p><p>Taking natural logarithm on both sides and substituting the value of y we get the <strong>logistic regression equation</strong>,<sup class="inline-citation"><a href="#Analytics-Vidhya-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Analytics Vidhya 2015"></a></sup> 
+</p><p>$$\ln(\frac{p}{1-p})=\beta_0+\beta_1{}x_{1}$$
+</p><p>\(p/(1-p)\) is the <strong>odds ratio</strong>. \(\ln(p/(1-p))\) is the <strong>link function</strong> or <strong>logit function</strong>. The output values from this function are called <strong>logits</strong>.<sup class="inline-citation"><a href="#Analytics-Vidhya-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Analytics Vidhya 2015"></a></sup> <sup class="inline-citation"><a href="#Grace-Martin-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Grace-Martin 2015"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What is the cost function for logistic regression?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="615" height="596" src="/images/article/305/7487.1611214681.s.png" data-fullsrc="/images/article/305/7487.1611214681.png" title="Log loss curve. Source: Mcdonald 2018." alt="Log loss curve. Source: Mcdonald 2018."><div class="uk-thumbnail-caption">Log loss curve. Source: Mcdonald 2018.<sup class="inline-citation"><a href="#Mcdonald-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mcdonald 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A <strong>cost function</strong> quantifies the error between the predicted value and the expected value.<sup class="inline-citation"><a href="#Krzyk-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Krzyk 2018"></a></sup> The weights of features in the model are estimated by minimising or maximising this cost function.
+</p><p>The cost function used in logistic regression is known as <strong>Log Loss</strong> or <strong>Negative Log-Likelihood (<abbr data-title="» Negative Log-Likelihood">NLL</abbr>)</strong> equation. It is the negative average of the log of correctly predicted probabilities for each instance in the training data.<sup class="inline-citation"><a href="#Megha270396-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Megha270396 2020"></a></sup> 
+</p><p>$$-\frac{1}{N}\sum_{i =1}^Ny_i\cdot\ln(p(y_i))+(1-y_i)\cdot\ln(1-p(y_i))$$
+</p><p>Where,
+</p><ul class="list-in-ans">
+<li>\(N\) is the number of training samples</li>
+<li>\(y_i\) is actual value of i'th sample</li>
+<li>\(p(y_i)\) is the predicted probability of the i'th sample</li></ul><p>We simplify this equation for the two possible outcomes for a single training sample:<sup class="inline-citation"><a href="#Reddy-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Reddy 2020"></a></sup> 
+</p><ul class="list-in-ans">
+<li>True output y=1 (positive): \(-(1\cdot\ln(p) + (1–1)\cdot\ln(1-p)) = -ln(p)\)</li>
+<li>True output y=0 (negative): \(-(0\cdot\ln(p) + (1–0)\cdot\ln(1-p)) = -ln(1-p)\)</li></ul><p>Also in the above graph we can see that since the scale is logarithmic the loss decreases slowly as the predicted probability gets closer to the true label. But, as the predicted probability diverges from the true label the loss increases rapidly. This has the effect of heavily penalising incorrect predictions.<sup class="inline-citation"><a href="#Mcdonald-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Mcdonald 2018"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1838</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The logistic function is introduced in a series of three papers by Pierre François Verhulst between 1838 and 1847. He uses it as a model of population growth by adjusting the exponential growth model, under the guidance of Adolphe Quetelet.<sup class="inline-citation"><a href="#Wikipedia-2021c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2021c"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1889</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The term <em>regression</em> is coined by Francis Galton to describe a biological phenomenon. He observes that the heights of descendants of tall ancestors tend to regress down towards a normal average, a phenomenon also known as <em>regression toward the mean</em>.<sup class="inline-citation"><a href="#Wikipedia-2020b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020b"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1943</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Wilson and Worcester use logistic model in bioassay which is the first known application of its kind.<sup class="inline-citation"><a href="#HolyPython-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="HolyPython 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1966</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Cox introduces <strong>multinomial logit model</strong>. This is a step up for logistic regression applications with the logit model.<sup class="inline-citation"><a href="#HolyPython-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="HolyPython 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1973</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Daniel McFadden links the multinomial logit to the <strong>theory of discrete choice</strong>, specifically Luce's choice axiom, showing that the multinomial logit follows from the assumption of independence of irrelevant alternatives and interpreting odds of alternatives as relative preferences. This gives a theoretical foundation for the logistic regression.<sup class="inline-citation"><a href="#Wikipedia-2020a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020a"></a></sup> In 2000, McFadden is awarded Nobel Prize for this contribution.<sup class="inline-citation"><a href="#HolyPython-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="HolyPython 2020"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">Scikit-Learn</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">PyTorch</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">R</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>Scikit-Learn</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2021-01-22</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">from</span> sklearn.<span style="color: black;">datasets</span> <span style="color: #ff7700;font-weight:bold;">import</span> load_iris
+<span style="color: #ff7700;font-weight:bold;">from</span> sklearn.<span style="color: black;">linear_model</span> <span style="color: #ff7700;font-weight:bold;">import</span> LogisticRegression
+&nbsp;
+X<span style="color: #66cc66;">,</span> y <span style="color: #66cc66;">=</span> load_iris<span style="color: black;">(</span>return_X_y<span style="color: #66cc66;">=</span><span style="color: #008000;">True</span><span style="color: black;">)</span>
+clf <span style="color: #66cc66;">=</span> LogisticRegression<span style="color: black;">(</span>random_state<span style="color: #66cc66;">=</span><span style="color: #ff4500;">0</span><span style="color: black;">)</span>.<span style="color: black;">fit</span><span style="color: black;">(</span>X<span style="color: #66cc66;">,</span> y<span style="color: black;">)</span>
+clf.<span style="color: black;">predict</span><span style="color: black;">(</span>X<span style="color: black;">[</span>:<span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> :<span style="color: black;">]</span><span style="color: black;">)</span>
+clf.<span style="color: black;">predict_proba</span><span style="color: black;">(</span>X<span style="color: black;">[</span>:<span style="color: #ff4500;">2</span><span style="color: #66cc66;">,</span> :<span style="color: black;">]</span><span style="color: black;">)</span>
+clf.<span style="color: black;">score</span><span style="color: black;">(</span>X<span style="color: #66cc66;">,</span> y<span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="python" style="font-family:monospace;"><span style="color: #808080; font-style: italic;"># Source: https://towardsdatascience.com/logistic-regression-on-mnist-with-pytorch-b048327f8d19</span>
+<span style="color: #808080; font-style: italic;"># Accessed 2021-01-22</span>
+&nbsp;
+<span style="color: #808080; font-style: italic;"># Logistic Regression on MNIST with PyTorch</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">import</span> torch
+<span style="color: #ff7700;font-weight:bold;">from</span> torch.<span style="color: black;">autograd</span> <span style="color: #ff7700;font-weight:bold;">import</span> Variable
+<span style="color: #ff7700;font-weight:bold;">import</span> torchvision.<span style="color: black;">transforms</span> <span style="color: #ff7700;font-weight:bold;">as</span> transforms
+<span style="color: #ff7700;font-weight:bold;">import</span> torchvision.<span style="color: black;">datasets</span> <span style="color: #ff7700;font-weight:bold;">as</span> dsets
+&nbsp;
+train_dataset <span style="color: #66cc66;">=</span> dsets.<span style="color: black;">MNIST</span><span style="color: black;">(</span>root<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'./data'</span><span style="color: #66cc66;">,</span> train<span style="color: #66cc66;">=</span><span style="color: #008000;">True</span><span style="color: #66cc66;">,</span> 
+                    transform<span style="color: #66cc66;">=</span>transforms.<span style="color: black;">ToTensor</span><span style="color: black;">(</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> download<span style="color: #66cc66;">=</span><span style="color: #008000;">False</span><span style="color: black;">)</span>
+test_dataset <span style="color: #66cc66;">=</span> dsets.<span style="color: black;">MNIST</span><span style="color: black;">(</span>root<span style="color: #66cc66;">=</span><span style="color: #483d8b;">'./data'</span><span style="color: #66cc66;">,</span> train<span style="color: #66cc66;">=</span><span style="color: #008000;">False</span><span style="color: #66cc66;">,</span> 
+                    transform<span style="color: #66cc66;">=</span>transforms.<span style="color: black;">ToTensor</span><span style="color: black;">(</span><span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;
+train_loader <span style="color: #66cc66;">=</span> torch.<span style="color: black;">utils</span>.<span style="color: black;">data</span>.<span style="color: black;">DataLoader</span><span style="color: black;">(</span>dataset<span style="color: #66cc66;">=</span>train_dataset<span style="color: #66cc66;">,</span>
+                    batch_size<span style="color: #66cc66;">=</span>batch_size<span style="color: #66cc66;">,</span> shuffle<span style="color: #66cc66;">=</span><span style="color: #008000;">True</span><span style="color: black;">)</span>
+test_loader <span style="color: #66cc66;">=</span> torch.<span style="color: black;">utils</span>.<span style="color: black;">data</span>.<span style="color: black;">DataLoader</span><span style="color: black;">(</span>dataset<span style="color: #66cc66;">=</span>test_dataset<span style="color: #66cc66;">,</span> 
+                    batch_size<span style="color: #66cc66;">=</span>batch_size<span style="color: #66cc66;">,</span> shuffle<span style="color: #66cc66;">=</span><span style="color: #008000;">False</span><span style="color: black;">)</span>
+&nbsp;
+<span style="color: #ff7700;font-weight:bold;">class</span> LogisticRegression<span style="color: black;">(</span>torch.<span style="color: black;">nn</span>.<span style="color: black;">Module</span><span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">def</span> <span style="color: #0000cd;">__init__</span><span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> input_dim<span style="color: #66cc66;">,</span> output_dim<span style="color: black;">)</span>:
+        <span style="color: #008000;">super</span><span style="color: black;">(</span>LogisticRegression<span style="color: #66cc66;">,</span> <span style="color: #008000;">self</span><span style="color: black;">)</span>.<span style="color: #0000cd;">__init__</span><span style="color: black;">(</span><span style="color: black;">)</span>
+        <span style="color: #008000;">self</span>.<span style="color: black;">linear</span> <span style="color: #66cc66;">=</span> torch.<span style="color: black;">nn</span>.<span style="color: black;">Linear</span><span style="color: black;">(</span>input_dim<span style="color: #66cc66;">,</span> output_dim<span style="color: black;">)</span>
+&nbsp;
+    <span style="color: #ff7700;font-weight:bold;">def</span> forward<span style="color: black;">(</span><span style="color: #008000;">self</span><span style="color: #66cc66;">,</span> x<span style="color: black;">)</span>:
+        outputs <span style="color: #66cc66;">=</span> <span style="color: #008000;">self</span>.<span style="color: black;">linear</span><span style="color: black;">(</span>x<span style="color: black;">)</span>
+        <span style="color: #ff7700;font-weight:bold;">return</span> outputs
+&nbsp;
+batch_size <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">100</span>
+n_iters <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">3000</span>
+epochs <span style="color: #66cc66;">=</span> n_iters / <span style="color: black;">(</span><span style="color: #008000;">len</span><span style="color: black;">(</span>train_dataset<span style="color: black;">)</span> / batch_size<span style="color: black;">)</span>
+input_dim <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">784</span>
+output_dim <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">10</span>
+lr_rate <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">0.001</span>
+&nbsp;
+model <span style="color: #66cc66;">=</span> LogisticRegression<span style="color: black;">(</span>input_dim<span style="color: #66cc66;">,</span> output_dim<span style="color: black;">)</span>
+criterion <span style="color: #66cc66;">=</span> torch.<span style="color: black;">nn</span>.<span style="color: black;">CrossEntropyLoss</span><span style="color: black;">(</span><span style="color: black;">)</span> <span style="color: #808080; font-style: italic;"># computes softmax and then the cross entropy</span>
+optimizer <span style="color: #66cc66;">=</span> torch.<span style="color: black;">optim</span>.<span style="color: black;">SGD</span><span style="color: black;">(</span>model.<span style="color: black;">parameters</span><span style="color: black;">(</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> lr<span style="color: #66cc66;">=</span>lr_rate<span style="color: black;">)</span>
+&nbsp;
+<span style="color: #008000;">iter</span> <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">0</span>
+<span style="color: #ff7700;font-weight:bold;">for</span> epoch <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">range</span><span style="color: black;">(</span><span style="color: #008000;">int</span><span style="color: black;">(</span>epochs<span style="color: black;">)</span><span style="color: black;">)</span>:
+    <span style="color: #ff7700;font-weight:bold;">for</span> i<span style="color: #66cc66;">,</span> <span style="color: black;">(</span>images<span style="color: #66cc66;">,</span> labels<span style="color: black;">)</span> <span style="color: #ff7700;font-weight:bold;">in</span> <span style="color: #008000;">enumerate</span><span style="color: black;">(</span>train_loader<span style="color: black;">)</span>:
+        images <span style="color: #66cc66;">=</span> Variable<span style="color: black;">(</span>images.<span style="color: black;">view</span><span style="color: black;">(</span>-<span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">28</span> * <span style="color: #ff4500;">28</span><span style="color: black;">)</span><span style="color: black;">)</span>
+        labels <span style="color: #66cc66;">=</span> Variable<span style="color: black;">(</span>labels<span style="color: black;">)</span>
+&nbsp;
+        optimizer.<span style="color: black;">zero_grad</span><span style="color: black;">(</span><span style="color: black;">)</span>
+        outputs <span style="color: #66cc66;">=</span> model<span style="color: black;">(</span>images<span style="color: black;">)</span>
+        loss <span style="color: #66cc66;">=</span> criterion<span style="color: black;">(</span>outputs<span style="color: #66cc66;">,</span> labels<span style="color: black;">)</span>
+        loss.<span style="color: black;">backward</span><span style="color: black;">(</span><span style="color: black;">)</span>
+        optimizer.<span style="color: black;">step</span><span style="color: black;">(</span><span style="color: black;">)</span>
+&nbsp;
+        <span style="color: #008000;">iter</span>+<span style="color: #66cc66;">=</span><span style="color: #ff4500;">1</span>
+        <span style="color: #ff7700;font-weight:bold;">if</span> iter%<span style="color: #ff4500;">500</span><span style="color: #66cc66;">==</span><span style="color: #ff4500;">0</span>:
+            <span style="color: #808080; font-style: italic;"># calculate Accuracy</span>
+            correct <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">0</span>
+            total <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">0</span>
+            <span style="color: #ff7700;font-weight:bold;">for</span> images<span style="color: #66cc66;">,</span> labels <span style="color: #ff7700;font-weight:bold;">in</span> test_loader:
+                images <span style="color: #66cc66;">=</span> Variable<span style="color: black;">(</span>images.<span style="color: black;">view</span><span style="color: black;">(</span>-<span style="color: #ff4500;">1</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">28</span>*<span style="color: #ff4500;">28</span><span style="color: black;">)</span><span style="color: black;">)</span>
+                outputs <span style="color: #66cc66;">=</span> model<span style="color: black;">(</span>images<span style="color: black;">)</span>
+                _<span style="color: #66cc66;">,</span> predicted <span style="color: #66cc66;">=</span> torch.<span style="color: #008000;">max</span><span style="color: black;">(</span>outputs.<span style="color: black;">data</span><span style="color: #66cc66;">,</span> <span style="color: #ff4500;">1</span><span style="color: black;">)</span>
+                total+<span style="color: #66cc66;">=</span> labels.<span style="color: black;">size</span><span style="color: black;">(</span><span style="color: #ff4500;">0</span><span style="color: black;">)</span>
+                <span style="color: #808080; font-style: italic;"># for gpu, bring the predicted and labels back to cpu</span>
+                <span style="color: #808080; font-style: italic;"># for python operations to work</span>
+                correct+<span style="color: #66cc66;">=</span> <span style="color: black;">(</span>predicted <span style="color: #66cc66;">==</span> labels<span style="color: black;">)</span>.<span style="color: #008000;">sum</span><span style="color: black;">(</span><span style="color: black;">)</span>
+            accuracy <span style="color: #66cc66;">=</span> <span style="color: #ff4500;">100</span> * correct/total
+            <span style="color: #ff7700;font-weight:bold;">print</span><span style="color: black;">(</span><span style="color: #483d8b;">"Iteration: {}. Loss: {}. Accuracy: {}."</span>.<span style="color: black;">format</span><span style="color: black;">(</span><span style="color: #008000;">iter</span><span style="color: #66cc66;">,</span> loss.<span style="color: black;">item</span><span style="color: black;">(</span><span style="color: black;">)</span><span style="color: #66cc66;">,</span> accuracy<span style="color: black;">)</span><span style="color: black;">)</span>
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="rsplus" style="font-family:monospace;"><span style="color: #228B22;"># Source: https://stats.idre.ucla.edu/r/dae/logit-regression/</span>
+<span style="color: #228B22;"># Accessed 2021-01-22</span>
+&nbsp;
+mydata <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">read.<span style="">csv</span></span><span style="color: #080;">(</span><span style="color: #ff0000;">"https://stats.idre.ucla.edu/stat/data/binary.csv"</span><span style="color: #080;">)</span>
+mydata$rank <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">factor</span><span style="color: #080;">(</span>mydata$rank<span style="color: #080;">)</span>
+mylogit <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">glm</span><span style="color: #080;">(</span>admit ~ gre <span style="color: #080;">+</span> gpa <span style="color: #080;">+</span> <span style="color: #0000FF; font-weight: bold;">rank</span>, <span style="color: #0000FF; font-weight: bold;">data</span> <span style="color: #080;">=</span> mydata, <span style="color: #0000FF; font-weight: bold;">family</span> <span style="color: #080;">=</span> <span style="color: #ff0000;">"binomial"</span><span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #0000FF; font-weight: bold;">summary</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #228B22;"># CIs using profiled log-likelihood</span>
+<span style="color: #0000FF; font-weight: bold;">confint</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #228B22;"># CIs using standard errors</span>
+<span style="color: #0000FF; font-weight: bold;">confint.<span style="">default</span></span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #228B22;"># Analysis</span>
+wald.<span style="">test</span><span style="color: #080;">(</span>b <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">coef</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span>, Sigma <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">vcov</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span>, Terms <span style="color: #080;">=</span> <span style="color: #ff0000;">4</span><span style="color: #080;">:</span><span style="color: #ff0000;">6</span><span style="color: #080;">)</span>
+l <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">cbind</span><span style="color: #080;">(</span><span style="color: #ff0000;">0</span>, <span style="color: #ff0000;">0</span>, <span style="color: #ff0000;">0</span>, <span style="color: #ff0000;">1</span>, <span style="color: #080;">-</span><span style="color: #ff0000;">1</span>, <span style="color: #ff0000;">0</span><span style="color: #080;">)</span>
+wald.<span style="">test</span><span style="color: #080;">(</span>b <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">coef</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span>, Sigma <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">vcov</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span>, L <span style="color: #080;">=</span> l<span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #228B22;"># odds ratios only</span>
+<span style="color: #0000FF; font-weight: bold;">exp</span><span style="color: #080;">(</span><span style="color: #0000FF; font-weight: bold;">coef</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span><span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #228B22;"># odds ratios and 95% CI</span>
+<span style="color: #0000FF; font-weight: bold;">exp</span><span style="color: #080;">(</span><span style="color: #0000FF; font-weight: bold;">cbind</span><span style="color: #080;">(</span>OR <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">coef</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span>, <span style="color: #0000FF; font-weight: bold;">confint</span><span style="color: #080;">(</span>mylogit<span style="color: #080;">)</span><span style="color: #080;">)</span><span style="color: #080;">)</span>
+&nbsp;
+<span style="color: #228B22;"># prediction on new data</span>
+newdata1 <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">with</span><span style="color: #080;">(</span>mydata, <span style="color: #0000FF; font-weight: bold;">data.<span style="">frame</span></span><span style="color: #080;">(</span>gre <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">mean</span><span style="color: #080;">(</span>gre<span style="color: #080;">)</span>, gpa <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">mean</span><span style="color: #080;">(</span>gpa<span style="color: #080;">)</span>, <span style="color: #0000FF; font-weight: bold;">rank</span> <span style="color: #080;">=</span> <span style="color: #0000FF; font-weight: bold;">factor</span><span style="color: #080;">(</span><span style="color: #ff0000;">1</span><span style="color: #080;">:</span><span style="color: #ff0000;">4</span><span style="color: #080;">)</span><span style="color: #080;">)</span><span style="color: #080;">)</span>
+newdata1$rankP <span style="color: #080;">&lt;-</span> <span style="color: #0000FF; font-weight: bold;">predict</span><span style="color: #080;">(</span>mylogit, newdata <span style="color: #080;">=</span> newdata1, type <span style="color: #080;">=</span> <span style="color: #ff0000;">"response"</span><span style="color: #080;">)</span>
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Analytics-Vidhya-2015">
+                  <a rel="nofollow" href="https://www.analyticsvidhya.com/blog/2015/11/beginners-guide-on-logistic-regression-in-r/" data-archivedts="20220119154010">
+            Analytics Vidhya. 2015. "Simple Guide to Logistic Regression in R and Python." Blog, on Analytics Vidhya, November 1. Accessed 2021-01-15
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119154010/https://www.analyticsvidhya.com/blog/2015/11/beginners-guide-on-logistic-regression-in-r/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:40:10 UTC"></i></a></li>
+              <li id="Bock-2018">
+                  <a rel="nofollow" href="https://www.displayr.com/what-is-linear-regression/" data-archivedts="20220119153739">
+            Bock, Tim. 2018. "What is Linear Regression?" Blog, Display R, April 5. Updated 2020-12-09. Accessed 2021-01-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153739/https://www.displayr.com/what-is-linear-regression/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:37:39 UTC"></i></a></li>
+              <li id="Brownlee-2016">
+                  <a rel="nofollow" href="https://machinelearningmastery.com/logistic-regression-for-machine-learning/" data-archivedts="20220119153916">
+            Brownlee, Jason. 2016. "Logistic Regression for Machine Learning." Blog, on Machine Learning Mastery, April 1. Updated 2020-08-15. Accessed 2021-01-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153916/https://machinelearningmastery.com/logistic-regression-for-machine-learning/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:39:16 UTC"></i></a></li>
+              <li id="Goel-2018">
+                  <a rel="nofollow" href="https://magoosh.com/data-science/4-logistic-regressions-examples/" data-archivedts="20220119153904">
+            Goel, Aman. 2018. "4 Logistic Regressions Examples to Help You Understand." Post, on Magoosh, May 21. Accessed 2021-01-07
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153904/https://magoosh.com/data-science/4-logistic-regressions-examples/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:39:04 UTC"></i></a></li>
+              <li id="Grace-Martin-2015">
+                  <a rel="nofollow" href="https://www.theanalysisfactor.com/what-is-logit-function/" data-archivedts="20220119153751">
+            Grace-Martin, Karen. 2015. "What is a Logit Function and Why Use Logistic Regression?" The Analysis Factor, May 11. Updated 2018-12-14. Accessed 2021-01-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153751/https://www.theanalysisfactor.com/what-is-logit-function/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:37:51 UTC"></i></a></li>
+              <li id="HolyPython-2020">
+                  <a rel="nofollow" href="https://holypython.com/log-reg/logistic-regression-history/">
+            HolyPython. 2020. "Logistic Regression History." Blog, on HolyPython, July 29. Accessed at 2021-01-21.
+          </a>
+                </li>
+              <li id="Jaiswal-2021">
+                  <a rel="nofollow" href="https://www.javatpoint.com/linear-regression-vs-logistic-regression-in-machine-learning" data-archivedts="20220119153943">
+            Jaiswal, Sonoo. 2021. "Linear Regression vs Logistic Regression." Tutorial, on Javatpoint. Accessed 2021-01-08
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153943/https://www.javatpoint.com/linear-regression-vs-logistic-regression-in-machine-learning"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:39:43 UTC"></i></a></li>
+              <li id="Krzyk-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/coding-deep-learning-for-beginners-linear-regression-part-2-cost-function-49545303d29f">
+            Krzyk, Kamil. 2018. "Coding Deep Learning for Beginners — Linear Regression (Part 2): Cost Function."towards data science, on Medium, August 8. Accessed 2021-01-18.
+          </a>
+                </li>
+              <li id="Lumen-Learning-2021">
+                  <a rel="nofollow" href="https://courses.lumenlearning.com/odessa-introstats1-1/chapter/introduction-to-logistic-regression-2/" data-archivedts="20220119153740">
+            Lumen Learning. 2021. "Introduction to Logistic Regression." In: Introduction to Statistics, Lumen Learning. Accessed 2021-01-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153740/https://courses.lumenlearning.com/odessa-introstats1-1/chapter/introduction-to-logistic-regression-2/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:37:40 UTC"></i></a></li>
+              <li id="Mcdonald-2018">
+                  <a rel="nofollow" href="https://conorsdatablog.wordpress.com/2018/03/03/log-loss-a-short-note/" data-archivedts="20220119154040">
+            Mcdonald, Conor. 2018. "Log Loss: A short note." Blog, on Wordpress, March 3. Accessed 2021-01-19
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119154040/https://conorsdatablog.wordpress.com/2018/03/03/log-loss-a-short-note/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:40:40 UTC"></i></a></li>
+              <li id="Megha270396-2020">
+                  <a rel="nofollow" href="https://www.analyticsvidhya.com/blog/2020/11/binary-cross-entropy-aka-log-loss-the-cost-function-used-in-logistic-regression/" data-archivedts="20220119154109">
+            Megha270396. 2020. "Binary Cross Entropy aka Log Loss-The cost function used in Logistic Regression." Blog, Analytics Vidhya, November 9. Accessed 2021-01-18
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119154109/https://www.analyticsvidhya.com/blog/2020/11/binary-cross-entropy-aka-log-loss-the-cost-function-used-in-logistic-regression/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:41:09 UTC"></i></a></li>
+              <li id="Molnar-2021">
+                  <a rel="nofollow" href="https://christophm.github.io/interpretable-ml-book/logistic.html" data-archivedts="20211118234318">
+            Molnar, Christoph. 2021. "Interpretable Machine Learning." Github, January 4. Accessed 2021-01-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20211118234318/https://christophm.github.io/interpretable-ml-book/logistic.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2021-11-18 23:43:18 UTC"></i></a></li>
+              <li id="Polamuri-2017">
+                  <a rel="nofollow" href="http://dataaspirant.com/2017/03/02/how-logistic-regression-model-works/" data-archivedts="20220119153808">
+            Polamuri, Saimadhu. 2017. "How the Logistic Regression Model Works." Blog, on Dataspirant, March 2. Accessed 2021-01-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153808/http://dataaspirant.com/2017/03/02/how-logistic-regression-model-works/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:38:08 UTC"></i></a></li>
+              <li id="Reddy-2020">
+                  <a rel="nofollow" href="https://medium.com/analytics-vidhya/understanding-the-loss-function-of-logistic-regression-ac1eec2838ce">
+            Reddy, Sushmith. 2020. "Understanding the log loss function." Analytics Vidhya, on Medium, July 6. Accessed 2021-01-18.
+          </a>
+                </li>
+              <li id="Sheldon-2019">
+                  <a rel="nofollow" href="http://dept.stat.lsa.umich.edu/~kshedden/Courses/Regression_Notes/glm.pdf">
+            Sheldon, Kerby. 2019. "Generalized Linear Models." Notes, Department of Statistics, University of Michigan, December 9. Accessed 2021-01-15
+          </a>
+                </li>
+              <li id="Swaminathan-2018">
+                  <a rel="nofollow" href="https://towardsdatascience.com/logistic-regression-detailed-overview-46c4da4303bc" data-archivedts="20220119153837">
+            Swaminathan, Saishruthi. 2018. "Logistic Regression — Detailed Overview." Towards Data Science, on Medium, March 18. Accessed 2021-01-06.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153837/https://towardsdatascience.com/logistic-regression-detailed-overview-46c4da4303bc"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:38:37 UTC"></i></a></li>
+              <li id="Waseem-2020">
+                  <a rel="nofollow" href="https://www.edureka.co/blog/classification-in-machine-learning/">
+            Waseem, Mohammad. 2020."How To Implement Classification In Machine Learning?." Blog, Edureka.co, July 21. Accessed at 2021-01-05
+          </a>
+                </li>
+              <li id="Wikipedia-2020a">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Logistic_regression" data-archivedts="20220119153820">
+            Wikipedia. 2020a. "Logistic Regression." Wikipedia, December 18. Accessed 2021-01-04.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153820/https://en.wikipedia.org/wiki/Logistic_regression"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:38:20 UTC"></i></a></li>
+              <li id="Wikipedia-2020b">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Regression_analysis" data-archivedts="20220116205948">
+            Wikipedia. 2020b. "Regression analysis." Wikipedia, December 21. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220116205948/https://en.wikipedia.org/wiki/Regression_analysis"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-16 20:59:48 UTC"></i></a></li>
+              <li id="Wikipedia-2021c">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Logistic_function" data-archivedts="20220113093042">
+            Wikipedia. 2021c. "Logistic Function." Wikipedia, January 10. Accessed 2021-01-21.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220113093042/https://en.wikipedia.org/wiki/Logistic_function"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-13 09:30:42 UTC"></i></a></li>
+              <li id="van-den-Berg-2020">
+                  <a rel="nofollow" href="https://www.spss-tutorials.com/logistic-regression/" data-archivedts="20220119153718">
+            van den Berg, Ruben Geert. 2020. "Logistic Regression – Simple Introduction." SPSS Tutorials. Accessed 2021-01-22.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220119153718/https://www.spss-tutorials.com/logistic-regression/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-01-19 15:37:18 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://towardsdatascience.com/probability-concepts-explained-maximum-likelihood-estimation-c7b4342fdbb1">Brooks-Barlett, Jonny. 2018. "Probability concepts explained: Maximum likelihood estimation." Towards Data Science, on Medium, January 3. Accessed 2021-01-18</a></li>
+                                      <li><a rel="nofollow" href="https://www.kdnuggets.com/2019/10/5-classification-evaluation-metrics-every-data-scientist-must-know.html">Agarwal, Rahul. 2019. "The 5 Classification Evaluation Metrics Every Data Scientist Must Know." Blog, on KDnuggets, October. Accessed 2021-01-18</a></li>
+                                      <li><a rel="nofollow" href="https://www.analyticsvidhya.com/blog/2017/09/common-machine-learning-algorithms/">Ray, Sunil. 2017. "Commonly used Machine Learning Algorithms (with Python and R Codes)." Blog, on Analytics Vidhya, September 7. Accessed 2021-01-18</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="barsiwala" src="/images/avatar/user.png" alt="User avatar">
+    <a href="/user/barsiwala" rel="nofollow noindex">barsiwala</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 6
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1537
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 13
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 961
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1261
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                10
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                16
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              2
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              11K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Logistic Regression." Version 10, January 19. Accessed 2026-11-29. https://devopediaorg.github.io/logistic-regression</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    19 Jan 2022</span>
+
+  
+                    <br><br>
+            <a href="#improve-msgs-modal" class="warning-note-bold" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Article Warnings">
+      <i class="uk-icon uk-icon-warning"></i> Improve this article
+    </a>
+      
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 350.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/statistics">statistics</a>
+        <a href="/site-map/browse-articles/classification">classification</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/logistic-regression" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Multinomial Logistic Regression
+    <a href="/site-map/add-article?title=Multinomial%20Logistic%20Regression" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/linear-regression">Linear Regression</a>
+      </li>
+<li>
+          <a href="/types-of-regression">Types of Regression</a>
+      </li>
+<li>
+          <a href="/regression-modelling">Regression Modelling</a>
+      </li>
+<li>
+          Statistical Classification
+    <i class="uk-icon uk-icon-eye-slash add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Login to view unpublished article"></i>
+      </li>
+<li>
+          <a href="/machine-learning-model">Machine Learning Model</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+<div id="improve-msgs-modal" class="uk-modal">
+  <div class="improve-msgs-modal uk-modal-dialog">
+    <a class="uk-modal-close uk-close"></a>    
+    <h2>Article Warnings</h2>
+    <a href=""></a>    
+    <ul>
+            <li>In References, replace these sub-standard sources: javatpoint.com, Edureka.co, edureka.co</li>
+          </ul>
+  </div>
+</div>
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116641e61f0.b4b9e0b131f0f279bc3f5fe102ba6ada">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116641e61f0.b4b9e0b131f0f279bc3f5fe102ba6ada">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

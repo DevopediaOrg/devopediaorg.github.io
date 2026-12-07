@@ -1,0 +1,1446 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, nagkumar, devbot5S">
+    <meta name="description" content="To write good software, developers have to follow best practices: architecture, design patterns, code structure, naming convention, coding guidelines, test coverage, documentation, etc. In practice, business needs may push developers to release a functioning product as quickly as possible. Developers may violate the best practices, hoping to make improvements at a later time. When this happens we have technical debt.">
+    <title>Technical Debt</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/technical-debt" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://www.youtube.com">
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.doubleclick.net">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link rel="preconnect" href="https://www.google.com">
+        <link rel="preconnect" href="https://i.ytimg.com">
+        <link rel="preconnect" href="https://yt3.ggpht.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Technical Debt">
+          <meta property="og:description" content="To write good software, developers have to follow best practices: architecture, design patterns, code structure, naming convention, coding guidelines, test coverage, documentation, etc. In practice, business needs may push developers to release a functioning product as quickly as possible. Developers may violate the best practices, hoping to make improvements at a later time. When this happens we have technical debt.">
+          <meta property="og:url" content="https://devopediaorg.github.io/technical-debt">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, nagkumar, devbot5S">
+          <meta property="article:published_time" content="2020-07-07T08:57:57Z">
+          <meta property="article:modified_time" content="2022-02-15T11:54:19Z">
+          <meta property="og:updated_time" content="2022-02-15T11:54:19Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/211/1799.1594111209.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/211/1799.1594111209.png">
+          <meta property="og:image:alt" content="Technical debt in a vicious cycle.  Source: http://www.designsmells.com/articles/four-strategies-for-managing-technical-debt/">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="To write good software, developers have to follow best practices: architecture, design patterns, code structure, naming convention, coding guidelines, test coverage, documentation, etc. In practice, business needs may push developers to release a functioning product as quickly as possible. Developers may violate the best practices, hoping to make improvements at a later time. When this happens we have technical debt.">
+          <meta name="twitter:title" content="Technical Debt">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/211/1799.1594111209.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/technical-debt"
+    },
+    "headline": "Technical Debt",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/211/1799.1594111209.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, nagkumar, devbot5S"
+    },
+    "keywords": "system, software quality, software engineering",
+    "wordcount": "1734",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/technical-debt",
+    "datePublished": "2020-07-07T08:57:57Z",
+    "dateCreated": "2019-08-22T06:55:32Z",
+    "dateModified": "2022-02-15T11:54:19Z",
+    "description": "To write good software, developers have to follow best practices: architecture, design patterns, code structure, naming convention, coding guidelines, test coverage, documentation, etc. In practice, business needs may push developers to release a functioning product as quickly as possible. Developers may violate the best practices, hoping to make improvements at a later time. When this happens we have technical debt."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11645b07b76.fb2e4d160d78cd425a8c6a951247cefc">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11645b07b76.fb2e4d160d78cd425a8c6a951247cefc">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Technical Debt</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="211" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we call technical debt a "debt"?</a></li>
+            <li><a href="#qst-ans-1">What's principal and interest with respect to technical debt?</a></li>
+            <li><a href="#qst-ans-2">How does technical debt arise in a project?</a></li>
+            <li><a href="#qst-ans-3">What are the different types of technical debt?</a></li>
+            <li><a href="#qst-ans-4">Could you share some case studies of technical debt?</a></li>
+            <li><a href="#qst-ans-5">What are the consequences of technical debt?</a></li>
+            <li><a href="#qst-ans-6">How can I manage technical debt within my project?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/software%20quality">software quality</a>
+        <a href="/site-map/browse-articles/software%20engineering">software engineering</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/technical-debt" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Clean Code
+    <a href="/site-map/add-article?title=Clean%20Code" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Code Smell
+    <a href="/site-map/add-article?title=Code%20Smell" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/code-refactoring">Code Refactoring</a>
+      </li>
+<li>
+      Software Product Metrics
+    <a href="/site-map/add-article?title=Software%20Product%20Metrics" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Software Reengineering
+    <a href="/site-map/add-article?title=Software%20Reengineering" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Cyclomatic Complexity
+    <a href="/site-map/add-article?title=Cyclomatic%20Complexity" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2022-02-15 11:54:19</span>
+    <div class="pull-right" data-id="211" data-vid="3370"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3370,2117</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,3370</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+      </div>
+      Migrating blockquotes to markdown syntax
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2020-07-15 08:02:34</span>
+    <div class="pull-right" data-id="211" data-vid="2117"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2117,2113</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,2117</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding question about interest and principal.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2020-07-07 08:57:57</span>
+    <div class="pull-right" data-id="211" data-vid="2113"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2113,2112</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,2113</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing the article. Images added. Publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2020-07-06 08:33:25</span>
+    <div class="pull-right" data-id="211" data-vid="2112"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">2112,1576</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,2112</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Changed title and scope of article. See Also updated. Questions identified. Tags identified. Work in progress.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-09-04 11:30:47</span>
+    <div class="pull-right" data-id="211" data-vid="1576"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1576,1563</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1576</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/nagkumar" rel="nofollow noindex">nagkumar</a><br>
+      </div>
+      edit
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-08-22 06:55:32</span>
+    <div class="pull-right" data-id="211" data-vid="1563"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1563</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/nagkumar" rel="nofollow noindex">nagkumar</a><br>
+      </div>
+      Establish proof that high technical debt can lead to security breaches
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3370" class="">2022-02-15 11:54:19 by devbot5S</option>
+                                <option value="2117" class="">2020-07-15 08:02:34 by arvindpdmn</option>
+                                <option value="2113" class="">2020-07-07 08:57:57 by arvindpdmn</option>
+                                <option value="2112" class="">2020-07-06 08:33:25 by arvindpdmn</option>
+                                <option value="1576" class="">2019-09-04 11:30:47 by nagkumar</option>
+                                <option value="1563" class="">2019-08-22 06:55:32 by nagkumar</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="369.0" class=" " data-edittext="@nagkumar Cool! Nice list of tools. It can be a separate article or included in this article. Send the link to source here.">
+  <div class="item-head">
+        <span class="">2020-07-07 09:45:59</span>
+    <div class="pull-right" data-id="369" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  @nagkumar Cool! Nice list of tools. It can be a separate article or included in this article. Send the link to source here.<br>
+</li>
+<li id="368.0" class=" " data-edittext="Some of the tools to control techdebt are 
+
+
+AdaTEST
+Agosense
+Amazon Code Guru
+Android lint
+API Linter- Google
+Appscan  - IBM/HCL
+AQTime
+arachni-scanner
+Barkeep
+Black duck
+blubracket.com
+Brakeman
+bugcrowd.com
+Bundler-audit
+Byecycle
+Cantata
+CAST
+Checkmarks
+Checkstyle
+ckjm
+Clang Static Analyzer
+Classycle
+Clirr
+cloc
+Closure Compiler
+Cloudsek
+Cobertura
+Codacy
+Code Architect
+Code Sight
+codebrag Code Review
+Codeclimate
+CODECOUNT
+CodeCov
+CodeDx
+CodeFactor.io
+CodePro Analytix
+CodeSonar
+Codestriker
+Complexian
+Condenser
+Contrast Security
+Coqua
+Coverty
+CPD
+CppCheck
+CppDepend
+Crap4j
+Crowdstrike
+Crucible
+CVE
+CWE
+DashO
+DCD
+deepsource.io
+DefenseCode (ThunderScan)
+Dependabot
+Dependency Finder
+DependencyCheck
+Dependometer
+designite-tools
+DoctorJ
+Dotfuscator
+Eclipse Code metrics
+Eclipse Metrics plugin
+EDoC++
+ELOCC
+Embedded Office
+Embold
+Emma
+ESC/Java2
+ESCJ
+ESLint
+ESLint-config-airbnb
+find-sec-bugs
+findBugs
+findSecBugs
+Flawfinder
+Fortify
+FxCop
+Gerrit
+Gerrit Code Review
+getcodeflow.com
+GitHub Code Review
+GrammaTech Binary Code Analysis
+GraphQL Doctor
+Hammurapi
+HCC-Embedded
+Hdivsecurity
+Helix Swarm
+Imagix 4D
+Infer - FB
+InsiderCLI
+InstaBug
+Insure++ (Parasoft)
+IntelliJ
+JaCoCO
+Jalopy
+Jameleon
+Japicmp
+JarAnalyzer
+JArchitect
+JavaNCSS
+JBoss Tattletale
+JCSC
+Jdepend
+JDiff
+JLint
+jslint
+Jsparrow
+Jtest (Parasoft)
+Jtracert
+Juliet Test Suite(samate.nist.gov)
+Kiuwan
+klockworks
+Kritika
+Lattix Architect
+LDRA
+lgtm.com
+Lint-Staged&nbsp;
+Lint4j
+LOCC
+LOCM
+Macker
+Mendor io
+Metrics Reloaded
+Monits
+NCSS
+NDepend
+Neuralegion
+npm-audit
+NVD
+OSS Support
+OverOps
+OWASP Dependency-Check
+OWASP-ZAP
+Panopticon
+PathFinder
+PCLink
+Peer Review Plugin
+Phabricator
+Phabricator Differential Code Review
+PHP_CodeSniffer
+PHPcodechecker
+Piranha:Uber
+Pixy
+PMD
+Polyspace Code Prover
+PreEmptive
+Prettier  (Code Beautifiers/Formatters)
+PRQA – QAC
+Puffinsecurity
+PVS-Studio
+PyChecker
+PyFlakes
+PyLint,
+QALab
+QJ-Pro
+Reek
+Regression Testing
+Relief
+ReSharper
+Reshift -ML
+Review Assistant
+Review Board
+Review Board Code Review
+Reviewable
+Rhodecode
+Robocop.
+samate.nist.gov
+Sapphire
+sealights
+Securego
+SensioLabs Insight
+Simian
+SLOCCount
+Snappycodeaudit
+Snappytick
+Snyk
+snyk.io
+Socomo
+Softagram
+Sonar/SonarQube
+SonarGraph
+Sonatype
+Soot
+Sourcegraph - Source Search
+sourcelevel.io
+SourceMonitor
+Spectra YAML Linter
+Splint
+Spoon
+SpotBugs
+squale.org
+Squish Coco
+Squish GUI Tester
+Statistic
+Stingray Studio
+Structure101
+Stryker
+StyleCop
+SuperTest
+Swift lint
+Testwell
+Tiobe
+Total View
+Trivy
+UCDetector
+Understand
+undo.io
+Veracode
+verimatrix
+Versions Maven Plugin
+VisualCodeGrepper
+WebGoat
+WhiteSource
+Xradar
+
+See if you wish to put this info, I can share the slide of the same too">
+  <div class="item-head">
+        <span class="">2020-07-07 09:43:06</span>
+    <div class="pull-right" data-id="368" data-vid="0">Further Reading<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/nagkumar" rel="nofollow noindex">nagkumar</a><br>
+  </div>
+  Some of the tools to control techdebt are <br><br><br>AdaTEST<br>Agosense<br>Amazon Code Guru<br>Android lint<br>API Linter- Google<br>Appscan  - IBM/HCL<br>AQTime<br>arachni-scanner<br>Barkeep<br>Black duck<br>blubracket.com<br>Brakeman<br>bugcrowd.com<br>Bundler-audit<br>Byecycle<br>Cantata<br>CAST<br>Checkmarks<br>Checkstyle<br>ckjm<br>Clang Static Analyzer<br>Classycle<br>Clirr<br>cloc<br>Closure Compiler<br>Cloudsek<br>Cobertura<br>Codacy<br>Code Architect<br>Code Sight<br>codebrag Code Review<br>Codeclimate<br>CODECOUNT<br>CodeCov<br>CodeDx<br>CodeFactor.io<br>CodePro Analytix<br>CodeSonar<br>Codestriker<br>Complexian<br>Condenser<br>Contrast Security<br>Coqua<br>Coverty<br>CPD<br>CppCheck<br>CppDepend<br>Crap4j<br>Crowdstrike<br>Crucible<br>CVE<br>CWE<br>DashO<br>DCD<br>deepsource.io<br>DefenseCode (ThunderScan)<br>Dependabot<br>Dependency Finder<br>DependencyCheck<br>Dependometer<br>designite-tools<br>DoctorJ<br>Dotfuscator<br>Eclipse Code metrics<br>Eclipse Metrics plugin<br>EDoC++<br>ELOCC<br>Embedded Office<br>Embold<br>Emma<br>ESC/Java2<br>ESCJ<br>ESLint<br>ESLint-config-airbnb<br>find-sec-bugs<br>findBugs<br>findSecBugs<br>Flawfinder<br>Fortify<br>FxCop<br>Gerrit<br>Gerrit Code Review<br>getcodeflow.com<br>GitHub Code Review<br>GrammaTech Binary Code Analysis<br>GraphQL Doctor<br>Hammurapi<br>HCC-Embedded<br>Hdivsecurity<br>Helix Swarm<br>Imagix 4D<br>Infer - FB<br>InsiderCLI<br>InstaBug<br>Insure++ (Parasoft)<br>IntelliJ<br>JaCoCO<br>Jalopy<br>Jameleon<br>Japicmp<br>JarAnalyzer<br>JArchitect<br>JavaNCSS<br>JBoss Tattletale<br>JCSC<br>Jdepend<br>JDiff<br>JLint<br>jslint<br>Jsparrow<br>Jtest (Parasoft)<br>Jtracert<br>Juliet Test Suite(samate.nist.gov)<br>Kiuwan<br>klockworks<br>Kritika<br>Lattix Architect<br>LDRA<br>lgtm.com<br>Lint-Staged&nbsp;<br>Lint4j<br>LOCC<br>LOCM<br>Macker<br>Mendor io<br>Metrics Reloaded<br>Monits<br>NCSS<br>NDepend<br>Neuralegion<br>npm-audit<br>NVD<br>OSS Support<br>OverOps<br>OWASP Dependency-Check<br>OWASP-ZAP<br>Panopticon<br>PathFinder<br>PCLink<br>Peer Review Plugin<br>Phabricator<br>Phabricator Differential Code Review<br>PHP_CodeSniffer<br>PHPcodechecker<br>Piranha:Uber<br>Pixy<br>PMD<br>Polyspace Code Prover<br>PreEmptive<br>Prettier  (Code Beautifiers/Formatters)<br>PRQA – QAC<br>Puffinsecurity<br>PVS-Studio<br>PyChecker<br>PyFlakes<br>PyLint,<br>QALab<br>QJ-Pro<br>Reek<br>Regression Testing<br>Relief<br>ReSharper<br>Reshift -ML<br>Review Assistant<br>Review Board<br>Review Board Code Review<br>Reviewable<br>Rhodecode<br>Robocop.<br>samate.nist.gov<br>Sapphire<br>sealights<br>Securego<br>SensioLabs Insight<br>Simian<br>SLOCCount<br>Snappycodeaudit<br>Snappytick<br>Snyk<br>snyk.io<br>Socomo<br>Softagram<br>Sonar/SonarQube<br>SonarGraph<br>Sonatype<br>Soot<br>Sourcegraph - Source Search<br>sourcelevel.io<br>SourceMonitor<br>Spectra YAML Linter<br>Splint<br>Spoon<br>SpotBugs<br>squale.org<br>Squish Coco<br>Squish GUI Tester<br>Statistic<br>Stingray Studio<br>Structure101<br>Stryker<br>StyleCop<br>SuperTest<br>Swift lint<br>Testwell<br>Tiobe<br>Total View<br>Trivy<br>UCDetector<br>Understand<br>undo.io<br>Veracode<br>verimatrix<br>Versions Maven Plugin<br>VisualCodeGrepper<br>WebGoat<br>WhiteSource<br>Xradar<br><br>See if you wish to put this info, I can share the slide of the same too<br>
+</li>
+<li id="367.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+References: 429 HTTP response: https://www.youtube.com/watch?v=pqeJFYwnkjE
+">
+  <div class="item-head">
+        <span class="">2020-07-07 08:58:33</span>
+    <div class="pull-right" data-id="367" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>References: 429 HTTP response: <a rel="nofollow noopener" href="https://www.youtube.com/watch?v=pqeJFYwnkjE" target="_blank">https://www.youtube.com/watch?v=pqeJFYwnkjE</a>
+<br><br>
+</li>
+<li id="301.0" class=" " data-edittext="This is a reminder to complete this article.">
+  <div class="item-head">
+        <span class="">2019-12-03 04:30:11</span>
+    <div class="pull-right" data-id="301" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  This is a reminder to complete this article.<br>
+</li>
+<li id="259.0" class=" " data-edittext="For minor edits while article is being written, save as draft. Only you can see the draft. Once it&amp;#039;s ready for review, you can save as a new version.">
+  <div class="item-head">
+        <span class="">2019-09-06 05:19:54</span>
+    <div class="pull-right" data-id="259" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  For minor edits while article is being written, save as draft. Only you can see the draft. Once it's ready for review, you can save as a new version.<br>
+</li>
+<li id="257.0" class="last-one " data-edittext="Nice topic. We&amp;#039;ll have separate articles on technical debt and security. In this article, you can explore the intersection of the two.
+Please identify the questions first. Once we review that, you can start researching and writing.">
+  <div class="item-head">
+        <span class="">2019-08-22 10:18:54</span>
+    <div class="pull-right" data-id="257" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  Nice topic. We'll have separate articles on technical debt and security. In this article, you can explore the intersection of the two.<br>Please identify the questions first. Once we review that, you can start researching and writing.<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 418.5px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">Why do we call technical debt a "debt"?</a></li>
+            <li><a href="#qst-ans-1">What's principal and interest with respect to technical debt?</a></li>
+            <li><a href="#qst-ans-2">How does technical debt arise in a project?</a></li>
+            <li><a href="#qst-ans-3">What are the different types of technical debt?</a></li>
+            <li><a href="#qst-ans-4">Could you share some case studies of technical debt?</a></li>
+            <li><a href="#qst-ans-5">What are the consequences of technical debt?</a></li>
+            <li><a href="#qst-ans-6">How can I manage technical debt within my project?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="960" height="510" src="/images/article/211/6603.1594111173.s.png" data-fullsrc="/images/article/211/6603.1594111173.png" title="Technical debt as cruft. Source: Fowler 2019." alt="Technical debt as cruft. Source: Fowler 2019."><div class="uk-thumbnail-caption">Technical debt as cruft. Source: Fowler 2019.<sup class="inline-citation"><a href="#Fowler-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>To write good software, developers have to follow best practices: architecture, design patterns, code structure, naming convention, coding guidelines, test coverage, documentation, etc. In practice, business needs may push developers to release a functioning product as quickly as possible. Developers may violate the best practices, hoping to make improvements at a later time. When this happens we have <strong>technical debt</strong>.<sup class="inline-citation"><a href="#Jarosz-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jarosz 2019"></a></sup> 
+</p><p>The goal is not to eliminate technical debt. We accept technical debt in the short term and manage it in the long term.<sup class="inline-citation"><a href="#Zazworka-and-Seaman-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zazworka and Seaman 2012, slide 43"></a></sup> If it's ignored, problems will accumulate until demoralized developers, missed deadlines, unhappy customers and increasing costs drive the product out of the market.<sup class="inline-citation"><a href="#Jarosz-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jarosz 2019"></a></sup> 
+</p><p>The problems indicated by technical debt are related to many other terms: software maintenance, software evolution, software aging, code decay, code reengineering, design smells, code refactoring,<sup class="inline-citation"><a href="#Jarosz-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jarosz 2019"></a></sup> deficit programming, and technical inflation.<sup class="inline-citation"><a href="#Fowler-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2019"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>Why do we call technical debt a "debt"?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><div class="video-embed"><iframe class="uk-responsive-width" src="https://www.youtube.com/embed/pqeJFYwnkjE" title="Embedded video" allowfullscreen=""></iframe></div><div class="uk-thumbnail-caption">Cunningham explains the debt metaphor. Source: Cunningham 2009.<sup class="inline-citation"><a href="#Cunningham-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cunningham 2009"></a></sup> </div></figure><p>The debt metaphor comes from finance. It's common for companies to borrow money to grow faster and capture the market quickly. However, this debt has to be eventually repaid with interest. The longer the company delays the repayment, the more it pays in terms of interest. Ward Cunningham applied this debt metaphor to technology, more specifically to software development.<sup class="inline-citation"><a href="#Jarosz-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jarosz 2019"></a></sup> 
+</p><p>Due to various reasons, developers might not adopt the best approach to build their product. They might release the product even when they don't understand some parts of it. This is the debt they acquire in the hope that they will fix these issues in a future release. Bad code and poor understanding of that code lead to more time and effort to add new features.<sup class="inline-citation"><a href="#Cunningham-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cunningham 2009"></a></sup> This is the interest paid on the debt.<sup class="inline-citation"><a href="#Fowler-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2019"></a></sup> An hour saved today would require more than an hour tomorrow to fix the problem.<sup class="inline-citation"><a href="#Dietrich-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dietrich 2016"></a></sup> 
+</p><p>Code refactoring leads to better design that's easy to understand and maintain. However, the longer they postpone this refactoring, the more difficult it becomes to refactor, just as interest payments continue to grow in financial debt.<sup class="inline-citation"><a href="#Jarosz-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jarosz 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What's principal and interest with respect to technical debt?</article-question>
+          <article-answer><p>In finance, when we borrow money, the principal has to be paid along with interest. The longer we delay the payment of principal, the more interest we pay.
+</p><p>In technical debt, suppose we keep working with poor code, design or documentation. <strong>Interest</strong> is the extra effort we pay to maintain the software. As the software gets more complex with each release, interest keeps going up.<sup class="inline-citation"><a href="#Wolff-and-Johann-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wolff and Johann 2013"></a></sup> 
+</p><p>Instead, we could refactor the code incrementally and make it better for future maintenance. <strong>Principal</strong> is therefore the cost of refactoring. Paying the principal today reduces future interest payments (extra effort).<sup class="inline-citation"><a href="#Wolff-and-Johann-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wolff and Johann 2013"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How does technical debt arise in a project?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1776" height="680" src="/images/article/211/1799.1594111209.s.png" data-fullsrc="/images/article/211/1799.1594111209.png" title="Technical debt in a vicious cycle. Source: Sharma 2018." alt="Technical debt in a vicious cycle. Source: Sharma 2018."><div class="uk-thumbnail-caption">Technical debt in a vicious cycle. Source: Sharma 2018.<sup class="inline-citation"><a href="#Sharma-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sharma 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Technical debt could arise due to "business pressure, incorrect design decisions, postponing refactoring indefinitely, updating dependencies or simply the lack of experience of the developer".<sup class="inline-citation"><a href="#Jarosz-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jarosz 2019"></a></sup> Bad practices can lead to technical debt: starting development without proper design, lack of testing, poor documentation, or poor collaboration.<sup class="inline-citation"><a href="#Wikipedia-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wikipedia 2020"></a></sup> 
+</p><p>A software product may start with a clean design but incur technical debt as requirements change. Sometimes a software component could undergo a number of incremental changes made by multiple developers. These developers may not fully understand that component or its original purpose. Some call this "bit rot technical debt". Coding by copy-paste is a symptom.<sup class="inline-citation"><a href="#FirstMark-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="FirstMark 2018"></a></sup> 
+</p><p>Sometimes a third-party software is upgraded in an incompatible manner, such as Magento 1.x to 2.0. All websites using Magento 1.x now have a technical debt since there's no simple upgrade path.<sup class="inline-citation"><a href="#Bollinger-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bollinger 2016"></a></sup> 
+</p><p>Consider a web application. Though Ajax might be the right approach, it would take longer to develop. So developers use frames instead. This is a conscious decision that incurs technical debt. Developers must still implement a clean solution that can be migrated to Ajax easily in a future release.<sup class="inline-citation"><a href="#Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Martin 2009"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>What are the different types of technical debt?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="512" height="384" src="/images/article/211/2424.1594111228.s.png" data-fullsrc="/images/article/211/2424.1594111228.png" title="The four quadrants of technical debt. Source: Fowler 2009." alt="The four quadrants of technical debt. Source: Fowler 2009."><div class="uk-thumbnail-caption">The four quadrants of technical debt. Source: Fowler 2009.<sup class="inline-citation"><a href="#Fowler-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2009"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Back in 2009, Martin Fowler identified four types of technical debt:<sup class="inline-citation"><a href="#Fowler-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2009"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Reckless &amp; Deliberate</strong>: Developers are aware of good design practices but deliberately choose to ignore them and produce messy code. This leads to excessive interest payments and long time to payback the principal.</li>
+<li><strong>Reckless &amp; Inadvertent</strong>: Developers are clueless about good design practices and produce messy code.</li>
+<li><strong>Prudent &amp; Deliberate</strong>: Developers willing incur debt because they estimate that interest payments are small (rarely touched code). They do a cost-benefit analysis and accept the debt if it can be overcome.</li>
+<li><strong>Prudent &amp; Inadvertent</strong>: This is often retrospective in nature. Developers release clean code but later realize that they could have done it differently. This is inadvertent debt. Developers are constantly learning and trying to improve their code. As systems evolve and requirements change, developers may find better designs.<sup class="inline-citation"><a href="#FirstMark-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="FirstMark 2018"></a></sup> </li></ul><p>From the perspective of interest payment, we could classify technical debt as <strong>eventually repaid</strong> (refactoring on a daily basis, debt tends to zero), <strong>sustainable</strong> (refactoring regularly, debt is constant) or <strong>compound growth</strong> (adding new features but not refactoring, exponential growth of debt).<sup class="inline-citation"><a href="#Bulaty-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bulaty 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you share some case studies of technical debt?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1017" height="598" src="/images/article/211/4769.1594111349.s.png" data-fullsrc="/images/article/211/4769.1594111349.png" title="Everyday indicators of technical debt. Source: Zazworka and Seaman 2012, slide 16." alt="Everyday indicators of technical debt. Source: Zazworka and Seaman 2012, slide 16."><div class="uk-thumbnail-caption">Everyday indicators of technical debt. Source: Zazworka and Seaman 2012, slide 16.<sup class="inline-citation"><a href="#Zazworka-and-Seaman-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zazworka and Seaman 2012, slide 16"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>According to a study by Stripe, developers spend nearly half their time fighting with technical debt. They estimated that this amounts to $85 billion in annual cost.<sup class="inline-citation"><a href="#Kolakowski-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kolakowski 2018"></a></sup> 
+</p><p>Another study of large software organizations showed that 25% of development time is the cost of technical debt. Only some used backlogs and static analyzers to manage technical debt. Very few had a systematic process for addressing technical debt.<sup class="inline-citation"><a href="#Martini-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Martini et al. 2018"></a></sup> 
+</p><p>Twitter's platform was built on Ruby on Rails that was hard to optimize for search performance. Twitter solved this by eventually switching to a Java server, thus paying off its technical debt.<sup class="inline-citation"><a href="#Smith-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Smith 2019"></a></sup> 
+</p><p>A Canadian company successfully released a product locally. When they expanded to the rest of Canada, they had to cater to 20% of French-speaking Canadians. They quickly solved this by using a global flag and lots of if-else statements in code. Later they got an order from Japan. Had they made their software multilingual earlier, they could have easily updated their software for Japanese or any other language.<sup class="inline-citation"><a href="#Ozkaya-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ozkaya 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>What are the consequences of technical debt?</article-question>
+          <article-answer><p>If not managed, technical debt has long term effects on the product. It becomes difficult to add features or improve the product. More time is spent on paying off the interest. Any change implies higher costs. As product quality deteriorates, system outages or security breaches can lead to lost sales or fines.<sup class="inline-citation"><a href="#Smith-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Smith 2019"></a></sup> The cost of a quick release might be poor design, more bugs, volatile performance, and insufficient testing.<sup class="inline-citation"><a href="#Jensen-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jensen 2018"></a></sup> 
+</p><p>Technical debt has a human cost too. Developers become unhappy. Adding new features becomes a pain. Even when new developers are hired, it takes time to explain what the code does or why it's so messy. New developers could start blaming older developers for the technical debt. Teamwork suffers.<sup class="inline-citation"><a href="#Dietrich-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dietrich 2016"></a></sup> 
+</p><p>Crippling technical debt might force the team to postpone big changes. They might not adopt latest technologies or upgrade to the latest versions of third-party libraries. Developers might get stuck with outdated frameworks and have no opportunity to upgrade their skills. They may even leave for better opportunities elsewhere.<sup class="inline-citation"><a href="#Dietrich-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dietrich 2016"></a></sup> 
+</p><p>Ultimately, these problems can be related to business risk, cost, sales, and employee retention.<sup class="inline-citation"><a href="#Eland-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Eland 2019"></a></sup> Technical debt gives developers a language to communicate clearly with business folks.<sup class="inline-citation"><a href="#Fowler-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2009"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>How can I manage technical debt within my project?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1145" height="680" src="/images/article/211/5996.1594111367.s.png" data-fullsrc="/images/article/211/5996.1594111367.png" title="Technical debt if not managed grows over time. Source: Frederick 2018." alt="Technical debt if not managed grows over time. Source: Frederick 2018."><div class="uk-thumbnail-caption">Technical debt if not managed grows over time. Source: Frederick 2018.<sup class="inline-citation"><a href="#Frederick-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Frederick 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Technical debt when addressed early requires only some code refactoring. If this is postponed, a more expensive rewrite may be needed.<sup class="inline-citation"><a href="#Frederick-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Frederick 2018"></a></sup> 
+</p><p>As in financial debt, it's better to pay off the principal to save on future interest payments.<sup class="inline-citation"><a href="#Zazworka-and-Seaman-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zazworka and Seaman 2012, slide 43"></a></sup> In other words, developers must <strong>continuously refactor code</strong>. If a new feature takes three days, a developer could take an extra day to refactor. This might simplify the current feature and make the code easier to work with for the future.<sup class="inline-citation"><a href="#Fowler-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2019"></a></sup> 
+</p><p>Once code is shipped to customers, developers are reluctant to change it, for the fear of breaking system behaviour. The solution is to add <strong>more tests</strong>.<sup class="inline-citation"><a href="#Rawsthorne-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rawsthorne 2015"></a></sup> In fact, technical debt implies a more disciplined approach towards refactoring and testing.<sup class="inline-citation"><a href="#Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Martin 2009"></a></sup> 
+</p><p>Developers should follow <strong>good design practices</strong>: reuse rather than duplicate code; design highly cohesive and loosely coupled modules; name variable, classes and methods to reveal intention; document the code; organize code reviews.<sup class="inline-citation"><a href="#Rawsthorne-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Rawsthorne 2015"></a></sup> 
+</p><p>Unlike bugs, technical debt is often invisible.<sup class="inline-citation"><a href="#Frederick-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Frederick 2018"></a></sup> <strong>Tools</strong> such as <em>Designite</em> can help identify and track debt. Prioritize high-interest debts for refactoring.<sup class="inline-citation"><a href="#Coding-Sans-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Coding Sans 2020"></a></sup> Motivate and reward developers for refactoring.<sup class="inline-citation"><a href="#Sharma-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sharma 2018"></a></sup> </p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">1992</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Ward Cunningham coins the term <strong>Technical Debt</strong><sup class="inline-citation"><a href="#Jarosz-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Jarosz 2019"></a></sup> while working on WyCASH+, a financial software written in Smalltalk and employing object-oriented programming. He notes that it's important to revise and rewrite code towards better understanding. He also notes,<sup class="inline-citation"><a href="#Cunningham-1992" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Cunningham 1992"></a></sup></p><blockquote>A little debt speeds development so long as it is paid back promptly with a rewrite. … The danger occurs when the debt is not repaid. Every minute spent on not-quite-right code counts as interest on that debt.</blockquote></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2001</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><strong>The Agile Manifesto</strong> is signed. In the following years, as the Agile software movement gains adoption, it also brings more visibility to technical debt. Technical debt becomes an essential concept of software engineering.<sup class="inline-citation"><a href="#Codabux-and-Williams-2013" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Codabux and Williams 2013, sec. I"></a></sup> Agile is about faster development and responding quickly to customer needs. This focus on short-term deliveries should not compromise long-term goals. It's in this context that technical debt becomes relevant in Agile.<sup class="inline-citation"><a href="#Martini-and-Bosch-2015" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Martini and Bosch 2015, sec. I"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Robert C. Martin (commonly called Uncle Bob) makes the point that technical debt is incurred due to real-world constraints. It's risky but could be beneficial. It requires discipline and clean coding. <strong>Messy code</strong> is not technical debt. Messy code is due to laziness and unprofessionalism.<sup class="inline-citation"><a href="#Martin-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Martin 2009"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2009</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Martin Fowler expands on Uncle Bob's explanation of technical debt. In the process, he identifies the <strong>four quadrants</strong> of technical debt. He also notes that technical debt is a useful metaphor when communicating with non-technical people.<sup class="inline-citation"><a href="#Fowler-2009" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Fowler 2009"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2016</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="976" height="591" src="/images/article/211/3377.1594111385.s.png" data-fullsrc="/images/article/211/3377.1594111385.png" title="Frequency of types of technical debt in embedded systems. Source: Ampatzoglou et al. 2016, fig. 1." alt="Frequency of types of technical debt in embedded systems. Source: Ampatzoglou et al. 2016, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Frequency of types of technical debt in embedded systems. Source: Ampatzoglou et al. 2016, fig. 1.<sup class="inline-citation"><a href="#Ampatzoglou-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ampatzoglou et al. 2016, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>At the <abbr data-title="» Institute of Electrical and Electronics Engineers">IEEE</abbr> 8th International Workshop on Managing Technical Debt, researchers present their findings on <strong>technical debt in embedded systems</strong>. They find that test, architecture and code debts are more common. In embedded systems, runtime aspects are prioritized higher than design aspects. When the expected lifetime of a component is more than ten years, its maintainability is more seriously considered.<sup class="inline-citation"><a href="#Ampatzoglou-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ampatzoglou et al. 2016, fig. 1"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Ampatzoglou-et-al.-2016">
+                  <a rel="nofollow" href="http://www.cs.rug.nl/paris/papers/MTD16.pdf" data-archivedts="20200707090055">
+            Ampatzoglou, Areti, Apostolos Ampatzoglou, Alexander Chatzigeorgiou, Paris Avgeriou, Pekka Abrahamsson, Antonio Martini, Uwe Zdun, and Kari Systa. 2016. "The Perception of Technical Debt in the Embedded Systems Domain: An Industrial Case Study." IEEE 8th International Workshop on Managing Technical Debt, IEEE Computer Society, pp. 9-16. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090055/http://www.cs.rug.nl/paris/papers/MTD16.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:00:55 UTC"></i></a></li>
+              <li id="Bollinger-2016">
+                  <a rel="nofollow" href="https://trellis.co/blog/consequences-accumulating-technical-debt/" data-archivedts="20200707090024">
+            Bollinger, Isaiah. 2016. "The Consequences of Accumulating Technical Debt." The Trellis Blog, April 19. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090024/https://trellis.co/blog/consequences-accumulating-technical-debt/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:00:24 UTC"></i></a></li>
+              <li id="Bulaty-2019">
+                  <a rel="nofollow" href="https://dzone.com/articles/3-icky-breeds-of-technical-debt" data-archivedts="20200707085948">
+            Bulaty, Wojciech. 2019. "The Three Secret Types of Technical Debt." DZone, January 29. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085948/https://dzone.com/articles/3-icky-breeds-of-technical-debt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:48 UTC"></i></a></li>
+              <li id="Codabux-and-Williams-2013">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/261075398_Managing_technical_debt_An_industrial_case_study" data-archivedts="20200707090104">
+            Codabux, Zadia, and Byron Williams. 2013. "Managing technical debt: An industrial case study." Proceedings of 4th International Workshop on Managing Technical Debt, pp. 8-15. doi: 10.1109/MTD.2013.6608672. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090104/https://www.researchgate.net/publication/261075398_Managing_technical_debt_An_industrial_case_study"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:01:04 UTC"></i></a></li>
+              <li id="Coding-Sans-2020">
+                  <a rel="nofollow" href="https://codingsans.com/blog/technical-debt" data-archivedts="20200707090038">
+            Coding Sans. 2020. "Technical Debt: What You Need to Know, and How to Manage It." Blog, Coding Sans. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090038/https://codingsans.com/blog/technical-debt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:00:38 UTC"></i></a></li>
+              <li id="Cunningham-1992">
+                  <a rel="nofollow" href="http://c2.com/doc/oopsla92.html" data-archivedts="20200707085840">
+            Cunningham, Ward. 1992. "The WyCash Portfolio Management System." Experience Report, OOPSLA'92, March 26. Accessed 2020-07-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085840/http://c2.com/doc/oopsla92.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:58:40 UTC"></i></a></li>
+              <li id="Cunningham-2009">
+                  <a rel="nofollow" href="https://www.youtube.com/watch?v=pqeJFYwnkjE">
+            Cunningham, Ward. 2009. "Debt Metaphor." YouTube, February 15. Accessed 2020-07-06.
+          </a>
+                </li>
+              <li id="Dietrich-2016">
+                  <a rel="nofollow" href="https://www.infragistics.com/community/blogs/b/erikdietrich/posts/the-human-cost-of-tech-debt" data-archivedts="20200707090121">
+            Dietrich, Erik. 2016. "The Human Cost of Tech Debt." Blog, Infragistics, June 29. Accessed 2020-07-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090121/https://www.infragistics.com/community/blogs/b/erikdietrich/posts/the-human-cost-of-tech-debt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:01:21 UTC"></i></a></li>
+              <li id="Eland-2019">
+                  <a rel="nofollow" href="https://killalldefects.com/2019/12/24/technical-debt-as-risks/" data-archivedts="20200707090031">
+            Eland, Matt. 2019. "Technical Debt as Risk." Kill All Defects, December 24. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090031/https://killalldefects.com/2019/12/24/technical-debt-as-risks/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:00:31 UTC"></i></a></li>
+              <li id="FirstMark-2018">
+                  <a rel="nofollow" href="https://hackernoon.com/there-are-3-main-types-of-technical-debt-heres-how-to-manage-them-4a3328a4c50c" data-archivedts="20200707085927">
+            FirstMark. 2018. "There are 3 main types of technical debt. Here’s how to manage them." Hackernoon, January  25. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085927/https://hackernoon.com/there-are-3-main-types-of-technical-debt-heres-how-to-manage-them-4a3328a4c50c"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:27 UTC"></i></a></li>
+              <li id="Fowler-2009">
+                  <a rel="nofollow" href="https://martinfowler.com/bliki/TechnicalDebtQuadrant.html" data-archivedts="20200707085908">
+            Fowler, Martin. 2009. "Technical Debt Quadrant." ThoughtWorks, October 14. Accessed 2020-07-07.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085908/https://martinfowler.com/bliki/TechnicalDebtQuadrant.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:08 UTC"></i></a></li>
+              <li id="Fowler-2019">
+                  <a rel="nofollow" href="https://martinfowler.com/bliki/TechnicalDebt.html" data-archivedts="20200707085914">
+            Fowler, Martin. 2019. "Technical Debt." ThoughtWorks, May 21. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085914/https://martinfowler.com/bliki/TechnicalDebt.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:14 UTC"></i></a></li>
+              <li id="Frederick-2018">
+                  <a rel="nofollow" href="https://www.toptal.com/finance/part-time-cfos/technical-debt">
+            Frederick, Erik. 2018. "The Financial Implications of Technical Debt." Toptal, March 29. Accessed 2020-07-05.
+          </a>
+                </li>
+              <li id="Jarosz-2019">
+                  <a rel="nofollow" href="https://softwarebrothers.co/blog/technical-debt-what-it-means-and-how-to-deal-with-it/" data-archivedts="20200707085920">
+            Jarosz, Paweł. 2019. "Technical debt: What it means and how to deal with it." Software Brothers, October 29. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085920/https://softwarebrothers.co/blog/technical-debt-what-it-means-and-how-to-deal-with-it/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:20 UTC"></i></a></li>
+              <li id="Jensen-2018">
+                  <a rel="nofollow" href="https://www.clearlaunch.com/technical-debt-impact/" data-archivedts="20200707090002">
+            Jensen, Orion. 2018. "5 Ways Technical Debt Impacts Your Business." Clear Launch, May 8. Updated 2018-05-18. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090002/https://www.clearlaunch.com/technical-debt-impact/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:00:02 UTC"></i></a></li>
+              <li id="Kolakowski-2018">
+                  <a rel="nofollow" href="https://insights.dice.com/2018/12/06/technical-debt-bad-code-bigger-impact-think/" data-archivedts="20200707090015">
+            Kolakowski, Nick. 2018. "Technical Debt and Bad Code Have a Bigger Impact Than You Think." Dice, December 6. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090015/https://insights.dice.com/2018/12/06/technical-debt-bad-code-bigger-impact-think/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:00:15 UTC"></i></a></li>
+              <li id="Martin-2009">
+                  <a rel="nofollow" href="https://sites.google.com/site/unclebobconsultingllc/a-mess-is-not-a-technical-debt" data-archivedts="20200707090113">
+            Martin, Robert C. 2009. "A Mess is not a Technical Debt." Clean Coder, September 22. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090113/https://sites.google.com/site/unclebobconsultingllc/a-mess-is-not-a-technical-debt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:01:13 UTC"></i></a></li>
+              <li id="Martini-and-Bosch-2015">
+                  <a rel="nofollow" href="https://www.researchgate.net/publication/273769557_The_Danger_of_Architectural_Technical_Debt_Contagious_Debt_and_Vicious_Circles" data-archivedts="20200707090128">
+            Martini, Antonio, and Jan Bosch. 2015. "The Danger of Architectural Technical Debt: Contagious Debt and Vicious Circles." Proceedings of 12th Working IEEE/IFIP Conference on Software Architecture, May 5. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090128/https://www.researchgate.net/publication/273769557_The_Danger_of_Architectural_Technical_Debt_Contagious_Debt_and_Vicious_Circles"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:01:28 UTC"></i></a></li>
+              <li id="Martini-et-al.-2018">
+                  <a rel="nofollow" href="https://www.sciencedirect.com/science/article/pii/S0167642318301035" data-archivedts="20200707090047">
+            Martini, Antonio, Terese Besker, and Jan Bosch. 2018. "Technical Debt tracking: Current state of practice: A survey and multiple case study in 15 large organizations." Science of Computer Programming, Elsevier, vol. 163, pp. 42-61, October 1, Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707090047/https://www.sciencedirect.com/science/article/pii/S0167642318301035"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 09:00:47 UTC"></i></a></li>
+              <li id="Ozkaya-2019">
+                  <a rel="nofollow" href="https://insights.sei.cmu.edu/sei_blog/2019/05/managing-the-consequences-of-technical-debt-5-stories-from-the-field.html" data-archivedts="20200707085955">
+            Ozkaya, Ipek. 2019. "Managing the Consequences of Technical Debt: 5 Stories from the Field." Blog, Software Engineering Institute, May 13. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085955/https://insights.sei.cmu.edu/sei_blog/2019/05/managing-the-consequences-of-technical-debt-5-stories-from-the-field.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:55 UTC"></i></a></li>
+              <li id="Rawsthorne-2015">
+                  <a rel="nofollow" href="https://3back.com/scrum-industry-terms/the-4-types-of-technical-debt/" data-archivedts="20200707085934">
+            Rawsthorne, Dan. 2015. "The 4 Types of Technical Debt." 3Back, LLC, May 21. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085934/https://3back.com/scrum-industry-terms/the-4-types-of-technical-debt/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:34 UTC"></i></a></li>
+              <li id="Sharma-2018">
+                  <a rel="nofollow" href="http://www.designsmells.com/articles/four-strategies-for-managing-technical-debt/" data-archivedts="20200707085854">
+            Sharma, Tushar. 2018. "Four Strategies for Managing Technical Debt." Design Smells, June 22. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085854/http://www.designsmells.com/articles/four-strategies-for-managing-technical-debt/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:58:54 UTC"></i></a></li>
+              <li id="Smith-2019">
+                  <a rel="nofollow" href="https://dzone.com/articles/what-is-tech-debt-and-how-to-explain-it-to-non-tec" data-archivedts="20200707085941">
+            Smith, Andrew. 2019. "What Is Tech Debt and How to Explain It to Non-Technical People?" DZone, December 18. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085941/https://dzone.com/articles/what-is-tech-debt-and-how-to-explain-it-to-non-tec"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:41 UTC"></i></a></li>
+              <li id="Wikipedia-2020">
+                  <a rel="nofollow" href="https://en.wikipedia.org/wiki/Technical_debt" data-archivedts="20200707085901">
+            Wikipedia. 2020. "Technical debt." Wikipedia, May 27. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085901/https://en.wikipedia.org/wiki/Technical_debt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:59:01 UTC"></i></a></li>
+              <li id="Wolff-and-Johann-2013">
+                  <a rel="nofollow" href="https://www.infoq.com/articles/managing-technical-debt/" data-archivedts="20200715080435">
+            Wolff, Eberhard, and Sven Johann. 2013. "Managing Technical Debt." InfoQ, May 6. Accessed 2020-07-15.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200715080435/https://www.infoq.com/articles/managing-technical-debt/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-15 08:04:35 UTC"></i></a></li>
+              <li id="Zazworka-and-Seaman-2012">
+                  <a rel="nofollow" href="https://www.slideshare.net/zazworka/identifying-and-managing-technical-debt" data-archivedts="20200707085846">
+            Zazworka, Nico and Carolyn Seaman. 2012. "Identifying and Managing Technical Debt." SlideShare, June 12. Accessed 2020-07-05.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200707085846/https://www.slideshare.net/zazworka/identifying-and-managing-technical-debt"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-07-07 08:58:46 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://www.bmc.com/blogs/technical-debt-explained-the-complete-guide-to-understanding-and-dealing-with-technical-debt/">Watts, Stephen. 2017. "Technical Debt: A Beginner’s Guide." BMC Blogs, September 29. Accessed 2020-07-05.</a></li>
+                                      <li><a rel="nofollow" href="https://tenmilesquare.com/the-impact-of-technical-debt-a-guide-for-business-managers/">Garvin, Rick. 2015. "The Impact of Technical Debt: A Guide for Business Managers." Ten Mile Square, October 13. Accessed 2020-07-05.</a></li>
+                                      <li><a rel="nofollow" href="https://builtin.com/software-engineering-perspectives/technical-debt">Built In. 2019. "How 19 Software Engineering Teams Deal With Technical Debt." Built In, October 15. Updated 2020-05-27. Accessed 2020-07-05.</a></li>
+                                      <li><a rel="nofollow" href="https://www.ibm.com/garage/method/practices/discover/paying-back-technical-debt">Brown, Kyle. 2020. "Pay back technical debt." IBM Corporation. Accessed 2020-07-05.</a></li>
+                                      <li><a rel="nofollow" href="https://www.toptal.com/finance/part-time-cfos/technical-debt">Frederick, Erik. 2018. "The Financial Implications of Technical Debt." Toptal, March 29. Accessed 2020-07-05.</a></li>
+                                      <li><a rel="nofollow" href="https://www.academia.edu/25061964/Understanding_the_Impact_of_Technical_Debt_in_Coding_and_Testing_An_Exploratory_Case_Study">Abad, Zahra Shakeri Hossein, Reza Karimpour, Jason Ho, S.M. Didar-Al-Alam, Guenther Ruhe, Edward Tse, Kevin Barabash, and Ian Hargreaves. 2016. "Understanding the Impact of Technical Debt in Coding and Testing: An Exploratory Case Study." Proceedings of the 3rd International Workshop on Software Engineering Research and Industrial Practice, May 17. Accessed 2020-07-05.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 3
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 2561
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="nagkumar" src="/images/avatar/bitbucket_e81bae900cb447388adbb6a124dc4710.jpg" alt="Avatar of user nagkumar">
+    <a href="/user/nagkumar" rel="nofollow noindex">nagkumar</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 130
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="devbot5S" src="/images/avatar/1633.1378469030.1590475371.jpg" alt="Avatar of user devbot5S">
+    <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 29
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              1734
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                3
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                6
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                6
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              1
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              19K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2022. "Technical Debt." Version 6, February 15. Accessed 2026-11-29. https://devopediaorg.github.io/technical-debt</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>3 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    15 Feb 2022</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 298px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/system">system</a>
+        <a href="/site-map/browse-articles/software%20quality">software quality</a>
+        <a href="/site-map/browse-articles/software%20engineering">software engineering</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/technical-debt" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      Clean Code
+    <a href="/site-map/add-article?title=Clean%20Code" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Code Smell
+    <a href="/site-map/add-article?title=Code%20Smell" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/code-refactoring">Code Refactoring</a>
+      </li>
+<li>
+      Software Product Metrics
+    <a href="/site-map/add-article?title=Software%20Product%20Metrics" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Software Reengineering
+    <a href="/site-map/add-article?title=Software%20Reengineering" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Cyclomatic Complexity
+    <a href="/site-map/add-article?title=Cyclomatic%20Complexity" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b11645b07b76.fb2e4d160d78cd425a8c6a951247cefc">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b11645b07b76.fb2e4d160d78cd425a8c6a951247cefc">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

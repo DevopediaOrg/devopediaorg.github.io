@@ -1,0 +1,1452 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn, ajithkumarkdas">
+    <meta name="description" content="In computer networking, there's a need to log into a remote computer. Historically, this was done using telnet (since late 1960s) and rlogin (since 1980s). However, these early programs were not secure. Secure Shell (SSH) is a protocol created to address these deficiencies. It basically establishes a secure connection over an insecure network.">
+    <title>Secure Shell</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/secure-shell" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Secure Shell">
+          <meta property="og:description" content="In computer networking, there's a need to log into a remote computer. Historically, this was done using telnet (since late 1960s) and rlogin (since 1980s). However, these early programs were not secure. Secure Shell (SSH) is a protocol created to address these deficiencies. It basically establishes a secure connection over an insecure network.">
+          <meta property="og:url" content="https://devopediaorg.github.io/secure-shell">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn, ajithkumarkdas">
+          <meta property="article:published_time" content="2023-04-21T13:24:34Z">
+          <meta property="article:modified_time" content="2023-04-21T16:37:50Z">
+          <meta property="og:updated_time" content="2023-04-21T16:37:50Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/427/4144.1682083298.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/427/4144.1682083298.png">
+          <meta property="og:image:alt" content="SSH-2 architecture.  Source: https://github.com/manish-old/ebooks-2/blob/master/O'Reilly%20-%20SSH%20The%20Secure%20Shell%20The%20Definitive%20Guide-2.pdf">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="In computer networking, there's a need to log into a remote computer. Historically, this was done using telnet (since late 1960s) and rlogin (since 1980s). However, these early programs were not secure. Secure Shell (SSH) is a protocol created to address these deficiencies. It basically establishes a secure connection over an insecure network.">
+          <meta name="twitter:title" content="Secure Shell">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/427/4144.1682083298.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/secure-shell"
+    },
+    "headline": "Secure Shell",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/427/4144.1682083298.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn, ajithkumarkdas"
+    },
+    "keywords": "web, networking, security, cryptography",
+    "wordcount": "2245",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/secure-shell",
+    "datePublished": "2023-04-21T13:24:34Z",
+    "dateCreated": "2022-09-06T17:42:15Z",
+    "dateModified": "2023-04-21T16:37:50Z",
+    "description": "In computer networking, there's a need to log into a remote computer. Historically, this was done using telnet (since late 1960s) and rlogin (since 1980s). However, these early programs were not secure. Secure Shell (SSH) is a protocol created to address these deficiencies. It basically establishes a secure connection over an insecure network."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116888d3e49.139e1002c9c1a4e78e0d859b9bfd989f">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116888d3e49.139e1002c9c1a4e78e0d859b9bfd989f">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Secure Shell</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="427" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the applications of SSH?</a></li>
+            <li><a href="#qst-ans-1">What are main features of SSH?</a></li>
+            <li><a href="#qst-ans-2">How does SSH differ from SSL?</a></li>
+            <li><a href="#qst-ans-3">Which are the components of SSH?</a></li>
+            <li><a href="#qst-ans-4">Could you describe the SSH protocol handshaking?</a></li>
+            <li><a href="#qst-ans-5">How is SSH-2 different from SSH-1?</a></li>
+            <li><a href="#qst-ans-6">What tools are available for using SSH?</a></li>
+            <li><a href="#qst-ans-7">What are some limitations of SSH?</a></li>
+            <li><a href="#qst-ans-8">How can I make SSH connections more secure?</a></li>
+            <li><a href="#qst-ans-9">Which are the RFCs that specify SSH?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    21 Apr 2023</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/web">web</a>
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/cryptography">cryptography</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/secure-shell" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      OpenSSH
+    <a href="/site-map/add-article?title=OpenSSH" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      SSH Tunnelling
+    <a href="/site-map/add-article?title=SSH%20Tunnelling" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      SSH Packet Format
+    <a href="/site-map/add-article?title=SSH%20Packet%20Format" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Transport Layer Security
+    <a href="/site-map/add-article?title=Transport%20Layer%20Security" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Diffie-Hellman Key Exchange
+    <a href="/site-map/add-article?title=Diffie-Hellman%20Key%20Exchange" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Public Key Cryptography
+    <a href="/site-map/add-article?title=Public%20Key%20Cryptography" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">9</span>
+    <span class="">2023-04-21 16:37:50</span>
+    <div class="pull-right" data-id="427" data-vid="3963"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3963,3962</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">9,3963</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Minor editorial fixes.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2023-04-21 13:24:34</span>
+    <div class="pull-right" data-id="427" data-vid="3962"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3962,3961</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,3962</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Tunelling to be moved to new article. Image improved. All content improved with more research.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2023-04-21 03:32:23</span>
+    <div class="pull-right" data-id="427" data-vid="3961"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3961,3960</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,3961</span></a> <span class="num-likes">1</span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding Sample Code.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2023-04-21 02:20:46</span>
+    <div class="pull-right" data-id="427" data-vid="3960"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3960,3908</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,3960</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added See Also. Moved first question to Summary. Added cryptography tag.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2023-02-08 04:15:21</span>
+    <div class="pull-right" data-id="427" data-vid="3908"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3908,3826</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,3908</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a><br>
+      </div>
+      Adding Discussions
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2022-10-16 18:59:49</span>
+    <div class="pull-right" data-id="427" data-vid="3826"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3826,3825</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,3826</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a><br>
+      </div>
+      Adding Discussions
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2022-10-16 18:20:35</span>
+    <div class="pull-right" data-id="427" data-vid="3825"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3825,3788</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,3825</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a><br>
+      </div>
+      Adding Discussions
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2022-09-24 16:29:50</span>
+    <div class="pull-right" data-id="427" data-vid="3788"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">3788,3779</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,3788</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a><br>
+      </div>
+      Adding Milestones
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2022-09-06 17:42:15</span>
+    <div class="pull-right" data-id="427" data-vid="3779"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,3779</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a><br>
+      </div>
+      Creating new Article 
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="3963" class="">2023-04-21 16:37:50 by arvindpdmn</option>
+                                <option value="3962" class="">2023-04-21 13:24:34 by arvindpdmn</option>
+                                <option value="3961" class="">2023-04-21 03:32:23 by arvindpdmn</option>
+                                <option value="3960" class="">2023-04-21 02:20:46 by arvindpdmn</option>
+                                <option value="3908" class="">2023-02-08 04:15:21 by ajithkumarkdas</option>
+                                <option value="3826" class="">2022-10-16 18:59:49 by ajithkumarkdas</option>
+                                <option value="3825" class="">2022-10-16 18:20:35 by ajithkumarkdas</option>
+                                <option value="3788" class="">2022-09-24 16:29:50 by ajithkumarkdas</option>
+                                <option value="3779" class="">2022-09-06 17:42:15 by ajithkumarkdas</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="1515.0" class=" " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Redirected URLs:
+References: https://www.venafi.com/education-center/ssh/security-and-vulnerabilities &amp;amp;rarr; https://venafi.com/blog/most-common-ssh-vulnerabilities-how-to-avoid-them/
+">
+  <div class="item-head">
+        <span class="">2023-02-08 04:15:42</span>
+    <div class="pull-right" data-id="1515" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Redirected URLs:
+<br>References: <a rel="nofollow noopener" href="https://www.venafi.com/education-center/ssh/security-and-vulnerabilities" target="_blank">https://www.venafi.com/education-center/ssh/security-and-vulnerabilities</a> → <a rel="nofollow noopener" href="https://venafi.com/blog/most-common-ssh-vulnerabilities-how-to-avoid-them/" target="_blank">https://venafi.com/blog/most-common-ssh-vulnerabilities-how-to-avoid-them/</a>
+<br><br>
+</li>
+<li id="1514.3908" class=" " data-edittext="[Draft Approval Comment]
+No comments for now. Some sections are pending.">
+  <div class="item-head">
+        <span class="">2023-02-08 04:15:22</span>
+    <div class="pull-right" data-id="1514" data-vid="3908">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  [Draft Approval Comment]<br>No comments for now. Some sections are pending.<br>
+</li>
+<li id="1443.0" class=" " data-edittext="1. Don&amp;#039;t follow this statement: &amp;quot;The Secure Shell was established by the Internet Engineering Task Force (IETF) to standardise this protocol (SECSH).&amp;quot;
+2. Milestones are well written. Jan 2006 is empty. Capture any recent updates if any. Any security flaws or hacks that happened with SSH? See https://www.cvedetails.com/vulnerability-list/vendor_id-120/SSH.html">
+  <div class="item-head">
+        <span class="">2022-10-04 05:41:58</span>
+    <div class="pull-right" data-id="1443" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+  </div>
+  1. Don't follow this statement: "The Secure Shell was established by the Internet Engineering Task Force (IETF) to standardise this protocol (SECSH)."<br>2. Milestones are well written. Jan 2006 is empty. Capture any recent updates if any. Any security flaws or hacks that happened with SSH? See <a rel="nofollow noopener" href="https://www.cvedetails.com/vulnerability-list/vendor_id-120/SSH.html" target="_blank">https://www.cvedetails.com/vulnerability-list/vendor_id-120/SSH.html</a><br>
+</li>
+<li id="1422.0" class="last-one " data-edittext="Please reassign the article">
+  <div class="item-head">
+        <span class="">2022-09-07 08:58:45</span>
+    <div class="pull-right" data-id="1422" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a><br>
+  </div>
+  Please reassign the article<br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 483px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">What are the applications of SSH?</a></li>
+            <li><a href="#qst-ans-1">What are main features of SSH?</a></li>
+            <li><a href="#qst-ans-2">How does SSH differ from SSL?</a></li>
+            <li><a href="#qst-ans-3">Which are the components of SSH?</a></li>
+            <li><a href="#qst-ans-4">Could you describe the SSH protocol handshaking?</a></li>
+            <li><a href="#qst-ans-5">How is SSH-2 different from SSH-1?</a></li>
+            <li><a href="#qst-ans-6">What tools are available for using SSH?</a></li>
+            <li><a href="#qst-ans-7">What are some limitations of SSH?</a></li>
+            <li><a href="#qst-ans-8">How can I make SSH connections more secure?</a></li>
+            <li><a href="#qst-ans-9">Which are the RFCs that specify SSH?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+    <li><a href="#sample-code">Sample Code</a></li>
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <p>In computer networking, there's a need to log into a remote computer. Historically, this was done using <em>telnet</em> (since late 1960s) and <em>rlogin</em> (since 1980s). However, these early programs were not secure.<sup class="inline-citation"><a href="#Geerling-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geerling 2014"></a></sup> <strong>Secure Shell (SSH)</strong> is a protocol created to address these deficiencies. It basically establishes a secure connection over an insecure network.<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006a, Abstract"></a></sup> 
+</p><p>SSH adopts a client-server architecture. Client refers to the machine attempting to connect to a remote server.<sup class="inline-citation"><a href="#Altaqi-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Altaqi 2021"></a></sup> SSH authenticates both the client and the server. It specifies how client and server can agree on a shared secret for subsequent encryption of packets. Finally, it also provides data integrity protection.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 1.3"></a></sup> 
+</p><p>SSH has two versions: SSH-1 and SSH-2. SSH-2 was standardized by the <abbr data-title="» Internet Engineering Task Force">IETF</abbr>.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 1.4.1"></a></sup> 
+</p><p>SSH has wide adoption. Modern operating systems come with built-in SSH clients.<sup class="inline-citation"><a href="#Microsoft-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft 2022"></a></sup> <sup class="inline-citation"><a href="#University-of-Pittsburg-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="University of Pittsburg 2017"></a></sup> OpenSSH is a popular open source implementation. Commercial implementations are also available.<sup class="inline-citation"><a href="#Stackscale-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stackscale 2021"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>What are the applications of SSH?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="865" height="412" src="/images/article/427/1156.1682083200.s.png" data-fullsrc="/images/article/427/1156.1682083200.png" title="Port forwarding is one application of SSH. Source: Barrett and Silverman 2001, fig. 9-1." alt="Port forwarding is one application of SSH. Source: Barrett and Silverman 2001, fig. 9-1."><div class="uk-thumbnail-caption">Port forwarding is one application of SSH. Source: Barrett and Silverman 2001, fig. 9-1.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, fig. 9-1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>A common application of SSH is to <strong>remote login</strong>. In the early days of computer networking, trusted users within a corporate or university network had access to mainframes. For such trusted users, <code>telnet</code> was good enough. As networking expanded to <abbr data-title="» Wide Area Network">WAN</abbr>s and the Internet, there was a need for a more secure protocol. This is what SSH provides.<sup class="inline-citation"><a href="#Geerling-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geerling 2014"></a></sup> Once remotely logged into a computer, the user can execute programs via a terminal.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 1.4.1"></a></sup> 
+</p><p><strong>Port forwarding</strong> or <strong>SSH tunnelling</strong> is another useful application of SSH. <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>/<abbr data-title="» Internet Protocol">IP</abbr> traffic is encrypted and tunnelled through an SSH connection. This is also useful to bypass firewalls. Telnet, SMTP, NNTP, IMAP and other insecure protocols can be tunnelled through SSH.  X forwarding is a special case of port forwarding.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 9"></a></sup> 
+</p><p>SSH can be used to <strong>transfer or copy files</strong> via SFTP and <abbr data-title="» Service Communication Proxy">SCP</abbr>. SSH can automate server access and therefore enables process automation by cloud-based services.<sup class="inline-citation"><a href="#Hernandez-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hernandez 2022"></a></sup> SSH keys can also offer Single Sign-On (<abbr data-title="» Single Sign-on">SSO</abbr>) so that users need not repeatedly type passwords.<sup class="inline-citation"><a href="#SSH-Communications-Security-2019a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SSH Communications Security 2019a"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What are main features of SSH?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="670" height="328" src="/images/article/427/1860.1682083273.s.png" data-fullsrc="/images/article/427/1860.1682083273.png" title="User on client machine is prompted to authenticate the server. Source: Villanueva 2022." alt="User on client machine is prompted to authenticate the server. Source: Villanueva 2022."><div class="uk-thumbnail-caption">User on client machine is prompted to authenticate the server. Source: Villanueva 2022.<sup class="inline-citation"><a href="#Villanueva-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Villanueva 2022"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>SSH has the following main features or purposes:<sup class="inline-citation"><a href="#Red-Hat-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Red Hat 2023, sec. 12.1.2"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Authentication</strong>: Client can authenticate the server and vice versa.<sup class="inline-citation"><a href="#Villanueva-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Villanueva 2022"></a></sup> Algorithms include RSA and <abbr data-title="» Data Streaming Accelerator
+» Digital Signature Algorithm">DSA</abbr> (such as Ed25519 and Ed448).<sup class="inline-citation"><a href="#Harris-and-Velvindron-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Harris and Velvindron 2020"></a></sup> </li>
+<li><strong>Key Exchange</strong>: Client and server agree on what keys to use for encryption. Algorithms include Diffie-Hellman<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006c, sec. 8"></a></sup> and RSA.<sup class="inline-citation"><a href="#Harris-2006a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Harris 2006a"></a></sup> </li>
+<li><strong>Encryption</strong>: SSH can encrypt it's payload, packet length, padding length and padding bytes. Algorithms include chacha-poly1305, aes128-ctr, aes192-ctr, aes256-ctr, aes128-gcm, aes256-gcm,<sup class="inline-citation"><a href="#Ellingwood-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ellingwood 2014"></a></sup> arcfour128 and arcfour256.<sup class="inline-citation"><a href="#Harris-2006b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Harris 2006b"></a></sup> </li>
+<li><strong>Data Integrity</strong>: By including a Message Authentication Code (<abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr>) field to each packet, the receiver can check that the packet hasn't been tampered with. <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> is calculated from a sequence number field (not transmitted) and unencrypted bytes.<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006c, sec. 6.4"></a></sup> Algorithms include hmac-sha2-256 and hmac-sha2-512.<sup class="inline-citation"><a href="#Bider-and-Baushke-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bider and Baushke 2012"></a></sup> </li>
+<li><strong>Compression</strong>: Payload going into an SSH packet can be optionally compressed. Algorithms include zlib.<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006c, sec. 6.2"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How does SSH differ from <abbr data-title="» Secure Sockets Layer">SSL</abbr>?</article-question>
+          <article-answer><p>Both SSH and <abbr data-title="» Secure Sockets Layer">SSL</abbr> (Secure Sockets Layer) are about secure communications. However they differ in terms the sort of applications they enable. The main use of SSH is remote login and providing secure tunnels for insecure programs. System administrators or tech savvy users use SSH. <abbr data-title="» Secure Sockets Layer">SSL</abbr> focuses on securing communications between a web browser and a web server. <abbr data-title="» Secure Sockets Layer">SSL</abbr> powers websites and e-commerce.<sup class="inline-citation"><a href="#Kinsta-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kinsta 2022"></a></sup> <sup class="inline-citation"><a href="#Thakkar-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Thakkar 2020"></a></sup> 
+</p><p>Like SSH, <abbr data-title="» Secure Sockets Layer">SSL</abbr> does authentication, data integrity checks and encryption. While SSH has many ways to authenticate clients, <abbr data-title="» Secure Sockets Layer">SSL</abbr> authentication uses certificates.<sup class="inline-citation"><a href="#Kinsta-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kinsta 2022"></a></sup> Though <abbr data-title="» Secure Sockets Layer">SSL</abbr> offers both server and client authentication, the latter is impractical and rarely used.<sup class="inline-citation"><a href="#ComodoSSLStore-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="ComodoSSLStore 2018"></a></sup> 
+</p><p>For secure file transfer, SSH enables SFTP. <abbr data-title="» Secure Sockets Layer">SSL</abbr> provides a similar service via File Transfer Protocol over <abbr data-title="» Secure Sockets Layer">SSL</abbr> (<abbr data-title="» File Transfer Protocol over SSL">FTPS</abbr>).<sup class="inline-citation"><a href="#Kinsta-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Kinsta 2022"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>Which are the components of SSH?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="533" height="680" src="/images/article/427/4144.1682083298.s.png" data-fullsrc="/images/article/427/4144.1682083298.png" title="SSH-2 architecture. Source: Barrett and Silverman 2001, fig. 3-4." alt="SSH-2 architecture. Source: Barrett and Silverman 2001, fig. 3-4."><div class="uk-thumbnail-caption">SSH-2 architecture. Source: Barrett and Silverman 2001, fig. 3-4.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, fig. 3-4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>SSH-2 includes three distinct protocol components:<sup class="inline-citation"><a href="#Hill-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hill 2011"></a></sup> <sup class="inline-citation"><a href="#N-able-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="N-able 2019"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong>Transport Layer Protocol (SSH-TRANS)</strong>: This is a low-level protocol by which client and server negotiate their support for SSH version and algorithms. Key exchange and server authentication are performed.<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006c"></a></sup> </li>
+<li><strong>Authentication Protocol (SSH-AUTH)</strong>: This does client authentication. Client can attempt any authentication method supported by the server. The client may send "none" method to trigger the server to send a list of supported methods.<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006b, sec. 4"></a></sup> </li>
+<li><strong>Connection Protocol (SSH-CONN)</strong>: From a single connection multiple logical channels are setup. For example, one channel might be an interactive user session while another might be an SSH tunnel for an insecure application.<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006d" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006d"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you describe the SSH protocol handshaking?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="485" height="291" src="/images/article/427/3613.1682083315.s.png" data-fullsrc="/images/article/427/3613.1682083315.png" title="SSH key-based client authentication. Source: Peiyue and Yuanyuan 2021." alt="SSH key-based client authentication. Source: Peiyue and Yuanyuan 2021."><div class="uk-thumbnail-caption">SSH key-based client authentication. Source: Peiyue and Yuanyuan 2021.<sup class="inline-citation"><a href="#Peiyue-and-Yuanyuan-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Peiyue and Yuanyuan 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>When a client contacts the server, a <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr> connection is established. As the next step, client and server <strong>negotiate</strong> on two things based on their capabilities: (a) the version of SSH to use; (b) the algorithms to use.<sup class="inline-citation"><a href="#Peiyue-and-Yuanyuan-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Peiyue and Yuanyuan 2021"></a></sup> 
+</p><p>The <strong>Key Exchange (kex)</strong> procedure follows. This includes explicit or implicit <strong>server authentication</strong>. This outputs a shared secret K and an exchange hash H. Encryption and authentication keys are derived from these. H from the first key exchange serves as the session identifier.<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006c, sec. 7"></a></sup> <abbr data-title="» Request for Comments">RFC</abbr> 4253 recommends that keys be re-exchanged every hour or after 1 GB of data transfer.<sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006c, sec. 9"></a></sup> 
+</p><p>Next, the client makes a <strong>service request</strong>. The service request can be either SSH-AUTH, SSH-CONN or SSH-AUTH followed with SSH-CONN.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 3.5.1"></a></sup> With SSH-TRANS, a password could be used for <strong>client authentication</strong>. A more popular method is use pubic-private key pair, called key-based authentication. Another method is host-based authentication where server allows connections from specific hostnames. Once authenticated, client and server can establish a channel and exchange data.<sup class="inline-citation"><a href="#Peiyue-and-Yuanyuan-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Peiyue and Yuanyuan 2021"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>How is SSH-2 different from SSH-1?</article-question>
+          <article-answer><p>SSH-1 is a monolithic protocol whereas SSH-2 is designed as three separate components: SSH-TRANS, SSH-AUTH and SSH-CONN. With this modular approach, SSH-2 improves on many aspects: algorithm negotiation, multiple methods of key exchange, certificates for public keys, more flexible authentication, stronger integrity checks, and periodic renewal of session key.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 3.5.1"></a></sup> 
+</p><p>For client/server authentication, <abbr data-title="» Data Streaming Accelerator
+» Digital Signature Algorithm">DSA</abbr> works with only SSH-2 whereas RSA works with both versions of SSH. Mathematically, <abbr data-title="» Data Streaming Accelerator
+» Digital Signature Algorithm">DSA</abbr> is based on the discrete logarithm problem whereas RSA is base on the prime factorization problem.<sup class="inline-citation"><a href="#Noble-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Noble 2020"></a></sup> SSH-2 is extensible, that is, it can work with any public-key signature algorithm. For password-based authentication, SSH-2 allows users to change password.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 3.5.1"></a></sup> 
+</p><p>SSH-2 doesn't support <abbr data-title="» Data Encryption Standard">DES</abbr> and IDEA encryption algorithms, either due to their weakness or licensing restrictions. SSH-2 adds SFTP to the SSH suite.<sup class="inline-citation"><a href="#Loshin-and-Chapple-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loshin and Chapple 2022"></a></sup> 
+</p><p>Unlike SSH-1, SSH-2 supports multiple interactive sessions. Many <strong>channels</strong> can be multiplexed over the same SSH connection. Thus, X or port forwarding can be done without opening separate terminal sessions for each.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 3.5.1"></a></sup> 
+</p><p>As per <abbr data-title="» Request for Comments">RFC</abbr> 4253, servers that support both versions are required to identify the <code>protoversion</code> as <strong>SSH-1.99</strong>.<sup class="inline-citation"><a href="#Stackscale-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stackscale 2021"></a></sup> <sup class="inline-citation"><a href="#Loshin-and-Chapple-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loshin and Chapple 2022"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What tools are available for using SSH?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1668" height="601" src="/images/article/427/1051.1682083336.s.png" data-fullsrc="/images/article/427/1051.1682083336.png" title="A selection SSH servers. Source: Stackscale 2021." alt="A selection SSH servers. Source: Stackscale 2021."><div class="uk-thumbnail-caption">A selection SSH servers. Source: Stackscale 2021.<sup class="inline-citation"><a href="#Stackscale-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stackscale 2021"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Two common tools that run on top of SSH are <strong>SFTP</strong> for secure file transfer and <strong><abbr data-title="» Service Communication Proxy">SCP</abbr></strong> for secure file copy. These are secure counterparts of earlier UNIX/Linux programs FTP and <abbr data-title="» Retransmission Control Procedure">RCP</abbr>.<sup class="inline-citation"><a href="#Geerling-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geerling 2014"></a></sup> Popular implementations include OpenSSH, PuTTY and Tectia SSH.<sup class="inline-citation"><a href="#Stackscale-2021" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Stackscale 2021"></a></sup> Built-in SSH clients are available on Windows,<sup class="inline-citation"><a href="#Microsoft-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Microsoft 2022"></a></sup> Linux and Mac. SFTP programs include WinSCP (Windows), gFTP (Linux) and Fetch (Mac).<sup class="inline-citation"><a href="#University-of-Pittsburg-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="University of Pittsburg 2017"></a></sup> 
+</p><p>SSH requires key generation and management. The tool <code>ssh-keygen</code> generates public-private key pairs. Once generated, the client's public key needs to be copied to the server. This is aided by the <code>ssh-copy-id</code> tool.<sup class="inline-citation"><a href="#SSH-Communications-Security-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SSH Communications Security 2019b"></a></sup> On the server, the clients' public keys are stored at <code>~/.ssh/authorized_keys</code>.<sup class="inline-citation"><a href="#gwideman-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="gwideman 2018"></a></sup> 
+</p><p>When initiating an SSH connection, the user will be prompted for the passphrase. The tool <code>ssh-agent</code> stores the client's private key so that the user need not enter the passphrase for subsequent SSH connections.<sup class="inline-citation"><a href="#SSH-Communications-Security-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SSH Communications Security 2019b"></a></sup> The tool <code>ssh-add</code> adds the key to the agent once the correct passphrase is supplied.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 1.4.4"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>What are some limitations of SSH?</article-question>
+          <article-answer><p>SSH works well in low-latency environments. In high-latency environments such as 4G connections or satellite links, making an SSH connection or relaying user commands can be slow. Mobile Shell (Mosh) has come up as an alternative for these scenarios. It uses SSH for the initial connection but subsequently uses <abbr data-title="» User Datagram Protocol">UDP</abbr> rather than <abbr data-title="» Transmission Control Program
+» Transmission Control Protocol">TCP</abbr>.<sup class="inline-citation"><a href="#Geerling-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geerling 2014"></a></sup> 
+</p><p>SSH keys don't expire. SSH key mismanagement is an issue. Stolen keys, hardcoded root authorized keys, and host key copied from one host to another are all problems. The Sony breach of 2014 was achieved with stolen SSH keys.<sup class="inline-citation"><a href="#Hernandez-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hernandez 2022"></a></sup> 
+</p><p>Port forwarding occurs at the application layer, not at the network layer. Hence, it's not completely transparent to the application. Some configuration may be needed to get it working. For example, FTP data channels are hard to forward. For complete transparency, alternatives such as IPSec or <abbr data-title="» Virtual Private Network">VPN</abbr> may be more suitable.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 9"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-8">
+          <article-question>How can I make SSH connections more secure?</article-question>
+          <article-answer><p>There are a few things system administrators can do on the server side to make SSH more secure. Hackers may try brute-force password attacks. This can be avoided by disabling password-based authentication. Disable remote login for the root user. Be restrictive, that is, allow SSH only for some users. SSH by default uses port 22. Configure the server to use a non-default port.<sup class="inline-citation"><a href="#Geerling-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geerling 2014"></a></sup> 
+</p><p>When creating public-private key pair, use a strong passphrase.<sup class="inline-citation"><a href="#Hill-2011" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hill 2011"></a></sup> Key generation requires randomness. Use a hardware random number generator. Update the seed file after generating the SSH host key.<sup class="inline-citation"><a href="#SSH-Communications-Security-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SSH Communications Security 2019b"></a></sup> 
+</p><p>In large organizations, SSH key management solutions are needed. SSH Communications Security's <a rel="nofollow" class="article-link" href="https://www.ssh.com/products/universal-ssh-key-manager">Universal SSH Key Manager</a> and Venafi's <a rel="nofollow" class="article-link" href="https://venafi.com/platform/ssh-protect/">SSH Protect</a> are examples.<sup class="inline-citation"><a href="#Hernandez-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Hernandez 2022"></a></sup> SSH keys should be at locations accessible by only the root user.<sup class="inline-citation"><a href="#SSH-Communications-Security-2019b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SSH Communications Security 2019b"></a></sup> 
+</p><p>Though SSH sessions are encrypted, traffic analysis can still yield may clues as to what's happening. This could be mitigated by including random amount of padding.<sup class="inline-citation"><a href="#Trisul-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Trisul 2017"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-9">
+          <article-question>Which are the <abbr data-title="» Request for Comments">RFC</abbr>s that specify SSH?</article-question>
+          <article-answer><p>The Secure Shell (SECSH) Working Group of the <abbr data-title="» Internet Engineering Task Force">IETF</abbr> defined a <a rel="nofollow" class="article-link" href="https://datatracker.ietf.org/wg/secsh/documents/">number of documents for SSH</a>. We note the following as essential reading:<sup class="inline-citation"><a href="#IETF-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF 2022"></a></sup> 
+</p><ul class="list-in-ans">
+<li><strong><abbr data-title="» Request for Comments">RFC</abbr> 4250</strong>: The Secure Shell (SSH) Protocol Assigned Numbers</li>
+<li><strong><abbr data-title="» Request for Comments">RFC</abbr> 4251</strong>: The Secure Shell (SSH) Protocol Architecture</li>
+<li><strong><abbr data-title="» Request for Comments">RFC</abbr> 4252</strong>: The Secure Shell (SSH) Authentication Protocol</li>
+<li><strong><abbr data-title="» Request for Comments">RFC</abbr> 4253</strong>: The Secure Shell (SSH) Transport Layer Protocol</li>
+<li><strong><abbr data-title="» Request for Comments">RFC</abbr> 4254</strong>: The Secure Shell (SSH) Connection Protocol</li></ul><p>The above documents refer to further <abbr data-title="» Request for Comments">RFC</abbr>s that update them: 6668, 8268, 8308, 8332, 8709, 8758, 9141, 9142.<sup class="inline-citation"><a href="#Lehtinen-and-Lonvick-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Lehtinen and Lonvick 2006"></a></sup> <sup class="inline-citation"><a href="#Ylonen-and-Lonvick-2006c" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen and Lonvick 2006c"></a></sup> 
+</p><p>Two online sources have published useful lists of <abbr data-title="» Request for Comments">RFC</abbr>s pertaining to SSH:<sup class="inline-citation"><a href="#OmniSecu-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OmniSecu 2023"></a></sup> <sup class="inline-citation"><a href="#OpenSSH-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OpenSSH 2023"></a></sup> <a rel="nofollow" class="article-link" href="https://www.omnisecu.com/tcpip/important-rfc-related-with-ssh.php">OmniSecu</a> and <a rel="nofollow" class="article-link" href="https://www.openssh.com/specs.html">OpenSSH</a>.</p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>1995</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Ylönen, a researcher at the Helsinki University of Technology, discovers a password-sniffing attack. Plain-text communication protocols are inadequate and underscore the necessity of secure communication. To address these, Ylönen creates <strong>Secure Shell (SSH)</strong> with a focus on security and encryption.<sup class="inline-citation"><a href="#Geerling-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geerling 2014"></a></sup> Ylönen releases the first version of SSH, named <strong>SSH-1</strong>. Internet Assigned Numbers Authority (<abbr data-title="» Internet Assigned Numbers Authority">IANA</abbr>) assigns <strong>port number 22</strong> to SSH.<sup class="inline-citation"><a href="#SSH-Academy-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="SSH Academy 2019"></a></sup> By the year's end, about 20,000 users from 50 countries are using SSH. Given this popularity, in December 1995, Ylönen commercializes the technology under the name SSH Communications Security, Ltd.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 1.5"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Nov<br>1995</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Ylonen publishes an <abbr data-title="» Internet Engineering Task Force">IETF</abbr> Internet-Draft that details SSH. This is the first formal description of the protocol. The draft expires in May 1996.<sup class="inline-citation"><a href="#Ylonen-1995" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ylonen 1995"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Sep<br>1996</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>SSH Communications Security, Ltd. releases <strong>SSH-2</strong>. SSH-1 had evolved in an ad hoc manner and had limitations and flaws. SSH-2 introduces more secure algorithms. It improves session identifier and key exchange. However, SSH-2 is incompatible with SSH-1. The last free version of SSH-1 is 1.2.12.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 1.5"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>1997</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>The use of SSH-2 (as released by SSH Communications Security, Ltd.) has licensing restrictions.<sup class="inline-citation"><a href="#Loshin-and-Chapple-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Loshin and Chapple 2022"></a></sup> At the <abbr data-title="» Internet Engineering Task Force">IETF</abbr>, a new Working Group named Secure Shell, aka <strong>SECSH</strong>, is formed. It's mandate is to standardize SSH that can also be used openly. The first <abbr data-title="» Internet Engineering Task Force">IETF</abbr> Internet-Draft of SSH-2 comes out in February 1997.<sup class="inline-citation"><a href="#Barrett-and-Silverman-2001" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Barrett and Silverman 2001, sec. 1.5"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Dec<br>1999</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>OpenBSD developers need a secure communication protocol. A few members work to modify and enhance <em>OSSH</em>, a fork of SSH created by Swedish programmer Groenvall.<sup class="inline-citation"><a href="#Geerling-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Geerling 2014"></a></sup> OpenBSD releases the first version of <strong>OpenSSH</strong>. In subsequent years, OpenSSH gains wide adoption, particularly in all POSIX-compliant operating systems.<sup class="inline-citation"><a href="#OpenSSH-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="OpenSSH 2022"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2002</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>A vulnerability is discovered in the CBC mode block cipher. One suggested solution is to use more secure cipher modes.<sup class="inline-citation"><a href="#Dai-2002" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dai 2002"></a></sup> Systems could disable weak ciphers (3des-cbc, aes128-cbc, aes256-cbc, des-cbc), weak key exchange algorithms (diffie-hellman-group-exchange-sha1, diffie-hellman-group1-sha1) and weak <abbr data-title="» Mandatory Access Control
+» Medium Access Control
+» Message Authentication Code">MAC</abbr> algorithms (hmac-md5, hmac-md5-96, hmac-sha1-96). For example, HP switches can be configured to block these weak options.<sup class="inline-citation"><a href="#HPE-2023" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="HPE 2023"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2006</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><abbr data-title="» Internet Engineering Task Force">IETF</abbr> publishes the main <abbr data-title="» Request for Comments">RFC</abbr>s that standardize SSH-2: 4250, 4251, 4252, 4253 and 4254.<sup class="inline-citation"><a href="#IETF-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF 2022"></a></sup> In October, the Working Group SECSH is closed.<sup class="inline-citation"><a href="#IETF-2006" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="IETF 2006"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Mar<br>2006</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><abbr data-title="» Internet Engineering Task Force">IETF</abbr> publishes <abbr data-title="» Request for Comments">RFC</abbr> 4432 that specifies <strong>RSA Key Exchange</strong>. <abbr data-title="» Internet Engineering Task Force">IETF</abbr>'s SSH-2 uses Diffie-Hellman key exchange, which can take tens of seconds on slow devices. RSA-based key exchange is therefore proposed. The latter was supported in the original SSH-1 protocol.<sup class="inline-citation"><a href="#Harris-2006a" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Harris 2006a"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jul<br>2012</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><abbr data-title="» Internet Engineering Task Force">IETF</abbr> publishes <abbr data-title="» Request for Comments">RFC</abbr> 6668 that specifies the use of <strong><abbr data-title="» Secure Hash Algorithm">SHA</abbr>-2</strong> for data integrity verification. Specifically, it defines hmac-sha2-256 (recommended) and hmac-sha2-512 (optional). This comes as a response to <abbr data-title="» Secure Hash Algorithm">SHA</abbr>-1 and MD5 algorithms that are now considered weak.<sup class="inline-citation"><a href="#Bider-and-Baushke-2012" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bider and Baushke 2012"></a></sup> In March 2018, <abbr data-title="» Request for Comments">RFC</abbr> 8332 is published. This adds public key algorithms rsa-sha2-256 (recommended) and rsa-sha2-512 (optional).<sup class="inline-citation"><a href="#Bider-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bider 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Feb<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><abbr data-title="» Internet Engineering Task Force">IETF</abbr> publishes <abbr data-title="» Request for Comments">RFC</abbr> 8709 that formalizes the use of <strong>Ed25519 and Ed448 algorithms</strong>. These are Digital Signature Algorithms (<abbr data-title="» Data Streaming Accelerator
+» Digital Signature Algorithm">DSA</abbr>s) used for authenticating clients and servers. In SSH, they're not used for encryption. OpenSSH 6.5 (released in 2014) introduced support for Ed25519. This <abbr data-title="» Request for Comments">RFC</abbr> formalizes this and adds Ed448.<sup class="inline-citation"><a href="#Harris-and-Velvindron-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Harris and Velvindron 2020"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Apr<br>2020</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><abbr data-title="» Internet Engineering Task Force">IETF</abbr> publishes <abbr data-title="» Request for Comments">RFC</abbr> 8758 that <strong>deprecates RC4</strong>. RC4 encryption with its 128-bit key has known weaknesses.<sup class="inline-citation"><a href="#Velvindron-2020" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Velvindron 2020"></a></sup> It's replacement are "arcfour128" (128-bit key) and "arcfour256" (256-bit key) that are specified in <abbr data-title="» Request for Comments">RFC</abbr> 4345 (January 2006). In both algorithms, the first 1536 bytes generated by the cipher are discarded.<sup class="inline-citation"><a href="#Harris-2006b" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Harris 2006b, sec. 4"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2022</div>
+          </div>
+          <div class="cd-timeline-content animated "><p><abbr data-title="» Internet Engineering Task Force">IETF</abbr> publishes <strong><abbr data-title="» Request for Comments">RFC</abbr> 9142</strong> that recommends which key exchange methods are safe and which ones should be avoided. Specifically, <abbr data-title="» Secure Hash Algorithm">SHA</abbr>-1 hash should be avoided. It also states, "A key exchange method is considered weak when the security strength is insufficient to match the symmetric cipher or the algorithm has been broken."<sup class="inline-citation"><a href="#Baushke-2022" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Baushke 2022, sec. 5"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+        <section id="sample-code">
+      <h2>Sample Code</h2>
+      <div class="article-embed-code">
+        <ul class="uk-tab uk-tab-grid" data-uk-tab="{connect:'#tab-content', animation: 'fade', swiping: false}">
+                                  <li class="uk-active" aria-expanded="true"><a href="#">SSH</a></li>
+                                              <li class="" aria-expanded="false"><a href="#">iptables</a></li>
+                              <li class="uk-tab-responsive uk-active uk-hidden" aria-haspopup="true" aria-expanded="false"><a>SSH</a><div class="uk-dropdown uk-dropdown-small" aria-hidden="true"><ul class="uk-nav uk-nav-dropdown"></ul><div></div></div></li></ul>
+        <ul id="tab-content" class="uk-switcher uk-margin">
+                                  <li class="uk-active" aria-hidden="false">
+                        <pre class="bash" style="font-family:monospace;"><span style="color: #666666; font-style: italic;"># Source: https://github.com/manish-old/ebooks-2/blob/master/O'Reilly%20-%20SSH%20The%20Secure%20Shell%20The%20Definitive%20Guide-2.pdf</span>
+<span style="color: #666666; font-style: italic;"># Examples here are adapted from sec. 1.4</span>
+<span style="color: #666666; font-style: italic;"># Accessed: 2023-04-18</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Login as user smith on host.example.com</span>
+<span style="color: #c20cb9; font-weight: bold;">ssh</span> <span style="color: #660033;">-l</span> smith host.example.com
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Login as user smith on host.example.com</span>
+<span style="color: #c20cb9; font-weight: bold;">ssh</span> smith<span style="color: #000000; font-weight: bold;">@</span>host.example.com
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Run command 'ls -l' on a remote computer after logging in</span>
+<span style="color: #c20cb9; font-weight: bold;">ssh</span> smith<span style="color: #000000; font-weight: bold;">@</span>host.example.com <span style="color: #c20cb9; font-weight: bold;">ls</span> <span style="color: #660033;">-l</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Port forwarding: local port 3002 is connected to remote port 119</span>
+<span style="color: #c20cb9; font-weight: bold;">ssh</span> <span style="color: #660033;">-L</span> <span style="color: #000000;">3002</span>:localhost:<span style="color: #000000;">119</span> news.yoyodyne.com
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Copy local file abc.mp4 to path uploads/videos on remote computer</span>
+<span style="color: #c20cb9; font-weight: bold;">scp</span> abc.mp4 metoo<span style="color: #000000; font-weight: bold;">@</span>secondaccount.com:uploads<span style="color: #000000; font-weight: bold;">/</span>videos
+&nbsp;</pre>
+            </li>
+                                  <li class="" aria-hidden="true">
+                        <pre class="bash" style="font-family:monospace;"><span style="color: #666666; font-style: italic;"># Source: https://www.ssh.com/academy/ssh/port</span>
+<span style="color: #666666; font-style: italic;"># Accessed: 2022-09-20</span>
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Permit SSH traffic</span>
+iptables <span style="color: #660033;">-A</span> INPUT <span style="color: #660033;">-p</span> tcp <span style="color: #660033;">--dport</span> <span style="color: #000000;">22</span> <span style="color: #660033;">-m</span> conntrack <span style="color: #660033;">--ctstate</span> NEW,ESTABLISHED <span style="color: #660033;">-j</span> ACCEPT 
+iptables <span style="color: #660033;">-A</span> OUTPUT <span style="color: #660033;">-p</span> tcp <span style="color: #660033;">--sport</span> <span style="color: #000000;">22</span> <span style="color: #660033;">-m</span> conntrack <span style="color: #660033;">--ctstate</span> ESTABLISHED <span style="color: #660033;">-j</span> ACCEPT
+&nbsp;
+<span style="color: #666666; font-style: italic;"># Save the above rules</span>
+service iptables save
+&nbsp;</pre>
+            </li>
+                  </ul>
+      </div>
+    </section>
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Altaqi-2021">
+                  <a rel="nofollow" href="https://www.keyfactor.com/blog/ssh-protocol/" data-archivedts="20221016182144">
+            Altaqi, Wael. 2021. "The What, Why &amp; How of SSH Protocol." Blog, Keyfactor, August 11. Accessed 2023-04-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221016182144/https://www.keyfactor.com/blog/ssh-protocol/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-10-16 18:21:44 UTC"></i></a></li>
+              <li id="Barrett-and-Silverman-2001">
+                  <a rel="nofollow" href="https://github.com/manish-old/ebooks-2/blob/master/O'Reilly%20-%20SSH%20The%20Secure%20Shell%20The%20Definitive%20Guide-2.pdf">
+            Barrett, D. J. and R. E. Silverman. 2001. "SSH, The Secure Shell: The Definitive Guide." First Edition, O'Reilly Media, Inc. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="Baushke-2022">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc9142" data-archivedts="20230208090547">
+            Baushke, M. 2022. "Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)." RFC 9142, IETF, January. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230208090547/https://www.rfc-editor.org/rfc/rfc9142"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-02-08 09:05:47 UTC"></i></a></li>
+              <li id="Bider-2018">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc8332" data-archivedts="20230330035521">
+            Bider, D. 2018. "Use of RSA Keys with SHA-256 and SHA-512 in the Secure Shell (SSH) Protocol." RFC 8332, IETF, March. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230330035521/https://www.rfc-editor.org/rfc/rfc8332"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-03-30 03:55:21 UTC"></i></a></li>
+              <li id="Bider-and-Baushke-2012">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc6668" data-archivedts="20230330035521">
+            Bider, D. and M. Baushke. 2012. "SHA-2 Data Integrity Verification for the Secure Shell (SSH) Transport Layer Protocol." RFC 6668, IETF, July. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230330035521/https://www.rfc-editor.org/rfc/rfc6668"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-03-30 03:55:21 UTC"></i></a></li>
+              <li id="ComodoSSLStore-2018">
+                  <a rel="nofollow" href="https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html">
+            ComodoSSLStore. 2018. "What is SSL/TLS Client Authentication? How does it work?" Blog, ComodoSSLStore, June 5. Updated 2022-02-17. Accessed 2023-04-21.
+          </a>
+                </li>
+              <li id="Dai-2002">
+                  <a rel="nofollow" href="https://ietf-ssh.netbsd.narkive.com/UjgKo2TK/an-attack-against-ssh2-protocol">
+            Dai, W. 2002. "An attack against SSH2 protocol." Narkive Mailing List Archive, February 6. Updated 2002-02-14. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="Ellingwood-2014">
+                  <a rel="nofollow" href="https://www.digitalocean.com/community/tutorials/understanding-the-ssh-encryption-and-connection-process">
+            Ellingwood, J. 2014. "Understanding the SSH Encryption and Connection Process." Tutorial, Digital Ocean, October 23. Updated 2022-04-01. Accessed 2023-04-21.
+          </a>
+                </li>
+              <li id="Geerling-2014">
+                  <a rel="nofollow" href="https://www.jeffgeerling.com/blog/brief-history-ssh-and-remote-access" data-archivedts="20221016185952">
+            Geerling, Jeff. 2014. "A brief history of SSH and remote access." Blog, April 15. Accessed 2023-04-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221016185952/https://www.jeffgeerling.com/blog/brief-history-ssh-and-remote-access"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-10-16 18:59:52 UTC"></i></a></li>
+              <li id="HPE-2023">
+                  <a rel="nofollow" href="https://support.hpe.com/hpesc/public/docDisplay?docId=sf000062766en_us&amp;docLocale=en_US">
+            HPE. 2023. "SSH2 Scan Shows SSH Server CBC Mode Ciphers Key Exchange Items and Other SSH Weak MAC Algorithms." Support Center, HPE. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="Harris-2006a">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc4432" data-archivedts="20230407150722">
+            Harris, B. 2006a. "RSA Key Exchange for the Secure Shell (SSH) Transport Layer Protocol." RFC 4432, IETF, March. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230407150722/https://www.rfc-editor.org/rfc/rfc4432"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-04-07 15:07:22 UTC"></i></a></li>
+              <li id="Harris-2006b">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc4345" data-archivedts="20230330035522">
+            Harris, B. 2006b. "Improved Arcfour Modes for the Secure Shell (SSH) Transport Layer Protocol." RFC 4345, IETF, January. Accessed 2023-04-20.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230330035522/https://www.rfc-editor.org/rfc/rfc4345"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-03-30 03:55:22 UTC"></i></a></li>
+              <li id="Harris-and-Velvindron-2020">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc8709" data-archivedts="20230419011006">
+            Harris, B. and L. Velvindron. 2020. "Ed25519 and Ed448 Public Key Algorithms for the Secure Shell (SSH) Protocol." RFC 8709, IETF, February. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230419011006/https://www.rfc-editor.org/rfc/rfc8709"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-04-19 01:10:06 UTC"></i></a></li>
+              <li id="Hernandez-2022">
+                  <a rel="nofollow" href="https://venafi.com/blog/most-common-ssh-vulnerabilities-how-to-avoid-them/">
+            Hernandez, A. 2022. "Most Common SSH Vulnerabilities &amp; How to Avoid Them." Blog, Venafi, December 2. Accessed 2023-04-19.
+          </a>
+                </li>
+              <li id="Hill-2011">
+                  <a rel="nofollow" href="https://developer.ibm.com/articles/au-sshsecurity/" data-archivedts="20230208041706">
+            Hill, R. 2011. "Getting started with SSH security and configuration." IBM, January 31. Updated 2014-05-08. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230208041706/https://developer.ibm.com/articles/au-sshsecurity/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-02-08 04:17:06 UTC"></i></a></li>
+              <li id="IETF-2006">
+                  <a rel="nofollow" href="https://datatracker.ietf.org/wg/secsh/history/" data-archivedts="20230421132942">
+            IETF. 2006. "Secure Shell (secsh): Group history." Datatracker, IETF. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230421132942/https://datatracker.ietf.org/wg/secsh/history/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-04-21 13:29:42 UTC"></i></a></li>
+              <li id="IETF-2022">
+                  <a rel="nofollow" href="https://datatracker.ietf.org/wg/secsh/documents/" data-archivedts="20230421133012">
+            IETF. 2022. "Secure Shell (secsh): Documents." Datatracker, IETF. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230421133012/https://datatracker.ietf.org/wg/secsh/documents/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-04-21 13:30:12 UTC"></i></a></li>
+              <li id="Kinsta-2022">
+                  <a rel="nofollow" href="https://kinsta.com/knowledgebase/ssh-vs-ssl/" data-archivedts="20221016182204">
+            Kinsta. 2022. "SSH vs SSL: What's the Difference?" Knowledge base, Kinsta, September 20. Accessed 2023-04-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221016182204/https://kinsta.com/knowledgebase/ssh-vs-ssl/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-10-16 18:22:04 UTC"></i></a></li>
+              <li id="Lehtinen-and-Lonvick-2006">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc4250" data-archivedts="20230421163757">
+            Lehtinen, S. and C. Lonvick (ed). 2006. "The Secure Shell (SSH) Protocol Assigned Numbers." RFC 4250, IETF, January. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230421163757/https://www.rfc-editor.org/rfc/rfc4250"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-04-21 16:37:57 UTC"></i></a></li>
+              <li id="Loshin-and-Chapple-2022">
+                  <a rel="nofollow" href="https://www.techtarget.com/searchsecurity/tip/An-introduction-to-SSH2">
+            Loshin, P. and M. Chapple. 2022. "SSH2 vs. SSH1 and why SSH versions still matter." Part 5 of: How to securely use Secure Shell (SSH), TechTarget, July 27. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="Microsoft-2022">
+                  <a rel="nofollow" href="https://learn.microsoft.com/en-us/windows/terminal/tutorials/ssh">
+            Microsoft. 2022. "Tutorial: SSH in Windows Terminal." Windows Terminal, Microsoft, March 11. Accessed 2023-04-20.
+          </a>
+                </li>
+              <li id="N-able-2019">
+                  <a rel="nofollow" href="https://www.n-able.com/blog/ssh-network-protocol-overview" data-archivedts="20230208041739">
+            N-able. 2019. "How Does SSH Protocol Work?" Blog, N-able, August 8. Updated 2021-04-01. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230208041739/https://www.n-able.com/blog/ssh-network-protocol-overview"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-02-08 04:17:39 UTC"></i></a></li>
+              <li id="Noble-2020">
+                  <a rel="nofollow" href="https://nordlocker.com/blog/rsa-vs-dsa/">
+            Noble, O. 2020. "RSA vs DSA certificates: who wins in a fight?" Blog, NordLocker, January 17. Accessed 2023-04-20.
+          </a>
+                </li>
+              <li id="OmniSecu-2023">
+                  <a rel="nofollow" href="https://www.omnisecu.com/tcpip/important-rfc-related-with-ssh.php">
+            OmniSecu. 2023. "Important RFCs related with SSH protocol." OmniSecu. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="OpenSSH-2022">
+                  <a rel="nofollow" href="https://www.openssh.com/history.html" data-archivedts="20221005230108">
+            OpenSSH. 2022. "OpenSSH Project History." History of Open SSH, Open SSH. Accessed 2023-04-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221005230108/https://www.openssh.com/history.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-10-05 23:01:08 UTC"></i></a></li>
+              <li id="OpenSSH-2023">
+                  <a rel="nofollow" href="https://www.openssh.com/specs.html">
+            OpenSSH. 2023. "OpenSSH Specifications." OpenSSH. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="Peiyue-and-Yuanyuan-2021">
+                  <a rel="nofollow" href="https://info.support.huawei.com/info-finder/encyclopedia/en/SSH.html">
+            Peiyue, G. and F. Yuanyuan. 2021. "What Is SSH?" Info-Finder, Huawei, July 22. Updated 2021-12-14. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="Red-Hat-2023">
+                  <a rel="nofollow" href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/pdf/system_administrators_guide/red_hat_enterprise_linux-7-system_administrators_guide-en-us.pdf">
+            Red Hat. 2023. "Red Hat Enterprise Linux 7: System Administrator's Guide." Documentation, Red Hat, April 12. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="SSH-Academy-2019">
+                  <a rel="nofollow" href="https://www.ssh.com/academy/ssh/port" data-archivedts="20220924163027">
+            SSH Academy. 2019. "SSH Port." SSH Communications Security, September 24. Accessed 2023-04-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220924163027/https://www.ssh.com/academy/ssh/port"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-09-24 16:30:27 UTC"></i></a></li>
+              <li id="SSH-Communications-Security-2019a">
+                  <a rel="nofollow" href="https://www.ssh.com/academy/ssh/add-command">
+            SSH Communications Security. 2019a. "SSH Keys for SSO: Usage, ssh-add Command, ssh-agent." SSH Communications Security, August 27. Updated 2023-01-03. Accessed 2023-04-21.
+          </a>
+                </li>
+              <li id="SSH-Communications-Security-2019b">
+                  <a rel="nofollow" href="https://www.ssh.com/academy/ssh/keygen">
+            SSH Communications Security. 2019b. "How to Use ssh-keygen to Generate a New SSH Key?" SSH Communications Security, August 27. Updated 2023-02-09. Accessed 2023-04-20.
+          </a>
+                </li>
+              <li id="Stackscale-2021">
+                  <a rel="nofollow" href="https://www.stackscale.com/blog/ssh-protocol/#Popular_SSH_implementations">
+            Stackscale. 2021. "SSH protocol: usage, versions and implementations." Blog, Stackscale, September 7. Updated 2022-08-24. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="Thakkar-2020">
+                  <a rel="nofollow" href="https://sectigostore.com/blog/ssh-vs-ssl-exploring-the-similarities-and-differences/" data-archivedts="20221016182223">
+            Thakkar, Jay. 2020. "SSH vs SSL: Exploring the Similarities and Differences." Blog, Infosec Insights, October. Updated 2022-09-20. Accessed 2023-04-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20221016182223/https://sectigostore.com/blog/ssh-vs-ssl-exploring-the-similarities-and-differences/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-10-16 18:22:23 UTC"></i></a></li>
+              <li id="Trisul-2017">
+                  <a rel="nofollow" href="https://www.trisul.org/blog/traffic-analysis-of-secure-shell-ssh/">
+            Trisul. 2017. "Traffic analysis of Secure Shell (SSH)." Blog, Trisul, Unleash Networks, July 7. Accessed 2023-04-18.
+          </a>
+                </li>
+              <li id="University-of-Pittsburg-2017">
+                  <a rel="nofollow" href="https://www.technology.pitt.edu/security/secure-shell-ssh-and-sftp">
+            University of Pittsburg. 2017. "Secure Shell (SSH) and SFTP." Information Technology, University of Pittsburg, February 14. Updated 2019-08-30. Accessed 2023-04-20.
+          </a>
+                </li>
+              <li id="Velvindron-2020">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc8758" data-archivedts="20230421132906">
+            Velvindron, L. 2020. "Deprecating RC4 in Secure Shell (SSH)." RFC 8758, IETF, April. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230421132906/https://www.rfc-editor.org/rfc/rfc8758"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-04-21 13:29:06 UTC"></i></a></li>
+              <li id="Villanueva-2022">
+                  <a rel="nofollow" href="https://www.jscape.com/blog/ssh-key-fingerprint">
+            Villanueva, J. C. 2022. "The SSH / SFTP Key Fingerprint And Its Role In Server Authentication." Blog, JScape, December 11. Accessed 2023-04-21.
+          </a>
+                </li>
+              <li id="Ylonen-1995">
+                  <a rel="nofollow" href="https://datatracker.ietf.org/doc/html/draft-ylonen-ssh-protocol-00" data-archivedts="20220924163015">
+            Ylonen, Tatu. 1995. "The SSH (Secure Shell) Remote Login Protocol." Internet-Draft, Internet Engineering Task Force, November 16. Accessed 2023-04-19.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20220924163015/https://datatracker.ietf.org/doc/html/draft-ylonen-ssh-protocol-00"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2022-09-24 16:30:15 UTC"></i></a></li>
+              <li id="Ylonen-and-Lonvick-2006a">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc4251" data-archivedts="20230330035524">
+            Ylonen, T. and C. Lonvick (ed). 2006a. "The Secure Shell (SSH) Protocol Architecture." RFC 4251, IETF, January. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230330035524/https://www.rfc-editor.org/rfc/rfc4251"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-03-30 03:55:24 UTC"></i></a></li>
+              <li id="Ylonen-and-Lonvick-2006b">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc4252" data-archivedts="20230330035519">
+            Ylonen, T. and C. Lonvick (ed). 2006b. "The Secure Shell (SSH) Authentication Protocol." RFC 4252, IETF, January. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230330035519/https://www.rfc-editor.org/rfc/rfc4252"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-03-30 03:55:19 UTC"></i></a></li>
+              <li id="Ylonen-and-Lonvick-2006c">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc4253" data-archivedts="20230208041606">
+            Ylonen, T. and C. Lonvick (ed). 2006c. "The Secure Shell (SSH) Transport Layer Protocol." RFC 4253, IETF, January. Accessed 2023-01-17.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230208041606/https://www.rfc-editor.org/rfc/rfc4253"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-02-08 04:16:06 UTC"></i></a></li>
+              <li id="Ylonen-and-Lonvick-2006d">
+                  <a rel="nofollow" href="https://www.rfc-editor.org/rfc/rfc4254" data-archivedts="20230330035523">
+            Ylonen, T. and C. Lonvick (ed). 2006d. "The Secure Shell (SSH) Connection Protocol." RFC 4254, IETF, January. Accessed 2023-04-18.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20230330035523/https://www.rfc-editor.org/rfc/rfc4254"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2023-03-30 03:55:23 UTC"></i></a></li>
+              <li id="gwideman-2018">
+                  <a rel="nofollow" href="https://serverfault.com/questions/935666/ssh-authentication-sequence-and-key-files-explain">
+            gwideman. 2018. "SSH authentication sequence and key files : explain." serverfault, StackExchange, October 15. Accessed 2023-04-18.
+          </a>
+                </li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://github.com/manish-old/ebooks-2/blob/master/O'Reilly%20-%20SSH%20The%20Secure%20Shell%20The%20Definitive%20Guide-2.pdf">Barrett, D. J. and R. E. Silverman. 2001. "SSH, The Secure Shell: The Definitive Guide." First Edition, O'Reilly Media, Inc. Accessed 2023-04-18.</a></li>
+                                      <li><a rel="nofollow" href="https://developer.ibm.com/articles/au-sshsecurity/">Hill, R. 2011. "Getting started with SSH security and configuration." IBM, January 31. Updated 2014-05-08. Accessed 2023-04-18.</a></li>
+                                      <li><a rel="nofollow" href="https://typeset.io/papers/rigorous-specifications-of-the-ssh-transport-layer-4e17kdb0al">Poll, E. and A. Schubert. 2011. "Rigorous specifications of the SSH Transport Layer." CTIT technical report series, January. Accessed 2023-04-18.</a></li>
+                                      <li><a rel="nofollow" href="http://marjan.fesb.hr/~mcagalj/CNS/Lectures/SSH_protocol.pdf">Cagalj, M. 2017. "The Secure Shell (SSH) Protocol." Slides, University of Split, FESB, May. Accessed 2023-04-18.</a></li>
+                                      <li><a rel="nofollow" href="https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-security/78x/b-system-security-cg-78x-ncs540/implementing-secure-shell.pdf">Cisco. 2023. "Implementing Secure Shell." Accessed 2023-04-18.</a></li>
+                                      <li><a rel="nofollow" href="https://opensource.com/article/20/9/ssh">Kenlon, S. 2020. "A beginner's guide to SSH for remote connection on Linux." Opensource, September 7. Accessed 2023-04-18.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 4
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 2
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3199
+      </div>
+    </div>
+  </div>
+</div>
+<div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="ajithkumarkdas" src="/images/avatar/2735.1312994912.1639375426.png" alt="Avatar of user ajithkumarkdas">
+    <a href="/user/ajithkumarkdas" rel="nofollow noindex">ajithkumarkdas</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 5
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 1
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 1185
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2245
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                2
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                9
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                4
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              20K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2023. "Secure Shell." Version 9, April 21. Accessed 2026-11-29. https://devopediaorg.github.io/secure-shell</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>2 authors  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    21 Apr 2023</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 298px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/web">web</a>
+        <a href="/site-map/browse-articles/networking">networking</a>
+        <a href="/site-map/browse-articles/security">security</a>
+        <a href="/site-map/browse-articles/cryptography">cryptography</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/secure-shell" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+      OpenSSH
+    <a href="/site-map/add-article?title=OpenSSH" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      SSH Tunnelling
+    <a href="/site-map/add-article?title=SSH%20Tunnelling" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      SSH Packet Format
+    <a href="/site-map/add-article?title=SSH%20Packet%20Format" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Transport Layer Security
+    <a href="/site-map/add-article?title=Transport%20Layer%20Security" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Diffie-Hellman Key Exchange
+    <a href="/site-map/add-article?title=Diffie-Hellman%20Key%20Exchange" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+      Public Key Cryptography
+    <a href="/site-map/add-article?title=Public%20Key%20Cryptography" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b116888d3e49.139e1002c9c1a4e78e0d859b9bfd989f">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b116888d3e49.139e1002c9c1a4e78e0d859b9bfd989f">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>

@@ -1,0 +1,1269 @@
+<!DOCTYPE html><html lang="en-gb" dir="ltr" data-config="{&quot;twitter&quot;:0,&quot;plusone&quot;:0,&quot;facebook&quot;:0,&quot;style&quot;:&quot;rainbow&quot;}" class="uk-notouch"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rights" content="CC BY-SA 4.0 for content. MIT License for code.">
+    <meta name="facebook-domain-verification" content="27swo0jxj7b97c1kakrk8x38sz5vsa">
+        <meta name="author" content="arvindpdmn">
+    <meta name="description" content="Given a word sequence, we recognize that some words within it are more closely related with one another than others. This gives rise to the concept of self-attention in which a given word attends to other words in the sequence. Essentially, attention is about representing context by giving weights to word relations.">
+    <title>Transformer Neural Network Architecture</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    
+        <link href="https://devopediaorg.github.io/transformer-neural-network-architecture" rel="canonical">
+        <link rel="preconnect" href="https://www.googletagmanager.com">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+        <link rel="preconnect" href="https://stats.g.doubleclick.net">
+        <link rel="preconnect" href="https://static.addtoany.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+        
+          <link href="/css/__devopedia.css?v=0.49" rel="preload" as="style">
+      <link href="/css/__devopedia.css?v=0.49" rel="stylesheet" type="text/css">
+        
+        
+          <link href="/js/__devopedia.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__devopedia.js?v=0.49"></script>
+          <link href="/js/__view.article.js?v=0.49" rel="preload" as="script">
+      <script src="/js/__view.article.js?v=0.49"></script>
+        
+        
+    <link href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">
+    <link rel="icon" sizes="192x192" href="/images/icons/touch-icon-192x192.png">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/icons/apple-touch-icon-180x180-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/icons/apple-touch-icon-152x152-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/icons/apple-touch-icon-144x144-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/icons/apple-touch-icon-120x120-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/icons/apple-touch-icon-114x114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/images/icons/apple-touch-icon-76x76-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/icons/apple-touch-icon-72x72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="/images/icons/apple-touch-icon-precomposed.png">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML" defer=""></script>
+    
+          <meta property="og:locale" content="en_GB">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="Transformer Neural Network Architecture">
+          <meta property="og:description" content="Given a word sequence, we recognize that some words within it are more closely related with one another than others. This gives rise to the concept of self-attention in which a given word attends to other words in the sequence. Essentially, attention is about representing context by giving weights to word relations.">
+          <meta property="og:url" content="https://devopediaorg.github.io/transformer-neural-network-architecture">
+          <meta property="og:site_name" content="Devopedia">
+          <meta property="article:publisher" content="Devopedia Foundation">
+          <meta property="article:author" content="arvindpdmn">
+          <meta property="article:published_time" content="2019-11-13T14:12:40Z">
+          <meta property="article:modified_time" content="2024-05-27T03:14:22Z">
+          <meta property="og:updated_time" content="2024-05-27T03:14:22Z">
+          <meta property="og:image" content="https://devopediaorg.github.io/images/article/235/8298.1573652941.png">
+          <meta property="og:image:secure_url" content="https://devopediaorg.github.io/images/article/235/8298.1573652941.png">
+          <meta property="og:image:alt" content="Transformer-XL uses segment-level recurrence.  Source: https://arxiv.org/abs/1901.02860">
+        
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:description" content="Given a word sequence, we recognize that some words within it are more closely related with one another than others. This gives rise to the concept of self-attention in which a given word attends to other words in the sequence. Essentially, attention is about representing context by giving weights to word relations.">
+          <meta name="twitter:title" content="Transformer Neural Network Architecture">
+          <meta name="twitter:site" content="@devopedia">
+          <meta name="twitter:image" content="https://devopediaorg.github.io/images/article/235/8298.1573652941.png">
+        
+          <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://devopediaorg.github.io/transformer-neural-network-architecture"
+    },
+    "headline": "Transformer Neural Network Architecture",
+    "dependencies": "None",
+    "proficiencyLevel": "Beginner",
+    "image": "https://devopediaorg.github.io/images/article/235/8298.1573652941.png",
+    "author": {
+        "@type": "Person",
+        "name": "arvindpdmn"
+    },
+    "keywords": "algorithms, machine learning, natural language processing, neural networks, llm",
+    "wordcount": "2140",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Devopedia Foundation",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://devopediaorg.github.io/images/logo/logo-name-reg-v.png"
+        }
+    },
+    "url": "https://devopediaorg.github.io/transformer-neural-network-architecture",
+    "datePublished": "2019-11-13T14:12:40Z",
+    "dateCreated": "2019-11-06T13:28:43Z",
+    "dateModified": "2024-05-27T03:14:22Z",
+    "description": "Given a word sequence, we recognize that some words within it are more closely related with one another than others. This gives rise to the concept of self-attention in which a given word attends to other words in the sequence. Essentially, attention is about representing context by giving weights to word relations."
+}</script>
+        
+        <!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W13G3ESNB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W13G3ESNB6', { cookie_flags: 'SameSite=None;Secure' });
+</script>
+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/config/TeX-MML-AM_CHTML.js?V=2.7.1"></script></head>
+
+  <body class="tm-isblog main-home">
+    
+        <div class="uk-sticky-placeholder" style="height: 65px; margin: 0px;"><div class="tm-navbar-container " data-uk-sticky="{top:-200, animation: 'uk-animation-slide-top'}" style="margin: 0px;">
+      <nav class="tm-navbar uk-navbar">
+        <div class="uk-container uk-container-center">
+          <div class="uk-grid uk-flex-space-between uk-hidden-small">
+            <div class="uk-flex-order-first">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+                        <div class="menu-search-box uk-flex-item-1">
+              <div class="uk-visible">
+              <form id="search-main" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164dae0918.ba9aa502e3ede85c7b7b9bd12bf92b75">
+    <label for="main-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="main-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+              </div>
+            </div>
+                        <div class="uk-flex-order-last">
+                            <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent uk-active" data-uk-dropdown="{'preventflip':'y','pos':'left-top'}" aria-haspopup="true" aria-expanded="false">
+                  <a href="#" title="Site Map"><i class="uk-icon-sitemap uk-icon-large"></i></a>
+                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-width-1">
+                    <div class="uk-grid uk-dropdown-grid">
+                      <div class="uk-width-1-1">
+                        <ul class="uk-nav uk-nav-navbar">
+                        
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <ul class="uk-navbar-nav uk-hidden-small">
+                <li class="uk-parent" data-uk-dropdown="{pos:'left-top'}">
+                                    <a href="#" title="Login"><i class="vflipper uk-icon-sign-in uk-icon-large"></i></a>
+                                    <div class="uk-dropdown uk-dropdown-navbar">
+                    
+<div class="jlslogin">
+  <div id="menu-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="menu-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164dae0918.ba9aa502e3ede85c7b7b9bd12bf92b75">
+    <fieldset class="userdata">
+      <p id="menu-form-login-username">
+        <label for="menu-modlgn-username">Username</label>
+        <input id="menu-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="menu-form-login-password">
+        <label for="menu-modlgn-passwd">Password</label>
+        <input id="menu-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="uk-flex uk-flex-middle uk-flex-space-between uk-visible-small">
+            <div id="logo-name-small">
+              <a href="/" class="main-logo"><img src="/images/logo/default.png" alt="logo"></a>
+              <div class="main-logo-text">
+                <a href="/">DEVOPEDIA</a>
+                <div class="trademark"><sup>®</sup></div>
+                <div class="main-tagline">for developers. by developers.</div>
+              </div>
+            </div>
+            <div>
+                            <a href="#offcanvas" class="uk-navbar-toggle uk-visible-small" data-uk-offcanvas=""></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div></div>
+    <div id="tm-main" class="tm-block-main uk-block uk-block-default tm-block-small">
+      <div class="uk-container uk-container-center">
+        <div class="tm-main uk-grid uk-position-relative" data-uk-grid-match="">
+          <div class="tm-main uk-width-medium-1-1 uk-flex-order-last">
+            <main id="tm-content" class="tm-content">
+                            <article class="uk-article tm-blog-single ">
+                              <h1 class="uk-article-title">Transformer Neural Network Architecture</h1>
+
+
+
+
+
+<a class="outer-close-icon" style="display:none"><i class="uk-icon-close"></i></a>
+<div id="diff-draft-modal" class="uk-modal"></div>
+<div class="pull-right">
+  <nav class="article-hover-links" data-aid="235" data-ispub="0">
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-menu" id="offcanvas-article-menu-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-list-ul" data-uk-tooltip="{cls:'ttip'}" title="Article content menu"></i></a><br>
+      <div id="offcanvas-article-menu" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Content Menu</h2>
+          <nav class="toc">
+            <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">How is the transformer network better than CNNs, RNNs or LSTMs?</a></li>
+            <li><a href="#qst-ans-1">What's the architecture of the transformer?</a></li>
+            <li><a href="#qst-ans-2">How is self-attention computed in a transformer network?</a></li>
+            <li><a href="#qst-ans-3">How does the transformer network capture the position of words?</a></li>
+            <li><a href="#qst-ans-4">Could you share some applications of the transformer network?</a></li>
+            <li><a href="#qst-ans-5">Which are the well-known transformer networks?</a></li>
+            <li><a href="#qst-ans-6">What are some variations of the transformer network?</a></li>
+            <li><a href="#qst-ans-7">For a developer, what resources are out there to learn transformer networks?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="uk-visible-small">
+      <a href="#offcanvas-article-info" id="offcanvas-article-info-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-info-circle" data-uk-tooltip="{cls:'ttip'}" title="Article info"></i></a><br>
+      <div id="offcanvas-article-info" class="uk-offcanvas">
+        <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+          <h2>Article Info</h2>
+          <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    27 May 2024</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 0px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/neural%20networks">neural networks</a>
+        <a href="/site-map/browse-articles/llm">llm</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/transformer-neural-network-architecture" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/attention-mechanism-in-neural-networks">Attention Mechanism in Neural Networks</a>
+      </li>
+<li>
+          <a href="/neural-networks-for-nlp">Neural Networks for NLP</a>
+      </li>
+<li>
+          <a href="/bert-language-model">BERT (Language Model)</a>
+      </li>
+<li>
+      Bidirectional LSTM
+    <a href="/site-map/add-article?title=Bidirectional%20LSTM" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+<li>
+          <a href="/tensorflow">TensorFlow</a>
+      </li>
+  </ul>
+  </div></div>        </div>
+      </div>
+    </div>
+
+    <span class="article-page-like" data-vid="0">
+            <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip'}" title="Like this page"></i><br>
+          </span>
+
+        <a href="#offcanvas-share" id="offcanvas-share-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-share-alt" data-uk-tooltip="{cls:'ttip'}" title="Share article"></i></a><br>
+    <div id="offcanvas-share" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_x"></a>
+          <a class="a2a_button_linkedin"></a>
+          <a class="a2a_button_reddit"></a>
+          <a class="a2a_button_whatsapp"></a>
+          <a class="a2a_button_telegram"></a>
+        </div>
+        <script>
+          var a2a_config = a2a_config || {};
+          a2a_config.onclick = 1;
+        </script>
+        <script async="" src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+    
+    <i class="uk-icon-justify article-showhide-links uk-icon-unlink" data-uk-tooltip="{cls:'ttip'}" title="Toggle hyperlinks"></i><br>
+
+    <a href="#offcanvas-compare" id="offcanvas-compare-link" data-uk-offcanvas="{mode:'slide'}">
+      <i class="uk-icon-justify uk-icon-files-o" data-uk-tooltip="{cls:'ttip'}" title="Compare versions"></i>
+    </a><br>
+    <div id="offcanvas-compare" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Article Versions</h2>
+        <ul id="article-hover-versions" class="uk-list uk-list-line">
+          <li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">8</span>
+    <span class="">2024-05-27 03:14:22</span>
+    <div class="pull-right" data-id="235" data-vid="4096"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">4096,4086</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">8,4096</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding llm tag
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">7</span>
+    <span class="">2024-05-02 09:56:43</span>
+    <div class="pull-right" data-id="235" data-vid="4086"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">4086,1753</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">7,4086</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Update ref url and image link
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">6</span>
+    <span class="">2019-11-13 15:49:23</span>
+    <div class="pull-right" data-id="235" data-vid="1753"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1753,1752</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">6,1753</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Clarification on multihead.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">5</span>
+    <span class="">2019-11-13 15:36:44</span>
+    <div class="pull-right" data-id="235" data-vid="1752"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1752,1751</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">5,1752</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Added WaveNet passing mention.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">4</span>
+    <span class="">2019-11-13 14:12:40</span>
+    <div class="pull-right" data-id="235" data-vid="1751"><i class="icon-blank uk-icon-justify"></i><a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1751,1746</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">4,1751</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Completing article and publishing.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">3</span>
+    <span class="">2019-11-12 18:27:15</span>
+    <div class="pull-right" data-id="235" data-vid="1746"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1746,1736</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">3,1746</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      More edits but not completed.
+  </li>
+<li class=" ">
+  <div class="item-head">
+    <span class="uk-icon-button">2</span>
+    <span class="">2019-11-10 08:09:44</span>
+    <div class="pull-right" data-id="235" data-vid="1736"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#diff-modal" class="diff-versions uk-icon-justify uk-icon-exchange" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Diff with
+previous"><span class="hidden-ids">1736,1731</span></a> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">2,1736</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      Adding some milestones. Updating Discussion. Work in progress.
+  </li>
+<li class="last-one ">
+  <div class="item-head">
+    <span class="uk-icon-button">1</span>
+    <span class="">2019-11-06 13:28:43</span>
+    <div class="pull-right" data-id="235" data-vid="1731"><i class="uk-icon-justify uk-icon-eye-slash" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Unpublished
+version"></i> <a href="#oldview-modal" class="view-older uk-icon-justify uk-icon-eye" data-uk-modal="" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="View this
+version"><span class="hidden-ids">1,1731</span></a> <span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up article-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+version  "></i></div><br>
+      
+      By <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a><br>
+      </div>
+      First version. Some questions added.
+  </li>
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-versions" style="display:none">
+        <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older versions"></i>
+        </a>
+      </div>
+    </div>
+    <div id="diff-modal" class="uk-modal"></div>
+    <div id="oldview-modal" class="uk-modal"></div>
+
+    
+    <a href="#offcanvas-chatroom" id="offcanvas-chatroom-link" data-uk-offcanvas="{mode:'slide'}"><i class="uk-icon-justify uk-icon-comments-o" data-uk-tooltip="{cls:'ttip'}" title="Discuss this page"></i></a><br>
+    <div id="offcanvas-chatroom" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip article-hover-canvas">
+        <h2>Chat Room</h2>
+        <ul id="article-chat-msgs" class="uk-list uk-list-line">
+          <li>
+            <div id="chat-save-error"></div>
+            <div class="savenewmsg pull-right" style="display:none">Submitting ...</div>
+            <div id="chat-edit-desc" class="uk-alert uk-alert-warning" style="display:none">You are editing an existing chat message.</div>
+            <form id="chat-form">
+              <input type="hidden" id="savedVersion" value="">
+              <input type="hidden" id="savedSection" value="">
+              <input type="hidden" id="chatid" value="0">
+              <select id="chat-article-version" name="version">
+                <option selected="selected" value="0">All Versions</option>
+                                <option value="4096" class="">2024-05-27 03:14:22 by arvindpdmn</option>
+                                <option value="4086" class="">2024-05-02 09:56:43 by arvindpdmn</option>
+                                <option value="1753" class="">2019-11-13 15:49:23 by arvindpdmn</option>
+                                <option value="1752" class="">2019-11-13 15:36:44 by arvindpdmn</option>
+                                <option value="1751" class="">2019-11-13 14:12:40 by arvindpdmn</option>
+                                <option value="1746" class="">2019-11-12 18:27:15 by arvindpdmn</option>
+                                <option value="1736" class="">2019-11-10 08:09:44 by arvindpdmn</option>
+                                <option value="1731" class="">2019-11-06 13:28:43 by arvindpdmn</option>
+                              </select>
+              <select id="chat-article-section" name="section">
+                <option selected="selected" value="All Sections">All Sections</option>
+                <option value="Summary">Summary</option>
+                <option value="Discussion">Discussion</option>
+                <option value="Sample Code">Sample Code</option>
+                <option value="References">References</option>
+                <option value="Milestones">Milestones</option>
+                <option value="Tags">Tags</option>
+                <option value="See Also">See Also</option>
+                <option value="Further Reading">Further Reading</option>
+              </select>
+                          </form>
+          </li>
+
+          
+<li id="1580.0" class="last-one " data-edittext="[URL Check] The following URLs in this article are outdated. Please update.
+
+Missing URLs:
+Discussion: 404 HTTP response: https://github.com/tensorflow/models/tree/master/official/transformer
+References: 404 HTTP response: https://staff.fnwi.uva.nl/s.abnar/?p=108
+
+Redirected URLs:
+Discussion: https://talktotransformer.com/ &amp;amp;rarr; https://inferkit.com/
+References: https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html &amp;amp;rarr; https://research.google/blog/open-sourcing-bert-state-of-the-art-pre-training-for-natural-language-processing/
+References: https://ai.googleblog.com/2019/06/applying-automl-to-transformer.html &amp;amp;rarr; https://research.google/blog/applying-automl-to-transformer-architectures/
+References: https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html &amp;amp;rarr; https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/
+References: https://ai.googleblog.com/2019/01/transformer-xl-unleashing-potential-of.html &amp;amp;rarr; https://research.google/blog/transformer-xl-unleashing-the-potential-of-attention-models/
+References: https://skymind.ai/wiki/attention-mechanism-memory-network &amp;amp;rarr; https://yippy.com/profile/skymind
+">
+  <div class="item-head">
+        <span class="">2024-05-02 09:57:24</span>
+    <div class="pull-right" data-id="1580" data-vid="0">-<br><span class="num-likes"></span> <i class="uk-icon-justify uk-icon-thumbs-o-up chat-unliked" data-uk-tooltip="{cls:'ttip',pos:'top-left'}" title="Like this
+message  "></i></div>
+    <br>By <a href="/user/devbot5S" rel="nofollow noindex">devbot5S</a><br>
+  </div>
+  [URL Check] The following URLs in this article are outdated. Please update.
+<br>
+<br>Missing URLs:
+<br>Discussion: 404 HTTP response: <a rel="nofollow noopener" href="https://github.com/tensorflow/models/tree/master/official/transformer" target="_blank">https://github.com/tensorflow/models/tree/master/official/transformer</a>
+<br>References: 404 HTTP response: <a rel="nofollow noopener" href="https://staff.fnwi.uva.nl/s.abnar/?p=108" target="_blank">https://staff.fnwi.uva.nl/s.abnar/?p=108</a>
+<br>
+<br>Redirected URLs:
+<br>Discussion: <a rel="nofollow noopener" href="https://talktotransformer.com/" target="_blank">https://talktotransformer.com/</a> → <a rel="nofollow noopener" href="https://inferkit.com/" target="_blank">https://inferkit.com/</a>
+<br>References: <a rel="nofollow noopener" href="https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html" target="_blank">https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html</a> → <a rel="nofollow noopener" href="https://research.google/blog/open-sourcing-bert-state-of-the-art-pre-training-for-natural-language-processing/" target="_blank">https://research.google/blog/open-sourcing-bert-state-of-the-art-pre-training-for-natural-language-processing/</a>
+<br>References: <a rel="nofollow noopener" href="https://ai.googleblog.com/2019/06/applying-automl-to-transformer.html" target="_blank">https://ai.googleblog.com/2019/06/applying-automl-to-transformer.html</a> → <a rel="nofollow noopener" href="https://research.google/blog/applying-automl-to-transformer-architectures/" target="_blank">https://research.google/blog/applying-automl-to-transformer-architectures/</a>
+<br>References: <a rel="nofollow noopener" href="https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html" target="_blank">https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html</a> → <a rel="nofollow noopener" href="https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/" target="_blank">https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/</a>
+<br>References: <a rel="nofollow noopener" href="https://ai.googleblog.com/2019/01/transformer-xl-unleashing-potential-of.html" target="_blank">https://ai.googleblog.com/2019/01/transformer-xl-unleashing-potential-of.html</a> → <a rel="nofollow noopener" href="https://research.google/blog/transformer-xl-unleashing-the-potential-of-attention-models/" target="_blank">https://research.google/blog/transformer-xl-unleashing-the-potential-of-attention-models/</a>
+<br>References: <a rel="nofollow noopener" href="https://skymind.ai/wiki/attention-mechanism-memory-network" target="_blank">https://skymind.ai/wiki/attention-mechanism-memory-network</a> → <a rel="nofollow noopener" href="https://yippy.com/profile/skymind" target="_blank">https://yippy.com/profile/skymind</a>
+<br><br>
+</li>
+
+        </ul>
+        <div class="loadmsg pull-right" style="display:none">Loading ...</div>
+        <a id="load-older-msgs" style="display:none">
+          <i class="pull-right uk-icon uk-icon-button uk-icon-chevron-down" data-uk-tooltip="{cls:'ttip'}" title="Load older messages"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="uk-grid article-grid" data-uk-grid-margin="">
+    <div class="article-left uk-hidden-small uk-width-medium-1-5 uk-row-first">
+    <div class="uk-sticky-placeholder" style="height: 458px; margin: 0px;"><nav class="toc uk-hidden-small" data-uk-sticky="{top:80}" style="margin: 0px;">
+      <ul>
+  <li class="active"><a href="#summary">Summary</a></li>
+
+    <li>
+  <a href="#discussion">Discussion</a>
+  <ul>
+            <li><a href="#qst-ans-0">How is the transformer network better than CNNs, RNNs or LSTMs?</a></li>
+            <li><a href="#qst-ans-1">What's the architecture of the transformer?</a></li>
+            <li><a href="#qst-ans-2">How is self-attention computed in a transformer network?</a></li>
+            <li><a href="#qst-ans-3">How does the transformer network capture the position of words?</a></li>
+            <li><a href="#qst-ans-4">Could you share some applications of the transformer network?</a></li>
+            <li><a href="#qst-ans-5">Which are the well-known transformer networks?</a></li>
+            <li><a href="#qst-ans-6">What are some variations of the transformer network?</a></li>
+            <li><a href="#qst-ans-7">For a developer, what resources are out there to learn transformer networks?</a></li>
+        </ul>
+  </li>
+  
+    <li><a href="#milestones">Milestones</a></li>
+  
+  
+    <li><a href="#references">References</a></li>
+  
+    <li><a href="#further-reading">Further Reading</a></li>
+  
+  <li><a href="#article-stats">Article Stats</a></li>
+
+  <li><a href="#cite-as">Cite As</a></li>
+</ul>
+    </nav></div>
+  </div>
+
+  <div class="article-middle uk-width-medium-3-5">
+        <section id="summary">
+      <div id="summary-text">
+        <figure class="article-discussion uk-align-left uk-thumbnail"><img width="1148" height="274" src="/images/article/235/7804.1573652853.s.png" data-fullsrc="/images/article/235/7804.1573652853.png" title="Example of self-attention within a word sequence. Source: Weng 2018." alt="Example of self-attention within a word sequence. Source: Weng 2018."><div class="uk-thumbnail-caption">Example of self-attention within a word sequence. Source: Weng 2018.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Given a word sequence, we recognize that some words within it are more closely related with one another than others. This gives rise to the concept of <strong>self-attention</strong> in which a given word "attends to" other words in the sequence. Essentially, attention is about representing context by giving weights to word relations.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> <sup class="inline-citation"><a href="#Alammar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Alammar 2018"></a></sup> 
+</p><p>Transformer is a neural network architecture that makes use of self-attention. It replaces earlier approaches of <abbr data-title="» Long Short Term Memory">LSTM</abbr>s or <abbr data-title="» Convolutional Neural Network">CNN</abbr>s that used attention between encoder and decoder. Transformer showed that a feed-forward network used with self-attention is sufficient.<sup class="inline-citation"><a href="#So-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="So 2019"></a></sup> 
+</p><p>Influential language models such <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> and <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 are based on the transformer architecture. By 2019, transformer architecture became an active area of research and application.<sup class="inline-citation"><a href="#thunlp-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="thunlp 2019"></a></sup> While initially created for <abbr data-title="» Natural Language Processing">NLP</abbr>, it's being used in other domains where problems can be cast as sequence modelling.<sup class="inline-citation"><a href="#Parmar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Parmar et al. 2018"></a></sup> </p>
+      </div>
+    </section>
+    
+        <section id="discussion">
+      <h2>Discussion</h2>
+      <ul class="uk-list uk-list-space article-discussion-list">
+                <li id="qst-ans-0">
+          <article-question>How is the transformer network better than <abbr data-title="» Convolutional Neural Network">CNN</abbr>s, <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s or <abbr data-title="» Long Short Term Memory">LSTM</abbr>s?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img src="https://blog.salesforceairesearch.com/content/images/2019/08/autoregressive.gif" title="Machine translation using transformer. Source: Bradbury 2017, fig. 2." alt="Machine translation using transformer. Source: Bradbury 2017, fig. 2."><div class="uk-thumbnail-caption">Machine translation using transformer. Source: Bradbury 2017, fig. 2.<sup class="inline-citation"><a href="#Bradbury-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bradbury 2017, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Words in a sentence come one after another. The context of the current word is established by the words surrounding it. <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s are suited to model such a time-sequential structure. But an <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> has trouble remembering long sequences. <abbr data-title="» Long Short Term Memory">LSTM</abbr> is an <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr> variant that does better in this regard.<sup class="inline-citation"><a href="#Nicholson-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nicholson 2019"></a></sup> <abbr data-title="» Convolutional Neural Network">CNN</abbr> architectures WaveNet,<sup class="inline-citation"><a href="#Giacaglia-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Giacaglia 2019"></a></sup> ByteNet and ConvS2S have also been used for sequence-to-sequence learning.<sup class="inline-citation"><a href="#Uszkoreit-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Uszkoreit 2017"></a></sup> 
+</p><p>Moreover, <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s and <abbr data-title="» Long Short Term Memory">LSTM</abbr>s consider only words that have gone before (although there's bidirectional <abbr data-title="» Long Short Term Memory">LSTM</abbr>s). Self-attention models the context by looking at words before and after the current word. For instance,  the word "bank" in sentence "I arrived at the bank after crossing the river" doesn't refer to a financial institution. Transformer can figure out this meaning because it looks at subsequent words as well.<sup class="inline-citation"><a href="#Uszkoreit-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Uszkoreit 2017"></a></sup> 
+</p><p>The sequential nature of <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s implies that tasks can't be parallelized on <abbr data-title="» Graphics Processing Unit">GPU</abbr>s and <abbr data-title="» Tensor Processing Unit">TPU</abbr>s. Transformer's encoder self-attention can be parallelized.<sup class="inline-citation"><a href="#Uszkoreit-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Uszkoreit 2017"></a></sup> While <abbr data-title="» Convolutional Neural Network">CNN</abbr>s are less sequential, complexity still grows logarithmically. It's worse for <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s where complexity grows linearly. With transformers, the number of sequential operations is constant.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, table 1"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-1">
+          <article-question>What's the architecture of the transformer?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="475" height="680" src="/images/article/235/8482.1573652874.s.png" data-fullsrc="/images/article/235/8482.1573652874.png" title="Transformer architecture showing encoder (left) and decoder (right). Source: Vaswani et al. 2017, fig. 1." alt="Transformer architecture showing encoder (left) and decoder (right). Source: Vaswani et al. 2017, fig. 1."><div class="uk-thumbnail-caption">Transformer architecture showing encoder (left) and decoder (right). Source: Vaswani et al. 2017, fig. 1.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>The transformer of Vaswani et al. basically follows the encoder-decoder model with attention passed from encoder to decoder. Both encoder and decoder stack multiple identical layers. Each encoder layer uses self-attention to represent context. Each decoder layer also uses self-attention in two sub-layers. While the encoder's self-attention uses both left and right context, the lower sub-layer of decoder masks out the future positions while predicting the current position.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> 
+</p><p>In each layer we find some common elements. Residual connections are made. These are added and normalized with connections flowing via the self-attention sub-layers. There are no recurrent networks, only a fully connected feed-forward network.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017"></a></sup> 
+</p><p>At the input, source and target sequences are represented as embeddings. These are enhanced with positional encodings. At the output, a linear layer is followed with softmax.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> 
+</p><p>The transformer's encoder can work on the input sequence in parallel but the decoder is auto-regressive. Each output is influenced by previous output symbols. Output symbols are generated one at a time.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, sec. 3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-2">
+          <article-question>How is self-attention computed in a transformer network?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1147" height="612" src="/images/article/235/5113.1573652896.s.png" data-fullsrc="/images/article/235/5113.1573652896.png" title="Attention is computed using query, key and value vectors. Source: Vaswani et al. 2017, fig. 1." alt="Attention is computed using query, key and value vectors. Source: Vaswani et al. 2017, fig. 1."><div class="uk-thumbnail-caption">Attention is computed using query, key and value vectors. Source: Vaswani et al. 2017, fig. 1.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Every word is projected on to three vectors: query, key and value. Respective weight matrices \(W\) to do this projection are learned during training. Suppose we're calculating the attention on a particular word. A dot-product operation of its query vector with the key vector of each word is calculated. Dot-product attention is scaled with \(1/\sqrt d_k\) to compensate large dot-product values. The value vectors are weighted with weights from the dot product and then summed.<sup class="inline-citation"><a href="#Alammar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Alammar 2018"></a></sup> <sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017"></a></sup> 
+</p><p>For better results, <strong>multi-head attention</strong> is used. Each head learns a different attention distribution, similar to having multiple filters in <abbr data-title="» Convolutional Neural Network">CNN</abbr>.<sup class="inline-citation"><a href="#Abnar-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Abnar 2019"></a></sup> For example, if the model dimension is 512, instead of a large single attention layer, we use 8 parallel attention layers, each operating in 64 dimensions. Output from the layers are concatenated to derive the final attention. Mathematically, we have the following:<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, sec. 3.2.2"></a></sup> 
+</p><p>$$MultiHead(Q,K,V) = Concat(head_1,...,head_h)W^O\\head_i = Attention(QW^{Q}_i, KW^{K}_i, VW^{V}_i)\\Attention(Q,K,V) = softmax(\frac{QK^T}{\sqrt d_k})V$$
+</p><p>The original transformer of Vaswani et al. uses self-attention within encoder and decoder, but also transfers attention from encoder to decoder as is common in traditional sequence-to-sequence models.<sup class="inline-citation"><a href="#Alammar-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Alammar 2018"></a></sup> <sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, sec. 3.2.3"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-3">
+          <article-question>How does the transformer network capture the position of words?</article-question>
+          <article-answer><p>In <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>s, the sequential structure accounts for position. In <abbr data-title="» Convolutional Neural Network">CNN</abbr>s, positions are considered within the kernel size. In transformers, self-attention ignores the position of tokens within the sequence. To overcome this limitation, transformers explicitly add <strong>positional encodings</strong>.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, sec. 3.5"></a></sup> These are added to the input or output embeddings before the sum goes into the first attention layer.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, fig. 1"></a></sup> 
+</p><p>Positional encodings can either be learned or fixed. In the latter case, Vaswani et al. used sine and cosine functions for even and odd positions respectively. They also used different frequencies for different positions to make it easier for the model to learn the positions:<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017, sec. 3.5"></a></sup> 
+</p><p>$$PE_{(pos,2i)}=sin(pos/10000^{2i/d_{model}})\\PE_{(pos,2i+1)}=cos(pos/10000^{2i/d_{model}})$$
+</p><p>While Vaswani et al. (2017) considered absolute positions, Shaw et al. (2018) looked at the distance between tokens in a sequence, that is, relative positioning. They showed that this leads to better results for machine translation with the trade-off of 7% decrease in steps per second.<sup class="inline-citation"><a href="#Shaw-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Shaw et al. 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-4">
+          <article-question>Could you share some applications of the transformer network?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1000" height="625" src="/images/article/235/8935.1573583131.s.jpg" data-fullsrc="/images/article/235/8935.1573583131.jpg" title="BERT improves Google search results. Source: Nayak 2019." alt="BERT improves Google search results. Source: Nayak 2019."><div class="uk-thumbnail-caption"><abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> improves Google search results. Source: Nayak 2019.<sup class="inline-citation"><a href="#Nayak-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nayak 2019"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>In October 2019, Google announced the use of <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> for 10% of its English language search. Search will attempt to understand queries the way users tend to ask them in a natural way. This is opposed to parsing the query as a bunch of keywords. Thus, phrases such as "to" or "for someone" are important for meaning and <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> picks up these.<sup class="inline-citation"><a href="#Nayak-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Nayak 2019"></a></sup> 
+</p><p>We can use transformers to generate synthetic text. Starting from a small prompt, <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 model is able to generate long sequences and paragraphs of text that are realistic and coherent. This text also adapts to the style of the input.<sup class="inline-citation"><a href="#Radford-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Radford et al. 2019"></a></sup> 
+</p><p>For correcting grammar, transformers provide competitive baseline performance.<sup class="inline-citation"><a href="#Alikaniotis-and-Raheja-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Alikaniotis and Raheja 2019"></a></sup> For sequence generation, Insertion Transformer and Levenshtein Transformer have been proposed.<sup class="inline-citation"><a href="#Gu-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Gu et al. 2019"></a></sup> 
+</p><p>Transformers have been used beyond <abbr data-title="» Natural Language Processing">NLP</abbr>, such as for image generation where self-attention is restricted to local neighbourhoods.<sup class="inline-citation"><a href="#Parmar-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Parmar et al. 2018"></a></sup> Music Transformer applied self-attention to generate long pieces of music. While the original transformer used absolute positions, the music transformer used relative attention, allowing the model to create music in a consistent style.<sup class="inline-citation"><a href="#Huang-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Huang et al. 2018"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-5">
+          <article-question>Which are the well-known transformer networks?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="943" height="430" src="/images/article/235/7591.1573652917.s.png" data-fullsrc="/images/article/235/7591.1573652917.png" title="BERT is bidirectional while GPT (and GPT-2) is not. Source: Devlin et al. 2019, fig. 3." alt="BERT is bidirectional while GPT (and GPT-2) is not. Source: Devlin et al. 2019, fig. 3."><div class="uk-thumbnail-caption"><abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> is bidirectional while <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr> (and <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2) is not. Source: Devlin et al. 2019, fig. 3.<sup class="inline-citation"><a href="#Devlin-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin et al. 2019, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p><strong><abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr></strong> is an encoder-only transformer. It's the first deeply bidirectional model, meaning that it uses both left and right contexts in all layers. <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> showed that as a pretrained language model it can be fine-tuned easily to obtain state-of-the-art models for many specific tasks.<sup class="inline-citation"><a href="#Devlin-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin et al. 2019"></a></sup> <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> has inspired many variants: RoBERTa, XLNet, <abbr data-title="» Multi-Task Deep Neural Network">MT-DNN</abbr>, SpanBERT, VisualBERT, K-<abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>, HUBERT, and more. Some variants attempt to compress the model: TinyBERT, ALERT, DistilBERT, and more.<sup class="inline-citation"><a href="#thunlp-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="thunlp 2019"></a></sup> 
+</p><p>The other competitive model is <strong><abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2</strong>. Unlike <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>, <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 is not bidirectional and is a decoder-only transformer. However, the training includes both unsupervised pretraining and supervised fine-tuning. The training objective combines both of these to improve generalization and convergence.<sup class="inline-citation"><a href="#Radford-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Radford et al. 2018"></a></sup> This approach of training on specific tasks is also seen in <strong><abbr data-title="» Multi-Task Deep Neural Network">MT-DNN</abbr></strong>.<sup class="inline-citation"><a href="#Liu-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liu et al. 2019"></a></sup> 
+</p><p><abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 is auto-regressive. Each output token is generated one by one. Once a token is generated, it's added to the input sequence. <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> is not auto-regressive but instead uses context from both sides. XLNet is auto-regressive while also using context from both sides.<sup class="inline-citation"><a href="#Alammar-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Alammar 2019"></a></sup> </p></article-answer>
+        </li>
+                <li id="qst-ans-6">
+          <article-question>What are some variations of the transformer network?</article-question>
+          <article-answer><figure class="article-discussion uk-align-left uk-thumbnail"><img width="1807" height="414" src="/images/article/235/8298.1573652941.s.png" data-fullsrc="/images/article/235/8298.1573652941.png" title="Transformer-XL uses segment-level recurrence. Source: Dai et al. 2019, fig. 2." alt="Transformer-XL uses segment-level recurrence. Source: Dai et al. 2019, fig. 2."><div class="uk-thumbnail-caption">Transformer-XL uses segment-level recurrence. Source: Dai et al. 2019, fig. 2.<sup class="inline-citation"><a href="#Dai-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Dai et al. 2019, fig. 2"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Compared to the original transformer of Vaswani et al., we note the following variations:
+</p><ul class="list-in-ans">
+<li><strong>Transformer-XL</strong>: Overcomes the limitation of fixed-length context. It makes use of segment-level recurrence and relative positional encoding.<sup class="inline-citation"><a href="#Yang-and-Le-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Yang and Le 2019"></a></sup> </li>
+<li><strong>DS-Init &amp; MAtt</strong>: Stacking many layers is problematic due to vanishing gradients. Therefore, depth-scaled initialization and merged attention sublayer are proposed.<sup class="inline-citation"><a href="#Zhang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2019"></a></sup> </li>
+<li><strong>Average Attention Network (<abbr data-title="» Average Attention Network">AAN</abbr>)</strong>: With the original transformer, decoder's self-attention is slow due to its auto-regressive nature. Speed is improved by replacing self-attention with an averaging layer followed by a gating layer.<sup class="inline-citation"><a href="#Zhang-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Zhang et al. 2018"></a></sup> </li>
+<li><strong>Dialogue Transformer</strong>: Conversation that has multiple overlapping topics can be picked out. Self-attention is over the dialogue sequence turns.<sup class="inline-citation"><a href="#Vlasov-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vlasov et al. 2019"></a></sup> </li>
+<li><strong>Tensor-Product Transformer</strong>: Uses novel <abbr data-title="» Transmission Point
+» True Positive">TP</abbr>-Attention to explicitly encode relations and applies it to math problem solving.<sup class="inline-citation"><a href="#Schlag-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Schlag et al. 2019"></a></sup> </li>
+<li><strong>Tree Transformer</strong>: Puts a constraint on the encoder to follow tree structures that are more intuitive to humans. This also helps us learn grammatical structures from unlabelled data.<sup class="inline-citation"><a href="#Wang-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Wang et al. 2019"></a></sup> </li>
+<li><strong>Tensorized Transformer</strong>: Multi-head attention is difficult to deploy in a resource-limited setting. Hence, multi-linear attention with Block-Term Tensor Decomposition (<abbr data-title="» Block-Term Tensor Decomposition">BTD</abbr>) is proposed.<sup class="inline-citation"><a href="#Ma-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Ma et al. 2019"></a></sup> </li></ul></article-answer>
+        </li>
+                <li id="qst-ans-7">
+          <article-question>For a developer, what resources are out there to learn transformer networks?</article-question>
+          <article-answer><p>To get a feel of transformers in action, you can try out <a rel="nofollow" class="article-link" href="https://talktotransformer.com/">Talk to Transformer</a>, which is based on the full-sized <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2.
+</p><p>HuggingFace provides <a rel="nofollow" class="article-link" href="https://github.com/huggingface/transformers">implementation of many transformer architectures</a> in both TensorFlow and PyTorch. You can also convert them to CoreML models for iOS devices.<sup class="inline-citation"><a href="#Huggingface-GitHub-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Huggingface GitHub 2019"></a></sup> Package spaCy also interfaces to HuggingFace.<sup class="inline-citation"><a href="#Honnibal-and-Montani-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Honnibal and Montani 2019"></a></sup> 
+</p><p>TensorFlow code and pretrained models for <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> <a rel="nofollow" class="article-link" href="https://github.com/google-research/bert">are available</a>. There's also <a rel="nofollow" class="article-link" href="https://github.com/kimiyoung/transformer-xl">code for Transformer-XL</a>, <a rel="nofollow" class="article-link" href="https://github.com/namisan/mt-dnn"><abbr data-title="» Multi-Task Deep Neural Network">MT-DNN</abbr></a> and <a rel="nofollow" class="article-link" href="https://github.com/openai/gpt-2"><abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2</a>.
+</p><p>TensorFlow has provided an <a rel="nofollow" class="article-link" href="https://github.com/tensorflow/models/tree/master/official/transformer">implementation for machine translation</a>. <a rel="nofollow" class="article-link" href="https://github.com/lilianweng/transformer-tensorflow">Lilian Weng's implementation</a> of the transformer is worth studying. Samuel Lynn-Evans has shared his <a rel="nofollow" class="article-link" href="https://towardsdatascience.com/how-to-code-the-transformer-in-pytorch-24db27c8f9ec">implementation with explanations</a>. <a rel="nofollow" class="article-link" href="http://nlp.seas.harvard.edu/2018/04/03/attention.html">The Annotated Transformer</a> is another useful resource to learn the concepts along with the code.</p></article-answer>
+        </li>
+              </ul>
+    </section>
+    
+        <section id="milestones">
+      <h2>Milestones</h2>
+      <div id="cd-timeline" class="cd-container sec-milestones">
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2014</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1918" height="680" src="/images/article/235/5256.1573373187.s.png" data-fullsrc="/images/article/235/5256.1573373187.png" title="A sequence-to-sequence model for machine translation. Source: Weng 2018." alt="A sequence-to-sequence model for machine translation. Source: Weng 2018."><div class="uk-thumbnail-caption milestone-img-caption">A sequence-to-sequence model for machine translation. Source: Weng 2018.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Sutskever et al. at Google apply <strong>sequence-to-sequence</strong> model to the task of machine translation, that is, a sequence of words in source language is translated to a sequence of words in target language. They use an <strong>encoder-decoder</strong> architecture that has separate 4-layered <abbr data-title="» Long Short Term Memory">LSTM</abbr>s for encoder and decoder.<sup class="inline-citation"><a href="#Sutskever-et-al.-2014" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Sutskever et al. 2014"></a></sup> The encoder produces a fixed-length context vector, which is used to initialize the decoder. The main limitation is that the context vector is unable to adequately represent long sentences.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="year-only">2015</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1079" height="560" src="/images/article/235/5245.1573373211.s.png" data-fullsrc="/images/article/235/5245.1573373211.png" title="Encoder-decoder architecture with attention. Source: Weng 2018, fig. 4." alt="Encoder-decoder architecture with attention. Source: Weng 2018, fig. 4."><div class="uk-thumbnail-caption milestone-img-caption">Encoder-decoder architecture with attention. Source: Weng 2018, fig. 4.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018, fig. 4"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Bahdanau et al. apply the concept of <strong>attention</strong> to the seq2seq model used in machine translation. This helps the decoder to "pay attention" to important parts of the source sentence. Encoder is a bidirectional <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>.<sup class="inline-citation"><a href="#Bahdanau-et-al.-2016" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Bahdanau et al. 2016, sec. 3.1"></a></sup> Unlike the seq2seq model of Sutskever et al., which uses only the encoder's last hidden state, attention mechanism uses all hidden states of encoder and decoder to generate the context vector. It also aligns the input and output sequences, with alignment score parameterized by a feed-forward network.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2017</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1600" height="661" src="/images/article/235/7633.1573373232.s.png" data-fullsrc="/images/article/235/7633.1573373232.png" title="Encoder self-attention distribution for the word 'it' in different contexts. Source: Uszkoreit 2017." alt="Encoder self-attention distribution for the word 'it' in different contexts. Source: Uszkoreit 2017."><div class="uk-thumbnail-caption milestone-img-caption">Encoder self-attention distribution for the word 'it' in different contexts. Source: Uszkoreit 2017.<sup class="inline-citation"><a href="#Uszkoreit-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Uszkoreit 2017"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Vaswani et al. propose the <strong>transformer</strong> model in which they use a seq2seq model without <abbr data-title="» Auto-regressive Neural Network
+» Recurrent Neural Network">RNN</abbr>. The transformer model relies only on <strong>self-attention</strong>, although they're not the first to use self-attention.<sup class="inline-citation"><a href="#Vaswani-et-al.-2017" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vaswani et al. 2017"></a></sup> Self-attention is about attending to different tokens of the sequence.<sup class="inline-citation"><a href="#Weng-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Weng 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1575" height="607" src="/images/article/235/6860.1573373257.s.png" data-fullsrc="/images/article/235/6860.1573373257.png" title="Variations of self-attention in decoder-only transformer. Source: Liu et al. 2018, fig. 1." alt="Variations of self-attention in decoder-only transformer. Source: Liu et al. 2018, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Variations of self-attention in decoder-only transformer. Source: Liu et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Liu-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liu et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>For multi-document summarization, Liu et al. propose a <strong>decoder-only transformer</strong> architecture that can attend to sequences longer than what encoder-decoder architecture is capable of. Input and output sequences are combined into single sequence and used to train the decoder. During inference, output is generated auto-regressively. They also propose variations of attention to handle longer sequences.<sup class="inline-citation"><a href="#Liu-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liu et al. 2018"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jun<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="1576" height="643" src="/images/article/235/3334.1573583159.s.png" data-fullsrc="/images/article/235/3334.1573583159.png" title="GPT's transformer (left) and fine-tuning tasks (right). Source: Radford et al. 2018, fig. 1." alt="GPT's transformer (left) and fine-tuning tasks (right). Source: Radford et al. 2018, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption"><abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>'s transformer (left) and fine-tuning tasks (right). Source: Radford et al. 2018, fig. 1.<sup class="inline-citation"><a href="#Radford-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Radford et al. 2018, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>OpenAI publishes <strong>Generative Pre-trained Transformer (<abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>)</strong>. It's inspired by unsupervised pre-training and transformer architecture. The transformer is trained on large amount of data without supervision. It's then fine-tuned on smaller task-specific datasets with supervision.<sup class="inline-citation"><a href="#Radford-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Radford 2018"></a></sup> Pre-training involves a standard language modelling and uses Liu et al.'s decoder-only transformer.<sup class="inline-citation"><a href="#Radford-et-al.-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Radford et al. 2018, sec. 3.1"></a></sup> In February 2019, OpenAI announces an improved model named <strong><abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2</strong>.<sup class="inline-citation"><a href="#Vig-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Vig 2019"></a></sup> Compared to <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>, <abbr data-title="» Generative Pre-trained Transformer">GPT</abbr>-2 is trained on 10x the data and has 10x parameters.<sup class="inline-citation"><a href="#Radford-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Radford et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Oct<br>2018</div>
+          </div>
+          <div class="cd-timeline-content animated "><p>Google open sources <strong>Bidirectional Encoder Representations from Transformers (<abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>)</strong>, which is a pre-trained language model. It's deeply bidirectional and unsupervised. It improves state-of-the-art in many <abbr data-title="» Natural Language Processing">NLP</abbr> tasks.<sup class="inline-citation"><a href="#Devlin-and-Chang-2018" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin and Chang 2018"></a></sup> It's trained on two tasks: (a) Masked Language Model (<abbr data-title="» Masked Language Model">MLM</abbr>), predicting some words that are masked in a sequence; (b) Next Sentence Prediction (<abbr data-title="» Next Sentence Prediction">NSP</abbr>), binary classification that predicts if the next sentence follows the current sentence.<sup class="inline-citation"><a href="#Devlin-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Devlin et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="957" height="680" src="/images/article/235/6549.1573652962.s.png" data-fullsrc="/images/article/235/6549.1573652962.png" title="Architecture of MT-DNN. Source: Liu et al. 2019, fig. 1." alt="Architecture of MT-DNN. Source: Liu et al. 2019, fig. 1."><div class="uk-thumbnail-caption milestone-img-caption">Architecture of <abbr data-title="» Multi-Task Deep Neural Network">MT-DNN</abbr>. Source: Liu et al. 2019, fig. 1.<sup class="inline-citation"><a href="#Liu-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liu et al. 2019, fig. 1"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Combining Multi-Task Learning (<abbr data-title="» Multi-Task Learning">MTL</abbr>) and pretrained language model, Liu et al. propose <strong>Multi-Task Deep Neural Network (<abbr data-title="» Multi-Task Deep Neural Network">MT-DNN</abbr>)</strong>. Lower layers of the architecture are shared across tasks and use <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr>. Higher layers do task-specific training. They show that this approach outperforms <abbr data-title="» Bidirectional Encoder Representations from Transformers">BERT</abbr> in many tasks even without fine-tuning.<sup class="inline-citation"><a href="#Liu-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="Liu et al. 2019"></a></sup> </p></div>
+        </div>
+                <div class="cd-timeline-block">
+          <div class="cd-timeline-date animated ">
+            <div class="">Jan<br>2019</div>
+          </div>
+          <div class="cd-timeline-content animated "><figure class="uk-align-right uk-thumbnail"><img width="395" height="680" src="/images/article/235/5614.1573373286.s.png" data-fullsrc="/images/article/235/5614.1573373286.png" title="Transformer versus Evolved Transformer. Source: So et al. 2019, fig. 3." alt="Transformer versus Evolved Transformer. Source: So et al. 2019, fig. 3."><div class="uk-thumbnail-caption milestone-img-caption">Transformer versus Evolved Transformer. Source: So et al. 2019, fig. 3.<sup class="inline-citation"><a href="#So-et-al.-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="So et al. 2019, fig. 3"></a></sup> <i class="uk-icon-clone article-img-caption-icon" data-uk-tooltip="{cls:'ttip'}" title="View in new tab"></i></div></figure><p>Just as AutoML has been used in computer vision, Google researchers use an evolution-based neural architecture search (<abbr data-title="» Neural Architecture Search
+» Non-Access Stratum">NAS</abbr>) to discover what they call <strong>Evolved Transformer (<abbr data-title="» Evolved Transformer">ET</abbr>)</strong>. It performs better than the original transformer of Vaswani et al. It's seen that <abbr data-title="» Evolved Transformer">ET</abbr> is a hybrid, combining the best of self-attention and wide convolution.<sup class="inline-citation"><a href="#So-2019" class="uk-icon-justify uk-icon-asterisk" data-uk-tooltip="{cls:'ttip'}" title="So 2019"></a></sup> </p></div>
+        </div>
+              </div>
+    </section>
+    
+    
+        <section id="references">
+    <h2>References<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+    <ol class="article-citations">
+              <li id="Abnar-2019">
+                  <a rel="nofollow" href="https://staff.fnwi.uva.nl/s.abnar/?p=108">
+            Abnar, Samira. 2019. "From Attention in Transformers to Dynamic Routing in Capsule Nets." March 27. Accessed 2019-11-13.
+          </a>
+                </li>
+              <li id="Alammar-2018">
+                  <a rel="nofollow" href="https://jalammar.github.io/illustrated-transformer/" data-archivedts="20200621053550">
+            Alammar, Jay. 2018. "The Illustrated Transformer." June 27. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053550/https://jalammar.github.io/illustrated-transformer/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:35:50 UTC"></i></a></li>
+              <li id="Alammar-2019">
+                  <a rel="nofollow" href="http://jalammar.github.io/illustrated-gpt2/" data-archivedts="20200621053556">
+            Alammar, Jay. 2019. "The Illustrated GPT-2 (Visualizing Transformer Language Models)." August 12. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053556/http://jalammar.github.io/illustrated-gpt2/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:35:56 UTC"></i></a></li>
+              <li id="Alikaniotis-and-Raheja-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1906.01733" data-archivedts="20200621053451">
+            Alikaniotis, Dimitrios, and Vipul Raheja. 2019. "The Unreasonable Effectiveness of Transformer Language Models in Grammatical Error Correction." arXiv, v1, June 04. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053451/https://arxiv.org/abs/1906.01733"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:51 UTC"></i></a></li>
+              <li id="Bahdanau-et-al.-2016">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1409.0473" data-archivedts="20200621053240">
+            Bahdanau, Dzmitry, Kyunghyun Cho, and Yoshua Bengio. 2016. "Neural Machine Translation by Jointly Learning to Align and Translate." arXiv, v7, May 19. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053240/https://arxiv.org/abs/1409.0473"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:32:40 UTC"></i></a></li>
+              <li id="Bradbury-2017">
+                  <a rel="nofollow" href="https://blog.salesforceairesearch.com/fully-parallel-text-generation-for-neural-machine-translation/">
+            Bradbury, James. 2017. "Fully-parallel text generation for neural machine translation." Blog, Salesforce AI Research, November 08. Updated 2019-08-15. Accessed 2024-05-02.
+          </a>
+                </li>
+              <li id="Dai-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1901.02860" data-archivedts="20200621053615">
+            Dai, Zihang, Zhilin Yang, Yiming Yang, Jaime Carbonell, Quoc V. Le, and Ruslan Salakhutdinov. 2019. "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context." arXiv, v3, June 02. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053615/https://arxiv.org/abs/1901.02860"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:36:15 UTC"></i></a></li>
+              <li id="Devlin-and-Chang-2018">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html" data-archivedts="20200621053259">
+            Devlin, Jacob and Ming-Wei Chang. 2018. "Open Sourcing BERT: State-of-the-Art Pre-training for Natural Language Processing." Google AI Blog, November 02. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053259/https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:32:59 UTC"></i></a></li>
+              <li id="Devlin-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1810.04805" data-archivedts="20200621053253">
+            Devlin, Jacob, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding." arXiv, v2, May 24. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053253/https://arxiv.org/abs/1810.04805"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:32:53 UTC"></i></a></li>
+              <li id="Giacaglia-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/transformers-141e32e69591">
+            Giacaglia, Giuliano. 2019. "How Transformers Work." Towards Data Science, on Medium, March 11. Accessed 2019-11-12.
+          </a>
+                </li>
+              <li id="Gu-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1905.11006" data-archivedts="20200621053457">
+            Gu, Jiatao, Changhan Wang, and Jake Zhao. 2019. "Levenshtein Transformer." arXiv, v2, October 28. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053457/https://arxiv.org/abs/1905.11006"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:57 UTC"></i></a></li>
+              <li id="Honnibal-and-Montani-2019">
+                  <a rel="nofollow" href="https://explosion.ai/blog/spacy-transformers" data-archivedts="20200621053437">
+            Honnibal, Matthew and Ines Montani. 2019. "spaCy meets Transformers: Fine-tune BERT, XLNet and GPT-2." Blog, Explosion.ai, August 02. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053437/https://explosion.ai/blog/spacy-transformers"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:37 UTC"></i></a></li>
+              <li id="Huang-et-al.-2018">
+                  <a rel="nofollow" href="https://magenta.tensorflow.org/music-transformer" data-archivedts="20200621053409">
+            Huang, Cheng-Zhi Anna, Ian Simon, and Monica Dinculescu. 2018. "Music Transformer: Generating Music with Long-Term Structure." Magenta, December 13. Updated 2019-09-16. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053409/https://magenta.tensorflow.org/music-transformer"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:09 UTC"></i></a></li>
+              <li id="Huggingface-GitHub-2019">
+                  <a rel="nofollow" href="https://github.com/huggingface/transformers" data-archivedts="20200621053429">
+            Huggingface GitHub. 2019. "huggingface/transformers." November 12. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053429/https://github.com/huggingface/transformers"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:29 UTC"></i></a></li>
+              <li id="Liu-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1801.10198" data-archivedts="20200621053336">
+            Liu, Peter J., Mohammad Saleh, Etienne Pot, Ben Goodrich, Ryan Sepassi, Lukasz Kaiser, and Noam Shazeer. 2018. "Generating Wikipedia by Summarizing Long Sequences." arXiv, v1, January 30. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053336/https://arxiv.org/abs/1801.10198"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:33:36 UTC"></i></a></li>
+              <li id="Liu-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1901.11504" data-archivedts="20200621053342">
+            Liu, Xiaodong, Pengcheng He, Weizhu Chen, and Jianfeng Gao. 2019. "Multi-Task Deep Neural Networks for Natural Language Understanding." arXiv, v2, May 30. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053342/https://arxiv.org/abs/1901.11504"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:33:42 UTC"></i></a></li>
+              <li id="Ma-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1906.09777" data-archivedts="20200621053523">
+            Ma, Xindian, Peng Zhang, Shuai Zhang, Nan Duan, Yuexian Hou, Dawei Song, and Ming Zhou. 2019. "A Tensorized Transformer for Language Modeling." arXiv, v3, November 06. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053523/https://arxiv.org/abs/1906.09777"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:35:23 UTC"></i></a></li>
+              <li id="Nayak-2019">
+                  <a rel="nofollow" href="https://blog.google/products/search/search-language-understanding-bert" data-archivedts="20200621053416">
+            Nayak, Pandu. 2019. "Understanding searches better than ever before." Google Blog, October 25. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053416/https://blog.google/products/search/search-language-understanding-bert"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:16 UTC"></i></a></li>
+              <li id="Nicholson-2019">
+                  <a rel="nofollow" href="https://skymind.ai/wiki/attention-mechanism-memory-network">
+            Nicholson, Chris. 2019. "A Beginner's Guide to Attention Mechanisms and Memory Networks." AI Wiki, Skymind. Accessed 2019-11-12.
+          </a>
+                </li>
+              <li id="Parmar-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1802.05751" data-archivedts="20200621053423">
+            Parmar, Niki, Ashish Vaswani, Jakob Uszkoreit, Łukasz Kaiser, Noam Shazeer, Alexander Ku, and Dustin Tran. 2018. "Image Transformer." arXiv, v3, June 15. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053423/https://arxiv.org/abs/1802.05751"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:23 UTC"></i></a></li>
+              <li id="Radford-2018">
+                  <a rel="nofollow" href="https://openai.com/blog/language-unsupervised/">
+            Radford, Alec. 2018. "Improving Language Understanding with Unsupervised Learning." OpenAI Blog, June 11. Accessed 2019-11-09.
+          </a>
+                </li>
+              <li id="Radford-et-al.-2018">
+                  <a rel="nofollow" href="https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf" data-archivedts="20200621053306">
+            Radford, Alec, Karthik Narasimhan, Tim Salimans, and Ilya  Sutskever. 2018. "Improving language under-standing with unsupervised learning." Technical report, OpenAI. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053306/https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:33:06 UTC"></i></a></li>
+              <li id="Radford-et-al.-2019">
+                  <a rel="nofollow" href="https://openai.com/blog/better-language-models/">
+            Radford, Alec, Jeffrey Wu, Dario Amodei, Daniela Amodei, Jack Clark, Miles Brundage, and Ilya Sutskever. 2019. "Better Language Models and Their Implications." OpenAI Blog, February 14. Accessed 2019-11-09.
+          </a>
+                </li>
+              <li id="Schlag-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1910.06611" data-archivedts="20200621053445">
+            Schlag, Imanol, Paul Smolensky, Roland Fernandez, Nebojsa Jojic, Jürgen Schmidhuber, and Jianfeng Gao. 2019. "Enhancing the Transformer with Explicit Relational Encoding for Math Problem Solving." arXiv, v1, October 15. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053445/https://arxiv.org/abs/1910.06611"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:45 UTC"></i></a></li>
+              <li id="Shaw-et-al.-2018">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1803.02155" data-archivedts="20200621053329">
+            Shaw, Peter, Jakob Uszkoreit, and Ashish Vaswani. 2018. "Self-Attention with Relative Position Representations." arXiv, v2, April 12. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053329/https://arxiv.org/abs/1803.02155"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:33:29 UTC"></i></a></li>
+              <li id="So-2019">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2019/06/applying-automl-to-transformer.html" data-archivedts="20200621053348">
+            So, David. 2019. "Applying AutoML to Transformer Architectures." Google AI Blog, June 14. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053348/https://ai.googleblog.com/2019/06/applying-automl-to-transformer.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:33:48 UTC"></i></a></li>
+              <li id="So-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1901.11117" data-archivedts="20200621053356">
+            So, David R., Chen Liang, and Quoc V. Le. 2019. "The Evolved Transformer." arXiv, v4, May 17. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053356/https://arxiv.org/abs/1901.11117"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:33:56 UTC"></i></a></li>
+              <li id="Sutskever-et-al.-2014">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1409.3215" data-archivedts="20200621053233">
+            Sutskever, Ilya, Oriol Vinyals, and Quoc V. Le. 2014. "Sequence to Sequence Learning with Neural Networks." arXiv, v3, December 14. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053233/https://arxiv.org/abs/1409.3215"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:32:33 UTC"></i></a></li>
+              <li id="Uszkoreit-2017">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html" data-archivedts="20200621053402">
+            Uszkoreit, Jakob. 2017. "Transformer: A Novel Neural Network Architecture for Language Understanding." Google AI Blog, August 31. Accessed 2019-10-13.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053402/https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:34:02 UTC"></i></a></li>
+              <li id="Vaswani-et-al.-2017">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1706.03762" data-archivedts="20200621053246">
+            Vaswani, Ashish, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. 2017. "Attention Is All You Need." arXiv, v5, December 06. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053246/https://arxiv.org/abs/1706.03762"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:32:46 UTC"></i></a></li>
+              <li id="Vig-2019">
+                  <a rel="nofollow" href="https://towardsdatascience.com/openai-gpt-2-understanding-language-generation-through-visualization-8252f683b2f8">
+            Vig, Jesse. 2019. "OpenAI GPT-2: Understanding Language Generation through Visualization." Towards Data Science, via Medium, March 05. Accessed 2019-10-13.
+          </a>
+                </li>
+              <li id="Vlasov-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1910.00486" data-archivedts="20200621053510">
+            Vlasov, Vladimir, Johannes E. M. Mosig, and Alan Nichol. 2019. "Dialogue Transformers." arXiv, v1, October 01. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053510/https://arxiv.org/abs/1910.00486"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:35:10 UTC"></i></a></li>
+              <li id="Wang-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1909.06639" data-archivedts="20200621053504">
+            Wang, Yau-Shian, Hung-Yi Lee, and Yun-Nung Chen. 2019. "Tree Transformer: Integrating Tree Structures into Self-Attention." arXiv, v2, November 02. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053504/https://arxiv.org/abs/1909.06639"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:35:04 UTC"></i></a></li>
+              <li id="Weng-2018">
+                  <a rel="nofollow" href="https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html" data-archivedts="20200621053218">
+            Weng, Lilian. 2018. "Attention? Attention!" Lil'Log, June 24. Accessed 2019-11-09.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053218/https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:32:18 UTC"></i></a></li>
+              <li id="Yang-and-Le-2019">
+                  <a rel="nofollow" href="https://ai.googleblog.com/2019/01/transformer-xl-unleashing-potential-of.html" data-archivedts="20200621053530">
+            Yang, Zhilin and Quoc Le. 2019. "Transformer-XL: Unleashing the Potential of Attention Models." Google AI Blog, January 29. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053530/https://ai.googleblog.com/2019/01/transformer-xl-unleashing-potential-of.html"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:35:30 UTC"></i></a></li>
+              <li id="Zhang-et-al.-2018">
+                  <a rel="nofollow" href="https://www.aclweb.org/anthology/P18-1166/" data-archivedts="20200621053517">
+            Zhang, Biao, Deyi Xiong, and Jinsong Su. 2018. "Accelerating Neural Transformer via an Average Attention Network." Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), Association for Computational Linguistics, pp. 1789–1798, July. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053517/https://www.aclweb.org/anthology/P18-1166/"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:35:17 UTC"></i></a></li>
+              <li id="Zhang-et-al.-2019">
+                  <a rel="nofollow" href="https://arxiv.org/abs/1908.11365" data-archivedts="20200621053537">
+            Zhang, Biao, Ivan Titov, and Rico Sennrich. 2019. "Improving Deep Transformer with Depth-Scaled Initialization and Merged Attention." arXiv, v1, August 29. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053537/https://arxiv.org/abs/1908.11365"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:35:37 UTC"></i></a></li>
+              <li id="thunlp-2019">
+                  <a rel="nofollow" href="https://github.com/thunlp/PLMpapers" data-archivedts="20200621053607">
+            thunlp. 2019. "Must-read papers on pre-trained language models." PLMPapers, thunlp on GitHub, November. Accessed 2019-11-12.
+          </a>
+                 <a rel="nofollow" href="https://web.archive.org/web/20200621053607/https://github.com/thunlp/PLMpapers"><i class="uk-icon-archive" data-uk-tooltip="{cls:'ttip'}" title="Archived @ Wayback Machine
+on 2020-06-21 05:36:07 UTC"></i></a></li>
+          </ol>
+    </section>
+    
+        <section id="further-reading">
+      <h2>Further Reading<i class="uk-icon-external-link external-link-icon pull-right" data-uk-tooltip="{cls:'ttip'}" title="External links"></i></h2>
+      <ol class="article-further-reading">
+                            <li><a rel="nofollow" href="https://arxiv.org/abs/1706.03762">Vaswani, Ashish, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. 2017. "Attention Is All You Need." arXiv, v5, December 06. Accessed 2019-11-09.</a></li>
+                                      <li><a rel="nofollow" href="https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html">Weng, Lilian. 2018. "Attention? Attention!" Lil'Log, June 24. Accessed 2019-11-09.</a></li>
+                                      <li><a rel="nofollow" href="https://jalammar.github.io/illustrated-transformer/">Alammar, Jay. 2018. "The Illustrated Transformer." June 27. Accessed 2019-11-12.</a></li>
+                                      <li><a rel="nofollow" href="https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/#.Xcu2z9XhU2y">Chromiak, Michal. 2017. "The Transformer – Attention is all you need." September 12. Updated 2017-10-30. Accessed 2019-11-12.</a></li>
+                                      <li><a rel="nofollow" href="https://arxiv.org/abs/1810.04805">Devlin, Jacob, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding." arXiv, v2, May 24. Accessed 2019-11-09.</a></li>
+                                      <li><a rel="nofollow" href="http://nlp.seas.harvard.edu/2018/04/03/attention.html">Harvard NLP. 2018. "The Annotated Transformer." Harvard NLP, April 03. Accessed 2019-11-09.</a></li>
+                        </ol>
+    </section>
+        
+    <section id="article-stats">
+      <h2>Article Stats</h2>
+      <div id="author-stats-modal" class="uk-modal">
+        <div class="author-stats-modal uk-modal-dialog">
+          <a class="uk-modal-close uk-close"></a>
+          <h2>Author-wise Stats for Article Edits</h2>
+
+          
+          <a href=""></a>
+          <div class="uk-grid table-head">
+            <div class="uk-width-medium-1-3">Author</div>
+            <div class="uk-width-medium-2-3 col-number">
+              <div class="uk-grid uk-grid-collapse">
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-copy uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> <span class="col-status">No. of Edits</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-comments-o uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> <span class="col-status">No. of Chats</span>
+                </div>
+                <div class="uk-width-1-3 col-number">
+                  <i class="uk-icon uk-icon-database uk-icon-medium" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> <span class="col-status">DevCoins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uk-grid dashboard-table">
+  <div class="uk-width-medium-1-3">
+    <img data-uk-tooltip="{cls:'ttip'}" title="arvindpdmn" src="/images/avatar/44.869607870.1497946746.jpg" alt="Avatar of user arvindpdmn">
+    <a href="/user/arvindpdmn" rel="nofollow noindex">arvindpdmn</a>
+  </div>
+  <div class="uk-width-medium-2-3">
+    <div class="uk-grid uk-grid-collapse">
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Edits"></i> 8
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-copy uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# Chats"></i> 0
+      </div>
+      <div class="uk-width-1-3 col-number">
+        <i class="uk-icon uk-icon-database uk-icon-small field-head" data-uk-tooltip="{cls:'ttip'}" title="# DevCoins"></i> 3486
+      </div>
+    </div>
+  </div>
+</div>
+
+          <div class="uk-grid author-stats-table-footer">
+            <div class="uk-width-medium-1-1 uk-text-right">
+              DevCoins due to articles, chats, their likes and article hits are included.
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-1-3 uk-width-medium-1-6 uk-row-first">
+          <div class="article-stats-card">
+            <div id="ascard-words" class="stats-number">
+              2140
+            </div>
+            Words<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+            <div class="article-stats-card">
+              <div id="ascard-authors" class="stats-number">
+                1
+              </div>
+              Authors<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-compare-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-edits" class="stats-number">
+                8
+              </div>
+              Edits<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <a onclick="jQuery('#offcanvas-chatroom-link').trigger('click')">
+            <div class="article-stats-card">
+              <div id="ascard-chats" class="stats-number">
+                1
+              </div>
+              Chats<br>
+            </div>
+          </a>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-likes" class="stats-number">
+              3
+            </div>
+            Likes<br>
+          </div>
+        </div>
+        <div class="uk-width-1-3 uk-width-medium-1-6">
+          <div class="article-stats-card">
+            <div id="ascard-hits" class="stats-number">
+              27K
+            </div>
+            Hits<br>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite-as">
+      <h2>Cite As</h2>
+      <div class="article-cite-as">Devopedia. 2024. "Transformer Neural Network Architecture." Version 8, May 27. Accessed 2026-11-29. https://devopediaorg.github.io/transformer-neural-network-architecture</div>
+      <button class="uk-button uk-button-mini" type="button">Copy citation</button>
+    </section>
+
+  </div>
+
+    <div class="article-right uk-hidden-small uk-width-medium-1-5">
+    <div class="article-top-authors">
+  <a href="#author-stats-modal" data-uk-modal="" data-uk-tooltip="{cls:'ttip'}" title="Stats by Author">
+  Contributed by<br>1 author  </a>
+
+  <br><br>Last updated on<br>
+  <span class="dt-readable">    27 May 2024</span>
+
+  
+  
+</div>
+
+<div class="uk-sticky-placeholder" style="height: 380.5px; margin: 0px;"><div data-uk-sticky="{top:80}" style="margin: 0px;">
+    <div class="article-tags">
+        <a href="/site-map/browse-articles/algorithms">algorithms</a>
+        <a href="/site-map/browse-articles/machine%20learning">machine learning</a>
+        <a href="/site-map/browse-articles/natural%20language%20processing">natural language processing</a>
+        <a href="/site-map/browse-articles/neural%20networks">neural networks</a>
+        <a href="/site-map/browse-articles/llm">llm</a>
+      </div>
+  
+    <h3 class="sidebar-head">See Also <a class="uk-icon-puzzle-piece" href="/site-map/browse-articles?explore/transformer-neural-network-architecture" rel="nofollow noindex" data-uk-tooltip="{cls:'ttip'}" title="View in Article Explorer"></a></h3>
+  <ul class="see-also">
+  <li>
+          <a href="/attention-mechanism-in-neural-networks">Attention Mechanism in Neural Networks</a>
+      </li>
+<li>
+          <a href="/neural-networks-for-nlp">Neural Networks for NLP</a>
+      </li>
+<li>
+          <a href="/bert-language-model">BERT (Language Model)</a>
+      </li>
+<li>
+      Bidirectional LSTM
+    <a href="/site-map/add-article?title=Bidirectional%20LSTM" rel="nofollow">
+      <i class="uk-icon uk-icon-plus add-article-link" data-uk-tooltip="{cls:'ttip'}" title="Add new article"></i>
+    </a>
+  </li>
+<li>
+          <a href="/natural-language-processing">Natural Language Processing</a>
+      </li>
+<li>
+          <a href="/tensorflow">TensorFlow</a>
+      </li>
+  </ul>
+  </div></div>  </div>
+</div>
+
+
+                            </article>
+                          </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer id="tm-footer" class="tm-footer uk-block uk-block-muted tm-block-small">
+    <div class="uk-container uk-container-center">
+        <div class="uk-flex uk-flex-middle uk-flex-space-between uk-text-center-small">
+            <div class="tm-footer-left">
+                <div class="uk-panel">
+                    <div class="uk-grid uk-subnav">
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/about">About</a></li>
+                            <li class=""><a href="/site-info/terms-of-use">Terms of Use</a></li>
+                            <li><a href="/site-info/terms-of-use#privacy-policy">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li class=""><a href="/site-info/foundation">Foundation</a></li>
+                            <li><a href="/site-info/foundation#trustees">Trustees</a></li>
+                            <li><a href="/site-info/foundation#donations">Donations</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-info/about#mission">Mission</a></li>
+                            <li><a href="/site-info/about#values">Values</a></li>
+                            <li><a href="/site-info/about#licensing">Licensing</a></li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-small-1-2 uk-width-medium-1-4">
+                            <ul>
+                            <li><a href="/site-map/community-outreach?events">Events</a></li>
+                            <li><a href="https://github.com/DevopediaOrg/webapp/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                            <li><a href="https://github.com/DevopediaOrg" target="_blank" rel="noopener">Open
+                                Source</a>
+                            </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-panel lic-icons">
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><img src="/images/misc/cc-by-sa-logo.png" title="CC BY-SA 4.0" alt="CC BY-SA 4.0" style="height:25px"></a>
+                    <a href="https://www.facebook.com/Devopedia/" title="Facebook" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-facebook uk-icon-small"></a>
+                    <a href="https://twitter.com/Devopedia" title="X" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-twitter uk-icon-small"></a>
+                    <a href="https://www.youtube.com/channel/UCMuozTpvp7QM0jH2FNi3F5w" title="YouTube" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-youtube-play uk-icon-small"></a>
+                    <a href="mailto:devopedia.foundation@gmail.com" title="Email" target="_blank" rel="noopener" class="uk-margin-right uk-icon-hover uk-icon-envelope uk-icon-small"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+    <div id="offcanvas" class="uk-offcanvas">
+      <div class="uk-offcanvas-bar uk-offcanvas-bar-flip">
+        <div class="uk-panel main-search-box">
+        <form id="search-offcanvas" class="uk-search" action="/site-map/search" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="csrf6b1164dae0918.ba9aa502e3ede85c7b7b9bd12bf92b75">
+    <label for="offcanvas-searchword" style="margin-bottom:0px;line-height:0px;color:transparent">-</label>
+    <input class="uk-search-field" type="text" name="searchword" id="offcanvas-searchword" placeholder="search...">
+    <div data-uk-dropdown="{mode:'click'}">
+        <div class="searchDropdown"></div>
+        <div class="searchResults uk-dropdown"></div>
+    </div>
+</form>
+        </div>
+        <ul class="uk-nav uk-nav-offcanvas">
+          <li class="uk-parent uk-active uk-nav-header">
+            Site Map
+            <ul class="uk-nav-sub">
+              
+<li class=""><a href="/site-map/browse-articles" rel="nofollow noindex">Browse Articles</a></li>
+<li class=""><a href="/site-map/community-outreach" class="menu-line-above">Community Outreach</a></li>
+<li class=""><a href="/site-map/about-devopedia" class="menu-line-above">About Devopedia</a></li>
+<li class=""><a href="/site-map/author-guidelines">Author Guidelines</a></li>
+<li class=""><a href="/site-map/site-stats">Site Stats</a></li>
+<li class=""><a href="/site-map/faq-help" rel="nofollow noindex">FAQ &amp; Help</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="uk-panel social-login">
+          <h3 class="uk-panel-title">Login</h3>
+          
+<div class="jlslogin">
+  <div id="offcanvas-slogin-buttons" class="slogin-buttons slogin-compact">
+    <a title="Facebook" href="/site-map/user/auth/facebook" rel="nofollow noindex"><span class="facebookslogin">&nbsp;</span></a>
+    <a title="Google" href="/site-map/user/auth/google" rel="nofollow noindex"><span class="googleslogin">&nbsp;</span></a>
+    <a title="LinkedIn" href="/site-map/user/auth/linkedin" rel="nofollow noindex"><span class="linkedinslogin">&nbsp;</span></a>
+    <a title="GitHub" href="/site-map/user/auth/github" rel="nofollow noindex"><span class="githubslogin">&nbsp;</span></a>
+    <a title="BitBucket" href="/site-map/user/auth/bitbucket" rel="nofollow noindex"><span class="bitbucketslogin">&nbsp;</span></a>
+  </div>
+  <div class="slogin-clear"></div>
+  <form action="/site-map/user/login" method="post" id="offcanvas-login-form">
+    <input type="hidden" name="csrf" value="csrf6b1164dae0918.ba9aa502e3ede85c7b7b9bd12bf92b75">
+    <fieldset class="userdata">
+      <p id="offcanvas-form-login-username">
+        <label for="offcanvas-modlgn-username">Username</label>
+        <input id="offcanvas-modlgn-username" type="text" name="username" class="inputbox" size="18">
+      </p>
+      <p id="offcanvas-form-login-password">
+        <label for="offcanvas-modlgn-passwd">Password</label>
+        <input id="offcanvas-modlgn-passwd" type="password" name="password" class="inputbox" size="18">
+      </p>
+      <div class="slogin-clear"></div>
+      <input type="submit" name="Submit" class="button" value="Log in">
+    </fieldset>
+    <ul class="ul-jlslogin">
+      <li>
+        <a href="/site-map/user/forgot-password" rel="nofollow noindex">
+        Forgot your password?</a>
+      </li>
+      <li>
+        <a href="/site-map/user/register" rel="nofollow noindex">
+        Create an account</a>
+      </li>
+    </ul>
+  </form>
+</div>
+
+        </div>
+      </div>
+    </div>
+      
+</body></html>
